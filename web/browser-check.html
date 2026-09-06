@@ -6,9 +6,10 @@
 .intro { padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(1rem, 3vw, 2rem); }
 .intro h1 { font-size: clamp(1.8rem, 1.1rem + 3vw, 3rem); line-height: 1.03; letter-spacing: -.03em;
             font-weight: 600; margin: 0 0 .5em; }
-.intro p { max-width: 46rem; margin: 0 0 1em; }
+.intro p { margin: 0 0 1em; }
 
-.verdict { border: 1px solid var(--line-2); padding: 1rem 1.2rem; margin: 1.5rem 0 0; max-width: 46rem; }
+.verdict { border: 1px solid var(--line-2); border-radius: 8px; padding: 1rem 1.2rem;
+           margin: 1.5rem 0 0; background: var(--paper-2); }
 .verdict strong { display: block; font-size: 1.1rem; margin-bottom: .3rem; }
 .verdict .env { font-family: var(--mono); font-size: .78rem; color: var(--mid); word-break: break-all; }
 
@@ -19,11 +20,11 @@
 .case header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; margin-bottom: .8rem; }
 .case h2 { font-size: 1rem; font-weight: 600; margin: 0; letter-spacing: 0; max-width: none; }
 .case code { font-family: var(--mono); font-size: .76rem; color: var(--mid); }
-.case .mark { margin-left: auto; font-size: .7rem; font-weight: 600; letter-spacing: .14em;
+.case .mark { margin-left: auto; font-size: .7rem; font-weight: 700; letter-spacing: .14em;
               text-transform: uppercase; padding: .2rem .55rem; border: 1px solid var(--line); }
 .case[data-state="same"] .mark::after { content: "match"; }
 .case[data-state="differs"] .mark::after { content: "differs"; }
-.case[data-state="differs"] .mark { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.case[data-state="differs"] .mark { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .rows { display: grid; gap: .5rem; }
 .row { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .8rem; align-items: center; }
 .row .who { font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--mid); }
@@ -59,25 +60,27 @@
 ] %}
 
 <section class="intro">
-  <div class="wrap">
+  <div class="wrap grid">
+    <p class="label">Check</p>
+    <div class="field prose">
     <h1>Browser rendering check</h1>
-    <p>Moon Uniform puts the contraction rules inside the font, as chained contextual substitutions
-      registered under one language system. Engines do not agree about how much of that they apply,
-      or about whether the shaper is told what language the text is in.</p>
-    <p>Each case below is set twice. First your browser sets it with the live webfont; beneath it is
-      the same string shaped when this page was built, with HarfBuzz, which is what the font actually
-      specifies. Where the two disagree, your engine is the reason.</p>
+    <p>Moon Uniform keeps the short-form rules inside the font. Browsers do not all apply them in the
+      same way, and some do not tell the font what language the text is in.</p>
+    <p>Each case below is set twice. First your browser sets it with the real webfont. Below that is
+      the same text drawn when this page was built, which is what the font actually says. Where the
+      two differ, your browser is the reason.</p>
     <div class="verdict" id="verdict">
       <strong id="verdict-line">Measuring…</strong>
       <span id="verdict-detail"></span>
       <p class="env" id="env"></p>
     </div>
+    </div>
   </div>
 </section>
 
 <section class="block">
-  <div class="wrap">
-    <p class="label"><span class="n">A</span> Feature by feature</p>
+  <div class="wrap grid">
+    <p class="label"><span class="n">A</span> Rule by rule</p>
     <div class="field">
       {% for title, text, lang, feats in cases %}
       {% set level = 'ghalf' if feats.startswith('calt=0,clig=0,liga=0') else ('g1' if feats.startswith('calt=0,clig=0') else ('g1927' if feats.startswith('calt=0') else '')) %}

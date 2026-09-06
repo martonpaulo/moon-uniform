@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Proves that every place the project states its own identity still agrees with sources/metadata.py.
+"""Proves that every place the project states its own identity still agrees with metadata.json.
 
 The version, the family names, the copyright line and the contact address are written once, in
-sources/metadata.py. Everything else — the compiled name tables, CITATION.cff, FONTLOG.txt,
+metadata.json at the repository root. Everything else — the compiled name tables, CITATION.cff, FONTLOG.txt,
 AUTHORS.txt, CONTRIBUTORS.txt, AGENTS.md and the CHANGELOG heading — is a copy, and a copy that
 drifts is exactly the failure this test exists to catch.
 
@@ -59,15 +59,6 @@ def check_binaries():
 
 
 def check_files():
-    # metadata.json states some values twice: once as a field the build uses, once as a row of the
-    # information table the site publishes. They have to say the same thing.
-    info = dict(md.INFO)
-    for label, expected in (('Version', md.VERSION), ('Contact', md.EMAIL),
-                            ('Repository', md.REPOSITORY), ('Designer', md.AUTHOR)):
-        if label in info and str(info[label]).strip():
-            check(info[label] == expected,
-                  f'metadata.json: info row {label!r} is {info[label]!r}, not {expected!r}')
-
     citation = read('CITATION.cff')
     check(f'version: "{md.VERSION}"' in citation, 'CITATION.cff: version does not match')
     check(md.EMAIL in citation, 'CITATION.cff: contact address does not match')

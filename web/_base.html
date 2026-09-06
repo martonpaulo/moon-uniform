@@ -1,20 +1,17 @@
 {#
   The shared shell of the specimen site.
 
-  On the palette, and why it is nearly colourless. Moon is read off heavy stock, embossed: the sign
-  is relief, and on a reader's own page there is no ink at all. Two materials, then, and two values
-  — the buff of the stock, and the black of the type that was set for sighted teachers — with the
-  shadow of the raised line as the only thing in between. So the page has no accent hue. Where an
-  interface would normally reach for one, this one reverses the surface instead: a control that is
-  active becomes paper on black, which is what an embossed sign does, a change of surface rather
-  than a change of colour. The single exception is the focus ring, drawn in the browser's own blue,
-  because a keyboard user has to be able to see where they are and that is not a place for a
-  metaphor.
+  On the palette. Moon is printed by pressing shapes into heavy paper, and read with a fingertip.
+  Two materials set the page: the warm stock, and the black type set beside it for sighted readers.
+  Those give the ground and the text. One colour is added to them, a deep green, the colour these
+  volumes were bound in — and it appears only where a reader can act. So colour on this page always
+  means "something happens here", and everything else is done with rules, numbers and space, which
+  are the things a raised line still has.
 
-  The specimen page has no documented archival colour to reproduce, and does not pretend to: the
-  buff is the material's register, not a claim about a particular volume.
+  No particular volume is being reproduced. The stock and the binding are the register the page is
+  written in, not a claim about an object.
 #}<!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,6 +21,15 @@
 <meta property="og:title" content="Moon Uniform">
 <meta property="og:description" content="A typeface for the Moon tactile alphabet, with the historical contraction rules and the sources behind them.">
 <meta property="og:type" content="website">
+<script>
+  // Applied before the first paint, so a chosen theme never flashes the other one.
+  // Light is the default. A visitor who has chosen otherwise gets their choice before the first
+  // paint, so the page never flashes the wrong one.
+  try {
+    var saved = localStorage.getItem('moon-theme');
+    if (saved) { document.documentElement.setAttribute('data-theme', saved); }
+  } catch (e) { /* private mode: light it is */ }
+</script>
 <style>
 @font-face { font-family: "Moon Uniform"; font-weight: 300; font-display: swap;
              src: url("fonts/webfonts/MoonUniform-Light.woff2") format("woff2"),
@@ -35,104 +41,139 @@
              src: url("fonts/webfonts/MoonUniform-Bold.woff2") format("woff2"),
                   url("fonts/otf/MoonUniform-Bold.otf") format("opentype"); }
 
+/* ---------------------------------------------------------------- colour
+   Light is the default. Dark is written twice: once for the system setting, once for the explicit
+   choice, so the switch wins in both directions. */
 :root {
-  --paper:   #ebe3d0;      /* the stock */
-  --paper-2: #e1d7bf;      /* the same stock, pressed */
-  --ink:     #17130d;      /* the type */
-  --mid:     #5b5346;      /* 5.9:1 on the stock */
-  --line:    #c2b69c;
-  --line-2:  #17130d;
-  --focus:   #0b3fbe;
+  --paper:     #fbf7ef;   /* the sheet */
+  --paper-2:   #f3ecdd;   /* a panel raised off it */
+  --paper-3:   #e9dec8;   /* pressed into it */
+  --ink:       #1f1a13;   /* 15.7:1 on the sheet */
+  --mid:       #625948;   /*  6.5:1 on the sheet */
+  --line:      #ded1b8;
+  --line-2:    #bca987;
+  --accent:    #1c5a49;   /*  7.3:1 on the sheet */
+  --accent-2:  #123f33;
+  --on-accent: #fbf7ef;
+  --focus:     #0b3fbe;
+  --shadow:    rgba(92, 70, 32, .18);
   --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  --gutter: clamp(1rem, 3.5vw, 3rem);
-  --max: 1440px;
-  --rail: 11rem;
-  color-scheme: light dark;
+  --gutter: clamp(1.1rem, 4vw, 4rem);
+  --max: 1360px;
+  --rail: clamp(6rem, 11vw, 12rem);
+  --gap: clamp(1.4rem, 3.5vw, 3.5rem);
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --paper: #15120d; --paper-2: #1e1a13; --ink: #ece3cf; --mid: #a49b8a;
-          --line: #3a3428; --line-2: #ece3cf; --focus: #8ab4ff; }
+  :root[data-theme="system"] {
+    --paper: #1c1811;  --paper-2: #262117;  --paper-3: #322b1f;
+    --ink: #f7f1e4;    --mid: #b6ab96;      --line: #3f3729;  --line-2: #5e5340;
+    --accent: #74cba9;  --accent-2: #9ce0c4;  --on-accent: #10241d;
+    --focus: #8ab4ff;  --shadow: rgba(0, 0, 0, .55);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #1c1811;  --paper-2: #262117;  --paper-3: #322b1f;
+  --ink: #f7f1e4;    --mid: #b6ab96;      --line: #3f3729;  --line-2: #5e5340;
+  --accent: #74cba9;  --accent-2: #9ce0c4;  --on-accent: #10241d;
+  --focus: #8ab4ff;  --shadow: rgba(0, 0, 0, .55);
+  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--paper); color: var(--ink); font-family: var(--ui);
-  font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+  font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased;
   font-variant-numeric: tabular-nums; overflow-x: hidden;
 }
 @media (min-width: 48rem) { body { font-size: 18px; } }
 img, svg { max-width: 100%; }
-::selection { background: var(--ink); color: var(--paper); }
+::selection { background: var(--accent); color: var(--on-accent); }
 
-a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px;
+    text-underline-offset: .2em; }
+a:hover { color: var(--accent-2); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: .75rem; top: .75rem; z-index: 60; padding: .7rem 1rem;
               background: var(--ink); color: var(--paper); text-decoration: none; }
 
-/* thin scrollbars, so a table that scrolls does not put a grey slab across the design */
-.scroll, .stage, pre, .what { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+/* Thin scrollbars, so a box that scrolls does not lay a grey slab across the page. */
+.scroll, .stage, pre, .what { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
 .scroll::-webkit-scrollbar, .stage::-webkit-scrollbar, pre::-webkit-scrollbar,
 .what::-webkit-scrollbar { height: 7px; width: 7px; }
 .scroll::-webkit-scrollbar-thumb, .stage::-webkit-scrollbar-thumb, pre::-webkit-scrollbar-thumb,
-.what::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
-.scroll::-webkit-scrollbar-track, .stage::-webkit-scrollbar-track, pre::-webkit-scrollbar-track,
-.what::-webkit-scrollbar-track { background: transparent; }
+.what::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 4px; }
 
-.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-
-/* ---------------------------------------------------------------- masthead bar */
-.bar { position: sticky; top: 0; z-index: 40; background: var(--paper); border-bottom: 1px solid var(--line-2); }
-.bar .wrap { display: flex; align-items: center; gap: 1rem; min-height: 3.4rem; }
-.bar .mark { display: flex; align-items: baseline; gap: .55rem; font-weight: 600; font-size: .95rem;
-             text-decoration: none; margin-right: auto; }
-.bar .mark .mn { height: .95em; width: calc(var(--w, 1) * .95em); }
-.bar nav { display: none; gap: 1.5rem; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; }
-.bar nav a { text-decoration: none; color: var(--mid); }
-.bar nav a:hover { color: var(--ink); text-decoration: underline; }
-@media (min-width: 64rem) { .bar nav { display: flex; } }
-.cta { display: inline-block; padding: .5rem 1rem; background: var(--ink); color: var(--paper);
-       text-decoration: none; font-size: .74rem; font-weight: 600; letter-spacing: .14em;
-       text-transform: uppercase; white-space: nowrap; }
-.cta:hover { background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); text-decoration: none; }
-
-/* ---------------------------------------------------------------- the rail-and-field grid */
-.block { border-top: 1px solid var(--line); padding: clamp(2.25rem, 5vw, 4.5rem) 0; }
-.block > .wrap { display: grid; gap: clamp(1rem, 2.5vw, 2.5rem); grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 64rem) {
-  .block > .wrap { grid-template-columns: var(--rail) minmax(0, 1fr); }
-  .block .field { border-left: 1px solid var(--line); padding-left: clamp(1.5rem, 3vw, 3rem);
-                  margin-left: calc(clamp(1rem, 2.5vw, 2.5rem) * -1 + 0px); }
-}
-.label { margin: 0; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
-         color: var(--mid); }
-.label .n { display: block; font-size: 1.6rem; line-height: 1; letter-spacing: 0; color: var(--ink);
-            margin-bottom: .45rem; font-variant-numeric: tabular-nums; }
-.field { min-width: 0; }
-.prose { max-width: 46rem; }
-.prose p { margin: 0 0 1em; }
+/* ---------------------------------------------------------------- one grid for the whole page
+   Every section, and the opening one too, sits on the same two columns: a rail for the label and a
+   field for the content. The title, every heading and every specimen therefore start on the same
+   vertical line, and the field grows with the window instead of sitting at a fixed width. */
+.wrap { width: min(100% - var(--gutter) * 2, var(--max)); margin-inline: auto; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem var(--gap); }
+@media (min-width: 62rem) { .grid { grid-template-columns: var(--rail) minmax(0, 1fr); } }
+/* One measure for the whole page. Every block in the field — prose, tables, the character grid,
+   the tester — ends on the same vertical line, so the right edge never moves from section to
+   section. That is the difference between a page that looks set and a page that looks assembled. */
+.field { min-width: 0; max-width: 68ch; }
+.prose { max-width: none; }
+.prose p { margin: 0 0 .9em; }
 .prose p:last-child { margin-bottom: 0; }
 
-h2 { font-size: clamp(1.45rem, 1.05rem + 1.6vw, 2.3rem); line-height: 1.08; letter-spacing: -.02em;
-     font-weight: 600; margin: 0 0 .65em; max-width: 22ch; }
-h3 { font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
-     color: var(--mid); margin: 2.5rem 0 .9rem; }
-.note { color: var(--mid); font-size: .9rem; max-width: 46rem; }
+.block { border-top: 1px solid var(--line); padding: clamp(2.25rem, 5vw, 4.5rem) 0; }
+.label { margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
+         color: var(--mid); }
+.label .n { display: block; font-size: 1.5rem; line-height: 1; letter-spacing: 0; color: var(--accent);
+            margin-bottom: .35rem; }
+
+h2 { font-size: clamp(1.55rem, 1.1rem + 1.8vw, 2.35rem); line-height: 1.12; letter-spacing: -.02em;
+     font-weight: 700; margin: 0 0 .7em; max-width: 24ch; }
+/* The first paragraph after a heading is set larger: it carries the section, and the step down to
+   the paragraphs after it is what tells a reader where they are. */
+.prose > h2 + p { font-size: 1.08em; color: var(--ink); }
+h3 { font-size: .74rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
+     color: var(--mid); margin: 2.4rem 0 .9rem; }
+.note { color: var(--mid); font-size: .92rem; max-width: none; }
+
+/* ---------------------------------------------------------------- bar */
+.bar { position: sticky; top: 0; z-index: 40; background: var(--paper); border-bottom: 1px solid var(--line); }
+.bar .row { display: flex; align-items: center; gap: .6rem; min-height: 3.5rem; }
+.bar .mark { display: flex; align-items: baseline; gap: .55rem; font-weight: 700; font-size: .95rem;
+             text-decoration: none; margin-right: auto; color: var(--ink); }
+.bar .mark:hover { color: var(--accent); }
+.bar .mark .mn { height: .95em; width: calc(var(--w, 1) * .95em); }
+.bar nav { display: none; gap: 1.25rem; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; }
+.bar nav a { text-decoration: none; color: var(--mid); }
+.bar nav a:hover { color: var(--accent); text-decoration: underline; }
+@media (min-width: 66rem) { .bar nav { display: flex; } }
+
+.themes { display: inline-flex; border: 1px solid var(--line-2); border-radius: 999px; overflow: hidden; }
+.themes button { appearance: none; border: 0; background: transparent; color: var(--mid); font: inherit;
+                 font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600;
+                 padding: .35rem .7rem; cursor: pointer; min-height: 2.1rem; }
+.themes button + button { border-left: 1px solid var(--line-2); }
+.themes button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+
+.cta { display: inline-flex; align-items: center; gap: .45rem; padding: .55rem 1.1rem;
+       background: var(--accent); color: var(--on-accent); text-decoration: none; font-size: .76rem;
+       font-weight: 700; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
+       border: 1px solid var(--accent); border-radius: 999px; }
+.cta:hover { background: var(--accent-2); border-color: var(--accent-2); color: var(--on-accent);
+             text-decoration: none; }
+.cta[aria-disabled="true"] { background: transparent; color: var(--mid); border-color: var(--line-2);
+                             cursor: not-allowed; }
+.cta[aria-disabled="true"]:hover { background: transparent; color: var(--mid); }
 
 /* ---------------------------------------------------------------- Moon specimens */
 /* --w is the shaped aspect ratio, written in by the build; height drives the size. */
-.mn { display: inline-block; height: 1.4em; width: calc(var(--w, 4) * 1.4em); vertical-align: -.22em; }
-/* The relief itself: the sign is the stock, lifted, with a highlight above and a shadow below. */
+.mn { display: inline-block; height: 1.4em; width: calc(var(--w, 4) * 1.4em); vertical-align: -.22em;
+      shape-rendering: geometricPrecision; }
 body.emboss .mn, body.emboss .live {
-  color: #e7ddc6;
-  filter: drop-shadow(-1px -1px 0 rgba(255,252,242,.95)) drop-shadow(1px 2px 2px rgba(86,66,34,.62));
-}
-@media (prefers-color-scheme: dark) {
-  body.emboss .mn, body.emboss .live { color: #2a251c;
-    filter: drop-shadow(-1px -1px 0 rgba(255,246,226,.26)) drop-shadow(1px 2px 2px rgba(0,0,0,.95)); }
+  color: var(--paper-3);
+  filter: drop-shadow(-1px -1px 0 rgba(255,255,255,.85)) drop-shadow(1px 2px 2px var(--shadow));
 }
 .live { font-family: "Moon Uniform", monospace; font-synthesis: none; line-height: 1.5; word-break: break-word; }
 .g1927 { -webkit-font-feature-settings: "calt" 0; font-feature-settings: "calt" 0; }
@@ -142,31 +183,36 @@ body.emboss .mn, body.emboss .live {
 
 /* ---------------------------------------------------------------- shared components */
 .tbl { width: 100%; border-collapse: collapse; }
-.tbl th, .tbl td { text-align: left; padding: .8rem .6rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
-.tbl thead th { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mid); font-weight: 600; }
-.tbl .k { white-space: nowrap; font-weight: 500; width: 1%; }
+.tbl th, .tbl td { text-align: left; padding: .8rem .6rem; border-bottom: 1px solid var(--line);
+                   vertical-align: middle; }
+.tbl thead th { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--mid);
+                font-weight: 700; }
+.tbl .k { white-space: nowrap; font-weight: 600; width: 1%; }
 .tbl .n { text-align: right; white-space: nowrap; color: var(--mid); width: 1%; }
 .tbl .s { width: 99%; }
 .tbl .s .mn { height: 1.7em; width: calc(var(--w, 4) * 1.7em); }
 .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
-.chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.4rem, 1fr));
-         border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.6rem, 1fr));
+         border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+         border-radius: 8px; overflow: hidden; }
 .chars .ch { display: flex; flex-direction: column; align-items: center; justify-content: center;
-             gap: .4rem; padding: .7rem .3rem; aspect-ratio: 1 / 1;
+             gap: .4rem; padding: .7rem .3rem; aspect-ratio: 1 / 1; background: var(--paper);
              border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.chars .ch:hover { background: var(--paper-2); }
 .chars .ch .mn { height: 1.8em; width: calc(var(--w, 1) * 1.8em); vertical-align: baseline; }
-.chars .ch span { font-size: .7rem; color: var(--mid); }
+.chars .ch span { font-size: .72rem; color: var(--mid); }
 
-pre { background: var(--paper-2); border: 1px solid var(--line); padding: 1rem; overflow-x: auto;
-      font-family: var(--mono); font-size: .8rem; line-height: 1.6; margin: 0 0 1rem; }
+pre { background: var(--paper-2); border: 1px solid var(--line); border-radius: 8px; padding: 1rem;
+      overflow-x: auto; font-family: var(--mono); font-size: .8rem; line-height: 1.6; margin: 0 0 1rem; }
 code { font-family: var(--mono); }
 
-footer { border-top: 1px solid var(--line-2); padding: clamp(2rem, 4vw, 3.5rem) 0 4rem;
-         font-size: .86rem; color: var(--mid); }
+footer { border-top: 1px solid var(--line); background: var(--paper-2);
+         padding: clamp(2rem, 4vw, 3.5rem) 0 4rem; font-size: .88rem; color: var(--mid); }
 footer .cols { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 48rem) { footer .cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-footer p { margin: 0 0 .8rem; max-width: 32rem; }
+footer p { margin: 0 0 .8rem; max-width: 42ch; }
+footer a { color: var(--accent); }
 {% block style %}{% endblock %}
 </style>
 </head>
@@ -175,16 +221,20 @@ footer p { margin: 0 0 .8rem; max-width: 32rem; }
 <a class="skip" href="#main">Skip to the content</a>
 
 <div class="bar">
-  <div class="wrap">
+  <div class="wrap row">
     <a class="mark" href="index.html">{{ moon('M', features='calt=0,clig=0,liga=0', weight='Bold') }} Moon Uniform</a>
     <nav aria-label="Sections">
-      <a href="index.html#tester">Tester</a>
+      <a href="index.html#try">Try it</a>
       <a href="index.html#levels">Levels</a>
-      <a href="index.html#characters">Characters</a>
-      <a href="index.html#about">Information</a>
+      <a href="index.html#alphabet">Alphabet</a>
+      <a href="index.html#get">Get it</a>
       <a href="browser-check.html">Browser check</a>
     </nav>
-    <a class="cta" href="{{ meta.REPOSITORY }}/releases">Download</a>
+    <div class="themes" role="group" aria-label="Colour theme">
+      <button type="button" data-theme-set="light" aria-pressed="true">Light</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      <button type="button" data-theme-set="system" aria-pressed="false">Auto</button>
+    </div>
   </div>
 </div>
 
@@ -194,19 +244,42 @@ footer p { margin: 0 0 .8rem; max-width: 32rem; }
 
 <footer>
   <div class="wrap cols">
-    <p>Moon Uniform is made by {{ meta.AUTHOR }}. Fonts and build sources under the
-      <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>, reserved font name
-      “Moon Uniform”. Documentation and the research catalogue under
+    <p>Moon Uniform is made by {{ meta.AUTHOR }}. The fonts and their build sources are under the
+      <a href="{{ meta.LICENSE_URL }}">{{ meta.LICENSE_NAME }}</a>, with the reserved font name
+      “Moon Uniform”. The documentation and the research catalogue are under
       <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-    <p>Third-party charts, proposals and photographs are cited where they live and never copied into
-      the repository. The page takes its two values from the material: the buff of heavy embossing
-      stock, and the black of the type set alongside it. There is no accent colour, because on a
-      Moon page a change of state is a change of surface.</p>
+    <p>Charts, proposals and photographs made by other people are linked where they live, and are
+      never copied into this project. This page takes its colours from the material: warm stock,
+      black type, and the green of a bound volume wherever you can act on something.</p>
     <p><a href="{{ meta.REPOSITORY }}">Repository</a><br>
        <a href="browser-check.html">Browser rendering check</a><br>
        <a href="mailto:{{ meta.EMAIL }}">{{ meta.EMAIL }}</a></p>
   </div>
 </footer>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var buttons = [].slice.call(document.querySelectorAll('[data-theme-set]'));
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    buttons.forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.getAttribute('data-theme-set') === theme));
+    });
+    try {
+      if (theme === 'light') { localStorage.removeItem('moon-theme'); }
+      else { localStorage.setItem('moon-theme', theme); }
+    } catch (e) { /* private mode: the choice lasts for this page only */ }
+  }
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () { apply(button.getAttribute('data-theme-set')); });
+  });
+  var saved = 'light';
+  try { saved = localStorage.getItem('moon-theme') || 'light'; } catch (e) {}
+  apply(saved);
+})();
+</script>
 {% block script %}{% endblock %}
 </body>
 </html>

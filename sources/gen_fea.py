@@ -41,6 +41,10 @@ def whole_word_rules(items):
     return out
 
 
+# One-cell ligatures: the glyph, and how many characters it stands for.
+ONE_CELL_LIGATURES = {'moonThe': 2, 'moonCH': 2, 'moonWH': 2, 'moonAnd': 3}
+
+
 def main(out_path):
     lines = []
     A = lines.append
@@ -259,6 +263,24 @@ def main(out_path):
     A('feature ss02 {\n    featureNames { name "StaffsMaths digits (one glyph per digit)"; };\n    lookup SS02_STAFFS;\n} ss02;')
     A('feature ss03 {\n    featureNames { name "H as a plain ring (fakoo, 1927)"; };\n    lookup SS03_HRING;\n} ss03;')
     A('feature ss04 {\n    featureNames { name "Quotation marks as two high dots (Everson, conjectured)"; };\n    lookup SS04_QUOTES;\n} ss04;')
+    # GDEF caret positions. A shortened word is one glyph covering several Moon cells, so a text
+    # cursor placed inside it has nowhere to go unless the font says where the cells divide. The
+    # divisions are exactly the cell boundaries, because every composite is a whole number of cells.
+    A("")
+    A("table GDEF {")
+    for name, parts in sorted(bm.COMPOSITES.items()):
+        if len(parts) > 1:
+            positions = " ".join(str(i * bm.ADV) for i in range(1, len(parts)))
+            A(f"    LigatureCaretByPos {name} {positions};")
+    # The one-cell ligatures divide nothing visually, but the text behind them still has two or
+    # three characters, and an editor needs somewhere to put the cursor between them. The cell is
+    # divided evenly, which is the usual treatment for a ligature with no visible seam.
+    for name, characters in sorted(ONE_CELL_LIGATURES.items()):
+        positions = " ".join(str(round(i * bm.ADV / characters))
+                             for i in range(1, characters))
+        A(f"    LigatureCaretByPos {name} {positions};")
+    A("} GDEF;")
+
     open(out_path, 'w').write('\n'.join(lines) + '\n')
     print('wrote', out_path, len(lines), 'lines')
 

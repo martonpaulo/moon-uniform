@@ -266,7 +266,7 @@ def _(s): s.dot((340, Y_HIGH)); s.dot((660, Y_HIGH))
 def _(s): s.dot((300, 110)); s.dot((433, 270)); s.dot((567, 430)); s.dot((700, 590))
 @glyph('moonEquals', '=')                   # Everson 1BEEE (conjectured): two dots above, one below right
 def _(s): s.dot((330, 600)); s.dot((670, 600)); s.dot((600, 150))
-@glyph('moonEllipsis')                      # extension (not attested): three low dots, after the two-dot full stop
+@glyph('moonEllipsis', '…')                 # extension (not attested): three low dots, after the two-dot full stop
 def _(s): s.dot((250, Y_LOW)); s.dot((XM, Y_LOW)); s.dot((750, Y_LOW))
 @glyph('nothing')                           # zero-width empty glyph: diacritics and format characters not written in Moon
 def _(s): pass
@@ -388,7 +388,6 @@ COMPOSITES = {
     'a_colon': ['moonColon', 'moonA'],             # Swedish: :A = ä (Everson)
     # pence: P + numeral sign + digit (RNIB sheet); produced by the PENCE lookup for '5p', '50p'
     **{f'{d}.pence': ['moonP', 'moonNumSign', l] for d, l in zip(['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'], ['moonJ', 'moonA', 'moonB', 'moonC', 'moonD', 'moonE', 'moonF', 'moonG', 'moonH', 'moonI'])},
-    'ellipsis': ['moonEllipsis'],                  # extension: three low dots (not attested)
     'ng': ['moonN', 'moonG'], 'ij': ['moonI', 'moonJ'],   # ŋ, ĳ
     # extensions for print symbols with no attested Moon sign (see README "Extensions"):
     'plusminus': ['moonPlus', 'moonHyphen'],                                   # ± = plus, minus
@@ -439,7 +438,7 @@ COMPOSITE_CMAP = {'0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four'
                   '―': 'moonHyphen', '‘': 'moonApostrophe', '’': 'moonApostrophe', '‚': 'moonApostrophe',
                   '‛': 'moonApostrophe', '“': 'quotedbl', '”': 'quotedbl.close', '„': 'quotedbl',
                   '«': 'quotedbl', '»': 'quotedbl.close', '‹': 'quotedbl', '›': 'quotedbl.close',
-                  '…': 'ellipsis', '¿': 'moonQuestion', '¡': 'moonExclam', '[': 'moonParenLeft', ']': 'moonParenRight',
+                  '¿': 'moonQuestion', '¡': 'moonExclam', '[': 'moonParenLeft', ']': 'moonParenRight',
                   '{': 'moonParenLeft', '}': 'moonParenRight', '•': 'moonMiddleDot', '‧': 'moonMiddleDot',
                   # Greek punctuation and tonos-less fallbacks are handled below; Arabic digits and punctuation too
                   '،': 'moonComma', '؛': 'moonComma', '؟': 'moonQuestion', '\u037e': 'moonQuestion', '\u0387': 'moonComma', '№': 'moonNumSign',   # Greek question mark, ano teleia

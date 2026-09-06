@@ -4,16 +4,25 @@
 
 {% block style %}
 .hero { padding: clamp(2rem, 5vw, 4rem) 0 clamp(1.5rem, 4vw, 3rem); }
-.hero .strip { display: none; width: 100%; margin: 0 0 clamp(1.5rem, 4vw, 2.5rem); }
+.hero .strip { display: none; width: 100%; margin: 0 0 clamp(1.4rem, 3.5vw, 2.4rem); }
 .hero .strip.narrow { display: block; }
 .hero .strip .mn { display: block; width: 100%; height: auto; vertical-align: baseline; }
 @media (min-width: 48rem) { .hero .strip.narrow { display: none; } .hero .strip.wide { display: block; } }
-.hero h1 { font-size: clamp(2.1rem, 1.1rem + 5vw, 5rem); line-height: .98; letter-spacing: -.035em;
-           font-weight: 600; margin: 0 0 .3em; }
-.hero .sub { font-size: clamp(1.05rem, .95rem + .5vw, 1.3rem); max-width: 36rem; margin: 0 0 1.6rem; }
-.hero .quick { display: flex; flex-wrap: wrap; gap: .35rem 2rem; font-size: .74rem;
-               letter-spacing: .12em; text-transform: uppercase; color: var(--mid); margin: 0;
-               border-top: 1px solid var(--line); padding-top: 1rem; }
+.hero h1 { font-size: clamp(2.1rem, 1.2rem + 4.4vw, 4.4rem); line-height: 1; letter-spacing: -.03em;
+           font-weight: 700; margin: 0 0 .35em; }
+.hero .sub { font-size: clamp(1.08rem, .98rem + .55vw, 1.35rem); line-height: 1.5; margin: 0 0 1.6rem; }
+.hero .buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; margin-bottom: 1.4rem; }
+.hero .soon { font-size: .84rem; color: var(--mid); }
+.hero .quick { display: flex; flex-wrap: wrap; gap: .3rem 2rem; font-size: .74rem; letter-spacing: .1em;
+               text-transform: uppercase; color: var(--mid); margin: 0; border-top: 1px solid var(--line);
+               padding-top: 1rem; }
+
+.cards { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line);
+         border-radius: 8px; overflow: hidden; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 46rem) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.cards div { background: var(--paper); padding: 1.2rem 1.1rem; }
+.cards h3 { margin: 0 0 .5rem; color: var(--accent); }
+.cards p { margin: 0; font-size: .95rem; }
 
 .wf { border-top: 1px solid var(--line); }
 .wf > div { display: flex; align-items: baseline; gap: 1rem; padding: 1rem 0;
@@ -21,88 +30,136 @@
 .wf .px { flex: 0 0 2.4rem; font-size: .7rem; letter-spacing: .1em; color: var(--mid); }
 .wf .mn { flex: 0 0 auto; }
 
-.rig { border: 1px solid var(--line-2); }
+.rig { border: 1px solid var(--line-2); border-radius: 10px; overflow: hidden; background: var(--paper); }
 .rig .controls { display: flex; flex-wrap: wrap; gap: .7rem 1.4rem; align-items: center;
                  padding: .75rem 1rem; border-bottom: 1px solid var(--line); font-size: .74rem;
-                 letter-spacing: .08em; text-transform: uppercase; color: var(--mid); }
+                 letter-spacing: .07em; text-transform: uppercase; color: var(--mid); }
 .rig .controls label { display: inline-flex; align-items: center; gap: .5rem; }
-.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); }
-.seg label { padding: .5rem .8rem; cursor: pointer; border-right: 1px solid var(--line); }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line-2); border-radius: 999px;
+       overflow: hidden; }
+.seg label { padding: .45rem .8rem; cursor: pointer; border-right: 1px solid var(--line-2); }
 .seg label:last-child { border-right: 0; }
-.seg label:has(input:checked) { background: var(--ink); color: var(--paper); }
+.seg label:has(input:checked) { background: var(--accent); color: var(--on-accent); font-weight: 700; }
 .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .seg label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: -3px; }
 select { font: inherit; font-size: .8rem; color: var(--ink); background: var(--paper);
-         border: 1px solid var(--line); padding: .3rem; }
-input[type="range"] { width: 8rem; accent-color: var(--ink); }
-input[type="checkbox"] { accent-color: var(--ink); width: 1.05rem; height: 1.05rem; }
+         border: 1px solid var(--line-2); border-radius: 6px; padding: .3rem; }
+input[type="range"] { width: 8rem; accent-color: var(--accent); }
+input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.05rem; }
 .rig textarea { display: block; width: 100%; border: 0; border-bottom: 1px solid var(--line);
                 padding: .9rem 1rem; font: inherit; font-size: .95rem; resize: vertical;
                 min-height: 4.5rem; background: var(--paper); color: var(--ink); }
 .rig .stage { padding: 1.5rem 1rem; overflow: auto; max-height: 60vh; background: var(--paper-2); }
 .warn { display: none; margin: 0; padding: .85rem 1rem; font-size: .86rem;
-        background: var(--ink); color: var(--paper); }
+        background: var(--accent); color: var(--on-accent); }
 .warn.on { display: block; }
-.warn a { color: var(--paper); }
 
 .wts > div { padding: 1rem 0; border-bottom: 1px solid var(--line); }
-.wts .px { display: block; margin-bottom: .5rem; font-size: .7rem; letter-spacing: .12em;
+.wts .px { display: block; margin-bottom: .5rem; font-size: .7rem; letter-spacing: .11em;
            text-transform: uppercase; color: var(--mid); }
 .wts .mn { height: 2.1em; width: calc(var(--w, 4) * 2.1em); }
 
 .spec { margin: 0; }
 .spec-row { display: grid; gap: .15rem 1.5rem; padding: .75rem 0; border-bottom: 1px solid var(--line); }
-@media (min-width: 40rem) { .spec-row { grid-template-columns: 11rem minmax(0, 1fr); } }
-.spec dt { font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--mid); }
+@media (min-width: 40rem) { .spec-row { grid-template-columns: 12rem minmax(0, 1fr); } }
+.spec dt { font-size: .72rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: var(--mid); }
 .spec dd { margin: 0; overflow-wrap: anywhere; }
 
 figure { margin: 0; }
-figure img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); }
-figcaption { margin-top: .8rem; font-size: .88rem; color: var(--mid); max-width: 46rem; }
+figure img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line);
+             border-radius: 8px; }
+figcaption { margin-top: .8rem; font-size: .88rem; color: var(--mid); }
 
 .claims { margin: 0; padding: 0; list-style: none; }
-.claims li { padding: 1rem 0; border-bottom: 1px solid var(--line); max-width: 46rem; }
+.claims li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
 .claims li:first-child { border-top: 1px solid var(--line); }
 .claims strong { display: block; }
 {% endblock %}
 
 {% block content %}
 <section class="hero" id="top">
-  <div class="wrap">
-    <span class="strip wide">{{ moon('ABCDEFGHIJKLMNOPQRSTUVWXYZ', features='calt=0,clig=0,liga=0') }}</span>
-    <span class="strip narrow">{{ moon('MOON', features='calt=0,clig=0,liga=0', weight='Bold') }}</span>
-    <h1>Moon&nbsp;Uniform</h1>
-    <p class="sub">A typeface for the Moon tactile alphabet: the embossed script William Moon
-      published in 1845, still read by people who lose their sight late in life and find braille
-      hard to learn. Type English, get contracted Moon.</p>
-    <p class="quick">
-      <span>Version {{ meta.VERSION }}</span>
-      <span>{{ meta.STYLES | join(', ') }}, and Dotty</span>
-      <span>{{ font_facts.codepoints }} code points</span>
-      <span>OFL 1.1</span>
-    </p>
+  <div class="wrap grid">
+    <p class="label">Specimen</p>
+    <div class="field">
+      <span class="strip wide">{{ moon('ABCDEFGHIJKLMNOPQRSTUVWXYZ', features='calt=0,clig=0,liga=0') }}</span>
+      <span class="strip narrow">{{ moon('MOON', features='calt=0,clig=0,liga=0', weight='Bold') }}</span>
+      <h1>Moon&nbsp;Uniform</h1>
+      <p class="sub">A typeface for Moon, the raised alphabet that blind people read with a
+        fingertip. You type English; the font sets it in Moon, with the short forms that Moon books
+        have always used.</p>
+      <div class="buttons">
+        {% if meta.DOWNLOAD_URL %}
+        <a class="cta" href="{{ meta.DOWNLOAD_URL }}">Download the fonts</a>
+        {% else %}
+        <span class="cta" role="link" aria-disabled="true" tabindex="0"
+              title="No public release yet">Download — not yet released</span>
+        <span class="soon">Version {{ meta.VERSION }} is still a pre-release. The fonts will be
+          published here once a Moon reader has tested them on paper.</span>
+        {% endif %}
+      </div>
+      <p class="quick">
+        <span>Version {{ meta.VERSION }}</span>
+        <span>{{ meta.STYLES | join(', ') }}, and Dotty</span>
+        <span>{{ font_facts.codepoints }} code points</span>
+        <span>{{ meta.LICENSE_ID }}</span>
+      </p>
+    </div>
   </div>
 </section>
 
-<section class="block" id="tester">
-  <div class="wrap">
-    <p class="label"><span class="n">01</span> Type tester</p>
+<section class="block" id="what">
+  <div class="wrap grid">
+    <p class="label"><span class="n">01</span> What Moon is</p>
     <div class="field">
       <div class="prose">
-        <h2>English goes in, contracted Moon comes out</h2>
-        <p>Moon printing contracted the commonest words and endings, the way braille does. Those
-          contractions live in the font as OpenType substitutions, registered for English alone, so
-          text in another language keeps its letters.</p>
+        <h2>A raised alphabet, for people who lose their sight later in life</h2>
+        <p>William Moon published it in 1845. He had gone blind himself, and he found braille hard to
+          learn. So he built an alphabet out of straight lines and curves, large enough and simple
+          enough to follow with one finger. Nine of its letters are Roman letters kept as they are.
+          The rest are new shapes, and many are the same shape turned around.</p>
+        <p>People still read it today, mostly people who lost their sight as adults. Moon books are
+          printed by pressing the shapes into thick paper. There is no ink on the page: the letter is
+          the raised line itself.</p>
+      </div>
+      <div class="cards" style="margin-top:1.6rem">
+        <div>
+          <h3>Short forms</h3>
+          <p>Moon books shorten common words and endings, as braille does. This font applies those
+            rules for you.</p>
+        </div>
+        <div>
+          <h3>Sources</h3>
+          <p>Every sign in the font points to a document that shows it. Where no source exists, the
+            catalogue says the sign is a guess.</p>
+        </div>
+        <div>
+          <h3>Free to use</h3>
+          <p>Open licence. You can use it, study it, change it and pass it on, under a different
+            name if you change it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="try">
+  <div class="wrap grid">
+    <p class="label"><span class="n">02</span> Try it</p>
+    <div class="field">
+      <div class="prose">
+        <h2>Type English, and read it in Moon</h2>
+        <p>The short forms live inside the font, as OpenType rules. They are set for English only, so
+          text in another language keeps all its letters.</p>
       </div>
 
       <div class="rig" style="margin-top:1.6rem">
         <textarea id="input" spellcheck="false" aria-label="Text to set in Moon">the thing that counts is heather. commenting knowing likeness and 1927</textarea>
         <div class="controls">
-          <span class="seg" role="radiogroup" aria-label="Contraction level">
+          <span class="seg" role="radiogroup" aria-label="How much to shorten">
             <label><input type="radio" name="grade" value="" checked> Grade 2</label>
             <label><input type="radio" name="grade" value="g1927"> 1927</label>
             <label><input type="radio" name="grade" value="g1"> Grade 1</label>
-            <label><input type="radio" name="grade" value="ghalf"> Spelled</label>
+            <label><input type="radio" name="grade" value="ghalf"> Full</label>
           </span>
           <label>Size <input type="range" id="size" min="24" max="120" step="2" value="48"></label>
           <label>Weight
@@ -112,58 +169,37 @@ figcaption { margin-top: .8rem; font-size: .88rem; color: var(--mid); max-width:
               <option value="700">Bold</option>
             </select>
           </label>
-          <label><input type="checkbox" id="emboss"> Emboss</label>
+          <label><input type="checkbox" id="emboss"> Raised</label>
         </div>
         <p class="warn" id="warn"></p>
         <div class="stage"><div id="output" class="live" lang="en"></div></div>
       </div>
-      <p class="note" style="margin-top:1rem">This box uses the live webfont, so it shows what your
-        browser does with the rules. Every other specimen on the page is an outline drawn from the
-        font at build time and is unaffected by what your browser supports. To see the whole feature
-        set in your own engine, open the <a href="browser-check.html">browser rendering check</a>.</p>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="waterfall">
-  <div class="wrap">
-    <p class="label"><span class="n">02</span> Waterfall</p>
-    <div class="field">
-      <div class="prose">
-        <h2>Made to be read at size</h2>
-        <p>Moon is read with a fingertip, so it is set far larger than print. Published guidance puts
-          the cell at several millimetres. These are screen sizes, shown for shape rather than for
-          touch.</p>
-      </div>
-      <div class="wf" style="margin-top:1.6rem">
-        <div style="font-size:64px"><span class="px">64</span>{{ moon('the moon') }}</div>
-        <div style="font-size:44px"><span class="px">44</span>{{ moon('reading by hand') }}</div>
-        <div style="font-size:32px"><span class="px">32</span>{{ moon('the thing that counts') }}</div>
-        <div style="font-size:24px"><span class="px">24</span>{{ moon('commenting knowing likeness') }}</div>
-        <div style="font-size:18px"><span class="px">18</span>{{ moon('about after again could good necessary') }}</div>
-      </div>
+      <p class="note" style="margin-top:1rem">This box uses the real webfont, so it shows what your
+        browser does with the rules. Everything else on this page is drawn from the font when the
+        page is built, so it looks the same in every browser. To see the full list of rules in your
+        own browser, open the <a href="browser-check.html">browser check</a>.</p>
     </div>
   </div>
 </section>
 
 <section class="block" id="levels">
-  <div class="wrap">
-    <p class="label"><span class="n">03</span> Four levels</p>
+  <div class="wrap grid">
+    <p class="label"><span class="n">03</span> How much to shorten</p>
     <div class="field">
       <div class="prose">
-        <h2>Moon never settled on how much to contract</h2>
-        <p>Grade 2 is the fullest level. <em>The Moon Magazine</em> of 1927 used a smaller set.
-          Grade 1 keeps only the digraphs, and spelled out keeps nothing. Here they are feature
-          switches rather than four separate files.</p>
-        <p>Watch the cell count. An embossed page is large and slow under a finger, and every cell
-          saved is a real saving for the reader. That is what contractions are for.</p>
+        <h2>Moon books never agreed on this</h2>
+        <p>Grade 2 shortens the most. <em>The Moon Magazine</em> of 1927 used fewer short forms.
+          Grade 1 keeps only the two-letter pairs. Full spelling keeps every letter. In this font
+          they are switches, not four different files.</p>
+        <p>Look at the last column. A raised page is large, and a finger reads it slowly, so each
+          cell saved is real time saved for the reader. That is why short forms exist.</p>
       </div>
-      {% set sample = 'the thing that counts' %}
+      {% set sample = meta.SAMPLE_TEXT %}
       <div class="scroll" style="margin-top:1.6rem">
         <table class="tbl">
           <thead><tr><th scope="col">Level</th><th scope="col" class="s">{{ sample }}</th><th scope="col" class="n">Cells</th></tr></thead>
           <tbody>
-          {% for name, feats in [('Grade 2', ''), ('1927 style', 'calt=0'), ('Grade 1', 'calt=0,clig=0'), ('Spelled out', 'calt=0,clig=0,liga=0')] %}
+          {% for name, feats in [('Grade 2', ''), ('1927 books', 'calt=0'), ('Grade 1', 'calt=0,clig=0'), ('Full spelling', 'calt=0,clig=0,liga=0')] %}
             <tr><th scope="row" class="k">{{ name }}</th>
                 <td class="s">{{ moon(sample, features=feats) }}</td>
                 <td class="n">{{ cells(sample, features=feats) }}</td></tr>
@@ -172,7 +208,7 @@ figcaption { margin-top: .8rem; font-size: .88rem; color: var(--mid); max-width:
         </table>
       </div>
 
-      <h3>Words that contract</h3>
+      <h3>Words that become one sign</h3>
       <div class="scroll">
         <table class="tbl">
           <tbody>
@@ -186,37 +222,49 @@ figcaption { margin-top: .8rem; font-size: .88rem; color: var(--mid); max-width:
   </div>
 </section>
 
-<section class="block" id="characters">
-  <div class="wrap">
-    <p class="label"><span class="n">04</span> Character set</p>
+<section class="block" id="alphabet">
+  <div class="wrap grid">
+    <p class="label"><span class="n">04</span> The alphabet</p>
     <div class="field">
       <div class="prose">
         <h2>Nine Roman letters kept, the rest rebuilt</h2>
-        <p>Moon kept the letters a newly blind reader would already know and replaced the others with
-          lines, arcs and angles that stay apart under a fingertip. Rotate one and it becomes another
-          letter, which is the point: fewer forms to learn.</p>
-        <p>Every outline is generated from primitives inside a 700-unit body on a 1000-unit cell.
-          Nothing is drawn by hand, so a shape changes only when the rule that makes it changes.</p>
+        <p>Moon kept the letters a newly blind reader already knows, and replaced the others with
+          lines, curves and angles that stay apart under a finger. Turn one of them around and it
+          becomes another letter. That is the point: fewer shapes to learn.</p>
+        <p>In this font, every shape is drawn by a rule, not by hand. Each one sits in a square cell
+          of 1000 units, inside a body of 700. A shape only changes when its rule changes.</p>
       </div>
       <h3>Letters</h3>
       <div class="chars">{{ grid('ABCDEFGHIJKLMNOPQRSTUVWXYZ', features='calt=0,clig=0,liga=0') }}</div>
-      <h3>Digits and punctuation</h3>
+      <h3>Numbers and punctuation</h3>
       <div class="chars">{{ grid("0123456789.,;:'!?-()", features='calt=0,clig=0,liga=0') }}</div>
-      <p class="note" style="margin-top:1rem">A digit takes two cells: Moon marks a numeral with a
-        sign before it, as braille does.</p>
+      <p class="note" style="margin-top:1rem">A number takes two cells. Moon puts a sign in front of
+        it to say “a number follows”, exactly as braille does.</p>
+
+      <h3>Reading size</h3>
+      <p class="note" style="margin-bottom:1rem">Moon is read with a finger, so it is set much larger
+        than print. Guidance puts the cell at several millimetres. These are screen sizes, shown so
+        you can see the shapes.</p>
+      <div class="wf">
+        <div style="font-size:64px"><span class="px">64</span>{{ moon('the moon') }}</div>
+        <div style="font-size:44px"><span class="px">44</span>{{ moon('reading by hand') }}</div>
+        <div style="font-size:32px"><span class="px">32</span>{{ moon(meta.SAMPLE_TEXT) }}</div>
+        <div style="font-size:24px"><span class="px">24</span>{{ moon('commenting knowing likeness') }}</div>
+        <div style="font-size:18px"><span class="px">18</span>{{ moon('about after again could good necessary') }}</div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="block" id="weights">
-  <div class="wrap">
+  <div class="wrap grid">
     <p class="label"><span class="n">05</span> Weights</p>
     <div class="field">
       <div class="prose">
-        <h2>The stroke is what the finger follows</h2>
-        <p>Shapes do not change between the weights; the stroke does, from 70 units to 130 on the
-          1000-unit cell. A companion family, Moon Uniform Dotty, resamples the same outlines onto a
-          5 × 5 dot matrix for pin displays and embossers.</p>
+        <h2>The line is what the finger follows</h2>
+        <p>The shapes are the same in all three weights. Only the thickness of the line changes, from
+          70 units to 130 in a cell of 1000. There is also {{ meta.DOTTY_FAMILY }}, which turns the
+          same shapes into a 5 × 5 pattern of dots, for braille machines and pin displays.</p>
       </div>
       <div class="wts" style="margin-top:1.6rem">
       {% for style, weight_class in [('Light', 300), ('Regular', 400), ('Bold', 700)] %}
@@ -228,37 +276,39 @@ figcaption { margin-top: .8rem; font-size: .88rem; color: var(--mid); max-width:
 </section>
 
 <section class="block" id="page">
-  <div class="wrap">
-    <p class="label"><span class="n">06</span> Boustrophedon</p>
+  <div class="wrap grid">
+    <p class="label"><span class="n">06</span> The page</p>
     <div class="field">
       <div class="prose">
         <h2>Lines that turn back on themselves</h2>
-        <p>Moon was set boustrophedon. One line runs left to right, the next right to left, and a
-          raised bracket at each end carries the finger round without lifting it.</p>
-        <p>The reversal happens by Moon cell, never by glyph: a contracted word occupies several
-          cells in a single outline and has to be read in the direction the finger is travelling.</p>
+        <p>A Moon page runs one line left to right, and the next line right to left. A raised bracket
+          at each end takes the finger round the corner, so it never has to leave the paper and find
+          the next line.</p>
+        <p>When a line turns, whole cells turn with it, never single shapes. A shortened word fills
+          several cells in one piece, and the finger has to meet them in the order it is travelling.</p>
       </div>
       <figure style="margin-top:1.6rem">
         <img src="figures/boustrophedon-1927-page-42.svg" width="814" height="1030" loading="lazy"
-             alt="A page of Moon text set boustrophedon: alternating lines joined by guide brackets at each end.">
-        <figcaption>Page 42 of <em>The Moon Magazine</em>, May 1927, reset by this repository’s own
-          tools. Those 179 words are compared against the printed original on every build and have to
-          come out with zero mismatches. It is the test that decides whether a contraction rule here
-          is right, and it has overruled the rules more than once.</figcaption>
+             alt="A Moon page. Lines run in alternating directions and a raised bracket at each end joins one line to the next.">
+        <figcaption>Page 42 of <em>The Moon Magazine</em>, May 1927, set again with this project’s
+          own tools. Those 179 words are compared with the printed original every time the font is
+          built, and they have to come out identical. That test decides whether a rule in this font
+          is right, and more than once it has shown that a rule was wrong.</figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<section class="block" id="scripts">
-  <div class="wrap">
-    <p class="label"><span class="n">07</span> Other scripts</p>
+<section class="block" id="languages">
+  <div class="wrap grid">
+    <p class="label"><span class="n">07</span> Other languages</p>
     <div class="field">
       <div class="prose">
-        <h2>Adapted, as it was in the nineteenth century</h2>
-        <p>Greek, Cyrillic, Armenian and Arabic mappings are included. The lexical contractions are
-          not: they stay in English, where they were documented. Signs with no source are marked as
-          conjecture in the catalogue rather than presented as attested.</p>
+        <h2>Moon was carried into other scripts</h2>
+        <p>In the nineteenth century, Moon was adapted for many languages. Greek, Cyrillic, Armenian
+          and Arabic are in this font. The English short forms are not: they stay in English, which
+          is where they were written down. Any sign without a source is marked as a guess in the
+          catalogue.</p>
       </div>
       <div class="scroll" style="margin-top:1.6rem">
         <table class="tbl">
@@ -274,21 +324,25 @@ figcaption { margin-top: .8rem; font-size: .88rem; color: var(--mid); max-width:
   </div>
 </section>
 
-<section class="block" id="about">
-  <div class="wrap">
-    <p class="label"><span class="n">08</span> Information</p>
-    <div class="field"><dl class="spec">{{ spec() }}</dl></div>
-  </div>
-</section>
-
 <section class="block" id="get">
-  <div class="wrap">
-    <p class="label"><span class="n">09</span> Getting it</p>
+  <div class="wrap grid">
+    <p class="label"><span class="n">08</span> Get it</p>
     <div class="field">
       <div class="prose">
-        <h2>Install, or embed</h2>
-        <p>Releases carry OTF for desktop, hinted TTF for screens, and WOFF2 for the web. Mark the
-          text as English: that is the language system the contractions are registered under.</p>
+        <h2>Install it, or use it on a web page</h2>
+        {% if meta.DOWNLOAD_URL %}
+        <p>Each release has OTF for desktop programs, hinted TTF for screens, and WOFF2 for the web.
+          Mark your text as English, because that is the language the short forms are set for.</p>
+        {% else %}
+        <p>There is no public download yet. Version {{ meta.VERSION }} is a pre-release: the shapes
+          and the rules are settled, but nobody has read the font by touch, and that test comes
+          first. When a release is published, the files will be OTF for desktop programs, hinted TTF
+          for screens, and WOFF2 for the web.</p>
+        <p>In the meantime you can build the fonts yourself from the
+          <a href="{{ meta.REPOSITORY }}">repository</a>: <code>make build</code>.</p>
+        {% endif %}
+        <p>Whichever way you get it, mark your text as English. That is the language the short forms
+          are set for; unmarked text keeps every letter.</p>
       </div>
 <pre style="margin-top:1.6rem"><code>@font-face {
   font-family: "Moon Uniform";
@@ -297,32 +351,40 @@ figcaption { margin-top: .8rem; font-size: .88rem; color: var(--mid); max-width:
   font-weight: 400;
 }
 
-/* Grade 2 is the default. Step down with features: */
+/* Grade 2 is what you get by default. Shorten less with these: */
 .grade-1 { font-feature-settings: "calt" 0, "clig" 0; }
-.spelled { font-feature-settings: "calt" 0, "clig" 0, "liga" 0; }</code></pre>
-<pre><code>&lt;p class="moon" lang="en"&gt;the thing that counts&lt;/p&gt;</code></pre>
-      <p class="note">Engines differ in how much of a chained contextual feature they apply, and in
-        whether the shaper is handed the document language at all. If a platform matters to you,
-        test it there — the <a href="browser-check.html">browser rendering check</a> does exactly
-        that. It is also why the specimens on this page are outlines.</p>
+.full    { font-feature-settings: "calt" 0, "clig" 0, "liga" 0; }</code></pre>
+<pre><code>&lt;p class="moon" lang="en"&gt;{{ meta.SAMPLE_TEXT }}&lt;/p&gt;</code></pre>
+      <p class="note">Browsers do not all apply these rules in the same way, and some do not tell the
+        font what language the text is in. If a platform matters to you, test it there. The
+        <a href="browser-check.html">browser check</a> does exactly that, and it is the reason the
+        specimens on this page are drawings rather than live text.</p>
     </div>
   </div>
 </section>
 
-<section class="block" id="claims">
-  <div class="wrap">
-    <p class="label"><span class="n">10</span> Plainly</p>
+<section class="block" id="specs">
+  <div class="wrap grid">
+    <p class="label"><span class="n">09</span> Specifications</p>
+    <div class="field"><dl class="spec">{{ spec() }}</dl></div>
+  </div>
+</section>
+
+<section class="block" id="limits">
+  <div class="wrap grid">
+    <p class="label"><span class="n">10</span> Honestly</p>
     <div class="field">
       <div class="prose"><h2>What this project does not claim</h2></div>
       <ul class="claims">
-        <li><strong>Nobody has read it by touch.</strong> There is no tactile evaluation and no
-          embosser test behind this family. Sizes follow published guidance, not measurement.</li>
-        <li><strong>Moon is not in Unicode.</strong> The font maps the Latin alphabet, and as a
-          second layer the code points of a 2011 proposal that was never approved.</li>
-        <li><strong>Some signs are conjecture.</strong> Where no source could be found, the catalogue
-          and the font reference say so, sign by sign.</li>
-        <li><strong>The normative Grade 2 manual is not public.</strong> What is here comes from the
-          sources that are, and from a printed page the rules are tested against.</li>
+        <li><strong>Nobody has read it by touch.</strong> There has been no test with a Moon reader
+          and no test on a machine that presses paper. The sizes follow published advice, not
+          measurement.</li>
+        <li><strong>Moon is not in Unicode.</strong> The font uses the Latin alphabet, and also the
+          code points of a 2011 proposal that was never approved.</li>
+        <li><strong>Some signs are guesses.</strong> Where no document could be found, the catalogue
+          and the font manual say so, sign by sign.</li>
+        <li><strong>The official Grade 2 manual is not public.</strong> What is here comes from the
+          documents that are public, and from a printed page the rules are tested against.</li>
       </ul>
     </div>
   </div>
@@ -355,13 +417,13 @@ figcaption { margin-top: .8rem; font-size: .88rem; color: var(--mid); max-width:
   weight.addEventListener('change', render);
   grades.forEach(function (radio) { radio.addEventListener('change', render); });
   emboss.addEventListener('change', function () { body.classList.toggle('emboss', emboss.checked); });
-  // A phone gets a smaller starting size; 48 px fills a narrow screen with two words.
+  // A phone starts smaller: 48 px fills a narrow screen with two words.
   if (window.matchMedia('(max-width: 40rem)').matches) { size.value = '32'; }
   render();
 
-  /* Does this engine apply the rules? Measure rather than assume: 'the' is one cell when the
-     contraction fires and three when it does not. Saying so beats letting a reader conclude that
-     the font itself is broken. */
+  /* Does this browser apply the rules? Measure it, do not assume: "the" is one cell when the rule
+     fires and three when it does not. Saying so is better than letting a reader think the font is
+     broken. */
   function inspect() {
     var probe = document.createElement('span');
     probe.className = 'live';
@@ -374,13 +436,13 @@ figcaption { margin-top: .8rem; font-size: .88rem; color: var(--mid); max-width:
 
     var loaded = !document.fonts || document.fonts.check('100px "Moon Uniform"');
     if (!loaded || !one) {
-      warn.textContent = 'The webfont did not load here, so this box is showing a fallback face. ' +
-        'Every other specimen on the page is an outline and is unaffected.';
+      warn.textContent = 'The webfont did not load here, so this box is showing another face. ' +
+        'Everything else on the page is a drawing and is not affected.';
       warn.className = 'warn on';
     } else if (three > one * 1.6) {
-      warn.textContent = 'This browser did not apply the contractions — it is setting the letters ' +
-        'one by one. That is an engine limitation rather than a fault in the font; the specimens ' +
-        'below are outlines shaped at build time and show what the rules produce.';
+      warn.textContent = 'This browser did not apply the short forms: it is setting the letters one ' +
+        'by one. That is a limit of the browser, not a fault in the font. The specimens below are ' +
+        'drawn from the font and show what the rules produce.';
       warn.className = 'warn on';
     }
   }

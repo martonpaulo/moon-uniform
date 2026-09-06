@@ -120,13 +120,38 @@ def font_facts():
 
 
 def spec():
-    """The information table: sources/metadata.py, empty fields dropped, plus the counted ones."""
+    """The specification table.
+
+    The labels and the order live here, in the page's own code, and the values come from
+    metadata.json. A field left empty there is simply not shown, so the table never has a blank row
+    and metadata.json never repeats itself to feed it.
+    """
     facts = font_facts()
-    rows = list(md.info_pairs())
-    rows.append(('Character set', f'{facts["codepoints"]} code points, {facts["glyphs"]} glyphs'))
+    rows = [
+        ('Designer', md.AUTHOR),
+        ('Designer site', md.AUTHOR_SITE),
+        ('Foundry', md.FOUNDRY),
+        ('Version', md.VERSION),
+        ('Released', md.RELEASED),
+        ('Status', md.STATUS),
+        ('Styles', ', '.join(md.STYLES) + f', and {md.DOTTY_FAMILY}'),
+        ('Formats', ', '.join(md.FORMATS)),
+        ('OpenType features', ', '.join(md.FEATURES)),
+        ('Scripts', ', '.join(md.SCRIPTS)),
+        ('Languages', ', '.join(md.LANGUAGES)),
+        ('Character set', f'{facts["codepoints"]} code points, {facts["glyphs"]} glyphs'),
+        ('Licence', md.LICENSE_NAME),
+        ('Trademark', md.TRADEMARK),
+        ('Sample text', md.SAMPLE_TEXT),
+        ('Repository', md.REPOSITORY),
+        ('Issues', f'{md.REPOSITORY}/issues' if md.REPOSITORY else ''),
+        ('Contact', md.EMAIL),
+        ('Funding', md.FUNDING),
+        ('Credits', ', '.join(md.CREDITS)),
+    ]
     return Markup(''.join(
         f'<div class="spec-row"><dt>{html.escape(label)}</dt><dd>{linkify(str(value))}</dd></div>'
-        for label, value in rows))
+        for label, value in rows if str(value).strip()))
 
 
 def main():

@@ -1,59 +1,57 @@
 # Moon Uniform
 
 [![Build and check](https://github.com/martonpaulo/moon-uniform/actions/workflows/build.yml/badge.svg)](https://github.com/martonpaulo/moon-uniform/actions/workflows/build.yml)
-[![Fonts: OFL 1.1](https://img.shields.io/badge/fonts-OFL%201.1-black)](OFL.txt)
-[![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-black)](documentation-license-CC-BY-4.0.txt)
-[![Formats: OTF · TTF · WOFF2](https://img.shields.io/badge/formats-OTF%20%C2%B7%20TTF%20%C2%B7%20WOFF2-black)](fonts/)
+[![Fonts: OFL 1.1](https://img.shields.io/badge/fonts-OFL%201.1-1C5A49)](OFL.txt)
+[![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-1C5A49)](documentation-license-CC-BY-4.0.txt)
+[![Specimen](https://img.shields.io/badge/specimen-martonpaulo.github.io-1C5A49)](https://martonpaulo.github.io/moon-uniform/)
 
-An open font family and research toolkit for the **Moon tactile alphabet**, the embossed reading
-system William Moon devised in 1845. The font draws the script, applies the historical contraction
-rules to ordinary English, and cites the source of every sign it contains.
+An open font family and research toolkit for the **Moon tactile alphabet**, the raised alphabet
+William Moon published in 1845 for people who lose their sight later in life and find braille hard
+to learn. The font draws the script, applies the historical short-form rules to ordinary English,
+and cites a source for every sign it contains.
 
-Moon is still read today, mostly by people who lost their sight late in life and find braille hard to
-learn. Setting Moon text has meant choosing between a 1998 freeware font that knows nothing about
-contractions and commercial transcription software aimed at embossers. This is the third option: a
-font that carries the rules, plus the research that says where each rule comes from.
+Setting Moon has meant choosing between a 1998 freeware font that knows nothing about short forms
+and commercial transcription software aimed at embossers. This is the third option: a font that
+carries the rules, and the research that says where each rule comes from.
 
-<br />
-
-## I want to…
-
-| Goal | Do this |
-| :--- | :--- |
-| Set some Moon right now | Install `fonts/otf/MoonUniform-Regular.otf` and type English |
-| See what it produces | `make site`, then open `build/site/index.html` |
-| See whether a browser applies the rules | `make site`, then open `build/site/browser-check.html` |
-| Build every binary from source | `make build` |
-| Prove nothing broke | `make test` |
-| Look up a sign and its source | [`docs/catalogue.md`](docs/catalogue.md) |
-| Look up a key, feature or level | [`docs/font-reference.md`](docs/font-reference.md) |
-| Change the family name, version or contact | [`sources/metadata.py`](sources/metadata.py) — the only file that holds them |
-| Add a contraction | A row in [`sources/tables.py`](sources/tables.py), a case in [`tests/regression.py`](tests/regression.py), then `make all` |
+**[Specimen and type tester →](https://martonpaulo.github.io/moon-uniform/)**
 
 <br />
 
-## What it does
+## 🌓 What it does
 
-- **Sets Moon from plain English.** Type `the thing that counts`; the font produces the contracted
+- **Sets Moon from plain English.** Type `the thing that counts`; the font produces the shortened
   Moon a reader expects, through OpenType features. Nothing is transliterated by hand.
-- **Offers the levels Moon actually used.** Grade 2 by default, the level *The Moon Magazine* printed
-  in 1927, Grade 1, and fully spelled out — each a feature switch, not a separate font.
-- **Reproduces a documented historical page exactly.** Page 42 of the May 1927 magazine, transcribed
-  by Michael Everson, comes out with zero mismatches over its 179 words, as a test on every build.
-- **Keeps the historical variants.** Old-style and StaffsMaths digits, the 1877 letter shapes, the
-  forms traced on a Possum Moonwriter: all switchable alternates.
+- **Offers the levels Moon actually used.** Grade 2 by default, the level *The Moon Magazine*
+  printed in 1927, Grade 1, and full spelling — each a switch, not a separate font.
+- **Reproduces a documented historical page exactly.** Page 42 of the May 1927 magazine, as
+  transcribed by Michael Everson, comes out with zero mismatches over its 179 words. That comparison
+  runs on every build.
+- **Keeps the historical variants.** Old-style and StaffsMaths digits, the 1877 letter shapes, and
+  the forms traced on a Possum Moonwriter, all as switchable alternates.
 - **Covers the adaptations Moon had.** Greek, Cyrillic, Armenian and Arabic, with what is attested
-  kept apart from what is conjectured.
-- **Produces what a transcriber needs.** Three weights, a dot-matrix variant for braille embossers, a
-  braille transport encoding, printable specimen sheets for swell paper, and a page composer for the
-  historical boustrophedon layout.
+  kept apart from what is a guess.
+- **Produces what a transcriber needs.** Three weights, a dot-matrix variant for braille embossers,
+  a braille transport encoding, printable specimen sheets for swell paper, and a page composer for
+  the historical alternating-line layout.
 
 <br />
 
-## Quick start
+## 🚀 Quick start
 
-Install a font from [`fonts/otf/`](fonts/otf/) — `MoonUniform-Regular.otf` for reading on screen,
-`MoonUniform-Bold.otf` for embossing — and type ordinary English. On the web:
+> [!NOTE]
+> There is no public release yet. Version 0.7 is a pre-release: the shapes and the rules are
+> settled, but nobody has read the font by touch, and that test comes first. Build it yourself in
+> the meantime.
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+make all
+```
+
+That builds every binary into [`fonts/`](fonts/) and runs the whole test suite. Install
+`fonts/otf/MoonUniform-Regular.otf` for reading on screen, or `MoonUniform-Bold.otf` for embossing,
+and type ordinary English. On the web:
 
 ```html
 <style>
@@ -65,116 +63,129 @@ Install a font from [`fonts/otf/`](fonts/otf/) — `MoonUniform-Regular.otf` for
 ```
 
 > [!IMPORTANT]
-> Mark the text as English. The contractions are registered under the `latn/ENG` language system, so
-> an unmarked or differently marked run keeps its letters and contracts nothing.
+> Mark the text as English. The short forms are registered under the `latn/ENG` language system, so
+> an unmarked or differently marked run keeps its letters and shortens nothing.
 
 <br />
 
-## Building from source
+## 🛠 Commands
 
-```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-make build
-make test
-```
+`make` is the only interface. It uses `.venv/bin/python` when that exists and `python3` otherwise;
+override with `make PY=/path/to/python`. Requirements: Python 3.11+, and `rsvg-convert` (librsvg)
+for the PNG and PDF proofs.
 
-`make` uses `.venv/bin/python` when that exists and `python3` otherwise; override with
-`make PY=/path/to/python`. Requirements: Python 3.11+, and `rsvg-convert` (librsvg) for the PNG and
-PDF proofs.
+**Every day**
 
-| Target | What it produces |
+| Command | What it does | When to run it |
+| :--- | :--- | :--- |
+| `make build` | Feature file, three weights in OTF, TTF and WOFF2, and the Dotty variant | After changing anything in `sources/` |
+| `make test` | Regression, the 1927 page, layout, dot-matrix and metadata contracts | Before every commit |
+| `make all` | Both of the above | When in doubt |
+
+**Looking at the result**
+
+| Command | What it produces | Where it lands |
+| :--- | :--- | :--- |
+| `make site` | The specimen site, every specimen shaped to SVG | `build/site/index.html` |
+| `make proof` | The feature proof sheet, shaped with HarfBuzz | `build/proof-features.png` |
+| `make specimen` | Printable A4 tactile sheets at 12, 16 and 20 mm | `build/specimen-*.svg` |
+| `make boustrophedon` | The 1927 page in the historical alternating layout | `build/boustrophedon-*.svg` |
+
+**Before a release**
+
+| Command | What it proves |
 | :--- | :--- |
-| `make build` | The feature file, three weights in OTF, TTF and WOFF2, and the Dotty variant |
-| `make test` | Regression, the 1927 page, layout, dot-matrix and metadata contracts |
-| `make all` | Both of the above |
-| `make site` | The specimen site in `build/site/`, with every specimen shaped to SVG |
-| `make proof` | The feature proof sheet |
-| `make specimen` | Printable A4 tactile specimen sheets |
-| `make boustrophedon` | The 1927 page composed in the historical layout |
-| `make coverage` | Per-language character coverage (fetches language data) |
+| `make coverage` | Every target language still reaches full character coverage (downloads language data) |
+| `fontbakery check-universal fonts/ttf/*.ttf` | The TrueType family passes every applicable check |
+| `fontbakery check-universal --exclude-checkid=opentype/monospace fonts/otf/MoonUniform-*.otf` | The same for the CFF family |
+| `fontbakery check-universal --exclude-checkid=opentype/monospace fonts/otf/MoonUniformDotty-*.otf` | The same for the dot-matrix family |
+| `python -m ots fonts/otf/*.otf fonts/ttf/*.ttf fonts/webfonts/*.woff2` | Every binary is structurally sound |
 
-Continuous integration runs the same targets and fails if the committed fonts differ from a fresh
-build.
+One fontbakery invocation per family: it treats every file in a run as one family, so checking Moon
+Uniform and Moon Uniform Dotty together reports their deliberate differences as faults.
+`opentype/monospace` is excluded from the CFF runs because it crashes on them
+([fontbakery issue 4829](https://github.com/fonttools/fontbakery/issues/4829)); the TrueType run
+covers the same ground.
+
+Continuous integration runs all of it, and fails when the committed fonts no longer match the
+sources.
 
 <br />
 
-## Repository layout
+## ✏️ Changing something
+
+| I want to… | Do this |
+| :--- | :--- |
+| Change the version, the names, the contact or the licence | Edit [`metadata.json`](metadata.json). It is the only file that holds them |
+| Add a short form | A row in [`sources/tables.py`](sources/tables.py), a case in [`tests/regression.py`](tests/regression.py), then `make all` |
+| Change a glyph | The primitives in [`sources/build_moon.py`](sources/build_moon.py) |
+| Change the OpenType rules | [`sources/gen_fea.py`](sources/gen_fea.py) — `sources/moon.fea` is generated from it |
+| Change the site | The Jinja templates in [`web/`](web/), then `make site` |
+
+> [!WARNING]
+> `fonts/` and `sources/moon.fea` are build output. Editing them by hand is undone by the next
+> build, and CI fails when they stop matching the sources.
+
+<br />
+
+## 📁 Repository layout
 
 Laid out the way font projects are, so anyone who has seen one knows where to look.
 
 | Path | What is in it |
 | :--- | :--- |
-| [`sources/`](sources/) | Font sources: glyph generator, data tables, feature generator, project metadata, generated `moon.fea` |
+| [`metadata.json`](metadata.json) | Every fact the project states about itself |
+| [`sources/`](sources/) | Glyph generator, data tables, feature generator, metadata loader, generated `moon.fea` |
 | [`fonts/otf/`](fonts/otf/), [`fonts/ttf/`](fonts/ttf/), [`fonts/webfonts/`](fonts/webfonts/) | The compiled fonts, one folder per format |
-| [`tools/`](tools/) | Proof sheet, specimen sheets, boustrophedon composer, specimen-site assets |
-| [`tests/`](tests/) | Regression suite, the 1927 comparison, layout, dot-matrix and metadata contracts |
-| [`web/`](web/) | The specimen site's templates, built by `make site` |
-| [`docs/`](docs/) | Catalogue, product definition, font reference, sources, figures |
-| `build/` | Generated proofs, specimen sheets and the assembled site; never committed |
+| [`tools/`](tools/) | Proof sheet, specimen sheets, page composer, site builder, font comparison |
+| [`tests/`](tests/) | Regression, the 1927 comparison, layout, dot-matrix, metadata and coverage |
+| [`web/`](web/) | The specimen site's templates |
+| [`docs/`](docs/) | Catalogue, product definition, font manual, sources, figures |
+| `build/` | Generated proofs, sheets and the assembled site; never committed |
 
 Unusually for a font project, `sources/` holds Python rather than Glyphs or UFO files: every outline
-is generated from primitives, which is what keeps the repertoire consistent and lets stroke weight be
-a parameter. The consequence is that `gftools builder` does not apply here; `make build` is the
-one-command build.
+is generated from primitives, which keeps the repertoire consistent and lets stroke weight be a
+parameter. So `gftools builder` does not apply here; `make build` is the one-command build.
 
 <br />
 
-## Documentation
+## 📚 Documentation
 
 | Document | What it answers |
 | :--- | :--- |
-| [`docs/catalogue.md`](docs/catalogue.md) | Every sign, its shape, its meaning, its source, and how source contradictions were resolved |
+| [`docs/catalogue.md`](docs/catalogue.md) | Every sign, its shape, its meaning, its source, and how source contradictions were settled |
 | [`docs/font-reference.md`](docs/font-reference.md) | Key map, features, levels, coverage, extensions, limitations |
 | [`docs/product.md`](docs/product.md) | What this project is, who it is for, and what it will never do |
-| [`docs/sources.md`](docs/sources.md) | Every source consulted: what it is, when it was accessed, what it establishes, where to obtain it |
+| [`docs/sources.md`](docs/sources.md) | Every source consulted: what it is, when it was read, what it establishes, where to obtain it |
 | [`CHANGELOG.md`](CHANGELOG.md), [`FONTLOG.txt`](FONTLOG.txt) | What changed, in the project's own format and in the SIL one |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to add short forms, glyphs and languages |
 
 <br />
 
-## Validation
-
-```bash
-make test
-make coverage
-.venv/bin/fontbakery check-universal fonts/ttf/*.ttf
-.venv/bin/fontbakery check-universal --exclude-checkid=opentype/monospace fonts/otf/MoonUniform-*.otf
-.venv/bin/fontbakery check-universal --exclude-checkid=opentype/monospace fonts/otf/MoonUniformDotty-*.otf
-.venv/bin/python -m ots fonts/otf/*.otf fonts/ttf/*.ttf fonts/webfonts/*.woff2
-```
-
-One invocation per family: fontbakery treats every file in a run as one family, so checking Moon
-Uniform and Moon Uniform Dotty together reports their deliberate differences as faults.
-
-`check-universal` reports no failures on any binary. `opentype/monospace` is excluded from the CFF
-runs because it crashes on them — [fontbakery issue 4829](https://github.com/fonttools/fontbakery/issues/4829),
-a fault in the tool rather than in the font. The TrueType run covers the same check.
-
-Rendering is verified in Chrome (HarfBuzz) and Safari (CoreText). Windows and DirectWrite are not
-tested. The specimen site sidesteps the question: every fixed specimen on it is an outline shaped at
-build time, so it shows what the rules produce regardless of what the reader's engine supports.
-
-<br />
-
-## Limitations
+## ⚠️ Limitations
 
 - **Not a certified transcription.** The complete RNIB Grade 2 has exceptions no font can express.
-  For official transcription use dedicated software. What this font does is documented, tested and
-  bounded; what it does not do is listed in the font reference.
-- **Character coverage is not language support.** The coverage check counts code points in the cmap.
-  It does not measure preserved distinctions: Vietnamese tone marks, for example, fall back to the
-  base letter, which is a lossy transliteration decision rather than full support.
+  For official transcription, use dedicated software. What this font does is documented, tested and
+  bounded; what it does not do is listed in the font manual.
+- **Character coverage is not language support.** The coverage check counts code points in the
+  cmap. It does not measure preserved distinctions: Vietnamese tone marks, for example, fall back to
+  the base letter, which is a lossy decision rather than full support.
 - **Not validated by touch.** Stroke weights and cell sizes are typographic decisions until a Moon
   reader tests them on paper. Braille norms are not Moon norms.
-- **Moon is not in Unicode.** The 2011 proposal was never approved, so interchange relies on Latin
-  text plus this font. The proposed code points are mapped for compatibility, not as an encoding to
+- **Moon is not in Unicode.** The 2011 proposal was never approved, so exchanging text relies on
+  Latin plus this font. The proposed code points are mapped for compatibility, not as an encoding to
   store text in.
+- **Rendering varies by browser.** Chrome (HarfBuzz) and Safari (CoreText) are verified; Windows and
+  DirectWrite are not. The specimen site avoids the question by drawing every fixed specimen at
+  build time, and its [browser check](https://martonpaulo.github.io/moon-uniform/browser-check.html)
+  measures what a given browser actually does.
 
 <br />
 
-## Licence
+## 📄 Licence
 
-The fonts and the build sources are under the [SIL Open Font License 1.1](OFL.txt), with the reserved
-font name "Moon Uniform". The documentation and the research catalogue are under
+The fonts and the build sources are under the [SIL Open Font License 1.1](OFL.txt), with the
+reserved font name "Moon Uniform". The documentation and the research catalogue are under
 [CC BY 4.0](documentation-license-CC-BY-4.0.txt). Authorship is recorded in
 [`AUTHORS.txt`](AUTHORS.txt) and [`CONTRIBUTORS.txt`](CONTRIBUTORS.txt).
 
