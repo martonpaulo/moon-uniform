@@ -26,7 +26,7 @@
 .rig textarea {
   display: block;
   width: 100%;
-  height: var(--space-16);
+  height: calc(var(--space-16) + var(--space-12));   /* about three lines */
   resize: none;
   overflow-y: auto;
   padding: var(--space-3) var(--space-4);
@@ -68,12 +68,13 @@
   gap: var(--space-2);
 }
 
+/* Packed to the left, not spread to the edges. Stretched across the whole panel the three sat so
+   far apart that they stopped reading as one row of settings; grouped, they read as a toolbar under
+   the switch. */
 .controls__set {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  width: 100%;
   gap: var(--space-3) var(--space-6);
 }
 
