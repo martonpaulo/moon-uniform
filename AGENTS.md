@@ -46,13 +46,27 @@
 - Delete branches after merge: enabled
 - Release, signing, and secret-storage policy: GitHub Releases carrying the OTF, TTF and WOFF2 files,
   unsigned (fonts need no code signature). No secrets are stored. Google Fonts submission is backlog,
-  not policy. Publication requires explicit authorisation.
+  not policy. Publication requires explicit authorisation, and what publishing a typeface requires —
+  the licence obligations, the binary checks, the release contents, and the two Google Fonts
+  requirements that conflict with decisions recorded here — is in
+  [`docs/publishing.md`](docs/publishing.md).
+- Browser engine families: **Chromium (Blink/HarfBuzz) and WebKit (CoreText)** are acceptance
+  targets and are verified; **Gecko is not a target** and is untested. Windows and DirectWrite are
+  untested on any engine. The specimen site is built so this matters as little as possible — every
+  fixed specimen is drawn to SVG at build time — and the browser check measures what a given browser
+  actually does, so a reader on an untested engine finds out rather than being told.
 - Skills baseline revision: `cb0247845389b2e48b8204832c4d59fd0c1fe07c`
 - Skills baseline applied: `2026-09-06`
 
 Treat these values as stable project decisions. Change an established identifier, license,
 visibility, branch policy, versioning model, landing-page contract, agent-automation decision, or
 release policy only through an explicit task that describes the migration and downstream effects.
+
+## Skills
+
+This repository owns no skills of its own. Every task follows normal skill triggering, and no
+project skill claims a job here that a general one would otherwise do. Record a skill in this
+section if one is ever added, naming what it owns and what it defers to.
 
 ## Instruction hierarchy and sources of truth
 

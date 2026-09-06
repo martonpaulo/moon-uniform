@@ -163,6 +163,7 @@ parameter. So `gftools builder` does not apply here; `make build` is the one-com
 | [`docs/duxbury-inspection.md`](docs/duxbury-inspection.md) | Complete Duxbury Moon research: evidence, binary candidates, limitations, proposed improvements and context for the next agent |
 | [`docs/duxbury-mac-inspection.md`](docs/duxbury-mac-inspection.md) | Mac runtime research: grade differences, demo observations, transport compatibility, crash evidence and proposed next steps |
 | [`docs/materials.md`](docs/materials.md) | What the project still wants to read, what it has read, and where each thing is |
+| [`docs/publishing.md`](docs/publishing.md) | What has to be true before this font is published anywhere, and what Google Fonts would additionally require |
 | [`docs/research/material-priorities.md`](docs/research/material-priorities.md) | Received source-acquisition priorities and historical leads; archived snapshot, with claims not independently revalidated |
 | [`CHANGELOG.md`](CHANGELOG.md), [`FONTLOG.txt`](FONTLOG.txt) | What changed, in the project's own format and in the SIL one |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to add short forms, glyphs and languages |
