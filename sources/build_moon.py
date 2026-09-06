@@ -19,13 +19,14 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.pens.cu2quPen import Cu2QuPen
+from fontTools.misc.timeTools import timestampSinceEpoch
 import pathops
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS_DIR = os.path.join(ROOT, 'fonts')   # per-format subfolders: otf, ttf, webfonts
 from tables import (ABBREVS, SUFFIXES, WORDSIGNS, COMPOUNDABLE, L as LETTER,
                     GREEK, GREEK_LOWER, CYRILLIC, ARMENIAN, ARABIC, PROPOSED)
 
-from metadata import VERSION, FAMILY, psname as ps_name, name_table   # the project's own metadata
+from metadata import VERSION, FAMILY, BUILD_EPOCH, psname as ps_name, name_table   # the project's own metadata
 PSNAME = ps_name('Regular')
 # static weights: style -> (stroke width, dot radius, usWeightClass)
 WEIGHTS = {'Light': (70, 50, 300), 'Regular': (95, 66, 400), 'Bold': (130, 85, 700)}
@@ -598,6 +599,7 @@ def build(out_path, fea_path=None, ttf=False, style='Regular'):
                             bStrokeVariation=1, bArmStyle=2, bLetterForm=1, bMidline=1, bXHeight=3))
     fb.font['head'].fontRevision = float(VERSION)
     fb.font['head'].macStyle = 1 if style == 'Bold' else 0
+    fb.font['head'].created = fb.font['head'].modified = timestampSinceEpoch(BUILD_EPOCH)
     # Fixed pitch: every advance is one cell, except the composites, which are a whole number of cells,
     # and the ignorable glyph, which is zero. The grid is the design, so the flag states it.
     fb.setupPost(isFixedPitch=1)
@@ -622,6 +624,8 @@ def build(out_path, fea_path=None, ttf=False, style='Regular'):
             from fontTools.ttLib import TTFont as _TTFont
             f = _TTFont(out_path)
             f['head'].flags |= 1 << 3
+            # ttfautohint stamps its own build time into head; put the fixed one back.
+            f['head'].created = f['head'].modified = timestampSinceEpoch(BUILD_EPOCH)
             f.save(out_path)
     print('wrote', out_path, 'glyphs:', len(order))
 

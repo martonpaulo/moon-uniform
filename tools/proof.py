@@ -85,6 +85,7 @@ for text, lang, feats, note in CASES:
     y += LINE_H + 700 * SCALE
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{y+10}" viewBox="0 0 {width} {y+10}">'
        f'<rect width="100%" height="100%" fill="white"/>' + ''.join(svg_parts) + '</svg>')
+os.makedirs(os.path.dirname(OUT) or '.', exist_ok=True)   # build/ is gitignored: a clean checkout has none
 svg_path = OUT.replace('.png', '.svg')
 open(svg_path, 'w').write(svg)
 subprocess.run(['rsvg-convert', '-o', OUT, svg_path], check=True)

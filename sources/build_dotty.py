@@ -28,7 +28,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 FONTS_DIR = os.path.join(ROOT, 'fonts')
 DOCS = os.path.join(ROOT, 'docs')
-from metadata import DOTTY_FAMILY as FAMILY, DOTTY_DESCRIPTION, name_table, psname as ps_name
+from fontTools.misc.timeTools import timestampSinceEpoch
+from metadata import DOTTY_FAMILY as FAMILY, DOTTY_DESCRIPTION, BUILD_EPOCH, name_table, psname as ps_name
 PSNAME = ps_name('Regular', FAMILY)
 
 GRID = 5                      # the documented Dotty grid
@@ -127,6 +128,7 @@ def build_dotty(fea_path=None):
                 panose=dict(bFamilyType=2, bSerifStyle=11, bWeight=6, bProportion=9, bContrast=1,
                             bStrokeVariation=1, bArmStyle=2, bLetterForm=1, bMidline=1, bXHeight=3))
     fb.font['head'].fontRevision = float(bm.VERSION)
+    fb.font['head'].created = fb.font['head'].modified = timestampSinceEpoch(BUILD_EPOCH)
     fb.setupPost(isFixedPitch=1)
     if fea_path and os.path.exists(fea_path):
         from fontTools.feaLib.builder import addOpenTypeFeatures

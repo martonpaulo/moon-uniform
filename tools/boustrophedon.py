@@ -134,6 +134,7 @@ def main():
                 put('moonGuideTopRight', text_right, base + line_height)
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width:.0f}" height="{height:.0f}" '
            f'viewBox="0 0 {width:.0f} {height:.0f}">' + ''.join(parts) + '</svg>')
+    os.makedirs(os.path.dirname(a.out) or '.', exist_ok=True)   # build/ is gitignored: a clean checkout has none
     open(a.out, 'w').write(svg)
     print('wrote', a.out, f'({len(lines)} lines)')
     png = a.out[:-4] + '.png'

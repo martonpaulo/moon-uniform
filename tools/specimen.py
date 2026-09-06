@@ -107,6 +107,7 @@ def main():
             y += cell * 0.35
         finish_page()
 
+        os.makedirs(os.path.dirname(base_path) or '.', exist_ok=True)   # build/ is gitignored
         for index, body in enumerate(pages, start=1):
             path = f'{base_path}-{cell_mm:g}mm-p{index}.svg'
             open(path, 'w').write(

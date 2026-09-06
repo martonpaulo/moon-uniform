@@ -38,6 +38,12 @@ DOTTY_DESCRIPTION = DATA['dottyDescription']
 
 INFO = [(row['label'], row['value']) for row in DATA['info']]
 
+# A font carries its build time in head.created and head.modified, which would make every build
+# differ from the last and turn CI's "the committed fonts still match the sources" check into noise.
+# A fixed date makes the build reproducible; SOURCE_DATE_EPOCH overrides it, as reproducible-builds
+# specifies. 2026-01-01T00:00:00Z.
+BUILD_EPOCH = int(os.environ.get('SOURCE_DATE_EPOCH') or 1767225600)
+
 
 def info_pairs():
     """The information table with every empty value dropped. What the specimen page renders."""

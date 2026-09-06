@@ -24,12 +24,18 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      # The fonts in fonts/ are committed, so a build that changes them means the
-      # sources and the binaries disagree: that is a failure, not a diff to accept.
+      # The fonts in fonts/ are committed, so a build that changes them means the sources and the
+      # binaries disagree: that is a failure, not a diff to accept. The generated text files are
+      # compared byte for byte; the fonts are compared table by table, because ttfautohint's
+      # instructions and brotli's compression differ between machines without the font differing.
       - name: Build from sources
-        run: make build
-      - name: Fail if the committed fonts are out of date
-        run: git diff --exit-code --stat -- fonts sources/moon.fea docs/braille-transport-table.md
+        run: |
+          cp -R fonts /tmp/committed-fonts
+          make build
+      - name: Fail if the generated files are out of date
+        run: git diff --exit-code --stat -- sources/moon.fea docs/braille-transport-table.md
+      - name: Fail if the committed fonts no longer match the sources
+        run: python tools/compare_fonts.py /tmp/committed-fonts fonts
 
       - name: Tests
         run: make test
