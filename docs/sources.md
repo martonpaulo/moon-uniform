@@ -11,6 +11,10 @@ Modes of access: **read** (opened and read), **downloaded** (obtained and analys
 retained), **search result** (seen only as a snippet; confirm before citing), **failed** (attempted,
 with the reason).
 
+Every source carries the link it was reached through, so it can be reopened without being
+rediscovered. What is still **wanted**, and who holds it, is tracked separately in
+[`materials.md`](materials.md); this file records what a source established once it had been read.
+
 ---
 
 ## 1. The primary sources of the script
@@ -21,6 +25,9 @@ with the reason).
 | **Everson, Michael.** *Preliminary proposal for encoding the Moon script in the SMP of the UCS*, WG2 N4128 / L2/11-280 (2011-06-29) and its revision N4128R | `unicode.org/wg2/docs/n4128.pdf` and the UTC document register | 2026-09-04, downloaded, every page rendered at 110–400 dpi | Character names and proposed code points; the three numeral systems; the conjectured punctuation; the language extensions; **the transcription of page 42 of the 1927 magazine**, which is this project's historical test; the K‑LEDGE compound | © Michael Everson. Publicly available, not openly licensed. Not redistributed |
 | **The Moon Magazine**, vol. 86 no. 5, May 1927 (Moon Society / National Institute for the Blind) | Reproduced as Figures 3 and 4 of N4128R | 2026-09-04, read at 400 dpi | The 1927 key: four suffix signs, the old-style numerals, the punctuation names. The embossed page 42 is the text [`../tests/compare_1927.py`](../tests/compare_1927.py) reproduces | Historical; the reproduction is Everson's |
 | **Moon, William.** *Light for the Blind*, London: Longmans, 1st ed. 1873, 3rd ed. 1877 | archive.org `lightforblindah00moongoog` and `b2487727x`; Wellcome Collection `works/kvqj6gvn` (198 images, public domain) | 2026-09-04, OCR downloaded and searched | "Only nine characters of the simplest formation placed in various positions" (1873, p. 7); 80 languages by 1872; the 1877 alphabet chart and the language specimens, via Everson's Figures 1 and 2; the catalogue that lists a **Portuguese John 3** and an **Armenian primer** | Public domain |
+| **Moon, William.** *A Simplified Alphabet for the use of the Blind* — the embossed sheet published at 104 Queen's Road, Brighton, with its printed instructions and "Classified Alphabet" | Original at the [Library Company of Philadelphia](https://librarycompany.org/); photographed as Figure 4.19 of Fulas 2021 | 2026-09-06, read from the reproduction at native resolution | Moon's own statement of boustrophedon and the guide brackets, the suffix rule, the full stop and short stop, the verse divider, the TH/THE sign, the eight-group classification with AND in the N/Z group, and that **the initials of Lord, God, Jesus and Christ stood for those names** ([`catalogue.md`](catalogue.md) §4, §5b, §5c) | Historical sheet; the photograph is Fulas's. Not redistributed |
+| ***The Moon System***, Regency Press, Brighton, 1962 — the RNIB manual page naming the eight base signs, and the numeral plate on p. 8 | Photographed as Figures 4.21 and 4.22 of Fulas 2021; the complete book is not located | 2026-09-06, read from the reproductions | The RNIB names for the eight base signs, and the dated numeral history: **star numerals adopted 1847, Arabic figures adopted 1880, and in 1937 "a numeral sign, which is an inverted TH character"** ([`catalogue.md`](catalogue.md) §2, §3) | © RNIB / Regency Press. Not redistributed |
+| **Chiu, Tasing.** "The tactile reading systems in East Asia: missionaries, colonialism, and unintended consequences", *Paedagogica Historica*, 2023 | [doi:10.1080/00309230.2023.2269860](https://doi.org/10.1080/00309230.2023.2269860) | 2026-09-06, read | **Campbell's Revised Moon type for romanised Taiwanese (1888)** and its divergences; that a survey in 1880 found nearly half the blind readers in Glasgow used Moon ([`catalogue.md`](catalogue.md) §8b). Its Figure 1 reproduces a page held by University of Glasgow Special Collections | © the author and Taylor & Francis. Not redistributed |
 | **fakoo.de** — German alphabet chart, verbal description of every sign, and the Moonwriter writing-square guide | `fakoo.de/moon.html` and the pages it links | 2026-09-04, read; the text version printed | A second reading of every shape; `;` written as the comma; the triangles doubling as quotation marks; the `ss05` Moonwriter forms | © Alexander Fakoó. Not redistributed |
 | **Wikimedia Commons**, `Category:Moon alphabet` and its subcategories | `commons.wikimedia.org` | 2026-09-04, read | A vector reading of the letters; the variant punctuation drawings that disagree with the RNIB sheet, recorded in [`catalogue.md`](catalogue.md) §11b | Public domain or CC BY-SA, per file |
 | **Wikipedia**, `Moon type` (English) and the numeral tables in the English and Basque articles | `en.wikipedia.org/wiki/Moon_type` | 2026-09-04, read | Framing; the numeral system, transcribed into §3 | CC BY-SA 4.0 |
@@ -43,18 +50,46 @@ with the reason).
 | fontvs.com — its language-support scripts and `data/languages.msgpack` | 2026-09-05, downloaded and read | That coverage is counted as CLDR `exemplar_chars.all` code points present in the cmap, reproduced in [`../tests/coverage_fontvs.py`](../tests/coverage_fontvs.py) |
 | SIL Open Font License 1.1; CC BY 4.0 | 2026-09-04 and 2026-09-06, downloaded | [`../OFL.txt`](../OFL.txt) and [`../documentation-license-CC-BY-4.0.txt`](../documentation-license-CC-BY-4.0.txt) |
 
+## 2b. Modern research on Moon readers
+
+Read in full on 2026-09-06. None of it is redistributed; each row links to where it was obtained.
+
+| Source | Where | What it established here |
+|---|---|---|
+| **Cryer, Gunn, Home & Morley Wilkins.** *Identifying Areas of Research into an Alternative Tactile Reading Code*, RNIB Centre for Accessible Information, 2008 | [DOCX](https://www.rnib.org.uk/documents/1938/Identifying_areas_for_research_into_an_alternative_tactile_reading_code.docx), from RNIB's [reading and braille research index](https://www.rnib.org.uk/professionals/research-and-data/reports-and-insight/reading-and-braille-research/) | That Moon is produced at **8 × 8 mm** against braille's 4 × 6 mm ([`font-reference.md`](font-reference.md)); the **eight characters** count (§2); ~400 UK readers, sourced to Bundock's 2002 survey of 100 readers; that dotted and lined Moon show no measured difference; that the Moonwriter required freehand drawing; that "Moon has already been through many changes", which is why this project keeps profiles apart. Its Appendix 1 figure is an unresolved placeholder, not a chart |
+| **Cryer, Gunn, Home & Morley Wilkins.** *International Survey of Tactile Reading Codes*, RNIB, 2009 | [DOCX](https://www.rnib.org.uk/documents/1940/International_survey_of_tactile_reading_codes.docx) | That by 2009 **RNIB no longer produced Moon** but held ~1,750 titles with ~240 active borrowers, a quarter of them organisations; that the Queensland Braille Writers Association was producing it on Everest embossers with an "**Enterprise Moon translator**" and Duxbury, for 14 readers; that its library holds both boustrophedon and left-to-right Moon; that New Zealand's collection went to Queensland in 1991; that ClearVision still produced for children |
+| **Douglas, McLinden & McCall.** *An investigation into the potential of embossed 'dotted' Moon as a production method for children using Moon as a route to literacy*, VICTAR, University of Birmingham, DfES SEN Small Grants Programme TO45, 2003 | The published URL 404s; read from the [Wayback copy](https://web.archive.org/web/20250915070421/https://www.birmingham.ac.uk/documents/college-social-sciences/education/victar/dotted-moon.pdf) · [research record](https://research.birmingham.ac.uk/en/publications/an-investigation-into-the-potential-of-embossed-dotted-moon-as-a-/) | That dotted Moon is a **five-by-five matrix**, about **point 28** in size; the reading-error taxonomy and the characters teachers doubted; that Enabling Technologies and Index embossers produce **two different standards**; that Duxbury's software "does not make use of a Moon font and translated text is presented as Braille", and could not produce StaffsMaths symbols — which is the gap this project exists in. All of it is in [`font-reference.md`](font-reference.md). The report's two photographs of embossed dotted Moon are absent from the archived file |
+
+## 2c. Historical catalogues and holdings
+
+Read in full on 2026-09-06; all public domain.
+
+| Source | Where | What it established here |
+|---|---|---|
+| **Rutherfurd, John.** *William Moon, LL.D., F.R.G.S., F.S.A., and His Work for the Blind*, London: Hodder and Stoughton, 1898 | [Internet Archive](https://archive.org/details/williammoonandh00ruthgoog) | Appendix D, the publisher's own list: the **Armenian** Psalms 34 and 86, John chap. 3 and Primer, the **Portuguese** John chap. 3, and Armeno-Turkish and Azerbijan-Turkish titles the 1877 plate does not cover; the **476 languages and dialects** figure, printed in Moon's own list; that the Armenian John 3 was circulating in Anatolia by January 1865 through Dr Riggs in Constantinople; the 8 + 14 + 5 composition claim; and the Brighton committee's argument *against* systems of contractions, which is the context for Grade 2 being a later addition |
+| **Fulas, Tatiana de Andrade.** *A produção e a circulação transnacional de livros em relevo para a educação de cegos (séculos XVIII-XIX)*, PhD thesis, PUC-SP, 2021 | [Repository record](https://repositorio.pucsp.br/jspui/handle/handle/24546). The PDF host presents a human-verification wall; the owner supplied the file | An inventory of the Moon Foreign List: **191 titles across 40 languages** (§8a). Its Figures 4.19, 4.21 and 4.22 are the photographs of Moon's own alphabet sheet and of *The Moon System* (1962) that this catalogue now rests on |
+| **Perkins Institution and Massachusetts School for the Blind.** *List of Moon Type Books in the Circulating Library*, Boston, 1910 | [Internet Archive](https://archive.org/details/listofmoontypebo00perk) · [HathiTrust](https://catalog.hathitrust.org/Record/102144160) | That the Perkins Moon collection was **English only**, and how bulky Moon is: *Ivanhoe* in 8 volumes, *Kenilworth* in 9, Moon's own *History of England* in 22. No foreign-language Moon and no letterform evidence |
+| **Library of Congress, Division for the Blind.** *Books in Moon Placed in the Distributing Libraries, July 1940 – June 1941*, Washington: GPO, 1941 | [Internet Archive](https://archive.org/details/booksinmoonplace1940libr) · [HathiTrust](https://catalog.hathitrust.org/Record/102604622) | The **24 US distributing libraries** that held Moon; that Moon books were produced by both the Moon Society in London and the **Braille Institute of America**; and that *Moon Magazine* was still monthly and reaching US libraries in 1940–41 — a route to the complete May 1927 issue |
+| **Pennsylvania Home Teaching Society.** *Catalogue of Books in the "Moon" Type for the Blind*, 1914 and 1924 | [1914](https://archive.org/details/catalogueofbooks00penn_0) · [1924](https://archive.org/details/catalogueofbooks00penn_1) | That American Moon was uncontracted: the society adopted Moon's type "**with its full orthography**, as being the simplest and best suited to the requirements of those who have hardened fingers". A fully spelled level is historical practice, not only a Duxbury code |
+| **Wait, William B.** *New Aspects of the Uniform Type Folly*, New York: Bradstreet Press, 1916 | [Internet Archive PDF](https://archive.org/download/newaspectsofunif00wait/newaspectsofunif00wait.pdf) | **Nothing.** "Moon type" appears in the title and nowhere else in the 27 pages. Recorded so the lead is not chased again |
+| ***Historio de la Esperanto-movado inter la blinduloj***, 334 pp. | [Bitoteko PDF](https://bitoteko.esperanto.es/xmlui/bitstream/handle/11013/5231/Historio_de_la_Esperanto-movado_inter_la_blinduloj_2p.pdf?isAllowed=y&sequence=1) | **Nothing, and that is the finding.** A complete-text search of the main history of the blind Esperanto movement returns **zero** occurrences of "Moon". Strong negative evidence for issue #21; it does not prove no adaptation ever existed |
+
 ## 3. Leads not yet obtained
 
 Recorded so the next attempt starts from a location rather than a memory.
 
 | Document | Status | What it would settle |
 |---|---|---|
-| RNIB *Moon Transcribers Instruction Manual*, April 1996 | Not available online; its authority is confirmed by Duxbury's documentation | The complete Grade 2 exceptions, the capital indicator, numerals and page grids |
-| The Armenian primer listed in the 1877 catalogue | Entry found in the catalogue's own OCR; the book not located | A complete Armenian alphabet, instead of the twelve attested letters |
+| RNIB *Moon Transcribers Instruction Manual*, April 1996 | **Full text not obtained.** Public excerpts and an RNIB-assisted implementation derived from it exist in Duxbury's documentation; that is not the same as establishing that no copy is online | The complete Grade 2 exceptions, the capital indicator, numerals and page grids |
+| The Armenian Moon books — Psalms 34 and 86, John chap. 3, the Primer, and Armeno-Turkish Matthew | Listed in Rutherfurd 1898 and in Fulas's Foreign List; John 3 dated to 1865 through Dr Riggs; no copy located | A complete Armenian alphabet, instead of the twelve attested letters |
 | The Portuguese John 3 listed in the same catalogue | Entry found; the book not located | Real Portuguese conventions for accents and punctuation |
-| Possum Moonwriter *User's Handbook* | Existence confirmed in the APH Museum record (accession 1992.359, c. 1986); text not obtained | The traced letter forms and the stroke order behind `ss05` |
+| Possum Moonwriter *User's Handbook* | Existence confirmed in the APH Museum record (accession 1992.359, c. 1986); text not obtained. `aphmuseum.org` now redirects to [The Dot Experience](https://thedotexperience.org/), so the old record URL no longer resolves | The traced letter forms and the stroke order behind `ss05` |
 | Cryer, Home and Wilkins, *User requirements for Moon* (2011) | Known from a citation only | What teachers and specialists reported needing |
+| *The Moon System*, Regency Press, 1962 — the complete book | Two pages read from photographs in Fulas 2021; the book not located | Whatever else an RNIB manual of that date states about the rules |
 | Physical embossing of this font | Not tested | Whether the stroke weights and cell sizes work by touch |
+
+The full queue, with priorities, holders and the searches that failed, is in
+[`materials.md`](materials.md).
 
 ## 4. Other sources consulted
 
@@ -73,10 +108,10 @@ FontSpace and Identifont licence statements; two USPTO patents citing Moon.
 Failed: `scriptsource.org/scr/Moon` (403), LSU Libraries (certificate), `zgmx.org.cn` (connection
 refused), the guessed Dutch and Swedish Wikipedia titles (404).
 
-Historical works listed but not read in full: Wait, *New Aspects of the Uniform Type Folly* (1916);
-Perkins, *List of Moon type books* (1910); the Pennsylvania Home Teaching Society catalogue (1924);
-Allen, *Finger Reading* (1929); Rutherfurd, *William Moon and His Work for the Blind* (1898); the AFB
-*Manuals for Instruction in Braille and Moon Type* (1958); Moon Society teaching manual (1943).
+Historical works listed but **still** not read in full: Allen, *Finger Reading* (1929); the AFB
+*Manuals for Instruction in Braille and Moon Type* (1958); the Moon Society teaching manual (1943).
+Rutherfurd (1898), Wait (1916), the Perkins list (1910) and the Pennsylvania catalogues (1914, 1924)
+have since been read; §2c records what each established, and Wait established nothing.
 
 ### Received material-priority report
 
@@ -84,8 +119,9 @@ The owner supplied `moon-uniform-source-material-priorities.md` on 2026-09-06. I
 byte-for-byte as [`research/material-priorities.md`](research/material-priorities.md): 50,182 bytes,
 SHA-256 `2e6c7db1b638f855644cb02eb3fe7fa7d8dba90ee3f0e769dd7fa9b34459a9c3`.
 Its acquisition priorities, source-availability claims and issue references are received research,
-not independently revalidated facts or accepted instructions. No acquisition request, issue update
-or proposed research pass was performed merely because the document recommends one. The supplied
+not independently revalidated facts or accepted instructions. It is the **input** to
+[`materials.md`](materials.md), which is the living answer to it and is where acquisition state is
+now kept; the archived snapshot is never edited. The supplied
 Markdown hard line breaks are preserved with the original content. Referenced third-party source
 documents are cited, not copied into the repository.
 

@@ -5,6 +5,8 @@
 [![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-1C5A49)](documentation-license-CC-BY-4.0.txt)
 [![Specimen](https://img.shields.io/badge/specimen-martonpaulo.github.io-1C5A49)](https://martonpaulo.github.io/moon-uniform/)
 
+![The words "Moon Uniform" and the twenty-six letters A to Z, set in the Moon alphabet using this font](docs/figures/banner.png)
+
 An open font family and research toolkit for the **Moon tactile alphabet**. Moon is the raised
 alphabet William Moon published in 1845, for people who lose their sight later in life and find
 braille hard to learn. This font draws the script, applies the historical short-form rules to
@@ -87,6 +89,7 @@ To look at the result:
 - **`make specimen`** writes printable A4 tactile sheets at 8, 12, 16 and 20 mm. 8 mm is the size
   RNIB states Moon is produced at; the rest are larger for comparison.
 - **`make boustrophedon`** sets the 1927 page in the historical alternating layout.
+- **`make banner`** redraws the README illustration from the current build.
 
 Before a release, run `make coverage` to confirm that every target language still reaches full
 character coverage, and check the binaries:
@@ -159,9 +162,33 @@ parameter. So `gftools builder` does not apply here; `make build` is the one-com
 | [`docs/sources.md`](docs/sources.md) | Every source consulted: what it is, when it was read, what it establishes, where to obtain it |
 | [`docs/duxbury-inspection.md`](docs/duxbury-inspection.md) | Complete Duxbury Moon research: evidence, binary candidates, limitations, proposed improvements and context for the next agent |
 | [`docs/duxbury-mac-inspection.md`](docs/duxbury-mac-inspection.md) | Mac runtime research: grade differences, demo observations, transport compatibility, crash evidence and proposed next steps |
+| [`docs/materials.md`](docs/materials.md) | What the project still wants to read, what it has read, and where each thing is |
 | [`docs/research/material-priorities.md`](docs/research/material-priorities.md) | Received source-acquisition priorities and historical leads; archived snapshot, with claims not independently revalidated |
 | [`CHANGELOG.md`](CHANGELOG.md), [`FONTLOG.txt`](FONTLOG.txt) | What changed, in the project's own format and in the SIL one |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to add short forms, glyphs and languages |
+
+<br />
+
+## 🔍 Wanted
+
+Moon's rules were written down in places this project has not been able to read yet. These ten
+would change the most, and every one of them exists — the blocker is access, not doubt. If you hold
+a copy, or work at one of these institutions, [get in touch](mailto:info@martonpaulo.com). The full
+queue, including what has already been read and which searches came back empty, is in
+[`docs/materials.md`](docs/materials.md).
+
+| # | What | Who is likely to hold it | What it would settle |
+| :--- | :--- | :--- | :--- |
+| 1 | RNIB, *Moon Transcribers Instruction Manual*, April 1996 | RNIB Heritage Services, Research Library, Archive | The normative Grade 2 rules — and §3.4, which describes the capital indicator no source here has ever shown |
+| 2 | *The Moon System*, Regency Press, Brighton, 1962 — the whole book | RNIB; any Moon teaching collection | Two of its pages already settled the numeral history and the eight base signs. The rest is likely to settle as much again |
+| 3 | Moon's own *Simplified Alphabet* sheet, at full resolution | Library Company of Philadelphia | Moon's instructions in his own words, and whether other printings of the sheet differ |
+| 4 | The Armenian Moon books: *Psalms 34 and 86*, *John chap. 3*, the *Primer* | Mission and blindness collections; circulating in Anatolia by 1865 | The 26 Armenian letters that are blank in every chart we have |
+| 5 | The Portuguese *John, chap. 3*, c. 1850–1873 | The same collections | Whether Portuguese Moon marked accents, and whether it contracted anything |
+| 6 | Cryer, Home & Wilkins, *User Requirements for Moon*, RNIB, 2011 | RNIB | What teachers and specialists said Moon readers actually need |
+| 7 | *The Moon Magazine*, May 1927 — the complete issue | RNIB Archive, British Library, Perkins | Many pages of real Moon to test the contraction rules against, instead of one |
+| 8 | The Possum Moon-Writer *User's Handbook* (accession 1992.359) | APH / The Dot Experience | Whether the Moonwriter letterforms this font offers are right |
+| 9 | Campbell's *Gospel of Matthew* in Revised Moon type, 1888 | University of Glasgow Special Collections | A whole Moon adaptation — Taiwanese, with tone marks — that no chart records |
+| 10 | Clean Duxbury English/Moon output, outside demo mode | Anyone with a licence | Whether seven contractions found in its tables are real rules |
 
 <br />
 

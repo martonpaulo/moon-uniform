@@ -1,7 +1,7 @@
 # Moon Uniform build: features -> fonts -> dotty variant -> tests -> proofs
 PY ?= $(shell test -x .venv/bin/python && echo .venv/bin/python || echo python3)
 
-.PHONY: all build features fonts dotty test proof coverage specimen boustrophedon site clean
+.PHONY: all build features fonts dotty test proof coverage specimen boustrophedon banner site clean
 
 all: build test
 
@@ -35,6 +35,11 @@ proof:
 
 specimen:
 	$(PY) tools/specimen.py
+
+# The README illustration: the family name and the alphabet, set in the font itself. Committed,
+# because the README has to render on GitHub without anyone running a build first.
+banner:
+	$(PY) tools/banner.py
 
 boustrophedon:
 	$(PY) tools/boustrophedon.py --features calt=0 --cells 33 --cell 22 --out build/boustrophedon-1927-page-42.svg tests/fixtures/moon_magazine_1927_p42.txt
