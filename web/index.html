@@ -1,9 +1,10 @@
 {% extends "_base.html" %}
+{% import "partials/macros.html" as ui %}
+{% set PAGE = 'home' %}
 
 {% block title %}Moon Uniform — a typeface for the Moon tactile alphabet{% endblock %}
 {% block description %}Moon Uniform sets the Moon tactile alphabet from plain English. Three weights, a dot-matrix companion, the historical short-form rules as OpenType features, and a source for every sign.{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ asset('static/index.css') }}">{% endblock %}
-{% block script %}<script src="{{ asset('static/index.js') }}"></script>{% endblock %}
 
 {% block content %}
 
@@ -20,8 +21,8 @@
         have always used.</p>
 
       <div class="actions">
-        {% if meta.DOWNLOAD_URL %}
-          <a class="cta" href="{{ meta.DOWNLOAD_URL }}">Download the fonts</a>
+        {% if DOWNLOAD_URL %}
+          <a class="cta" href="{{ DOWNLOAD_URL }}">Download the fonts</a>
         {% else %}
           <span class="cta" role="link" aria-disabled="true" tabindex="0"
                 data-tip="{{ TIP_UNRELEASED }}">Download — not yet released</span>
@@ -41,337 +42,103 @@
 </section>
 
 
-<section class="block" id="what">
-  <div class="wrap grid">
-    <p class="label"><span class="n">01</span> What Moon is</p>
-    <div class="field">
+{% call ui.section('01', 'What Moon is', 'what') %}
 
-      <div class="prose">
-        <h2>A raised alphabet, for people who lose their sight later in life</h2>
-        <p>{{ src('light', 'William Moon published it in 1845') }}. He had gone blind himself, and he
-          found braille hard to learn. So he built an alphabet out of straight lines and curves, large enough and simple
-          enough to follow with one finger. Nine of its letters are Roman letters kept as they are.
-          The rest are new shapes, and many are the same shape turned around.</p>
-        <p>People still read it today, mostly people who lost their sight as adults. Moon books are
-          printed by pressing the shapes into thick paper. There is no ink on the page: the letter is
-          the raised line itself.</p>
-      </div>
+  <div class="prose">
+    <h2>A raised alphabet, for people who lose their sight later in life</h2>
+    <p>{{ src('light', 'William Moon published it in 1845') }}. He had gone blind himself, and he
+      found braille hard to learn. So he built an alphabet out of straight lines and curves, large enough and simple
+      enough to follow with one finger. Nine of its letters are Roman letters kept as they are.
+      The rest are new shapes, and many are the same shape turned around.</p>
+    <p>People still read it today, mostly people who lost their sight as adults. Moon books are
+      printed by pressing the shapes into thick paper. There is no ink on the page: the letter is
+      the raised line itself.</p>
+  </div>
 
-      <div class="cards stack-top">
-        <div class="hoverable">
-          <h3>Short forms</h3>
-          <p>Moon books shorten common words and endings, as braille does. This font applies those
-            rules for you.</p>
-        </div>
-        <div class="hoverable">
-          <h3>Sources</h3>
-          <p>Every sign in the font points to a {{ doc('docs/sources.md', 'document that shows it') }}.
-            Where no source exists, the {{ doc('docs/catalogue.md', 'catalogue') }} says the sign is
-            a guess.</p>
-        </div>
-        <div class="hoverable">
-          <h3>Free to use</h3>
-          <p>Open licence. You can use it, study it, change it and pass it on, under a different
-            name if you change it.</p>
-        </div>
-      </div>
-
+  <div class="cards stack-top">
+    <div class="hoverable">
+      <h3>Short forms</h3>
+      <p>Moon books shorten common words and endings, as braille does. This font applies those
+        rules for you.</p>
+    </div>
+    <div class="hoverable">
+      <h3>Sources</h3>
+      <p>Every sign in the font points to a document that shows it. Where no document exists, the
+        font says the sign is a guess. <a href="research.html">How we know</a>.</p>
+    </div>
+    <div class="hoverable">
+      <h3>Free to use</h3>
+      <p>Open licence. You can use it, study it, change it and pass it on, under a different
+        name if you change it.</p>
     </div>
   </div>
-</section>
+
+{% endcall %}
 
 
-<section class="block" id="try">
-  <div class="wrap grid">
-    <p class="label"><span class="n">02</span> Try it</p>
-    <div class="field">
+{% call ui.section('02', 'Where to go', 'pages') %}
 
-      <div class="prose">
-        <h2>Type English, and read it in Moon</h2>
-        <p>The short forms live inside the font, as OpenType rules. They are set for English only, so
-          text in another language keeps all its letters.</p>
-      </div>
+  <div class="prose">
+    <h2>Four ways into this</h2>
+  </div>
 
-      <div class="panel rig stack-top">
-        <textarea id="input" spellcheck="false" aria-label="Text to set in Moon">the thing that counts is heather. commenting knowing likeness and 1927</textarea>
-
-        <div class="controls">
-          <span class="seg" role="radiogroup" aria-label="How much to shorten">
-            <label><input type="radio" name="level" value="" checked> Grade 2</label>
-            <label><input type="radio" name="level" value="g1927"> 1927</label>
-            <label><input type="radio" name="level" value="g1"> Grade 1</label>
-            <label><input type="radio" name="level" value="ghalf"> Full</label>
-          </span>
-          <label>Size <input type="range" id="size" min="24" max="120" step="2" value="48"></label>
-          <label>Weight
-            <select id="weight">
-              <option value="300">Light</option>
-              <option value="400" selected>Regular</option>
-              <option value="700">Bold</option>
-            </select>
-          </label>
-          <label><input type="checkbox" id="raised"> Raised</label>
-        </div>
-
-        <p class="warn" id="warning"></p>
-        <div class="stage"><div id="output" class="live" lang="en"></div></div>
-      </div>
-
-      <p class="note stack-top">This box uses the real webfont, so it shows what your browser does
-        with the rules. Everything else on this page is drawn from the font when the page is built,
-        so it looks the same in every browser. To see the full list of rules in your own browser,
-        open the <a href="browser-check.html">browser check</a>.</p>
-
+  <div class="cards stack-top">
+    <div class="hoverable">
+      <h3><a href="try.html">Try it</a></h3>
+      <p>Type a sentence and watch it become Moon. Change how much it shortens, and see what
+        your own browser makes of it.</p>
+    </div>
+    <div class="hoverable">
+      <h3><a href="alphabet.html">The alphabet</a></h3>
+      <p>Every sign the font draws: letters, numbers, punctuation, the short forms, the weights,
+        and the other languages Moon was carried into.</p>
+    </div>
+    <div class="hoverable">
+      <h3><a href="history.html">History</a></h3>
+      <p>Who William Moon was, why the letters look like that, how the books were printed, and
+        who reads Moon now.</p>
+    </div>
+    <div class="hoverable">
+      <h3><a href="research.html">Research</a></h3>
+      <p>How this project knows what it knows, which signs are still guesses, and the documents
+        we are still looking for.</p>
     </div>
   </div>
-</section>
+
+{% endcall %}
 
 
-<section class="block" id="levels">
-  <div class="wrap grid">
-    <p class="label"><span class="n">03</span> How much to shorten</p>
-    <div class="field">
+{% call ui.section('03', 'Get it', 'get') %}
 
-      <div class="prose">
-        <h2>Moon books never agreed on this</h2>
-        <p>{{ src('rnib', 'Grade 2') }} shortens the most. <em>The Moon Magazine</em> of 1927 used
-          fewer short forms.
-          Grade 1 keeps only the two-letter pairs. Full spelling keeps every letter. In this font
-          they are switches, not four different files.</p>
-        <p>Look at the last column. A raised page is large, and a finger reads it slowly, so each
-          cell saved is real time saved for the reader. That is why short forms exist.</p>
-      </div>
-
-      <table class="tbl stack-top">
-        <thead>
-          <tr>
-            <th scope="col">Level</th>
-            <th scope="col" class="s">{{ meta.SAMPLE_TEXT }}</th>
-            <th scope="col" class="n">Cells</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for name, level in LEVELS %}
-          <tr>
-            <th scope="row" class="k">{{ name }}</th>
-            <td class="s">{{ moon(meta.SAMPLE_TEXT, features=level) }}</td>
-            <td class="n">{{ cells(meta.SAMPLE_TEXT, features=level) }}</td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-
-      <h3>Words that become one sign</h3>
-      <table class="tbl">
-        <tbody>
-          {% for word in ['and', 'the', 'singing', 'nation', 'kindness', 'knowledge'] %}
-          <tr>
-            <th scope="row" class="k">{{ word }}</th>
-            <td class="s">{{ moon(word) }}</td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-
-    </div>
+  <div class="prose">
+    <h2>Install it, or use it on a web page</h2>
+    {% if DOWNLOAD_URL %}
+    <p>Each release has OTF for desktop programs, hinted TTF for screens, and WOFF2 for the web.</p>
+    {% else %}
+    <p>There is no public download yet. The shapes and the rules are settled, but nobody has read
+      the font by touch, and that test comes first. When a release is published, the files will
+      be OTF for desktop programs, hinted TTF for screens, and WOFF2 for the web.</p>
+    <p>Until then you can build the fonts yourself from the
+      {{ doc('', 'repository') }} with <code>make build</code>.</p>
+    {% endif %}
+    <p>However you get it, mark your text as English. That is the language the short forms are
+      set for; unmarked text keeps every letter.</p>
   </div>
-</section>
+
+  <div class="stack-top">{{ code(CSS_SAMPLE, 'css') }}</div>
+
+  {{ code('<p class="moon" lang="en">' ~ meta.SAMPLE_TEXT ~ '</p>', 'html') }}
+
+  <p class="note">Browsers do not all apply these rules in the same way, and some do not tell the
+    font what language the text is in. If a platform matters to you, test it there. The
+    <a href="browser-check.html">browser check</a> does exactly that, and it is the reason the
+    specimens on this site are drawings rather than live text.</p>
+
+{% endcall %}
 
 
-<section class="block" id="alphabet">
-  <div class="wrap grid">
-    <p class="label"><span class="n">04</span> The alphabet</p>
-    <div class="field">
-
-      <div class="prose">
-        <h2>Nine Roman letters kept, the rest rebuilt</h2>
-        <p>Moon kept the letters a newly blind reader already knows, and replaced the others with
-          lines, curves and angles that stay apart under a finger. Turn one of them around and it
-          becomes another letter. That is the point: fewer shapes to learn.</p>
-        <p>In this font, every shape is drawn by a rule, not by hand. Each one sits in a square cell
-          of 1000 units, inside a body of 700. A shape only changes when its rule changes.</p>
-      </div>
-
-      <h3>Letters</h3>
-      <div class="chars">{{ grid('ABCDEFGHIJKLMNOPQRSTUVWXYZ', features=PLAIN) }}</div>
-
-      <h3>Numbers and punctuation</h3>
-      <div class="chars">{{ grid("0123456789.,;:'!?-()", features=PLAIN) }}</div>
-
-      <p class="note stack-top">A number takes two cells: Moon puts a sign in front of it to say
-        “a number follows”, exactly as braille does.</p>
-
-      <h3>Reading size</h3>
-      <p class="note">Moon is read with a finger, so it is set much larger than print. Guidance puts
-        the cell at several millimetres. These are screen sizes, shown so you can see the shapes.</p>
-
-      <div class="steps stack-top">
-        {% for label, height, text in WATERFALL %}
-        <div class="hoverable">
-          <span class="px">{{ label }}</span>
-          <span class="mn--fixed" style="--sign: {{ height }}">{{ moon(text) }}</span>
-        </div>
-        {% endfor %}
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="block" id="weights">
-  <div class="wrap grid">
-    <p class="label"><span class="n">05</span> Weights</p>
-    <div class="field">
-
-      <div class="prose">
-        <h2>The line is what the finger follows</h2>
-        <p>The shapes are the same in all three weights. Only the thickness of the line changes, from
-          70 units to 130 in a cell of 1000. There is also {{ meta.DOTTY_FAMILY }}, which turns the
-          same shapes into a 5 × 5 pattern of dots, for braille machines and pin displays.</p>
-      </div>
-
-      <div class="steps steps--stacked stack-top">
-        {% for style, weight_class in [('Light', 300), ('Regular', 400), ('Bold', 700)] %}
-        <div class="hoverable">
-          <span class="px">{{ style }} · {{ weight_class }}</span>
-          <span class="mn--lg">{{ moon('reading by hand', weight=style) }}</span>
-        </div>
-        {% endfor %}
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="block" id="page">
-  <div class="wrap grid">
-    <p class="label"><span class="n">06</span> The page</p>
-    <div class="field">
-
-      <div class="prose">
-        <h2>Lines that turn back on themselves</h2>
-        <p>A Moon page runs one line left to right, and the next line right to left. A raised bracket
-          at each end takes the finger round the corner, so it never has to leave the paper and find
-          the next line.</p>
-        <p>When a line turns, whole cells turn with it, never single shapes. A shortened word fills
-          several cells in one piece, and the finger has to meet them in the order it is travelling.</p>
-      </div>
-
-      <figure class="stack-top">
-        {{ figure('boustrophedon-1927-page-42.svg', 'A Moon page. Lines run in alternating directions, and a raised bracket at each end joins one line to the next.') }}
-        <figcaption>{{ src('proposal', 'Page 42 of The Moon Magazine, May 1927') }}, set again with
-          this project’s own tools. Those 179 words are
-          {{ doc('tests/compare_1927.py', 'compared with the printed original') }} every time the
-          font is built, and they have to come out identical. That test decides whether a rule in this font
-          is right, and more than once it has shown that a rule was wrong.</figcaption>
-      </figure>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="block" id="languages">
-  <div class="wrap grid">
-    <p class="label"><span class="n">07</span> Other languages</p>
-    <div class="field">
-
-      <div class="prose">
-        <h2>Moon was carried into other scripts</h2>
-        <p>In the nineteenth century, Moon was adapted for many languages. Greek, Cyrillic, Armenian
-          and Arabic are in this font. The English short forms are not: they stay in English, which
-          is where they were written down. Any sign without a source is marked as a guess in the
-          {{ doc('docs/catalogue.md', 'catalogue') }}.</p>
-      </div>
-
-      <table class="tbl stack-top">
-        <tbody>
-          {% for lang, text in SAMPLES %}
-          <tr>
-            <th scope="row" class="k" lang="{{ lang }}">{{ text }}</th>
-            <td class="s">{{ moon(text, lang=lang) }}</td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="block" id="get">
-  <div class="wrap grid">
-    <p class="label"><span class="n">08</span> Get it</p>
-    <div class="field">
-
-      <div class="prose">
-        <h2>Install it, or use it on a web page</h2>
-        {% if meta.DOWNLOAD_URL %}
-        <p>Each release has OTF for desktop programs, hinted TTF for screens, and WOFF2 for the web.</p>
-        {% else %}
-        <p>There is no public download yet. The shapes and the rules are settled, but nobody has read
-          the font by touch, and that test comes first. When a release is published, the files will
-          be OTF for desktop programs, hinted TTF for screens, and WOFF2 for the web.</p>
-        <p>Until then you can build the fonts yourself from the
-          {{ doc('', 'repository') }} with <code>make build</code>.</p>
-        {% endif %}
-        <p>However you get it, mark your text as English. That is the language the short forms are
-          set for; unmarked text keeps every letter.</p>
-      </div>
-
-      <div class="stack-top">{{ code(CSS_SAMPLE, 'css') }}</div>
-
-      {{ code('<p class="moon" lang="en">' ~ meta.SAMPLE_TEXT ~ '</p>', 'html') }}
-
-      <p class="note">Browsers do not all apply these rules in the same way, and some do not tell the
-        font what language the text is in. If a platform matters to you, test it there. The
-        <a href="browser-check.html">browser check</a> does exactly that, and it is the reason the
-        specimens on this page are drawings rather than live text.</p>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="block" id="specs">
-  <div class="wrap grid">
-    <p class="label"><span class="n">09</span> Specifications</p>
-    <div class="field">
-      <dl class="spec">{{ spec() }}</dl>
-    </div>
-  </div>
-</section>
-
-
-<section class="block" id="limits">
-  <div class="wrap grid">
-    <p class="label"><span class="n">10</span> Honestly</p>
-    <div class="field">
-
-      <div class="prose">
-        <h2>What this project does not claim</h2>
-      </div>
-
-      <ul class="claims stack-top">
-        <li class="hoverable"><strong>Nobody has read it by touch.</strong> There has been no test with a Moon reader
-          and no test on a machine that presses paper. The sizes follow published advice, not
-          measurement.</li>
-        <li class="hoverable"><strong>Moon is not in Unicode.</strong> The font uses the Latin alphabet, and also the
-          code points of a {{ src('proposal', '2011 proposal') }} that was never approved. The
-          {{ src('roadmap', 'roadmap') }} has since moved the space it would occupy.</li>
-        <li class="hoverable"><strong>Some signs are guesses.</strong> Where no document could be found, the
-          {{ doc('docs/catalogue.md', 'catalogue') }} and the
-          {{ doc('docs/font-reference.md', 'font manual') }} say so, sign by sign.</li>
-        <li class="hoverable"><strong>The official Grade 2 manual is not public.</strong> What is here comes from the
-          {{ doc('docs/sources.md', 'documents that are public') }}, and from a
-          {{ doc('tests/compare_1927.py', 'printed page the rules are tested against') }}.</li>
-      </ul>
-
-    </div>
-  </div>
-</section>
+{% call ui.section('04', 'Specifications', 'specs') %}
+  <dl class="spec">{{ spec() }}</dl>
+{% endcall %}
 
 {% endblock %}

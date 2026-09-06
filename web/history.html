@@ -1,0 +1,165 @@
+{% extends "_base.html" %}
+{% import "partials/macros.html" as ui %}
+{% set PAGE = 'history' %}
+
+{% block title %}History — Moon Uniform{% endblock %}
+{% block description %}A short, plain history of Moon type: who William Moon was, why the letters are shaped the way they are, how the books were printed and read, and who reads Moon today.{% endblock %}
+
+{% block content %}
+
+{% call ui.plain_section('History', 'start') %}
+
+  <div class="prose">
+    <h1>Moon type, in short</h1>
+    <p>Moon is a way of writing that you read by touch. The letters are raised lines pressed into
+      thick paper. You follow them with a fingertip.</p>
+    <p>This page is a short introduction. It is written in plain English, because the people this
+      writing system was made for should not need a specialist to explain it to them. If you want
+      the sources behind every claim, they are on the
+      <a href="research.html">research page</a>.</p>
+  </div>
+
+{% endcall %}
+
+
+{% call ui.plain_section('The man', 'moon') %}
+
+  <div class="prose">
+    <h2>A blind man who could not get on with braille</h2>
+    <p>William Moon was born in England in 1818. He lost the sight of one eye as a child, and the
+      other in his twenties. He tried the raised alphabets of his day and found them hard. Braille
+      existed, but its dots are small, and a hand that has done heavy work, or a hand that is
+      simply older, cannot always feel them.</p>
+    <p>So in 1845 he published his own alphabet. He kept the letters that a person who had once
+      read print would recognise straight away, and replaced the rest with simple shapes. Then he
+      spent the rest of his life printing books in it. He died in 1894.</p>
+    <p>{{ src('rutherfurd', 'A biography written four years later') }} is free to read, and it is
+      where much of what this project knows about the printing comes from.</p>
+  </div>
+
+  {{ ui.photographs(['moon', 'book']) }}
+
+{% endcall %}
+
+
+{% call ui.plain_section('The letters', 'letters') %}
+
+  <div class="prose">
+    <h2>Eight shapes is the whole alphabet</h2>
+    <p>Moon's idea was that a reader should have very little to learn. There are only eight basic
+      shapes. Turn one of them a quarter turn and it becomes a different letter.</p>
+    <p>Here is one shape, in its four positions. It is a sharp angle, and it gives four letters:</p>
+  </div>
+
+  <div class="stack-top">
+    {{ ui.signs([('A  V  K  X', 'AVKX', PLAIN)], 'The four letters', 'The one shape, turned') }}
+  </div>
+
+  <div class="prose stack-top">
+    <p>Nine of the twenty-six letters are Roman letters left alone — C, I, J, L, O, U, V and a few
+      more. Somebody who has read print before already knows those. The
+      <a href="alphabet.html">alphabet page</a> shows all eight shapes and all twenty-six letters.</p>
+  </div>
+
+{% endcall %}
+
+
+{% call ui.plain_section('The page', 'page') %}
+
+  <div class="prose">
+    <h2>Lines that turn back on themselves</h2>
+    <p>Old Moon books do something print never does. The first line runs left to right. The next
+      line runs right to left. A raised bracket at the end of each line takes the finger round the
+      corner, so it never has to leave the paper and hunt for where the next line begins.</p>
+    <p>Moon explains it in one sentence on his own alphabet sheet: the second line is read backwards
+      “to prevent the reader losing his place; the brackets guide the finger from line to line”.</p>
+  </div>
+
+  <figure class="stack-top">
+    {{ figure('boustrophedon-1927-page-42.svg', 'A page of Moon. The lines run in alternating directions, and a raised bracket at each end joins one line to the next.') }}
+    <figcaption>A page from <em>The Moon Magazine</em> of May 1927, set again with this project's
+      own tools. Not everybody liked reading backwards: a missionary who adapted Moon for Taiwanese
+      dropped the practice in 1888, and the RNIB stopped using it in 1990.</figcaption>
+  </figure>
+
+{% endcall %}
+
+
+{% call ui.plain_section('The books', 'books') %}
+
+  <div class="prose">
+    <h2>Four hundred and seventy-six languages</h2>
+    <p>Moon printed with metal type from 1847, then from metal plates, in a works in Brighton. By
+      the time of his death his alphabet had been adapted for
+      {{ src('rutherfurd', '476 languages and dialects') }} — mostly short pieces of scripture on
+      single sheets, but 191 full titles in 40 languages, including Arabic, Swedish, Tamil, Welsh,
+      Armenian and one chapter in Portuguese.</p>
+    <p>The books are enormous. A raised page holds very few words, so a novel runs to many volumes:
+      {{ src('perkins', 'a library list from 1910') }} has <em>Ivanhoe</em> in eight volumes and a
+      history of England in twenty-two. {{ src('loc', 'By 1941') }} the Library of Congress was
+      placing Moon books in twenty-four American libraries, and the monthly
+      <em>Moon Magazine</em> was still arriving.</p>
+  </div>
+
+{% endcall %}
+
+
+{% call ui.plain_section('What changed', 'changes') %}
+
+  <div class="prose">
+    <h2>Moon has been revised more than once</h2>
+    <p>This matters if you pick up an old book: it may not use the system a modern chart shows.</p>
+  </div>
+
+  {{ ui.cards([
+      ('Numbers, three times', 'Hooked “star” numerals from 1847; ordinary-looking figures from 1880; and from 1937 the system in use now — a sign meaning “a number follows”, then the letters A to J.'),
+      ('Short forms, added later', 'Moon himself argued against shortening. His own sheet has only a few. The long list of shortened words is a later addition, and an American library was still printing Moon with every letter in 1914.'),
+      ('Reading direction', 'Books alternated line direction until 1990, when the RNIB settled on left to right for everything.'),
+      ('Dots instead of lines', 'Since the 1990s Moon has also been made on braille machines, as a five-by-five pattern of dots. Readers manage it about as well as the printed lines.'),
+  ]) }}
+
+{% endcall %}
+
+
+{% call ui.plain_section('Today', 'today') %}
+
+  <div class="prose">
+    <h2>A small number of readers, and very few books</h2>
+    <p>{{ src('rnib2009', 'In 2009 the RNIB reported') }} about 1,750 Moon titles in its library and
+      around 240 active borrowers, though a quarter of those were schools and societies rather than
+      individuals. It had stopped producing new Moon. In Australia, an association in Queensland had
+      started again, for fourteen readers. New Zealand had given its collection away.</p>
+    <p>{{ src('rnib2008', 'The year before') }}, the RNIB had put the number of Moon readers in the
+      United Kingdom at about 400, and had asked the obvious question: is Moon still the right
+      answer for people who cannot manage braille? Its own review found real evidence that Moon is
+      easier to learn for a former print reader, and easier to feel for someone whose fingertips
+      have lost sensitivity — and also that there is almost nothing to read.</p>
+    <p>That is the gap this font is aimed at. It cannot print a book. It can let a teacher, a
+      volunteer or a library make a page, a label or a worksheet without setting every letter by
+      hand.</p>
+  </div>
+
+{% endcall %}
+
+
+{% call ui.plain_section('Elsewhere', 'elsewhere') %}
+
+  <div class="prose">
+    <h2>Where to see the real thing</h2>
+    <p>This site shows Moon drawn by a font. Photographs of real embossed pages, printing plates and
+      machines belong to the institutions that hold them, so they are linked here rather than
+      copied.</p>
+    <ul>
+      <li><a href="https://www.flickr.com/photos/perkinsarchive/albums/72157639802928293/">The
+        Perkins School archive's Moon album</a> — alphabet cards, finger exercises, embossed pages
+        and a Moon writing machine.</li>
+      <li><a href="https://wellcomecollection.org/works/kvqj6gvn">Moon's own <em>Light for the
+        Blind</em>, 1877</a>, digitised in full by the Wellcome Collection.</li>
+      <li>{{ src('formosa', 'A page of Moon in Taiwanese, printed in 1888') }}, held by the
+        University of Glasgow — a version of the alphabet nobody had recorded until recently.</li>
+    </ul>
+  </div>
+
+{% endcall %}
+
+{% endblock %}

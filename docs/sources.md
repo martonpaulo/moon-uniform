@@ -133,6 +133,23 @@ documents are cited, not copied into the repository.
 | Documentation and the catalogue | [`.`](.) | CC BY 4.0 |
 | Figures | [`figures/`](figures/) | Rendered from this project's own fonts, CC BY 4.0 |
 | The received audit's evidence | [`research/`](research/) | Produced for the project owner; see [`research/README.md`](research/README.md) |
+| Two historical photographs | [`../web/static/images/`](../web/static/images/) | **Public Domain Mark**, digitised by the Wellcome Collection — the only third-party images stored here, and the exception the rule below allows |
+
+**The two photographs, in full.** Both come from the Wellcome Collection's digitisation of
+[*Light for the Blind*, 1873](https://wellcomecollection.org/works/kvqj6gvn), which the Wellcome
+catalogue marks **Public Domain Mark**. They are stored rather than linked because a history page
+without a face is a worse page, and because their licence plainly allows it — which is the test
+this file has always set, not an exception to it.
+
+| File | What it shows | Source |
+|---|---|---|
+| `william-moon-1873.jpg` | The frontispiece photograph of William Moon, with his signature | [Wellcome Collection b2487727x](https://wellcomecollection.org/works/kvqj6gvn), image 0006 |
+| `light-for-the-blind-1873.jpg` | The title page of *Light for the Blind*, London: Longmans, 1873 | The same volume, image 0009 |
+
+The credit travels with the picture: `PHOTOS` in
+[`../tools/site_assets.py`](../tools/site_assets.py) holds the file, its description and its
+attribution together, so a page cannot show one without the others. No Moon **chart** is stored:
+those were removed from this repository on purpose, and citing them remains the rule.
 
 Nothing else is stored. Reference material consulted during the work was removed from the working
 tree once the catalogue recorded what it established.

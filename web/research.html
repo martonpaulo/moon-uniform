@@ -1,0 +1,140 @@
+{% extends "_base.html" %}
+{% import "partials/macros.html" as ui %}
+{% set PAGE = 'research' %}
+
+{% block title %}Research — Moon Uniform{% endblock %}
+{% block description %}How this project knows what it knows: the sources behind each sign, the historical page the rules are tested against, which signs are guesses, and the documents still being looked for.{% endblock %}
+
+{% block content %}
+
+{% call ui.plain_section('Research', 'start') %}
+
+  <div class="prose">
+    <h1>How this font knows what it knows</h1>
+    <p>Moon has no living standards body and its official manual is not public. Every rule in this
+      font therefore comes from a document that somebody can go and check. This page says which
+      documents, what they settle, and where the font is guessing.</p>
+    <p>If you only read one thing here, read the next section. It is the rule the whole project
+      rests on.</p>
+  </div>
+
+{% endcall %}
+
+
+{% call ui.plain_section('The rule', 'rule') %}
+
+  <div class="prose">
+    <h2>Three kinds of sign, never mixed</h2>
+  </div>
+
+  {{ ui.cards([
+      ('Attested', 'A document shows this sign, and the document is named. Most of the font is this.'),
+      ('Conjectured', 'Nobody has found a document. Somebody proposed a shape by following the pattern of the signs that are attested, and it is labelled as a proposal.'),
+      ('Extension', 'Modern print needs a character Moon never had. This project added one, following an existing Moon pattern, and says so.'),
+  ]) }}
+
+  <p class="note stack-top">The distinction is kept in the
+    {{ doc('docs/catalogue.md', 'catalogue') }} sign by sign. It exists so that a guess can never
+    quietly become a fact — which is the way a research record decays.</p>
+
+{% endcall %}
+
+
+{% call ui.plain_section('The test', 'test') %}
+
+  <div class="prose">
+    <h2>A real page, reproduced exactly</h2>
+    <p>Rules taken from a chart can be read wrongly. So the font is tested against a page of real
+      Moon: page 42 of <em>The Moon Magazine</em> of May 1927,
+      {{ src('proposal', 'photographed and transcribed by Michael Everson') }}.</p>
+    <p>The font sets the same text and the result is compared with the transcription, word by word.
+      All 179 words have to come out identical, every time the font is built. That test has changed
+      the font more than once: it is how this project found that the 1927 magazine used a level of
+      shortening between Grade 1 and Grade 2, which is now one of the switches.</p>
+  </div>
+
+  {{ ui.cards([
+      ('179 words', 'The whole page, compared on every build.'),
+      ('0 mismatches', 'The only acceptable result. A rule change that moves this number is wrong, or it is a finding.'),
+      ('Built from sources', 'Nothing in the font is drawn by hand. Every outline comes from a rule, so a shape cannot drift.'),
+  ]) }}
+
+{% endcall %}
+
+
+{% call ui.plain_section('The sources', 'sources') %}
+
+  <div class="prose">
+    <h2>What the rules come from</h2>
+    <p>These are the documents that settle the most. They are cited here, not copied: several are
+      still in copyright, and the ones that are not belong to the libraries that scanned them.</p>
+    <ul>
+      <li>{{ src('light', "Moon's own <em>Light for the Blind</em>, 1873 and 1877" | safe) }} — the
+        alphabet, and specimens in eleven languages.</li>
+      <li>{{ src('rnib', 'The RNIB alphabet sheet') }} — the modern letters, numbers, punctuation,
+        and the list of short forms this font applies.</li>
+      <li>{{ src('proposal', "Everson's 2011 proposal to encode Moon in Unicode") }} — a repertoire,
+        the historical figures reproduced in it, and the 1927 page used as the test.</li>
+      <li>{{ src('rutherfurd', 'Rutherfurd, 1898') }} — the biography, and the publisher's own list
+        of everything printed in Moon.</li>
+      <li>{{ src('rnib2008', 'RNIB, 2008') }} and {{ src('rnib2009', '2009') }} — who reads Moon
+        now, how large it is set, and what its problems are.</li>
+      <li>{{ src('dotted', 'The Dotted Moon project, 2003') }} — what happens when Moon is made of
+        dots instead of lines, tested with twelve readers.</li>
+    </ul>
+    <p>The full record — every source, when it was read, what it established and its rights — is in
+      {{ doc('docs/sources.md', 'the sources file') }}, and what is still being looked for is in
+      {{ doc('docs/materials.md', 'the material tracker') }}.</p>
+  </div>
+
+{% endcall %}
+
+
+{% call ui.plain_section('Still missing', 'wanted') %}
+
+  <div class="prose">
+    <h2>Documents we would like to read</h2>
+    <p>Each of these exists. None of them has been read by this project. If you hold a copy, or work
+      somewhere that does, please <a href="mailto:{{ meta.EMAIL }}">write</a>.</p>
+  </div>
+
+  {{ ui.wanted_list(WANTED) }}
+
+  <p class="note stack-top">Four filled circles means the whole project is waiting on it; three
+    means it would settle a lot. The full queue, what has already been read, and which searches came
+    back empty are in {{ doc('docs/materials.md', 'the material tracker') }}.</p>
+
+{% endcall %}
+
+
+{% call ui.plain_section('Honestly', 'limits') %}
+
+  <div class="prose">
+    <h2>What this project does not claim</h2>
+  </div>
+
+  {% set c_touch %}There has been no test with a Moon reader and no test on a machine that presses
+    paper. The sizes follow published advice, not measurement.{% endset %}
+  {% set c_unicode %}The font uses the Latin alphabet, and also the code points of a 2011 proposal
+    that was never approved. The {{ src('roadmap', 'roadmap') }} has since moved the space it would
+    occupy.{% endset %}
+  {% set c_guess %}Where no document could be found, the
+    {{ doc('docs/catalogue.md', 'catalogue') }} and the
+    {{ doc('docs/font-reference.md', 'font manual') }} say so, sign by sign.{% endset %}
+  {% set c_manual %}What is here comes from the documents that are public, and from the printed page
+    the rules are tested against. Parts of the manual survive inside other people’s software; that
+    is not the same as having read it.{% endset %}
+  {% set c_certified %}A font sees letters, not meanings. For a document that has to be right, use
+    dedicated transcription software and keep the source text.{% endset %}
+
+  {{ ui.claims([
+      ('Nobody has read it by touch.', c_touch),
+      ('Moon is not in Unicode.', c_unicode),
+      ('Some signs are guesses.', c_guess),
+      ('The official Grade 2 manual is not public.', c_manual),
+      ('This is not certified transcription.', c_certified),
+  ]) }}
+
+{% endcall %}
+
+{% endblock %}

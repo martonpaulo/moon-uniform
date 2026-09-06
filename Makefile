@@ -1,7 +1,7 @@
 # Moon Uniform build: features -> fonts -> dotty variant -> tests -> proofs
 PY ?= $(shell test -x .venv/bin/python && echo .venv/bin/python || echo python3)
 
-.PHONY: all build features fonts dotty test proof coverage specimen boustrophedon banner site clean
+.PHONY: all build features fonts dotty test proof coverage specimen boustrophedon banner wanted site clean
 
 all: build test
 
@@ -26,6 +26,7 @@ test:
 	$(PY) tests/layout.py
 	$(PY) tests/dot_matrix.py
 	$(PY) tests/metadata.py
+	$(PY) tests/wanted.py
 
 coverage:
 	$(PY) tests/coverage_fontvs.py
@@ -40,6 +41,11 @@ specimen:
 # because the README has to render on GitHub without anyone running a build first.
 banner:
 	$(PY) tools/banner.py
+
+# docs/materials.md owns the wanted list; this writes the README's copy of it. tests/wanted.py
+# fails when the copy has fallen behind.
+wanted:
+	$(PY) tools/materials.py --write
 
 boustrophedon:
 	$(PY) tools/boustrophedon.py --features calt=0 --cells 33 --cell 22 --out build/boustrophedon-1927-page-42.svg tests/fixtures/moon_magazine_1927_p42.txt

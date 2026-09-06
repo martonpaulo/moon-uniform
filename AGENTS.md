@@ -78,8 +78,8 @@ release policy only through an explicit task that describes the migration and do
 | `tools/` | Proof sheet, boustrophedon page composer, specimen sheets, specimen-site assets | Read the fonts, write into `build/` |
 | `tests/` | Regression suite, historical comparison, coverage check, fixtures | Every behaviour change adds a case with its expected glyph sequence |
 | `fonts/otf`, `fonts/ttf`, `fonts/webfonts` | The compiled fonts, one folder per format | Build output, committed so a reader needs no toolchain and so CI can prove the sources still produce them; never hand-edited |
-| `web/` | Specimen site: Jinja templates for the landing page and the browser rendering check, plus `_base.html` | Built by `make site` into `build/site/`; `moon()` shapes every fixed specimen to SVG at build time, so the page never depends on the browser applying the features |
-| `docs/` | Catalogue, product definition, font reference, sources, figures, received research | `docs/figures/` holds only images rendered from this project's own fonts |
+| `web/` | Specimen site: one Jinja template per page, `_base.html`, the shared macros in `partials/`, and `static/` | Built by `make site` into `build/site/`; `moon()` shapes every fixed specimen to SVG at build time, so the page never depends on the browser applying the features. Structure repeated on more than one page is a macro, not a copy. `static/images/` holds the only third-party images in the repository, and their licence and credit are in [`docs/sources.md`](docs/sources.md) |
+| `docs/` | Catalogue, product definition, font reference, sources, material tracker, figures, received research | `docs/figures/` holds only images rendered from this project's own fonts. `docs/materials.md` owns the wanted list; the README and the site read it through `tools/materials.py` |
 | `build/` | Proof sheets, specimen pages, composed pages | Generated output, never committed |
 
 Rebuild with `make build`, check with `make test`, both with `make all`. `make` targets are the canonical commands; a documented command

@@ -173,22 +173,26 @@ parameter. So `gftools builder` does not apply here; `make build` is the one-com
 
 Moon's rules were written down in places this project has not been able to read yet. These ten
 would change the most, and every one of them exists — the blocker is access, not doubt. If you hold
-a copy, or work at one of these institutions, [get in touch](mailto:info@martonpaulo.com). The full
-queue, including what has already been read and which searches came back empty, is in
-[`docs/materials.md`](docs/materials.md).
+a copy, or work at one of these institutions, [get in touch](mailto:info@martonpaulo.com).
 
-| # | What | Who is likely to hold it | What it would settle |
+<!-- wanted:begin -->
+
+| Want | What | Who is likely to hold it | What it would settle |
 | :--- | :--- | :--- | :--- |
-| 1 | RNIB, *Moon Transcribers Instruction Manual*, April 1996 | RNIB Heritage Services, Research Library, Archive | The normative Grade 2 rules — and §3.4, which describes the capital indicator no source here has ever shown |
-| 2 | *The Moon System*, Regency Press, Brighton, 1962 — the whole book | RNIB; any Moon teaching collection | Two of its pages already settled the numeral history and the eight base signs. The rest is likely to settle as much again |
-| 3 | Moon's own *Simplified Alphabet* sheet, at full resolution | Library Company of Philadelphia | Moon's instructions in his own words, and whether other printings of the sheet differ |
-| 4 | The Armenian Moon books: *Psalms 34 and 86*, *John chap. 3*, the *Primer* | Mission and blindness collections; circulating in Anatolia by 1865 | The 26 Armenian letters that are blank in every chart we have |
-| 5 | The Portuguese *John, chap. 3*, c. 1850–1873 | The same collections | Whether Portuguese Moon marked accents, and whether it contracted anything |
-| 6 | Cryer, Home & Wilkins, *User Requirements for Moon*, RNIB, 2011 | RNIB | What teachers and specialists said Moon readers actually need |
-| 7 | *The Moon Magazine*, May 1927 — the complete issue | RNIB Archive, British Library, Perkins | Many pages of real Moon to test the contraction rules against, instead of one |
-| 8 | The Possum Moon-Writer *User's Handbook* (accession 1992.359) | APH / The Dot Experience | Whether the Moonwriter letterforms this font offers are right |
-| 9 | Campbell's *Gospel of Matthew* in Revised Moon type, 1888 | University of Glasgow Special Collections | A whole Moon adaptation — Taiwanese, with tone marks — that no chart records |
-| 10 | Clean Duxbury English/Moon output, outside demo mode | Anyone with a licence | Whether seven contractions found in its tables are real rules |
+| ●●●● | RNIB, Moon Transcribers Instruction Manual, April 1996 | RNIB Research Library, RNIB Archive | The normative Grade 2 rules, the complete exception list, and §3.4 — the capital indicator's shape |
+| ●●●○ | The Moon System, Regency Press, Brighton, 1962 — complete | RNIB; no copy located. Two pages survive as photographs in Fulas 2021, p. 230 | It already settled the numeral history and the eight base signs from two pages. The rest is likely to settle as much again |
+| ●●●○ | Moon, A Simplified Alphabet for the use of the Blind — an original sheet | Library Company of Philadelphia; one photograph in Fulas 2021, p. 218 | Moon's own instructions at full resolution: the classified alphabet, the star numerals, and whether other editions of the sheet differ |
+| ●●●○ | Armenian Moon: Psalms 34 and 86; John, chap. 3; Primer — and Armeno-Turkish Matthew (2 vols) | Unknown. Listed in Rutherfurd 1898, Appendix D; John 3 was circulating in Anatolia by January 1865 through Dr Riggs of Constantinople, so mission collections are the trail | The 26 Armenian letters Everson leaves blank |
+| ●●●○ | Portuguese John, chap. 3 | Unknown. Listed in the same two catalogues; c. 1850–1873 | Whether Portuguese Moon marked accents, and whether it contracted anything |
+| ●●●○ | Cryer, Home & Wilkins, User Requirements for Moon, RNIB, 2011 | RNIB. Known only from a later citation; request it with item 1 | What teachers and specialists said Moon readers actually need |
+| ●●●○ | The Moon Magazine, vol. 86 no. 5, May 1927 — the complete issue | RNIB Archive, British Library, Perkins — and US libraries received it monthly into the 1940s | Many pages of running text instead of one, to test the contraction rules against |
+| ●●○○ | Possum Moon-Writer User's Handbook (draft, with tactile graphics) | The Dot Experience, formerly the APH Museum, accession 1992.359. A Perkins Archive photograph shows the machine | Whether the ss05 letterforms and their stroke order are right |
+| ●●○○ | Campbell, The Gospel of Matthew Adapted for Blind Readers on the Island of Formosa, 1888 | University of Glasgow Special Collections; one page is reproduced in Chiu 2023 | The complete Revised Moon alphabet and its seven tone marks |
+| ●●●○ | Clean Duxbury English/Moon output, outside demo mode | Any licensed user, or Duxbury Systems; the corpus to run is in duxbury-mac-inspection.md | Whether seven candidate contractions found in its tables are real rules |
+
+●●●● foundational · ●●●○ very high · ●●○○ high. The full queue, what has already been read, and which searches came back empty are in [`docs/materials.md`](docs/materials.md).
+
+<!-- wanted:end -->
 
 <br />
 
