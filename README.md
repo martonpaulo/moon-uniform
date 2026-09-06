@@ -137,8 +137,13 @@ one-command build.
 make test
 make coverage
 .venv/bin/fontbakery check-universal fonts/ttf/*.ttf
+.venv/bin/fontbakery check-universal fonts/otf/MoonUniform-*.otf
+.venv/bin/fontbakery check-universal fonts/otf/MoonUniformDotty-*.otf
 .venv/bin/python -m ots fonts/otf/*.otf fonts/ttf/*.ttf fonts/webfonts/*.woff2
 ```
+
+One invocation per family: fontbakery treats every file in a run as one family, so checking Moon
+Uniform and Moon Uniform Dotty together reports their deliberate differences as faults.
 
 `check-universal` reports no failures on any binary. It raises one ERROR on the CFF fonts, which is
 [fontbakery issue 4829](https://github.com/fonttools/fontbakery/issues/4829), a crash in its own

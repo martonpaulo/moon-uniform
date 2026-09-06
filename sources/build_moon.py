@@ -531,6 +531,24 @@ def all_paths(stroke=STROKE, dot_r=DOT_R):
     return out
 
 
+_family_extent = None
+
+
+def family_ink_extent():
+    """The vertical extent of the heaviest weight, in font units.
+
+    usWinAscent and usWinDescent have to be identical across a family and cover every member, or
+    Windows clips one weight and fontbakery's family check fails. The heaviest stroke draws the
+    largest box, so the family's box is Bold's box, and every weight is given it.
+    """
+    global _family_extent
+    if _family_extent is None:
+        stroke, dot_r, _ = WEIGHTS['Bold']
+        bounds = [p.bounds for _, p, _ in all_paths(stroke, dot_r) if p.bounds]
+        _family_extent = (max(b[3] for b in bounds), min(b[1] for b in bounds))
+    return _family_extent
+
+
 def notdef_path():
     """The .notdef box. Every variant draws it, because a blank .notdef hides missing characters."""
     p = pathops.Path(); pen = p.getPen()
@@ -583,10 +601,11 @@ def build(out_path, fea_path=None, ttf=False, style='Regular'):
                  styleName=style if ribbi else 'Regular',
                  typographicFamily=FAMILY, typographicSubfamily=style)
     fb.setupNameTable(names, mac=False)   # Windows records only; Macintosh records are obsolete
-    # usWin* must contain every drawn pixel, or clipping follows on Windows. The guide brackets of the
-    # boustrophedon marks reach beyond the 700-unit body, so the values are measured, not assumed.
-    ink_top = max((p.bounds[3] for _, p, _ in paths if p.bounds), default=800)
-    ink_bottom = min((p.bounds[1] for _, p, _ in paths if p.bounds), default=-200)
+    # usWin* must contain every drawn pixel, or clipping follows on Windows. The guide brackets of
+    # the boustrophedon marks reach beyond the 700-unit body, so the values are measured rather than
+    # assumed — and measured on the whole family, not on this weight, because they must be equal
+    # across it.
+    ink_top, ink_bottom = family_ink_extent()
     fb.setupOS2(sTypoAscender=800, sTypoDescender=-200, sTypoLineGap=0,
                 usWinAscent=max(900, int(math.ceil(ink_top))), usWinDescent=max(200, int(math.ceil(-ink_bottom))),
                 sxHeight=350, sCapHeight=700, fsType=0, usWeightClass=weight_class, version=4,
