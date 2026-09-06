@@ -1,176 +1,68 @@
 {% extends "_base.html" %}
+
 {% block title %}Browser rendering check — Moon Uniform{% endblock %}
-{% block description %}Compares what your browser renders with the live Moon Uniform webfont against what the font produces when shaped at build time, feature by feature.{% endblock %}
-
-{% block style %}
-.intro { padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(1rem, 3vw, 2rem); }
-.intro h1 { font-size: clamp(1.8rem, 1.1rem + 3vw, 3rem); line-height: 1.03; letter-spacing: -.03em;
-            font-weight: 600; margin: 0 0 .5em; }
-.intro p { margin: 0 0 1em; }
-
-.verdict { border: 1px solid var(--line-2); border-radius: 8px; padding: 1rem 1.2rem;
-           margin: 1.5rem 0 0; background: var(--paper-2); }
-.verdict strong { display: block; font-size: 1.1rem; margin-bottom: .3rem; }
-.verdict .env { font-family: var(--mono); font-size: .78rem; color: var(--mid); word-break: break-all; }
-
-/* One case per block: the two renderings sit one above the other, at the same size, so the
-   comparison is vertical and neither of them has to wrap. */
-.case { border-top: 1px solid var(--line); padding: 1.2rem 0; }
-.case:last-child { border-bottom: 1px solid var(--line); }
-.case header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; margin-bottom: .8rem; }
-.case h2 { font-size: 1rem; font-weight: 600; margin: 0; letter-spacing: 0; max-width: none; }
-.case code { font-family: var(--mono); font-size: .76rem; color: var(--mid); }
-.case .mark { margin-left: auto; font-size: .7rem; font-weight: 700; letter-spacing: .14em;
-              text-transform: uppercase; padding: .2rem .55rem; border: 1px solid var(--line); }
-.case[data-state="same"] .mark::after { content: "match"; }
-.case[data-state="differs"] .mark::after { content: "differs"; }
-.case[data-state="differs"] .mark { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-.rows { display: grid; gap: .5rem; }
-.row { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .8rem; align-items: center; }
-.row .who { font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--mid); }
-.row .what { overflow-x: auto; padding-bottom: .2rem; }
-.row .live { font-size: 30px; white-space: pre; }
-.row .mn { height: 30px; width: calc(var(--w, 4) * 30px); }
-{% endblock %}
+{% block description %}Compares what your browser renders with the live Moon Uniform webfont against what the font produces when it is drawn at build time, rule by rule.{% endblock %}
+{% block head %}<link rel="stylesheet" href="static/browser-check.css">{% endblock %}
+{% block script %}<script src="static/browser-check.js"></script>{% endblock %}
 
 {% block content %}
-{% set cases = [
-  ('Grade 2, the default', 'the thing that counts is heather', 'en', ''),
-  ('1927 style', 'the thing that counts round', 'en', 'calt=0'),
-  ('Grade 1', 'the thing that counts', 'en', 'calt=0,clig=0'),
-  ('Spelled out', 'the thing that counts', 'en', 'calt=0,clig=0,liga=0'),
-  ('One-letter word signs', 'but can do every from go have just know like more not people', 'en', ''),
-  ('More word signs', 'quite rather some that very was it you which child', 'en', ''),
-  ('Abbreviations', 'about after again could good necessary little letter said should would your', 'en', ''),
-  ('Suffixes', 'singing payment nation kindness sound silence careful city', 'en', ''),
-  ('Not inside a word', 'band handy sandy thin bathe whether chapel', 'en', ''),
-  ('Numerals and money', '1234 and 56, £5.67 and 0.5', 'en', ''),
-  ('Quotation marks', 'he said "hello" and left.', 'en', ''),
-  ('German, no English rules', 'das ist ein singing test und', 'de', ''),
-  ('German umlauts', 'Ärger über Straße', 'de', ''),
-  ('Swedish locl', 'FADER VÅR, SOM ÄRT I HIMLOM', 'sv', ''),
-  ('Greek', 'ΕΝ ΑΡΧΗ ΗΝ Ο ΛΟΓΟΣ', 'el', ''),
-  ('Cyrillic', 'ОТЧЕ НАШЪ СУЩІЙ НА НЕБЕСАХЪ', 'ru', ''),
-  ('Armenian', 'ՀԱՅՐ ՄԵՐ ՈՐ ԵՐԿԻՆ ԵՍ', 'hy', ''),
-  ('ss01 old-style digits', '1234567890', 'en', 'ss01'),
-  ('ss02 StaffsMaths digits', '1234567890', 'en', 'ss02'),
-  ('ss03 H as a ring', 'have 8 hats', 'en', 'ss03'),
-  ('ss04 quotes as high dots', 'he said "hello"', 'en', 'ss04'),
-  ('ss06 H as the 1877 dot', 'HEAVEN heather', 'en', 'ss06'),
-] %}
 
 <section class="intro">
   <div class="wrap grid">
     <p class="label">Check</p>
     <div class="field prose">
-    <h1>Browser rendering check</h1>
-    <p>Moon Uniform keeps the short-form rules inside the font. Browsers do not all apply them in the
-      same way, and some do not tell the font what language the text is in.</p>
-    <p>Each case below is set twice. First your browser sets it with the real webfont. Below that is
-      the same text drawn when this page was built, which is what the font actually says. Where the
-      two differ, your browser is the reason.</p>
-    <div class="verdict" id="verdict">
-      <strong id="verdict-line">Measuring…</strong>
-      <span id="verdict-detail"></span>
-      <p class="env" id="env"></p>
-    </div>
+
+      <h1>Browser rendering check</h1>
+      <p>Moon Uniform keeps the short-form rules inside the font. Browsers do not all apply them in
+        the same way, and some do not tell the font what language the text is in.</p>
+      <p>Each case below is set twice. First your browser sets it with the real webfont. Below that
+        is the same text drawn when this page was built, which is what the font actually says. Where
+        the two differ, your browser is the reason.</p>
+
+      <div class="panel verdict">
+        <strong id="verdict-line">Measuring…</strong>
+        <span id="verdict-detail"></span>
+        <p class="agent" id="agent"></p>
+      </div>
+
     </div>
   </div>
 </section>
+
 
 <section class="block">
   <div class="wrap grid">
     <p class="label"><span class="n">A</span> Rule by rule</p>
     <div class="field">
-      {% for title, text, lang, feats in cases %}
-      {% set level = 'ghalf' if feats.startswith('calt=0,clig=0,liga=0') else ('g1' if feats.startswith('calt=0,clig=0') else ('g1927' if feats.startswith('calt=0') else '')) %}
+
+      {% for title, text, lang, level in CASES %}
       <article class="case">
         <header>
           <h2>{{ title }}</h2>
-          <code>{{ text }}{% if feats %} · {{ feats }}{% endif %}</code>
-          <span class="mark"></span>
+          <code>{{ text }}{% if level %} · {{ level }}{% endif %}</code>
+          <span class="pill">Measuring</span>
         </header>
         <div class="rows">
-          <div class="row"><span class="who">Yours</span>
-            <span class="what"><span class="live {{ level }}" lang="{{ lang }}"{% if feats.startswith('ss') %} style="font-feature-settings:'{{ feats }}'"{% endif %}>{{ text }}</span></span></div>
-          <div class="row"><span class="who">The font</span>
-            <span class="what">{{ moon(text, lang=lang, features=feats) }}</span></div>
+          <div>
+            <span class="who">Yours</span>
+            <span><span class="live {{ level | live_class }}" lang="{{ lang }}"
+                        {%- if level.startswith('ss') %} style="font-feature-settings:'{{ level }}'"{% endif %}>{{ text }}</span></span>
+          </div>
+          <div>
+            <span class="who">Font</span>
+            <span>{{ moon(text, lang=lang, features=level) }}</span>
+          </div>
         </div>
       </article>
       {% endfor %}
-      <p class="note" style="margin-top:1.5rem">The verdict compares widths: a case matches when your
-        browser sets the string in the same number of Moon cells as the shaped outline beneath it.
-        Two different substitutions of the same length would look identical to that check, so read
-        the shapes as well as the verdict.</p>
+
+      <p class="note stack-top">The verdict compares widths: a case matches when your browser sets
+        the string in the same number of Moon cells as the outline beneath it. Two different
+        substitutions of the same length would look identical to that check, so read the shapes as
+        well as the verdict.</p>
+
     </div>
   </div>
 </section>
-{% endblock %}
 
-{% block script %}
-<script>
-(function () {
-  'use strict';
-  var CELL_TOLERANCE = 0.08;   // a fraction of one cell; sub-pixel rounding, not a substitution
-
-  function cellWidth(node) {
-    var probe = document.createElement('span');
-    probe.className = node.className;
-    probe.lang = node.lang;
-    probe.style.cssText = node.style.cssText +
-      ';position:absolute;left:-9999px;top:0;white-space:pre;font-size:' +
-      getComputedStyle(node).fontSize;
-    probe.textContent = 'ZZZZZZZZZZ';   // ten single-cell letters, no substitution applies
-    document.body.appendChild(probe);
-    var unit = probe.getBoundingClientRect().width / 10;
-    probe.remove();
-    return unit;
-  }
-
-  function run() {
-    var cases = [].slice.call(document.querySelectorAll('.case'));
-    var same = 0, checked = 0;
-    cases.forEach(function (block) {
-      var live = block.querySelector('.live');
-      var svg = block.querySelector('.mn');
-      if (!live || !svg) { return; }
-      var unit = cellWidth(live);
-      // Measured on an off-screen copy that cannot wrap: the visible one is inside a scrolling
-      // box, so its own bounding rect is the width of the box, not of the line.
-      var copy = live.cloneNode(true);
-      // The size comes from a rule that only applies inside .row, and the copy leaves that context,
-      // so carry the computed size across explicitly or the comparison measures two different sizes.
-      copy.style.cssText += ';position:absolute;left:-9999px;top:0;white-space:pre;font-size:' +
-        getComputedStyle(live).fontSize;
-      document.body.appendChild(copy);
-      var yours = copy.getBoundingClientRect().width / unit;
-      copy.remove();
-      if (!unit) { return; }
-      var ours = parseFloat(svg.getAttribute('data-cells'));
-      var match = Math.abs(yours - ours) <= CELL_TOLERANCE * Math.max(ours, 1);
-      block.setAttribute('data-state', match ? 'same' : 'differs');
-      checked += 1;
-      if (match) { same += 1; }
-    });
-
-    var line = document.getElementById('verdict-line');
-    var detail = document.getElementById('verdict-detail');
-    if (!checked) {
-      line.textContent = 'The webfont did not load.';
-      detail.textContent = 'Nothing could be compared. The shaped rendering below is unaffected: it is drawn as outlines.';
-    } else if (same === checked) {
-      line.textContent = 'Your browser applies every rule in this font.';
-      detail.textContent = 'All ' + checked + ' cases set in the same number of Moon cells as the shaped outline.';
-    } else {
-      line.textContent = same + ' of ' + checked + ' cases match.';
-      detail.textContent = 'The cases marked "differs" are set differently here than the font specifies. ' +
-        'That is an engine limitation rather than a fault in the font.';
-    }
-    document.getElementById('env').textContent = navigator.userAgent;
-  }
-
-  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(run); }
-  else { window.addEventListener('load', run); }
-})();
-</script>
 {% endblock %}

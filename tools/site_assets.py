@@ -22,7 +22,7 @@ Templates get these functions and values:
 
 Usage: site_assets.py <template-dir> <output-dir>
 """
-import os, re, sys, html
+import os, re, shutil, sys, html
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -106,9 +106,16 @@ def cells(text, lang='en', features='', weight='Regular'):
 
 
 def grid(chars, lang='en', features='', weight='Regular'):
-    """One cell per character: the sign, and under it the character it stands for."""
+    """One cell per character: the sign, and under it the character it stands for.
+
+    Each cell is a button that copies its character, because copying a character out of a specimen
+    is the thing a designer came for. The stylesheet gives it the cursor and the hover that say so.
+    """
     return Markup(''.join(
-        f'<div class="ch">{moon(ch, lang, features, weight)}<span>{html.escape(ch)}</span></div>'
+        f'<button type="button" class="ch" data-char="{html.escape(ch, quote=True)}" '
+        f'aria-label="Copy {html.escape(ch, quote=True)}">'
+        f'{moon(ch, lang, features, weight)}'
+        f'<span class="ch__key">{html.escape(ch)}</span></button>'
         for ch in chars if not ch.isspace()))
 
 
@@ -174,21 +181,92 @@ def spec():
         ('Credits', ', '.join(md.CREDITS)),
     ]
     return Markup(''.join(
-        f'<div class="spec-row"><dt>{html.escape(label)}</dt><dd>{linkify(str(value))}</dd></div>'
+        f'<div><dt>{html.escape(label)}</dt><dd>{linkify(str(value))}</dd></div>'
         for label, value in rows if str(value).strip()))
 
 
-def main():
-    template_dir, out_dir = sys.argv[1], sys.argv[2]
-    env = Environment(loader=FileSystemLoader(template_dir), undefined=StrictUndefined,
-                      autoescape=True, trim_blocks=False)
-    env.globals.update(moon=moon, cells=cells, grid=grid, spec=spec, figure=figure,
-                       meta=md, font_facts=font_facts())
+# Values the templates share, named once here rather than repeated as literals in the markup.
+PLAIN = 'calt=0,clig=0,liga=0'      # every short form off: the letters as they are
 
-    os.makedirs(out_dir, exist_ok=True)
+LEVELS = [
+    ('Grade 2', ''),
+    ('1927 books', 'calt=0'),
+    ('Grade 1', 'calt=0,clig=0'),
+    ('Full spelling', PLAIN),
+]
+
+# The waterfall steps down the specimen scale. The label names the size at the browser's default
+# text size; the value is the token, so the whole ladder grows when a reader enlarges their text.
+WATERFALL = [
+    ('48 px', 'var(--sign-xl)', 'the moon'),
+    ('40 px', 'var(--sign-lg)', 'reading by hand'),
+    ('32 px', 'var(--sign-md)', md.SAMPLE_TEXT),
+    ('24 px', 'var(--sign-sm)', 'commenting knowing likeness'),
+]
+
+SAMPLES = [
+    ('el', 'ΕΝ ΑΡΧΗ ΗΝ Ο ΛΟΓΟΣ'),
+    ('ru', 'ОТЧЕ НАШЪ'),
+    ('hy', 'ՀԱՅՐ ՄԵՐ'),
+    ('de', 'Ärger über Straße'),
+]
+
+# Every rule the browser check compares: a title, the text, its language, and the features to set.
+CASES = [
+    ('Grade 2, the default', 'the thing that counts is heather', 'en', ''),
+    ('1927 style', 'the thing that counts round', 'en', 'calt=0'),
+    ('Grade 1', 'the thing that counts', 'en', 'calt=0,clig=0'),
+    ('Full spelling', 'the thing that counts', 'en', PLAIN),
+    ('One-letter word signs', 'but can do every from go have just know like more not people', 'en', ''),
+    ('More word signs', 'quite rather some that very was it you which child', 'en', ''),
+    ('Abbreviations', 'about after again could good necessary little letter said should would your', 'en', ''),
+    ('Suffixes', 'singing payment nation kindness sound silence careful city', 'en', ''),
+    ('Not inside a word', 'band handy sandy thin bathe whether chapel', 'en', ''),
+    ('Numbers and money', '1234 and 56, £5.67 and 0.5', 'en', ''),
+    ('Quotation marks', 'he said "hello" and left.', 'en', ''),
+    ('German, no English rules', 'das ist ein singing test und', 'de', ''),
+    ('German umlauts', 'Ärger über Straße', 'de', ''),
+    ('Swedish locl', 'FADER VÅR, SOM ÄRT I HIMLOM', 'sv', ''),
+    ('Greek', 'ΕΝ ΑΡΧΗ ΗΝ Ο ΛΟΓΟΣ', 'el', ''),
+    ('Cyrillic', 'ОТЧЕ НАШЪ СУЩІЙ НА НЕБЕСАХЪ', 'ru', ''),
+    ('Armenian', 'ՀԱՅՐ ՄԵՐ ՈՐ ԵՐԿԻՆ ԵՍ', 'hy', ''),
+    ('ss01 old-style digits', '1234567890', 'en', 'ss01'),
+    ('ss02 StaffsMaths digits', '1234567890', 'en', 'ss02'),
+    ('ss03 H as a ring', 'have 8 hats', 'en', 'ss03'),
+    ('ss04 quotes as high dots', 'he said "hello"', 'en', 'ss04'),
+    ('ss06 H as the 1877 dot', 'HEAVEN heather', 'en', 'ss06'),
+]
+
+# The CSS class that turns the same features off in the live webfont, so the browser is asked to do
+# what the drawn outline was given. One mapping, in one place.
+LIVE_CLASSES = {
+    PLAIN: 'ghalf',
+    'calt=0,clig=0': 'g1',
+    'calt=0': 'g1927',
+}
+
+
+def live_class(features):
+    """The class that sets a live sample to the same level as the outline beside it."""
+    return LIVE_CLASSES.get(features, '')
+
+
+def copy_assets(template_dir, out_dir):
+    """Copies web/static verbatim. Stylesheets and scripts are files, not strings in a template."""
+    source = os.path.join(template_dir, 'static')
+    if not os.path.isdir(source):
+        return
+    target = os.path.join(out_dir, 'static')
+    shutil.rmtree(target, ignore_errors=True)
+    shutil.copytree(source, target)
+    print(f'copied {source} -> {target}')
+
+
+def render_pages(env, template_dir, out_dir):
+    """Renders every page template. A name starting with _ is a shell, and partials/ is not a page."""
     written = 0
     for name in sorted(os.listdir(template_dir)):
-        if not name.endswith('.html') or name.startswith('_'):   # _base.html is a template, not a page
+        if not name.endswith('.html') or name.startswith('_'):
             continue
         page = env.get_template(name).render()
         with open(os.path.join(out_dir, name), 'w', encoding='utf-8') as f:
@@ -197,6 +275,21 @@ def main():
         print(f'wrote {os.path.join(out_dir, name)}')
     if not written:
         raise SystemExit(f'no page templates found in {template_dir}')
+
+
+def main():
+    template_dir, out_dir = sys.argv[1], sys.argv[2]
+    env = Environment(loader=FileSystemLoader(template_dir), undefined=StrictUndefined,
+                      autoescape=True, trim_blocks=False)
+    env.globals.update(moon=moon, cells=cells, grid=grid, spec=spec, figure=figure,
+                       meta=md, font_facts=font_facts(),
+                       PLAIN=PLAIN, LEVELS=LEVELS, WATERFALL=WATERFALL, SAMPLES=SAMPLES,
+                       CASES=CASES)
+    env.filters['live_class'] = live_class
+
+    os.makedirs(out_dir, exist_ok=True)
+    render_pages(env, template_dir, out_dir)
+    copy_assets(template_dir, out_dir)
 
 
 if __name__ == '__main__':

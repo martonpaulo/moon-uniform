@@ -43,12 +43,11 @@ boustrophedon:
 # assembled tree is what is served and what is previewed locally (open build/site/index.html).
 site: boustrophedon
 	rm -rf build/site
-	mkdir -p build/site/fonts/webfonts build/site/fonts/otf build/site/figures
+	mkdir -p build/site/fonts/webfonts build/site/fonts/otf
 	cp web/favicon.svg build/site/
 	$(PY) tools/site_assets.py web build/site
 	cp fonts/webfonts/*.woff2 build/site/fonts/webfonts/
 	cp fonts/otf/*.otf build/site/fonts/otf/
-	cp build/boustrophedon-1927-page-42.svg build/site/figures/
 	@echo "site assembled in build/site"
 
 clean:
