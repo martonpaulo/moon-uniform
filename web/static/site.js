@@ -42,6 +42,62 @@
     block.appendChild(button);
   });
 
+  /* The explanation behind a refused pointer. One element for the whole page, shown for anything
+     carrying data-tip, on hover and on keyboard focus alike. It is placed against the element it
+     explains but positioned in the viewport, so a surface that clips cannot cut it in half, and it
+     is kept on screen at both edges. */
+  var tip = document.createElement('div');
+  tip.className = 'tip';
+  tip.id = 'tip';
+  tip.setAttribute('role', 'tooltip');
+  tip.hidden = true;
+  document.body.appendChild(tip);
+
+  var margin = 8;
+  var described = null;
+
+  /* Keep it on screen: preferred position first, then pulled back inside whichever edge it crosses. */
+  function clamp(start, length, available) {
+    return Math.max(margin, Math.min(start, available - length - margin));
+  }
+
+  function showTip(element) {
+    var text = element.getAttribute('data-tip');
+    if (!text) { return; }
+    tip.textContent = text;
+    if (described) { described.removeAttribute('aria-describedby'); }
+    element.setAttribute('aria-describedby', tip.id);
+    described = element;
+    tip.hidden = false;
+    var anchor = element.getBoundingClientRect();
+    var box = tip.getBoundingClientRect();
+    var above = anchor.top - box.height - margin;
+    var top = above > margin ? above : anchor.bottom + margin;
+    tip.style.left = clamp(anchor.left, box.width, window.innerWidth) + 'px';
+    tip.style.top = clamp(top, box.height, window.innerHeight) + 'px';
+    tip.setAttribute('data-shown', '');
+  }
+
+  function hideTip() {
+    if (described) { described.removeAttribute('aria-describedby'); described = null; }
+    tip.removeAttribute('data-shown');
+    tip.hidden = true;
+  }
+
+  document.addEventListener('pointerover', function (event) {
+    var element = event.target.closest('[data-tip]');
+    if (element) { showTip(element); } else { hideTip(); }
+  });
+  document.addEventListener('focusin', function (event) {
+    var element = event.target.closest('[data-tip]');
+    if (element) { showTip(element); }
+  });
+  document.addEventListener('focusout', hideTip);
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') { hideTip(); }
+  });
+  window.addEventListener('scroll', hideTip, { passive: true });
+
   /* Links into the repository, which is still private.
    *
    * The page is public and the repository is not, so every address that points into it is written
