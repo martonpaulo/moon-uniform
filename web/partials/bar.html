@@ -1,7 +1,7 @@
 {# The masthead. One definition, included by the shell; PAGE marks the current link. #}
 <header class="bar">
   <div class="wrap row">
-    <a class="mark" href="index.html">{{ moon('M', features='calt=0,clig=0,liga=0', weight='Bold') }} Moon Uniform</a>
+    <a class="mark" href="index.html">{{ moon('M', features=PLAIN, weight='Bold') }} Moon Uniform</a>
     <nav aria-label="Pages">
       {% for id, href, label in [
           ('try', 'try.html', 'Try it'),

@@ -48,13 +48,13 @@
       Moon: page 42 of <em>The Moon Magazine</em> of May 1927,
       {{ src('proposal', 'photographed and transcribed by Michael Everson') }}.</p>
     <p>The font sets the same text and the result is compared with the transcription, word by word.
-      All 179 words have to come out identical, every time the font is built. That test has changed
+      All {{ HISTORICAL_WORDS }} words have to come out identical, every time the font is built. That test has changed
       the font more than once: it is how this project found that the 1927 magazine used a level of
       shortening between Grade 1 and Grade 2, which is now one of the switches.</p>
   </div>
 
   {{ ui.cards([
-      ('179 words', 'The whole page, compared on every build.'),
+      ('%d words' | format(HISTORICAL_WORDS), 'The whole page, compared on every build.'),
       ('0 mismatches', 'The only acceptable result. A rule change that moves this number is wrong, or it is a finding.'),
       ('Built from sources', 'Nothing in the font is drawn by hand. Every outline comes from a rule, so a shape cannot drift.'),
   ]) }}

@@ -1,7 +1,7 @@
 name: Release
 
 # A release is cut by pushing a tag, never by a branch build. The tag is expected to
-# point at a commit whose VERSION, CHANGELOG entry and committed binaries already agree;
+# point at a commit whose metadata.json version, CHANGELOG entry and committed binaries agree;
 # the job proves that from the sources rather than trusting it.
 on:
   push:
@@ -45,12 +45,14 @@ jobs:
           python -m ots fonts/otf/*.otf fonts/ttf/*.ttf fonts/webfonts/*.woff2
 
       # The tag must match the version the sources declare, or the release would ship
-      # binaries whose name table disagrees with its own filename.
-      - name: Check the tag against VERSION
+      # binaries whose name table disagrees with its own filename. The version is read through
+      # sources/metadata.py, the one reader of metadata.json, rather than pattern-matched out of a
+      # source file — which is how this check came to be looking for a literal that had moved.
+      - name: Check the tag against the recorded version
         run: |
           tag='${{ github.event.inputs.tag || github.ref_name }}'
-          version=$(python -c "import re,pathlib; print(re.search(r\"VERSION = '([^']+)'\", pathlib.Path('sources/build_moon.py').read_text()).group(1))")
-          test "$tag" = "v$version" || { echo "tag $tag does not match VERSION $version"; exit 1; }
+          version=$(python -c "import sys; sys.path.insert(0, 'sources'); import metadata; print(metadata.VERSION)")
+          test "$tag" = "v$version" || { echo "tag $tag does not match version $version"; exit 1; }
 
       - name: Assemble the distribution
         run: |

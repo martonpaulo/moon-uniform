@@ -44,6 +44,7 @@ sys.path.insert(0, os.path.join(ROOT, 'sources'))
 import metadata as md   # noqa: E402
 import tables as tb     # noqa: E402  the short forms, so the page cannot disagree with the font
 import materials        # noqa: E402  the wanted list, read from docs/materials.md
+import build_moon as bm  # noqa: E402  the weight table, so the site cannot invent a weight
 
 _fonts = {}
 
@@ -357,11 +358,14 @@ def open_external(page):
 # Values the templates share, named once here rather than repeated as literals in the markup.
 PLAIN = 'calt=0,clig=0,liga=0'      # every short form off: the letters as they are
 
+# The four levels, once: what to call each one, which features it turns off, and the class that
+# sets the live webfont to the same level. The comparison table, the type tester's radio buttons and
+# the browser check all read this, so a level cannot exist in one of them and not the others.
 LEVELS = [
-    ('Grade 2', ''),
-    ('1927 books', 'calt=0'),
-    ('Grade 1', 'calt=0,clig=0'),
-    ('Full spelling', PLAIN),
+    ('Grade 2', '', ''),
+    ('1927 books', 'calt=0', 'g1927'),
+    ('Grade 1', 'calt=0,clig=0', 'g1'),
+    ('Full spelling', PLAIN, 'ghalf'),
 ]
 
 # The waterfall steps down the specimen scale. The label names the size at the browser's default
@@ -377,10 +381,27 @@ WATERFALL = [
 # token so the whole ladder grows when a reader enlarges their text.
 WATERFALL_ROWS = [(label, 'mn--fixed', '--sign: ' + token, text, 'Regular')
                   for label, token, text in WATERFALL]
-WEIGHT_ROWS = [(f'{style} \u00b7 {css}', 'mn--lg', '', 'reading by hand', style)
-               for style, css in [('Light', 300), ('Regular', 400), ('Bold', 700)]]
+# The CSS weight class of each style is the third value in the builder's own WEIGHTS table, so the
+# page cannot label a specimen with a weight the font was not built at.
+WEIGHT_ROWS = [(f'{style} \u00b7 {css_weight}', 'mn--lg', '', 'reading by hand', style)
+               for style, (_stroke, _dot, css_weight) in bm.WEIGHTS.items()]
 
 WANTED = materials.wanted()   # docs/materials.md owns the list; tools/materials.py reads it
+
+
+def historical_words():
+    """How many words the 1927 comparison covers, counted from the fixture it compares against.
+
+    The number belongs to tests/fixtures/expected_1927_p42.txt. Reading it means the page cannot
+    quote a figure the test no longer produces, and a longer fixture updates the page by itself.
+    """
+    path = os.path.join(ROOT, 'tests', 'fixtures', 'expected_1927_p42.txt')
+    with open(path, encoding='utf-8') as f:
+        lines = [line.strip() for line in f if line.strip() and not line.startswith('#')]
+    return len(' '.join(lines).split(' '))
+
+
+HISTORICAL_WORDS = historical_words()
 
 # The eight base shapes, with the names the RNIB teaching manual gives them: five that make four
 # letters each when turned, then three pairs. Catalogue section 2 carries the source.
@@ -463,10 +484,12 @@ CASES = [
     ('1927 style', 'the thing that counts round', 'en', 'calt=0'),
     ('Grade 1', 'the thing that counts', 'en', 'calt=0,clig=0'),
     ('Full spelling', 'the thing that counts', 'en', PLAIN),
-    ('One-letter word signs', 'but can do every from go have just know like more not people', 'en', ''),
-    ('More word signs', 'quite rather some that very was it you which child', 'en', ''),
-    ('Abbreviations', 'about after again could good necessary little letter said should would your', 'en', ''),
-    ('Suffixes', 'singing payment nation kindness sound silence careful city', 'en', ''),
+    # These four came from sources/tables.py, so the check exercises the repertoire the font
+    # actually has rather than a list of words somebody typed out once and stopped updating.
+    ('One-letter word signs', ' '.join(WORDSIGNS[:12]), 'en', ''),
+    ('More word signs', ' '.join(WORDSIGNS[12:]), 'en', ''),
+    ('Abbreviations', ' '.join(ABBREVIATIONS), 'en', ''),
+    ('Suffixes', ' '.join(SUFFIX_EXAMPLES[ending] for ending in tb.SUFFIXES), 'en', ''),
     ('Not inside a word', 'band handy sandy thin bathe whether chapel', 'en', ''),
     ('Numbers and money', '1234 and 56, £5.67 and 0.5', 'en', ''),
     ('Quotation marks', 'he said "hello" and left.', 'en', ''),
@@ -483,13 +506,9 @@ CASES = [
     ('ss06 H as the 1877 dot', 'HEAVEN heather', 'en', 'ss06'),
 ]
 
-# The CSS class that turns the same features off in the live webfont, so the browser is asked to do
-# what the drawn outline was given. One mapping, in one place.
-LIVE_CLASSES = {
-    PLAIN: 'ghalf',
-    'calt=0,clig=0': 'g1',
-    'calt=0': 'g1927',
-}
+# Derived from LEVELS: the features a sample was drawn with, to the class that asks the browser for
+# the same thing in the live webfont.
+LIVE_CLASSES = {features: css for _, features, css in LEVELS if features}
 
 
 def live_class(features):
@@ -532,7 +551,7 @@ def main():
                        REPO_SLUG=REPO_SLUG, TIP_UNRELEASED=TIP_UNRELEASED,
                        PLAIN=PLAIN, LEVELS=LEVELS, SAMPLES=SAMPLES,
                        WATERFALL_ROWS=WATERFALL_ROWS, WEIGHT_ROWS=WEIGHT_ROWS,
-                       BASE_SIGNS=BASE_SIGNS, WANTED=WANTED,
+                       BASE_SIGNS=BASE_SIGNS, WANTED=WANTED, HISTORICAL_WORDS=HISTORICAL_WORDS,
                        CSS_SAMPLE=CSS_SAMPLE, PAGE='', DOWNLOAD_URL=DOWNLOAD_URL,
                        LOGOGRAM_ROWS=LOGOGRAM_ROWS, WORDSIGN_ROWS=WORDSIGN_ROWS,
                        ABBREVIATION_ROWS=ABBREVIATION_ROWS, SUFFIX_ROWS=SUFFIX_ROWS,
