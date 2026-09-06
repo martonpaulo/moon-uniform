@@ -1,9 +1,22 @@
-{# The masthead. One definition, included by the shell; PAGE marks the current link. #}
+{#
+  The masthead. One definition, included by the shell.
+
+  The links are markup, not script: they are all present and reachable with no JavaScript at all.
+  On a narrow screen site.js folds them behind the button below, which starts hidden for that
+  reason — a menu that only a script can open must only be closed by that same script.
+#}
 <header class="bar">
   <div class="wrap row">
-    <a class="mark" href="index.html">{{ moon('M', features=PLAIN, weight='Bold') }} Moon Uniform</a>
-    <nav aria-label="Pages">
+    <a class="mark" href="index.html"{% if PAGE == 'home' %} aria-current="page"{% endif %}>{{ moon('M', features=PLAIN, weight='Bold') }} Moon Uniform</a>
+
+    <button class="menu" type="button" id="menu-button" aria-expanded="true" aria-controls="site-nav" hidden>
+      <span class="menu__bars" aria-hidden="true"></span>
+      <span class="menu__word">Menu</span>
+    </button>
+
+    <nav id="site-nav" aria-label="Pages">
       {% for id, href, label in [
+          ('home', 'index.html', 'Home'),
           ('try', 'try.html', 'Try it'),
           ('alphabet', 'alphabet.html', 'Alphabet'),
           ('shortforms', 'shortforms.html', 'Short forms'),

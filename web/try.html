@@ -1,6 +1,7 @@
 {% extends "_base.html" %}
 {% import "partials/macros.html" as ui %}
 {% set PAGE = 'try' %}
+{% set rail = namespace(n = 0) %}
 
 {% block title %}Try it — Moon Uniform{% endblock %}
 {% block description %}Type English and read it in Moon. Change how much the text is shortened, change the size and the weight, and see what your own browser does with the rules.{% endblock %}
@@ -9,7 +10,7 @@
 
 {% block content %}
 
-{% call ui.section('Try it', 'tester') %}
+{% call ui.section(rail, 'Try it', 'tester') %}
 
   <div class="prose">
     <h1>Type English, and read it in Moon</h1>
@@ -50,7 +51,7 @@
 {% endcall %}
 
 
-{% call ui.section('How much to shorten', 'levels') %}
+{% call ui.section(rail, 'How much to shorten', 'levels') %}
 
   <div class="prose">
     <h2>Moon books never agreed on this</h2>

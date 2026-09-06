@@ -1,13 +1,14 @@
 {% extends "_base.html" %}
 {% import "partials/macros.html" as ui %}
 {% set PAGE = 'research' %}
+{% set rail = namespace(n = 0) %}
 
 {% block title %}Research — Moon Uniform{% endblock %}
 {% block description %}How this project knows what it knows: the sources behind each sign, the historical page the rules are tested against, which signs are guesses, and the documents still being looked for.{% endblock %}
 
 {% block content %}
 
-{% call ui.section('Research', 'start') %}
+{% call ui.section(rail, 'Research', 'start') %}
 
   <div class="prose">
     <h1>How this font knows what it knows</h1>
@@ -21,7 +22,7 @@
 {% endcall %}
 
 
-{% call ui.section('The rule', 'rule') %}
+{% call ui.section(rail, 'The rule', 'rule') %}
 
   <div class="prose">
     <h2>Three kinds of sign, never mixed</h2>
@@ -40,7 +41,7 @@
 {% endcall %}
 
 
-{% call ui.section('The test', 'test') %}
+{% call ui.section(rail, 'The test', 'test') %}
 
   <div class="prose">
     <h2>A real page, reproduced exactly</h2>
@@ -62,7 +63,7 @@
 {% endcall %}
 
 
-{% call ui.section('The sources', 'sources') %}
+{% call ui.section(rail, 'The sources', 'sources') %}
 
   <div class="prose">
     <h2>What the rules come from</h2>
@@ -90,7 +91,7 @@
 {% endcall %}
 
 
-{% call ui.section('Still missing', 'wanted') %}
+{% call ui.section(rail, 'Still missing', 'wanted') %}
 
   <div class="prose">
     <h2>Documents we would like to read</h2>
@@ -107,7 +108,7 @@
 {% endcall %}
 
 
-{% call ui.section('Honestly', 'limits') %}
+{% call ui.section(rail, 'Honestly', 'limits') %}
 
   <div class="prose">
     <h2>What this project does not claim</h2>

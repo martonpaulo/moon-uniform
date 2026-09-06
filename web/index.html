@@ -1,6 +1,7 @@
 {% extends "_base.html" %}
 {% import "partials/macros.html" as ui %}
 {% set PAGE = 'home' %}
+{% set rail = namespace(n = 0) %}
 
 {% block title %}Moon Uniform — a typeface for the Moon tactile alphabet{% endblock %}
 {% block description %}Moon Uniform sets the Moon tactile alphabet from plain English. Three weights, a dot-matrix companion, the historical short-form rules as OpenType features, and a source for every sign.{% endblock %}
@@ -42,7 +43,7 @@
 </section>
 
 
-{% call ui.section('What Moon is', 'what') %}
+{% call ui.section(rail, 'What Moon is', 'what') %}
 
   <div class="prose">
     <h2>A raised alphabet, for people who lose their sight later in life</h2>
@@ -76,7 +77,7 @@
 {% endcall %}
 
 
-{% call ui.section('The family', 'family', wide=True) %}
+{% call ui.section(rail, 'The family', 'family') %}
 
   <div class="prose">
     <h2>Three weights, and a fourth that is made of dots</h2>
@@ -95,7 +96,7 @@
 {% endcall %}
 
 
-{% call ui.section('Where to go', 'pages') %}
+{% call ui.section(rail, 'Where to go', 'pages') %}
 
   <div class="prose">
     <h2>Four ways into this</h2>
@@ -127,7 +128,7 @@
 {% endcall %}
 
 
-{% call ui.section('Get it', 'get') %}
+{% call ui.section(rail, 'Get it', 'get') %}
 
   <div class="prose">
     <h2>Install it, or use it on a web page</h2>
@@ -156,7 +157,7 @@
 {% endcall %}
 
 
-{% call ui.section('Specifications', 'specs') %}
+{% call ui.section(rail, 'Specifications', 'specs') %}
   <dl class="spec">{{ spec() }}</dl>
 {% endcall %}
 

@@ -7,22 +7,30 @@
 #}
 
 {#
-  A section: a rail label on the left, the content on the right.
+  A section: a numbered rail label on the left, the content on the right.
 
-  One shape for every section on every page. There is no numbered variant: numbering read as a
-  sequence the reader was meant to follow, it differed between pages, and it had to be renumbered
-  by hand whenever a section moved.
+  The numbered rail is one of the type-foundry specimen conventions this site follows, so every
+  section on every page carries one — the inconsistency worth fixing was that some did and some did
+  not, not the numbering itself.
 
-    {% raw %}{% call ui.section('What Moon is', 'what') %} … {% endcall %}{% endraw %}
+  The number is counted rather than typed. Each page opens with
 
-  `wide` releases the field from the prose measure, for a section whose content is a specimen, a
-  character grid or a comparison table rather than sentences.
+    {% raw %}{% set rail = namespace(n = 0) %}{% endraw %}
+
+  and passes `rail` to every call, so moving a section renumbers the page by itself and no template
+  holds a number that can go stale:
+
+    {% raw %}{% call ui.section(rail, 'What Moon is', 'what') %} … {% endcall %}{% endraw %}
+
+  Every block in the field shares one measure, so the right edge never moves between sections;
+  per-block widths are what made an earlier version of this site look assembled rather than set.
 #}
-{% macro section(label, id, wide=False) %}
+{% macro section(rail, label, id) %}
+{% set rail.n = rail.n + 1 %}
 <section class="block" id="{{ id }}">
   <div class="wrap grid">
-    <p class="label">{{ label }}</p>
-    <div class="field{% if wide %} field--wide{% endif %}">
+    <p class="label"><span class="n" aria-hidden="true">{{ '%02d' | format(rail.n) }}</span> {{ label }}</p>
+    <div class="field">
       {{ caller() }}
     </div>
   </div>
@@ -54,7 +62,7 @@
 <table class="tbl">
   <thead>
     <tr>
-      <th scope="col">{{ key_head }}</th>
+      <th scope="col" class="k">{{ key_head }}</th>
       <th scope="col" class="s">{{ sign_head }}</th>
       {% if note_head %}<th scope="col">{{ note_head }}</th>{% endif %}
     </tr>

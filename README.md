@@ -187,9 +187,9 @@ a copy, or work at one of these institutions, [get in touch](mailto:info@martonp
 | ●●●○ | Portuguese John, chap. 3 | Unknown. Listed in the same two catalogues; c. 1850–1873 | Whether Portuguese Moon marked accents, and whether it contracted anything |
 | ●●●○ | Cryer, Home & Wilkins, User Requirements for Moon, RNIB, 2011 | RNIB. Known only from a later citation; request it with item 1 | What teachers and specialists said Moon readers actually need |
 | ●●●○ | The Moon Magazine, vol. 86 no. 5, May 1927 — the complete issue | RNIB Archive, British Library, Perkins — and US libraries received it monthly into the 1940s | Many pages of running text instead of one, to test the contraction rules against |
+| ●●●○ | Clean Duxbury English/Moon output, outside demo mode | Any licensed user, or Duxbury Systems; the corpus to run is in duxbury-mac-inspection.md | Whether seven candidate contractions found in its tables are real rules |
 | ●●○○ | Possum Moon-Writer User's Handbook (draft, with tactile graphics) | The Dot Experience, formerly the APH Museum, accession 1992.359. A Perkins Archive photograph shows the machine | Whether the ss05 letterforms and their stroke order are right |
 | ●●○○ | Campbell, The Gospel of Matthew Adapted for Blind Readers on the Island of Formosa, 1888 | University of Glasgow Special Collections; one page is reproduced in Chiu 2023 | The complete Revised Moon alphabet and its seven tone marks |
-| ●●●○ | Clean Duxbury English/Moon output, outside demo mode | Any licensed user, or Duxbury Systems; the corpus to run is in duxbury-mac-inspection.md | Whether seven candidate contractions found in its tables are real rules |
 
 ●●●● foundational · ●●●○ very high · ●●○○ high. The full queue, what has already been read, and which searches came back empty are in [`docs/materials.md`](docs/materials.md).
 
