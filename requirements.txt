@@ -10,6 +10,7 @@ ttfautohint-py>=0.6.1
 msgpack>=1.2.2
 pillow>=12.3.0
 jinja2>=3.1.6
+pygments>=2.19
 
 fontbakery~=1.1.0
 opentype-sanitizer~=9.2

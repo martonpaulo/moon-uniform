@@ -319,18 +319,9 @@
           set for; unmarked text keeps every letter.</p>
       </div>
 
-      <div class="code stack-top"><pre><code>@font-face {
-  font-family: "Moon Uniform";
-  src: url("MoonUniform-Regular.woff2") format("woff2"),
-       url("MoonUniform-Regular.otf")   format("opentype");
-  font-weight: 400;
-}
+      <div class="stack-top">{{ code(CSS_SAMPLE, 'css') }}</div>
 
-/* Grade 2 is what you get by default. Shorten less with these: */
-.grade-1 { font-feature-settings: "calt" 0, "clig" 0; }
-.full    { font-feature-settings: "calt" 0, "clig" 0, "liga" 0; }</code></pre></div>
-
-      <div class="code"><pre><code>&lt;p class="moon" lang="en"&gt;{{ meta.SAMPLE_TEXT }}&lt;/p&gt;</code></pre></div>
+      {{ code('<p class="moon" lang="en">' ~ meta.SAMPLE_TEXT ~ '</p>', 'html') }}
 
       <p class="note">Browsers do not all apply these rules in the same way, and some do not tell the
         font what language the text is in. If a platform matters to you, test it there. The

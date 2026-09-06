@@ -705,7 +705,12 @@ h3 {
   color: var(--accent);
 }
 
-/* A code sample, with the one control a code sample needs. */
+/* A code sample: the language it is in, the one control it needs, and highlighting done when the
+   page was built.
+
+   The colouring keeps the page's rule that hue means action. There is one hue, the green, and it
+   marks the values a reader would change; everything structural is ink at a different weight, and
+   what is only punctuation recedes. A rainbow would say five things where the page says one. */
 .code {
   position: relative;
   margin: 0 0 var(--space-4);
@@ -713,6 +718,56 @@ h3 {
 
 .code pre {
   margin: 0;
+  padding-top: var(--space-8);
+}
+
+.code::before {
+  content: attr(data-language);
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+/* Pygments token classes, mapped onto the page's own two values.
+   k  keyword or property   nt na nc  selector, tag, attribute
+   s  string or value       mi  number      c  comment      p o  punctuation */
+.code .k,
+.code .nt,
+.code .nc,
+.code .nd {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.code .na {
+  color: var(--ink);
+}
+
+.code .s,
+.code .s1,
+.code .s2,
+.code .mi,
+.code .m {
+  color: var(--accent);
+}
+
+.code .c,
+.code .c1,
+.code .cm {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.code .p,
+.code .o {
+  color: var(--ink-soft);
 }
 
 .code .copy {
@@ -819,9 +874,12 @@ figcaption {
   padding-block: var(--space-2);
 }
 
+/* The sign is centred against the word, not sat on its baseline. `vertical-align` has no effect on
+   a flex item, so the baseline the specimen carries is ignored here and the box would be aligned by
+   its bottom edge — which is a fifth of its height below the sign's own baseline. */
 .bar .mark {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--space-2);
   margin-right: auto;
   color: var(--ink);
@@ -835,8 +893,13 @@ figcaption {
   color: var(--accent);
 }
 
+/* The specimen box keeps room for a descender the Moon M does not have, so its ink sits above the
+   middle. The nudge puts the ink's centre on the word's, and it is a margin rather than a transform
+   because a transform would give the outline its own layer to be rasterised in. */
 .bar .mark .mn {
-  --sign: var(--text-base);
+  --sign: 1.3em;
+  margin-top: 0.18em;
+  vertical-align: middle;
 }
 
 .bar nav {

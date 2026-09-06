@@ -17,6 +17,7 @@ Templates get these functions and values:
     grid(chars, ...)                                       one labelled cell per character
     spec()                                                 the specification table from metadata.json
     figure(name, label)                                    a figure from build/, inlined and recoloured
+    code(source, language)                                 a code sample, highlighted at build time
     meta                                                   sources/metadata.py itself
     font_facts                                             counts read from the compiled font
 
@@ -28,6 +29,9 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from pygments import highlight
+from pygments.formatters import HtmlFormatter
+from pygments.lexers import get_lexer_by_name
 from markupsafe import Markup
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -142,6 +146,21 @@ def figure(name, label):
     return Markup(svg)
 
 
+def code(source, language):
+    """A code sample, highlighted at build time and labelled with what it is.
+
+    The highlighting is done here rather than in the browser: it is the same text on every visit, so
+    colouring it costs a reader nothing and needs no script. Pygments does the lexing, because a
+    hand-written one gets `url(...)` in CSS and attribute values in HTML subtly wrong, and a specimen
+    page showing malformed code would be a poor advertisement.
+    """
+    lexer = get_lexer_by_name(language)
+    formatter = HtmlFormatter(nowrap=True)
+    body = highlight(source.strip(), lexer, formatter)
+    return Markup(f'<div class="code" data-language="{html.escape(language, quote=True)}">'
+                  f'<pre><code>{body.strip()}</code></pre></div>')
+
+
 def font_facts():
     """Counts read from the binary. A number in a specimen has to be the font's own."""
     font, _ = load('Regular')
@@ -208,6 +227,20 @@ SAMPLES = [
     ('hy', 'ՀԱՅՐ ՄԵՐ'),
     ('de', 'Ärger über Straße'),
 ]
+
+# The sample the "get it" section shows. Here rather than in the template, because the template is
+# markup and this is content the highlighter has to receive exactly as written.
+CSS_SAMPLE = """@font-face {
+  font-family: "Moon Uniform";
+  src: url("MoonUniform-Regular.woff2") format("woff2"),
+       url("MoonUniform-Regular.otf")   format("opentype");
+  font-weight: 400;
+}
+
+/* Grade 2 is what you get by default. Shorten less with these: */
+.grade-1 { font-feature-settings: "calt" 0, "clig" 0; }
+.full    { font-feature-settings: "calt" 0, "clig" 0, "liga" 0; }"""
+
 
 # Every rule the browser check compares: a title, the text, its language, and the features to set.
 CASES = [
@@ -279,9 +312,10 @@ def main():
     template_dir, out_dir = sys.argv[1], sys.argv[2]
     env = Environment(loader=FileSystemLoader(template_dir), undefined=StrictUndefined,
                       autoescape=True, trim_blocks=False)
-    env.globals.update(moon=moon, cells=cells, grid=grid, spec=spec, figure=figure,
+    env.globals.update(moon=moon, cells=cells, grid=grid, spec=spec, figure=figure, code=code,
                        meta=md, font_facts=font_facts(),
                        PLAIN=PLAIN, LEVELS=LEVELS, WATERFALL=WATERFALL, SAMPLES=SAMPLES,
+                       CSS_SAMPLE=CSS_SAMPLE,
                        CASES=CASES)
     env.filters['live_class'] = live_class
 
