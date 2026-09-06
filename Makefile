@@ -27,6 +27,7 @@ test:
 	$(PY) tests/dot_matrix.py
 	$(PY) tests/metadata.py
 	$(PY) tests/wanted.py
+	$(PY) tests/seo.py
 
 coverage:
 	$(PY) tests/coverage_fontvs.py
@@ -37,8 +38,9 @@ proof:
 specimen:
 	$(PY) tools/specimen.py
 
-# The README illustration: the family name and the alphabet, set in the font itself. Committed,
-# because the README has to render on GitHub without anyone running a build first.
+# The two pictures of the font that are not specimens on the site: the README illustration and the
+# 1200x630 card a shared link shows. Both are committed, because both have to be fetchable before
+# anyone has run a build.
 banner:
 	$(PY) tools/banner.py
 

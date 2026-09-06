@@ -56,6 +56,10 @@ jobs:
 
       - name: Proof sheets and the specimen site
         run: make proof specimen site
+      # make test ran this against the page table alone, because there was no site to read yet.
+      # With one built, it also checks the rendered head, the sitemap and robots.txt.
+      - name: Check the built site describes itself
+        run: python tests/seo.py
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: proofs

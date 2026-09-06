@@ -10,6 +10,7 @@ on:
       - 'web/**'
       - 'fonts/**'
       - 'sources/**'
+      - 'metadata.json'
       - 'tools/site_assets.py'
       - 'tools/boustrophedon.py'
       - '.github/workflows/pages.yml'

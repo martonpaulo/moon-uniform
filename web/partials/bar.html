@@ -1,5 +1,6 @@
 {#
-  The masthead. One definition, included by the shell.
+  The masthead. One definition, included by the shell; the links come from PAGES, so a page cannot
+  exist without a way to reach it.
 
   The links are markup, not script: they are all present and reachable with no JavaScript at all.
   On a narrow screen site.js folds them behind the button below, which starts hidden for that
@@ -7,7 +8,7 @@
 #}
 <header class="bar">
   <div class="wrap row">
-    <a class="mark" href="index.html">{{ moon('M', features=PLAIN, weight='Bold') }} Moon Uniform</a>
+    <a class="mark" href="{{ page_href('index.html') }}">{{ moon('M', features=PLAIN, weight='Bold') }} Moon Uniform</a>
 
     <button class="menu" type="button" id="menu-button" aria-expanded="true" aria-controls="site-nav" hidden>
       <span class="menu__bars" aria-hidden="true"></span>
@@ -15,15 +16,8 @@
     </button>
 
     <nav id="site-nav" aria-label="Pages">
-      {% for id, href, label in [
-          ('home', 'index.html', 'Home'),
-          ('try', 'try.html', 'Try it'),
-          ('alphabet', 'alphabet.html', 'Alphabet'),
-          ('shortforms', 'shortforms.html', 'Short forms'),
-          ('history', 'history.html', 'History'),
-          ('research', 'research.html', 'Research'),
-          ('check', 'browser-check.html', 'Browser check')] %}
-        <a href="{{ href }}"{% if PAGE == id %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% for page in PAGES %}
+        <a href="{{ page_href(page.file) }}"{% if PAGE == page.id %} aria-current="page"{% endif %}>{{ page.nav }}</a>
       {% endfor %}
     </nav>
   </div>

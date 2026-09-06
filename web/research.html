@@ -3,24 +3,20 @@
 {% set PAGE = 'research' %}
 {% set rail = namespace(n = 0) %}
 
-{% block title %}Research — Moon Uniform{% endblock %}
-{% block description %}How this project knows what it knows: the sources behind each sign, the historical page the rules are tested against, which signs are guesses, and the documents still being looked for.{% endblock %}
-
 {% block content %}
 
 {% call ui.section(rail, 'Research', 'start') %}
 
   <div class="prose">
-    <h1>How this font knows what it knows</h1>
-    <p>Moon has no living standards body and its official manual is not public. Every rule in this
-      font therefore comes from a document that somebody can go and check. This page says which
-      documents, what they settle, and where the font is guessing.</p>
+    <h1>The research behind every Moon sign</h1>
+    <p>Moon type has no living standards body and its official manual is not public. Every rule in
+      this font therefore comes from a document that somebody can go and check. This page says
+      which documents, what they settle, and where the font is guessing.</p>
     <p>If you only read one thing here, read the next section. It is the rule the whole project
       rests on.</p>
   </div>
 
 {% endcall %}
-
 
 {% call ui.section(rail, 'The rule', 'rule') %}
 
@@ -39,7 +35,6 @@
     quietly become a fact — which is the way a research record decays.</p>
 
 {% endcall %}
-
 
 {% call ui.section(rail, 'The test', 'test') %}
 
@@ -61,7 +56,6 @@
   ]) }}
 
 {% endcall %}
-
 
 {% call ui.section(rail, 'The sources', 'sources') %}
 
@@ -90,7 +84,6 @@
 
 {% endcall %}
 
-
 {% call ui.section(rail, 'Still missing', 'wanted') %}
 
   <div class="prose">
@@ -106,7 +99,6 @@
     back empty are in {{ doc('docs/materials.md', 'the material tracker') }}.</p>
 
 {% endcall %}
-
 
 {% call ui.section(rail, 'Honestly', 'limits') %}
 
