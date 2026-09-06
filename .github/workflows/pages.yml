@@ -1,0 +1,57 @@
+name: Pages
+
+# The specimen site is built, not committed: `make site` shapes every fixed specimen into SVG with
+# the same HarfBuzz the tests use, so the page does not depend on a browser applying the font's
+# OpenType features. It publishes what the fonts in this commit actually produce.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - 'fonts/**'
+      - 'sources/**'
+      - 'tools/site_assets.py'
+      - 'tools/boustrophedon.py'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a queued run supersedes an older one rather than racing it.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install the build chain
+        run: |
+          sudo apt-get update && sudo apt-get install -y librsvg2-bin
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Assemble the site
+        run: make site
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: build/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

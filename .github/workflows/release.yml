@@ -1,0 +1,72 @@
+name: Release
+
+# A release is cut by pushing a tag, never by a branch build. The tag is expected to
+# point at a commit whose VERSION, CHANGELOG entry and committed binaries already agree;
+# the job proves that from the sources rather than trusting it.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to build and publish'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install the build chain
+        run: |
+          sudo apt-get update && sudo apt-get install -y librsvg2-bin
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Build from sources
+        run: make build
+      - name: Fail if the committed fonts are out of date
+        run: git diff --exit-code --stat -- fonts sources/moon.fea docs/braille-transport-table.md
+
+      - name: Tests
+        run: make test
+      - name: Font binary checks
+        run: |
+          fontbakery check-universal --no-progress --error-code-on FAIL fonts/ttf/*.ttf
+          python -m ots fonts/otf/*.otf fonts/ttf/*.ttf fonts/webfonts/*.woff2
+
+      # The tag must match the version the sources declare, or the release would ship
+      # binaries whose name table disagrees with its own filename.
+      - name: Check the tag against VERSION
+        run: |
+          tag='${{ github.event.inputs.tag || github.ref_name }}'
+          version=$(python -c "import re,pathlib; print(re.search(r\"VERSION = '([^']+)'\", pathlib.Path('sources/build_moon.py').read_text()).group(1))")
+          test "$tag" = "v$version" || { echo "tag $tag does not match VERSION $version"; exit 1; }
+
+      - name: Assemble the distribution
+        run: |
+          tag='${{ github.event.inputs.tag || github.ref_name }}'
+          dir="MoonUniform-${tag#v}"
+          mkdir -p "dist/$dir"
+          cp -r fonts/otf fonts/ttf fonts/webfonts "dist/$dir/"
+          cp OFL.txt FONTLOG.txt AUTHORS.txt CONTRIBUTORS.txt README.md CHANGELOG.md "dist/$dir/"
+          cp documentation-license-CC-BY-4.0.txt "dist/$dir/"
+          (cd dist && zip -r "$dir.zip" "$dir")
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag='${{ github.event.inputs.tag || github.ref_name }}'
+          gh release create "$tag" --title "Moon Uniform ${tag#v}" \
+            --notes "See CHANGELOG.md for what changed. The archive carries the OTF, TTF and WOFF2 files, the licences, the FONTLOG and the documentation of this release. The fonts are unsigned; fonts need no code signature." \
+            dist/*.zip fonts/otf/*.otf fonts/ttf/*.ttf fonts/webfonts/*.woff2

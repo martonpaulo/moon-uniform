@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Layout contracts for the page tools (review F04, F05). Exit 1 on any failure.
+
+F04 — a boustrophedon reverse line must reverse Moon **cells**, not OpenType glyphs, so the cells
+baked inside a composite (`about` = A+B, `five.num` = numeral sign + E) are read in the order the
+finger travels.
+
+F05 — every specimen size must carry the complete repertoire, and no page may draw outside A4.
+"""
+import os, re, subprocess, sys, glob
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+sys.path.insert(0, os.path.join(ROOT, 'sources'))
+
+import uharfbuzz as hb
+from fontTools.ttLib import TTFont
+import boustrophedon as bou
+import specimen as spec
+
+FONT = os.path.join(ROOT, 'fonts', 'otf', 'MoonUniform-Regular.otf')
+failures = []
+
+
+def check(condition, message):
+    if not condition:
+        failures.append(message)
+
+
+# --- F04: cells, not glyphs -------------------------------------------------------------------
+font = TTFont(FONT)
+upm = font['head'].unitsPerEm
+hbfont = hb.Font(hb.Face(hb.Blob.from_file_path(FONT)))
+
+cells = [name for name, is_space in bou.shape_cells(hbfont, font, 'about', {}, upm)]
+check(cells == ['moonA', 'moonB'], f"'about' must expand to its two cells, got {cells}")
+
+cells = [name for name, is_space in bou.shape_cells(hbfont, font, '5', {}, upm)]
+check(cells == ['moonNumSign', 'moonE'], f"'5' must expand to numeral sign + E, got {cells}")
+
+lines = bou.wrap(bou.shape_cells(hbfont, font, 'XYZ about', {}, upm), 3)
+check(lines[0] == ['moonX', 'moonY', 'moonZ'], f'first line should hold XYZ, got {lines[0]}')
+check(lines[1] == ['moonA', 'moonB'], f'second line should hold the two cells of about, got {lines[1]}')
+check(list(reversed(lines[1])) == ['moonB', 'moonA'], 'a reverse line must present the cells right to left')
+
+# an ignorable character occupies no cell at all
+cells = [name for name, is_space in bou.shape_cells(hbfont, font, 'a​b', {}, upm)]
+check(cells == ['moonA', 'moonB'], f'zero-width characters must not take a cell, got {cells}')
+
+# --- F05: specimen completeness and page bounds -----------------------------------------------
+out = os.path.join(ROOT, 'build', 'specimen.svg')
+subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'specimen.py'), '--out', out],
+               check=True, capture_output=True)
+expected_sections = {label for label, _, _ in spec.ROWS}
+for size in ('12', '16', '20'):
+    pages = sorted(glob.glob(out[:-4] + f'-{size}mm-p*.svg'))
+    check(bool(pages), f'no specimen page produced for {size} mm')
+    found, overflow = set(), 0
+    for path in pages:
+        body = open(path).read()
+        found |= {label for label in expected_sections if f'>{label}<' in body}
+        for y in (float(v) for v in re.findall(r'translate\([\d.]+,([\d.]+)\)', body)):
+            if not 0 <= y <= spec.A4[1]:
+                overflow += 1
+    check(found == expected_sections,
+          f'{size} mm is missing sections: {sorted(expected_sections - found)}')
+    check(overflow == 0, f'{size} mm draws {overflow} rows outside the A4 page')
+
+print(f'{"FAIL" if failures else "PASS"}: layout contracts ({len(failures)} failures)')
+for message in failures:
+    print('  -', message)
+sys.exit(1 if failures else 0)

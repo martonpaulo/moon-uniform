@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "Moon Uniform: an open font family for the Moon tactile alphabet"
+message: "If you use this font family or its research catalogue, please cite it."
+type: software
+authors:
+  - family-names: Paulo
+    given-names: Marton
+    email: info@martonpaulo.com
+repository-code: "https://github.com/martonpaulo/moon-uniform"
+abstract: >-
+  An OpenType font family for the Moon tactile alphabet (William Moon, 1845)
+  together with a sourced catalogue of the script. The font applies the
+  historical contraction rules to English through OpenType features, provides
+  the Greek, Cyrillic, Armenian and Arabic adaptations, and cites the source of
+  every sign; conjectured signs are labelled as such. A comparison against a
+  1927 printed page validates the contraction rules on every build.
+keywords:
+  - Moon type
+  - Moon alphabet
+  - tactile reading
+  - accessibility
+  - typography
+  - OpenType
+  - font
+license: OFL-1.1
+version: "0.7"
+date-released: "2026-09-05"

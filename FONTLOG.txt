@@ -1,0 +1,78 @@
+FONTLOG for Moon Uniform
+========================
+
+This file provides detailed information on the Moon Uniform font software. This
+information should be distributed along with the Moon Uniform fonts and any
+derivative works, as required by the SIL Open Font License.
+
+
+Basic Font Information
+----------------------
+
+Moon Uniform is an open font family for the Moon tactile alphabet, the embossed
+reading system William Moon devised in 1845. It draws the script,
+applies the historical contraction rules to ordinary English through OpenType
+features, and cites the source of every sign it contains.
+
+The family has three static weights — Light, Regular and Bold — which differ in
+stroke thickness rather than in shape, because in Moon the stroke is what the
+finger follows. A companion family, Moon Uniform Dotty, resamples the same
+outlines onto a 5x5 dot matrix for pin displays and embossers.
+
+Every outline is generated from geometric primitives in sources/build_moon.py
+inside a 700x700 body on a 1000-unit cell; no glyph is drawn by hand and there
+are no vector sources to edit. The repertoire, the contraction tables and the
+provenance of each sign live in docs/catalogue.md, and the sources consulted are
+listed in docs/sources.md. Contractions are registered for English only: other
+languages and scripts receive the letters and nothing lexical.
+
+The load-bearing test is a comparison against page 42 of The Moon Magazine (May
+1927), 179 words, which must stay at zero mismatches on every build.
+
+Moon is not encoded in Unicode. The font maps the Latin alphabet and, as a
+second layer, the code points of Michael Everson's 2011 proposal (N4128), which
+was never approved. Nothing in this family has been evaluated by touch.
+
+To contribute, read CONTRIBUTING.md. Change the generator and the tables, never
+the compiled fonts or the generated feature file: both are build output, and
+continuous integration fails when a fresh build differs from what is committed.
+
+
+ChangeLog
+---------
+
+The full history is in CHANGELOG.md, which this section summarises.
+
+6 September 2026 (Marton Paulo) Moon Uniform (unreleased)
+- Fixes for every finding of an independent audit: contractions confined to
+  English, distinctness restored in both reduced outputs, boustrophedon
+  reversal by cell, paginated specimens, metrics as a contract.
+- Repository laid out along the conventions of open font projects; font
+  metadata brought to zero failures under fontbakery check-universal.
+
+5 September 2026 (Marton Paulo) Moon Uniform 0.7
+- 100 % coverage of the fontvs.com exemplar sets for fifteen languages.
+
+4 September 2026 (Marton Paulo) Moon Uniform 0.1 to 0.6
+- First generated outlines, the OpenType feature set, three weights, the
+  stylistic sets, the Greek, Cyrillic, Armenian and Arabic mappings, the
+  dot-matrix variant, and the 1927 comparison that validates the rules.
+
+
+Acknowledgements
+----------------
+
+If you make modifications, please add your name and contact here.
+
+N: Marton Paulo
+E: info@martonpaulo.com
+W: https://github.com/martonpaulo
+D: Design, engineering and research
+
+The work rests on published scholarship and archival material that is cited,
+never redistributed, in docs/sources.md. Michael Everson's proposal N4128 and his
+transcription of the 1927 magazine page are the single most load-bearing sources;
+the Royal National Institute of Blind People's Moon publications, the Duxbury
+translation tables and the fakoo.de documentation are the others most often
+consulted. None of those parties is associated with this project or responsible
+for its conjectures, which are labelled as conjectures wherever they appear.

@@ -1,0 +1,1447 @@
+{
+  "scope": "Moon Uniform review, 2026-09-05",
+  "head": "4ac0eab55fbe7807096fb662c66882175e8450cb",
+  "font_sha256": "cb2b1b5f0001d487b0262542df6a0610ef9629d842b71d139fc1e806dfd340eb",
+  "harfbuzz_binding_version": "0.56.1",
+  "harfbuzz_engine_version": "14.4.0",
+  "punctuation": {
+    ";": [
+      [
+        "moonQuestion",
+        1000
+      ]
+    ],
+    ",": [
+      [
+        "moonComma",
+        1000
+      ]
+    ],
+    "·": [
+      [
+        "moonComma",
+        1000
+      ]
+    ],
+    "?": [
+      [
+        "moonQuestion",
+        1000
+      ]
+    ],
+    "50%": [
+      [
+        "five.num",
+        2000
+      ],
+      [
+        "zero",
+        1000
+      ],
+      [
+        "moonCH",
+        1000
+      ]
+    ],
+    "$5": [
+      [
+        "moonWH",
+        1000
+      ],
+      [
+        "five.num",
+        2000
+      ]
+    ],
+    "5p": [
+      [
+        "five.num",
+        2000
+      ],
+      [
+        "moonP",
+        1000
+      ]
+    ],
+    "#5": [
+      [
+        "moonNumSign",
+        1000
+      ],
+      [
+        "five.num",
+        2000
+      ]
+    ],
+    "1/2": [
+      [
+        "one.num",
+        2000
+      ],
+      [
+        "moonSolidus",
+        1000
+      ],
+      [
+        "two",
+        1000
+      ]
+    ],
+    "/2": [
+      [
+        "moonSolidus",
+        1000
+      ],
+      [
+        "two",
+        1000
+      ]
+    ],
+    "1,000": [
+      [
+        "one.num",
+        2000
+      ],
+      [
+        "moonComma",
+        1000
+      ],
+      [
+        "zero.num",
+        2000
+      ],
+      [
+        "zero",
+        1000
+      ],
+      [
+        "zero",
+        1000
+      ]
+    ],
+    "£5.67": [
+      [
+        "sterling",
+        2000
+      ],
+      [
+        "five",
+        1000
+      ],
+      [
+        "moonDecimal",
+        1000
+      ],
+      [
+        "six",
+        1000
+      ],
+      [
+        "seven",
+        1000
+      ]
+    ]
+  },
+  "invisible": {
+    "a^b": [
+      [
+        "moonA",
+        1000
+      ],
+      [
+        "nothing",
+        1000
+      ],
+      [
+        "moonB",
+        1000
+      ]
+    ],
+    "a~b": [
+      [
+        "moonA",
+        1000
+      ],
+      [
+        "nothing",
+        1000
+      ],
+      [
+        "moonB",
+        1000
+      ]
+    ],
+    "a`b": [
+      [
+        "moonA",
+        1000
+      ],
+      [
+        "nothing",
+        1000
+      ],
+      [
+        "moonB",
+        1000
+      ]
+    ],
+    "áb": [
+      [
+        "moonA",
+        1000
+      ],
+      [
+        "moonB",
+        1000
+      ]
+    ],
+    "ạb": [
+      [
+        "moonA",
+        1000
+      ],
+      [
+        "moonB",
+        1000
+      ]
+    ],
+    "a‍b": [
+      [
+        "moonA",
+        1000
+      ],
+      [
+        "space",
+        0
+      ],
+      [
+        "moonB",
+        1000
+      ]
+    ]
+  },
+  "languages": {
+    "en": [
+      [
+        "moonD",
+        1000
+      ],
+      [
+        "space",
+        1000
+      ],
+      [
+        "moonX",
+        1000
+      ],
+      [
+        "space",
+        1000
+      ],
+      [
+        "moonC",
+        1000
+      ],
+      [
+        "moonO",
+        1000
+      ],
+      [
+        "moonM",
+        1000
+      ],
+      [
+        "moonE",
+        1000
+      ]
+    ],
+    "pt": [
+      [
+        "moonD",
+        1000
+      ],
+      [
+        "moonO",
+        1000
+      ],
+      [
+        "space",
+        1000
+      ],
+      [
+        "moonI",
+        1000
+      ],
+      [
+        "moonT",
+        1000
+      ],
+      [
+        "space",
+        1000
+      ],
+      [
+        "moonC",
+        1000
+      ],
+      [
+        "moonO",
+        1000
+      ],
+      [
+        "moonM",
+        1000
+      ],
+      [
+        "moonE",
+        1000
+      ]
+    ],
+    "it": [
+      [
+        "moonD",
+        1000
+      ],
+      [
+        "space",
+        1000
+      ],
+      [
+        "moonX",
+        1000
+      ],
+      [
+        "space",
+        1000
+      ],
+      [
+        "moonC",
+        1000
+      ],
+      [
+        "moonO",
+        1000
+      ],
+      [
+        "moonM",
+        1000
+      ],
+      [
+        "moonE",
+        1000
+      ]
+    ],
+    "id": [
+      [
+        "moonD",
+        1000
+      ],
+      [
+        "space",
+        1000
+      ],
+      [
+        "moonX",
+        1000
+      ],
+      [
+        "space",
+        1000
+      ],
+      [
+        "moonC",
+        1000
+      ],
+      [
+        "moonO",
+        1000
+      ],
+      [
+        "moonM",
+        1000
+      ],
+      [
+        "moonE",
+        1000
+      ]
+    ],
+    "pl": [
+      [
+        "moonD",
+        1000
+      ],
+      [
+        "space",
+        1000
+      ],
+      [
+        "moonX",
+        1000
+      ],
+      [
+        "space",
+        1000
+      ],
+      [
+        "moonC",
+        1000
+      ],
+      [
+        "moonO",
+        1000
+      ],
+      [
+        "moonM",
+        1000
+      ],
+      [
+        "moonE",
+        1000
+      ]
+    ],
+    "cs": [
+      [
+        "moonD",
+        1000
+      ],
+      [
+        "space",
+        1000
+      ],
+      [
+        "moonX",
+        1000
+      ],
+      [
+        "space",
+        1000
+      ],
+      [
+        "moonC",
+        1000
+      ],
+      [
+        "moonO",
+        1000
+      ],
+      [
+        "moonM",
+        1000
+      ],
+      [
+        "moonE",
+        1000
+      ]
+    ],
+    "tr": [
+      [
+        "moonD",
+        1000
+      ],
+      [
+        "space",
+        1000
+      ],
+      [
+        "moonX",
+        1000
+      ],
+      [
+        "space",
+        1000
+      ],
+      [
+        "moonC",
+        1000
+      ],
+      [
+        "moonO",
+        1000
+      ],
+      [
+        "moonM",
+        1000
+      ],
+      [
+        "moonE",
+        1000
+      ]
+    ],
+    "vi": [
+      [
+        "moonD",
+        1000
+      ],
+      [
+        "space",
+        1000
+      ],
+      [
+        "moonX",
+        1000
+      ],
+      [
+        "space",
+        1000
+      ],
+      [
+        "moonC",
+        1000
+      ],
+      [
+        "moonO",
+        1000
+      ],
+      [
+        "moonM",
+        1000
+      ],
+      [
+        "moonE",
+        1000
+      ]
+    ],
+    "fi": [
+      [
+        "moonD",
+        1000
+      ],
+      [
+        "space",
+        1000
+      ],
+      [
+        "moonX",
+        1000
+      ],
+      [
+        "space",
+        1000
+      ],
+      [
+        "moonC",
+        1000
+      ],
+      [
+        "moonO",
+        1000
+      ],
+      [
+        "moonM",
+        1000
+      ],
+      [
+        "moonE",
+        1000
+      ]
+    ],
+    "sv": [
+      [
+        "moonD",
+        1000
+      ],
+      [
+        "moonO",
+        1000
+      ],
+      [
+        "space",
+        1000
+      ],
+      [
+        "moonI",
+        1000
+      ],
+      [
+        "moonT",
+        1000
+      ],
+      [
+        "space",
+        1000
+      ],
+      [
+        "moonC",
+        1000
+      ],
+      [
+        "moonO",
+        1000
+      ],
+      [
+        "moonM",
+        1000
+      ],
+      [
+        "moonE",
+        1000
+      ]
+    ]
+  },
+  "cross_script": {
+    "اب": {
+      "lang": "ar",
+      "default": [
+        [
+          "moonX",
+          1000
+        ]
+      ],
+      "uncontracted": [
+        [
+          "moonT",
+          1000
+        ],
+        [
+          "moonI",
+          1000
+        ]
+      ]
+    },
+    "λικε": {
+      "lang": "el",
+      "default": [
+        [
+          "moonL",
+          1000
+        ]
+      ],
+      "uncontracted": [
+        [
+          "moonL",
+          1000
+        ],
+        [
+          "moonI",
+          1000
+        ],
+        [
+          "moonK",
+          1000
+        ],
+        [
+          "moonE",
+          1000
+        ]
+      ]
+    },
+    "do domu": {
+      "lang": "pl",
+      "default": [
+        [
+          "moonD",
+          1000
+        ],
+        [
+          "space",
+          1000
+        ],
+        [
+          "moonD",
+          1000
+        ],
+        [
+          "moonO",
+          1000
+        ],
+        [
+          "moonM",
+          1000
+        ],
+        [
+          "moonU",
+          1000
+        ]
+      ],
+      "uncontracted": [
+        [
+          "moonD",
+          1000
+        ],
+        [
+          "moonO",
+          1000
+        ],
+        [
+          "space",
+          1000
+        ],
+        [
+          "moonD",
+          1000
+        ],
+        [
+          "moonO",
+          1000
+        ],
+        [
+          "moonM",
+          1000
+        ],
+        [
+          "moonU",
+          1000
+        ]
+      ]
+    }
+  },
+  "normalization": {
+    "ã": {
+      "NFC": [
+        [
+          "moonA",
+          1000
+        ]
+      ],
+      "NFD": [
+        [
+          "moonA",
+          1000
+        ]
+      ]
+    },
+    "ä": {
+      "NFC": [
+        [
+          "ae",
+          2000
+        ]
+      ],
+      "NFD": [
+        [
+          "ae",
+          2000
+        ]
+      ]
+    },
+    "å": {
+      "NFC": [
+        [
+          "moonAstroke",
+          1000
+        ]
+      ],
+      "NFD": [
+        [
+          "moonAstroke",
+          1000
+        ]
+      ]
+    },
+    "İ": {
+      "NFC": [
+        [
+          "moonI",
+          1000
+        ]
+      ],
+      "NFD": [
+        [
+          "moonI",
+          1000
+        ]
+      ]
+    },
+    "ỏ": {
+      "NFC": [
+        [
+          "moonO",
+          1000
+        ]
+      ],
+      "NFD": [
+        [
+          "moonO",
+          1000
+        ]
+      ]
+    },
+    "ṣ": {
+      "NFC": [
+        [
+          "moonS",
+          1000
+        ]
+      ],
+      "NFD": [
+        [
+          "moonS",
+          1000
+        ]
+      ]
+    },
+    "é": {
+      "NFC": [
+        [
+          "moonE",
+          1000
+        ]
+      ],
+      "NFD": [
+        [
+          "moonE",
+          1000
+        ]
+      ]
+    }
+  },
+  "vietnamese_tones": [
+    [
+      "moonM",
+      1000
+    ],
+    [
+      "moonA",
+      1000
+    ],
+    [
+      "space",
+      1000
+    ],
+    [
+      "moonM",
+      1000
+    ],
+    [
+      "moonA",
+      1000
+    ],
+    [
+      "space",
+      1000
+    ],
+    [
+      "moonM",
+      1000
+    ],
+    [
+      "moonA",
+      1000
+    ],
+    [
+      "space",
+      1000
+    ],
+    [
+      "moonM",
+      1000
+    ],
+    [
+      "moonA",
+      1000
+    ],
+    [
+      "space",
+      1000
+    ],
+    [
+      "moonM",
+      1000
+    ],
+    [
+      "moonA",
+      1000
+    ],
+    [
+      "space",
+      1000
+    ],
+    [
+      "moonM",
+      1000
+    ],
+    [
+      "moonA",
+      1000
+    ]
+  ],
+  "boundaries": {
+    "aboutæ": [
+      [
+        "about",
+        2000
+      ],
+      [
+        "ae",
+        2000
+      ]
+    ],
+    "æabout": [
+      [
+        "ae",
+        2000
+      ],
+      [
+        "about",
+        2000
+      ]
+    ],
+    "about1": [
+      [
+        "about",
+        2000
+      ],
+      [
+        "one.num",
+        2000
+      ]
+    ],
+    "1about": [
+      [
+        "one.num",
+        2000
+      ],
+      [
+        "moonA",
+        1000
+      ],
+      [
+        "moonB",
+        1000
+      ],
+      [
+        "moonO",
+        1000
+      ],
+      [
+        "moonU",
+        1000
+      ],
+      [
+        "moonT",
+        1000
+      ]
+    ],
+    "aboutå": [
+      [
+        "about",
+        2000
+      ],
+      [
+        "moonAstroke",
+        1000
+      ]
+    ],
+    "abouté": [
+      [
+        "moonA",
+        1000
+      ],
+      [
+        "moonB",
+        1000
+      ],
+      [
+        "moonO",
+        1000
+      ],
+      [
+        "moonU",
+        1000
+      ],
+      [
+        "moonT",
+        1000
+      ],
+      [
+        "moonE",
+        1000
+      ]
+    ],
+    "éabout": [
+      [
+        "moonE",
+        1000
+      ],
+      [
+        "moonA",
+        1000
+      ],
+      [
+        "moonB",
+        1000
+      ],
+      [
+        "moonO",
+        1000
+      ],
+      [
+        "moonU",
+        1000
+      ],
+      [
+        "moonT",
+        1000
+      ]
+    ],
+    "knowledge": [
+      [
+        "moonK",
+        1000
+      ],
+      [
+        "moonN",
+        1000
+      ],
+      [
+        "moonO",
+        1000
+      ],
+      [
+        "moonW",
+        1000
+      ],
+      [
+        "moonL",
+        1000
+      ],
+      [
+        "moonE",
+        1000
+      ],
+      [
+        "moonD",
+        1000
+      ],
+      [
+        "moonG",
+        1000
+      ],
+      [
+        "moonE",
+        1000
+      ]
+    ],
+    "littleness": [
+      [
+        "moonL",
+        1000
+      ],
+      [
+        "moonI",
+        1000
+      ],
+      [
+        "moonT",
+        1000
+      ],
+      [
+        "moonT",
+        1000
+      ],
+      [
+        "moonL",
+        1000
+      ],
+      [
+        "moonE",
+        1000
+      ],
+      [
+        "suf_ness",
+        2000
+      ]
+    ]
+  },
+  "stylistics": {
+    "ss05": {
+      "A": [
+        [
+          "moonA.mw",
+          1000
+        ]
+      ],
+      "1": [
+        [
+          "one.num",
+          2000
+        ]
+      ],
+      "about": [
+        [
+          "about",
+          2000
+        ]
+      ],
+      "could": [
+        [
+          "could",
+          2000
+        ]
+      ],
+      "H": [
+        [
+          "moonH.ring",
+          1000
+        ]
+      ],
+      "8": [
+        [
+          "eight.num",
+          2000
+        ]
+      ],
+      "knowing": [
+        [
+          "know.hy",
+          2000
+        ],
+        [
+          "suf_ing",
+          2000
+        ]
+      ]
+    },
+    "ss06": {
+      "A": [
+        [
+          "moonA",
+          1000
+        ]
+      ],
+      "1": [
+        [
+          "one.num",
+          2000
+        ]
+      ],
+      "about": [
+        [
+          "about",
+          2000
+        ]
+      ],
+      "could": [
+        [
+          "could",
+          2000
+        ]
+      ],
+      "H": [
+        [
+          "moonH.dot1877",
+          1000
+        ]
+      ],
+      "8": [
+        [
+          "eight.num",
+          2000
+        ]
+      ],
+      "knowing": [
+        [
+          "know.hy",
+          2000
+        ],
+        [
+          "suf_ing",
+          2000
+        ]
+      ]
+    }
+  },
+  "arabic_direction": {
+    "rtl": [
+      [
+        "moonT",
+        1000
+      ],
+      [
+        "moonI",
+        1000
+      ]
+    ],
+    "ltr": [
+      [
+        "moonI",
+        1000
+      ],
+      [
+        "moonT",
+        1000
+      ]
+    ]
+  },
+  "metrics": {
+    "nothing": [
+      1000,
+      0
+    ],
+    "glyphs": 193,
+    "codepoints": 1401
+  },
+  "grid3": {
+    "collisions": {
+      "100100111": [
+        "moonB",
+        "moonL"
+      ],
+      "111100100": [
+        "moonE",
+        "moonF"
+      ],
+      "111001001": [
+        "moonG",
+        "moonM"
+      ],
+      "010111010": [
+        "moonH",
+        "moonPlus"
+      ],
+      "001001111": [
+        "moonJ",
+        "moonY"
+      ],
+      "000000111": [
+        "moonU",
+        "moonFullStop",
+        "moonHyphen"
+      ]
+    },
+    "unique_letters": 22
+  },
+  "grid5": {
+    "collisions": {},
+    "unique_letters": 26
+  },
+  "dotty_exact_outline_collisions": [
+    [
+      "moonE",
+      "moonEstroke",
+      "moonE.dot"
+    ],
+    [
+      "moonG",
+      "moonG.dot"
+    ],
+    [
+      "moonI",
+      "moonExclam"
+    ],
+    [
+      "moonL",
+      "moonL.dot"
+    ],
+    [
+      "moonM",
+      "moonM.dot"
+    ],
+    [
+      "moonN",
+      "moonN.dot"
+    ],
+    [
+      "moonS",
+      "moonA.mw"
+    ],
+    [
+      "moonAnd",
+      "moonAnd.dot"
+    ],
+    [
+      "three.old",
+      "eight.old",
+      "nine.old"
+    ],
+    [
+      "four.old",
+      "five.old"
+    ],
+    [
+      "moonGuideTopLeft",
+      "moonGuideBottomLeft"
+    ],
+    [
+      "moonGuideTopRight",
+      "moonGuideBottomRight"
+    ]
+  ],
+  "braille_transport": {
+    "B": "⠧⠄",
+    "L": "⠧⠄",
+    "E": "⠏⠁",
+    "F": "⠏⠁",
+    "U": "⠤⠄",
+    ".": "⠤⠄",
+    "-": "⠤⠄",
+    "cat": "⠇⠀⠎⠆⠒⠂",
+    "cat😀": "⠇⠀⠎⠆⠒⠂",
+    "a\nb": "⠎⠆⠧⠄",
+    "a b": "⠎⠆⠀⠧⠄"
+  },
+  "boustrophedon_compound": {
+    "input": "XYZ about",
+    "line_width_cells": 3,
+    "line_2_shaped": [
+      [
+        "about",
+        2000
+      ]
+    ],
+    "component_order_left_to_right": [
+      "moonA",
+      "moonB"
+    ],
+    "required_component_order_left_to_right_on_rtl_line": [
+      "moonB",
+      "moonA"
+    ],
+    "reason": "Reversing the one-item glyph list cannot reverse the two cells baked inside that glyph."
+  },
+  "specimen_pages": {
+    "1": {
+      "mediabox": [
+        0.0,
+        0.0,
+        595.299988,
+        841.900024
+      ],
+      "labels_present": "Moon Uniform Bold — tactile specimen, cell 12 mm. Print on swell (microcapsule) paper or emboss; do not scale.\nLetters A-M\nLetters N-Z\nand, the, CH, WH, numeral sign\nDigits (numeral sign + A-J)\nPunctuation , . : ' ! ? - ( ) +\nSuffixes -ing -ment -tion -ness -ound -ence -ful -ity\nWord signs and abbreviations\nT ext (Grade 2)"
+    },
+    "2": {
+      "mediabox": [
+        0.0,
+        0.0,
+        595.299988,
+        841.900024
+      ],
+      "labels_present": "Moon Uniform Bold — tactile specimen, cell 16 mm. Print on swell (microcapsule) paper or emboss; do not scale.\nLetters A-M\nLetters N-Z\nand, the, CH, WH, numeral sign\nDigits (numeral sign + A-J)\nPunctuation , . : ' ! ? - ( ) +"
+    },
+    "3": {
+      "mediabox": [
+        0.0,
+        0.0,
+        595.299988,
+        841.900024
+      ],
+      "labels_present": "Moon Uniform Bold — tactile specimen, cell 20 mm. Print on swell (microcapsule) paper or emboss; do not scale.\nLetters A-M\nLetters N-Z\nand, the, CH, WH, numeral sign\nDigits (numeral sign + A-J)"
+    }
+  },
+  "binaries": {
+    "MoonUniform-Bold.otf": {
+      "sha256": "edc0a8fa72a742ad373f678b7543f016d50675bf6285c542bbb64e0268289ffa",
+      "version": "Version 0.7",
+      "codepoints": 1401,
+      "semicolon": "moonQuestion",
+      "nothing": [
+        1000,
+        0
+      ],
+      "regression_exit": 0,
+      "regression_output": "31/31 cases pass (MoonUniform-Bold.otf)"
+    },
+    "MoonUniform-Bold.ttf": {
+      "sha256": "f9144ed58b31b75825e2039ddc9deb78d6761255e727a0676ac9122ac0863e19",
+      "version": "Version 0.7",
+      "codepoints": 1401,
+      "semicolon": "moonQuestion",
+      "nothing": [
+        1000,
+        0
+      ],
+      "regression_exit": 0,
+      "regression_output": "31/31 cases pass (MoonUniform-Bold.ttf)"
+    },
+    "MoonUniform-Bold.woff2": {
+      "sha256": "f75c12b5926bd2b14c9949945dbdfdc1ae31c0ec6301d6a376dd1dfb834fbbf1",
+      "version": "Version 0.7",
+      "codepoints": 1401,
+      "semicolon": "moonQuestion",
+      "nothing": [
+        1000,
+        0
+      ],
+      "regression_exit": 0,
+      "regression_output": "31/31 cases pass (MoonUniform-Bold-decoded.otf)"
+    },
+    "MoonUniform-Light.otf": {
+      "sha256": "b2baa41be0725f578260cd1539aeac53709cada4b1e814bdd11b268d19a74771",
+      "version": "Version 0.7",
+      "codepoints": 1401,
+      "semicolon": "moonQuestion",
+      "nothing": [
+        1000,
+        0
+      ],
+      "regression_exit": 0,
+      "regression_output": "31/31 cases pass (MoonUniform-Light.otf)"
+    },
+    "MoonUniform-Light.ttf": {
+      "sha256": "09d56d3c1e8806c2074375b46a0e18520ec1448bb8c908b65f32a1dccef108ac",
+      "version": "Version 0.7",
+      "codepoints": 1401,
+      "semicolon": "moonQuestion",
+      "nothing": [
+        1000,
+        0
+      ],
+      "regression_exit": 0,
+      "regression_output": "31/31 cases pass (MoonUniform-Light.ttf)"
+    },
+    "MoonUniform-Light.woff2": {
+      "sha256": "a0e66e5d94eafc394e7473970e6cc43c31f86c358bbfe69e98c32bfad50c87f2",
+      "version": "Version 0.7",
+      "codepoints": 1401,
+      "semicolon": "moonQuestion",
+      "nothing": [
+        1000,
+        0
+      ],
+      "regression_exit": 0,
+      "regression_output": "31/31 cases pass (MoonUniform-Light-decoded.otf)"
+    },
+    "MoonUniform-Regular.otf": {
+      "sha256": "cb2b1b5f0001d487b0262542df6a0610ef9629d842b71d139fc1e806dfd340eb",
+      "version": "Version 0.7",
+      "codepoints": 1401,
+      "semicolon": "moonQuestion",
+      "nothing": [
+        1000,
+        0
+      ],
+      "regression_exit": 0,
+      "regression_output": "31/31 cases pass (MoonUniform-Regular.otf)"
+    },
+    "MoonUniform-Regular.ttf": {
+      "sha256": "57c7f7f8bde349db2a60c364bddd4dcefffd9d3a3fea10bc568732b74f0621c3",
+      "version": "Version 0.7",
+      "codepoints": 1401,
+      "semicolon": "moonQuestion",
+      "nothing": [
+        1000,
+        0
+      ],
+      "regression_exit": 0,
+      "regression_output": "31/31 cases pass (MoonUniform-Regular.ttf)"
+    },
+    "MoonUniform-Regular.woff2": {
+      "sha256": "8c4adb2415725d655bf7c2598972522fbee91de5cbadb1b5f8e8fc4c41c368b4",
+      "version": "Version 0.7",
+      "codepoints": 1401,
+      "semicolon": "moonQuestion",
+      "nothing": [
+        1000,
+        0
+      ],
+      "regression_exit": 0,
+      "regression_output": "31/31 cases pass (MoonUniform-Regular-decoded.otf)"
+    },
+    "MoonUniformDotty-Regular.otf": {
+      "sha256": "ad0ab2a4b99ff9f2155b7ee2c9a561f10e718361967f8b9940ab8dc9211bb643",
+      "version": "Version 0.7",
+      "codepoints": 1401,
+      "semicolon": "moonQuestion",
+      "nothing": [
+        1000,
+        0
+      ],
+      "regression_exit": 0,
+      "regression_output": "31/31 cases pass (MoonUniformDotty-Regular.otf)"
+    }
+  },
+  "historical_regression": {
+    "exit": 0,
+    "output": "words: 179 expected, 179 produced, 0 mismatches"
+  }
+}

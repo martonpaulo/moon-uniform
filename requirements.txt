@@ -1,0 +1,11 @@
+fonttools>=4.58
+skia-pathops>=0.8
+uharfbuzz>=0.50
+brotli>=1.1
+cu2qu>=1.6
+ttfautohint-py>=0.6
+fontbakery>=1.0
+opentype-sanitizer>=9
+msgpack>=1.0
+pillow>=10
+jinja2>=3.1

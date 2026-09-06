@@ -1,0 +1,8 @@
+# This is the list of people who have contributed to this project,
+# and who therefore hold copyright over their contributions.
+# It is distinct from AUTHORS.txt, which lists the copyright holders
+# for the project as a whole.
+# Names should be added to this file as:
+# Name <email address>
+
+Marton Paulo <info@martonpaulo.com>

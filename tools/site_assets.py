@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Builds the specimen site: Jinja templates in web/, shaped Moon specimens, into build/site/.
+
+The published page cannot rely on the browser to draw Moon. The contractions are chained contextual
+substitutions registered under one language system, and how much of that an engine applies — and
+whether it hands the shaper the document language at all — varies between Blink, WebKit and Gecko
+and between the platforms each of them runs on. A specimen that renders as plain Latin letters on
+someone's phone is worse than no specimen.
+
+So every fixed specimen is shaped here, with the same HarfBuzz the tests use, and written into the
+page as outlines. Only the type tester and the browser check use the live webfont, and both say so.
+
+Templates get these functions and values:
+
+    moon(text, lang='en', features='', weight='Regular')   inline SVG of the shaped text
+    cells(text, ...)                                       how many Moon cells it occupies
+    grid(chars, ...)                                       one labelled cell per character
+    spec()                                                 the information table from metadata.py
+    meta                                                   sources/metadata.py itself
+    font_facts                                             counts read from the compiled font
+
+Usage: site_assets.py <template-dir> <output-dir>
+"""
+import os, sys, html
+import uharfbuzz as hb
+from fontTools.ttLib import TTFont
+from fontTools.pens.svgPathPen import SVGPathPen
+from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from markupsafe import Markup
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+UPM = 1000
+ASCENT, DESCENT = 780, 220        # the SVG window, in font units above and below the baseline
+SCRIPTS = {'el': 'Grek', 'ru': 'Cyrl', 'hy': 'Armn', 'ar': 'Arab'}
+
+sys.path.insert(0, os.path.join(ROOT, 'sources'))
+import metadata as md   # noqa: E402
+
+_fonts = {}
+
+
+def load(weight):
+    """One TTFont and one HarfBuzz font per weight, kept for the whole run."""
+    if weight not in _fonts:
+        path = os.path.join(ROOT, 'fonts', 'otf', f'MoonUniform-{weight}.otf')
+        blob = hb.Blob.from_file_path(path)
+        _fonts[weight] = (TTFont(path), hb.Font(hb.Face(blob)))
+    return _fonts[weight]
+
+
+def parse_features(spec):
+    out = {}
+    for part in filter(None, (p.strip() for p in str(spec).split(','))):
+        tag, _, value = part.partition('=')
+        out[tag.strip()] = bool(int(value or 1))
+    return out
+
+
+def shape(text, lang, features, weight):
+    font, hbfont = load(weight)
+    buf = hb.Buffer()
+    buf.add_str(text)
+    buf.guess_segment_properties()
+    buf.language = lang
+    buf.script = SCRIPTS.get(lang, 'Latn')
+    hb.shape(hbfont, buf, parse_features(features))
+    names = [font.getGlyphName(i.codepoint) for i in buf.glyph_infos]
+    advances = [p.x_advance for p in buf.glyph_positions]
+    return font, names, advances
+
+
+def moon(text, lang='en', features='', weight='Regular'):
+    """The text, shaped and drawn as outlines. currentColor so the stylesheet still owns the colour."""
+    font, names, advances = shape(text, lang, features, weight)
+    glyphset = font.getGlyphSet()
+    width = int(sum(advances)) or UPM
+    paths, x = [], 0
+    for name, advance in zip(names, advances):
+        pen = SVGPathPen(glyphset)
+        glyphset[name].draw(pen)
+        d = pen.getCommands()
+        if d:
+            paths.append(f'<path transform="translate({int(x)},0)" d="{d}"/>')
+        x += advance
+    # --w is the aspect ratio, so the stylesheet can size a specimen by height in running text or by
+    # width in the masthead without knowing anything about the string.
+    aspect = width / (ASCENT + DESCENT)
+    return Markup(
+        f'<svg class="mn" role="img" aria-label="{html.escape(text)}" '
+        f'data-cells="{round(width / UPM, 2):g}" viewBox="0 -{ASCENT} {width} {ASCENT + DESCENT}" '
+        f'style="--w:{aspect:.4f}" preserveAspectRatio="xMinYMid meet">'
+        f'<g transform="scale(1,-1)" fill="currentColor">{"".join(paths)}</g></svg>')
+
+
+def cells(text, lang='en', features='', weight='Regular'):
+    _, _, advances = shape(text, lang, features, weight)
+    return int(round(sum(advances) / UPM))
+
+
+def grid(chars, lang='en', features='', weight='Regular'):
+    """One cell per character: the sign, and under it the character it stands for."""
+    return Markup(''.join(
+        f'<div class="ch">{moon(ch, lang, features, weight)}<span>{html.escape(ch)}</span></div>'
+        for ch in chars if not ch.isspace()))
+
+
+def linkify(value):
+    if value.startswith('http'):
+        return f'<a href="{html.escape(value)}">{html.escape(value.split("://")[-1])}</a>'
+    if '@' in value and ' ' not in value:
+        return f'<a href="mailto:{html.escape(value)}">{html.escape(value)}</a>'
+    return html.escape(value)
+
+
+def font_facts():
+    """Counts read from the binary. A number in a specimen has to be the font's own."""
+    font, _ = load('Regular')
+    return {'codepoints': len(font.getBestCmap()), 'glyphs': len(font.getGlyphOrder())}
+
+
+def spec():
+    """The information table: sources/metadata.py, empty fields dropped, plus the counted ones."""
+    facts = font_facts()
+    rows = list(md.info_pairs())
+    rows.append(('Character set', f'{facts["codepoints"]} code points, {facts["glyphs"]} glyphs'))
+    return Markup(''.join(
+        f'<div class="spec-row"><dt>{html.escape(label)}</dt><dd>{linkify(str(value))}</dd></div>'
+        for label, value in rows))
+
+
+def main():
+    template_dir, out_dir = sys.argv[1], sys.argv[2]
+    env = Environment(loader=FileSystemLoader(template_dir), undefined=StrictUndefined,
+                      autoescape=True, trim_blocks=False)
+    env.globals.update(moon=moon, cells=cells, grid=grid, spec=spec, meta=md, font_facts=font_facts())
+
+    os.makedirs(out_dir, exist_ok=True)
+    written = 0
+    for name in sorted(os.listdir(template_dir)):
+        if not name.endswith('.html') or name.startswith('_'):   # _base.html is a template, not a page
+            continue
+        page = env.get_template(name).render()
+        with open(os.path.join(out_dir, name), 'w', encoding='utf-8') as f:
+            f.write(page)
+        written += 1
+        print(f'wrote {os.path.join(out_dir, name)}')
+    if not written:
+        raise SystemExit(f'no page templates found in {template_dir}')
+
+
+if __name__ == '__main__':
+    main()

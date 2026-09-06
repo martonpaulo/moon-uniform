@@ -1,0 +1,209 @@
+{#
+  The shared shell of the specimen site.
+
+  On the palette, and why it is nearly colourless. Moon is read off heavy stock, embossed: the sign
+  is relief, and on a reader's own page there is no ink at all. Two materials, then, and two values
+  — the buff of the stock, and the black of the type that was set for sighted teachers — with the
+  shadow of the raised line as the only thing in between. So the page has no accent hue. Where an
+  interface would normally reach for one, this one reverses the surface instead: a control that is
+  active becomes paper on black, which is what an embossed sign does, a change of surface rather
+  than a change of colour. The single exception is the focus ring, drawn in the browser's own blue,
+  because a keyboard user has to be able to see where they are and that is not a place for a
+  metaphor.
+
+  The specimen page has no documented archival colour to reproduce, and does not pretend to: the
+  buff is the material's register, not a claim about a particular volume.
+#}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Moon Uniform{% endblock %}</title>
+<meta name="description" content="{% block description %}Moon Uniform sets the Moon tactile alphabet from plain English, applying the historical contraction rules through OpenType features.{% endblock %}">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Moon Uniform">
+<meta property="og:description" content="A typeface for the Moon tactile alphabet, with the historical contraction rules and the sources behind them.">
+<meta property="og:type" content="website">
+<style>
+@font-face { font-family: "Moon Uniform"; font-weight: 300; font-display: swap;
+             src: url("fonts/webfonts/MoonUniform-Light.woff2") format("woff2"),
+                  url("fonts/otf/MoonUniform-Light.otf") format("opentype"); }
+@font-face { font-family: "Moon Uniform"; font-weight: 400; font-display: swap;
+             src: url("fonts/webfonts/MoonUniform-Regular.woff2") format("woff2"),
+                  url("fonts/otf/MoonUniform-Regular.otf") format("opentype"); }
+@font-face { font-family: "Moon Uniform"; font-weight: 700; font-display: swap;
+             src: url("fonts/webfonts/MoonUniform-Bold.woff2") format("woff2"),
+                  url("fonts/otf/MoonUniform-Bold.otf") format("opentype"); }
+
+:root {
+  --paper:   #ebe3d0;      /* the stock */
+  --paper-2: #e1d7bf;      /* the same stock, pressed */
+  --ink:     #17130d;      /* the type */
+  --mid:     #5b5346;      /* 5.9:1 on the stock */
+  --line:    #c2b69c;
+  --line-2:  #17130d;
+  --focus:   #0b3fbe;
+  --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --gutter: clamp(1rem, 3.5vw, 3rem);
+  --max: 1440px;
+  --rail: 11rem;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #15120d; --paper-2: #1e1a13; --ink: #ece3cf; --mid: #a49b8a;
+          --line: #3a3428; --line-2: #ece3cf; --focus: #8ab4ff; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink); font-family: var(--ui);
+  font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums; overflow-x: hidden;
+}
+@media (min-width: 48rem) { body { font-size: 18px; } }
+img, svg { max-width: 100%; }
+::selection { background: var(--ink); color: var(--paper); }
+
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: .75rem; top: .75rem; z-index: 60; padding: .7rem 1rem;
+              background: var(--ink); color: var(--paper); text-decoration: none; }
+
+/* thin scrollbars, so a table that scrolls does not put a grey slab across the design */
+.scroll, .stage, pre { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.scroll::-webkit-scrollbar, .stage::-webkit-scrollbar, pre::-webkit-scrollbar { height: 8px; width: 8px; }
+.scroll::-webkit-scrollbar-thumb, .stage::-webkit-scrollbar-thumb, pre::-webkit-scrollbar-thumb {
+  background: var(--line); border-radius: 4px; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* ---------------------------------------------------------------- masthead bar */
+.bar { position: sticky; top: 0; z-index: 40; background: var(--paper); border-bottom: 1px solid var(--line-2); }
+.bar .wrap { display: flex; align-items: center; gap: 1rem; min-height: 3.4rem; }
+.bar .mark { display: flex; align-items: baseline; gap: .55rem; font-weight: 600; font-size: .95rem;
+             text-decoration: none; margin-right: auto; }
+.bar .mark .mn { height: .95em; width: calc(var(--w, 1) * .95em); }
+.bar nav { display: none; gap: 1.5rem; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; }
+.bar nav a { text-decoration: none; color: var(--mid); }
+.bar nav a:hover { color: var(--ink); text-decoration: underline; }
+@media (min-width: 64rem) { .bar nav { display: flex; } }
+.cta { display: inline-block; padding: .5rem 1rem; background: var(--ink); color: var(--paper);
+       text-decoration: none; font-size: .74rem; font-weight: 600; letter-spacing: .14em;
+       text-transform: uppercase; white-space: nowrap; }
+.cta:hover { background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); text-decoration: none; }
+
+/* ---------------------------------------------------------------- the rail-and-field grid */
+.block { border-top: 1px solid var(--line); padding: clamp(2.25rem, 5vw, 4.5rem) 0; }
+.block > .wrap { display: grid; gap: clamp(1rem, 2.5vw, 2.5rem); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 64rem) {
+  .block > .wrap { grid-template-columns: var(--rail) minmax(0, 1fr); }
+  .block .field { border-left: 1px solid var(--line); padding-left: clamp(1.5rem, 3vw, 3rem);
+                  margin-left: calc(clamp(1rem, 2.5vw, 2.5rem) * -1 + 0px); }
+}
+.label { margin: 0; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+         color: var(--mid); }
+.label .n { display: block; font-size: 1.6rem; line-height: 1; letter-spacing: 0; color: var(--ink);
+            margin-bottom: .45rem; font-variant-numeric: tabular-nums; }
+.field { min-width: 0; }
+.prose { max-width: 46rem; }
+.prose p { margin: 0 0 1em; }
+.prose p:last-child { margin-bottom: 0; }
+
+h2 { font-size: clamp(1.45rem, 1.05rem + 1.6vw, 2.3rem); line-height: 1.08; letter-spacing: -.02em;
+     font-weight: 600; margin: 0 0 .65em; max-width: 22ch; }
+h3 { font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+     color: var(--mid); margin: 2.5rem 0 .9rem; }
+.note { color: var(--mid); font-size: .9rem; max-width: 46rem; }
+
+/* ---------------------------------------------------------------- Moon specimens */
+/* --w is the shaped aspect ratio, written in by the build; height drives the size. */
+.mn { display: inline-block; height: 1.4em; width: calc(var(--w, 4) * 1.4em); vertical-align: -.22em; }
+/* The relief itself: the sign is the stock, lifted, with a highlight above and a shadow below. */
+body.emboss .mn, body.emboss .live {
+  color: #e7ddc6;
+  filter: drop-shadow(-1px -1px 0 rgba(255,252,242,.95)) drop-shadow(1px 2px 2px rgba(86,66,34,.62));
+}
+@media (prefers-color-scheme: dark) {
+  body.emboss .mn, body.emboss .live { color: #2a251c;
+    filter: drop-shadow(-1px -1px 0 rgba(255,246,226,.26)) drop-shadow(1px 2px 2px rgba(0,0,0,.95)); }
+}
+.live { font-family: "Moon Uniform", monospace; font-synthesis: none; line-height: 1.5; word-break: break-word; }
+.g1927 { -webkit-font-feature-settings: "calt" 0; font-feature-settings: "calt" 0; }
+.g1    { -webkit-font-feature-settings: "calt" 0, "clig" 0; font-feature-settings: "calt" 0, "clig" 0; }
+.ghalf { -webkit-font-feature-settings: "calt" 0, "clig" 0, "liga" 0;
+         font-feature-settings: "calt" 0, "clig" 0, "liga" 0; font-variant-ligatures: none; }
+
+/* ---------------------------------------------------------------- shared components */
+.tbl { width: 100%; border-collapse: collapse; }
+.tbl th, .tbl td { text-align: left; padding: .8rem .6rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.tbl thead th { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mid); font-weight: 600; }
+.tbl .k { white-space: nowrap; font-weight: 500; width: 1%; }
+.tbl .n { text-align: right; white-space: nowrap; color: var(--mid); width: 1%; }
+.tbl .s { width: 99%; }
+.tbl .s .mn { height: 1.7em; width: calc(var(--w, 4) * 1.7em); }
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+.chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.4rem, 1fr));
+         border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.chars .ch { display: flex; flex-direction: column; align-items: center; justify-content: center;
+             gap: .4rem; padding: .7rem .3rem; aspect-ratio: 1 / 1;
+             border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.chars .ch .mn { height: 1.8em; width: calc(var(--w, 1) * 1.8em); vertical-align: baseline; }
+.chars .ch span { font-size: .7rem; color: var(--mid); }
+
+pre { background: var(--paper-2); border: 1px solid var(--line); padding: 1rem; overflow-x: auto;
+      font-family: var(--mono); font-size: .8rem; line-height: 1.6; margin: 0 0 1rem; }
+code { font-family: var(--mono); }
+
+footer { border-top: 1px solid var(--line-2); padding: clamp(2rem, 4vw, 3.5rem) 0 4rem;
+         font-size: .86rem; color: var(--mid); }
+footer .cols { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 48rem) { footer .cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+footer p { margin: 0 0 .8rem; max-width: 32rem; }
+{% block style %}{% endblock %}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="mark" href="index.html">{{ moon('M', features='calt=0,clig=0,liga=0', weight='Bold') }} Moon Uniform</a>
+    <nav aria-label="Sections">
+      <a href="index.html#tester">Tester</a>
+      <a href="index.html#levels">Levels</a>
+      <a href="index.html#characters">Characters</a>
+      <a href="index.html#about">Information</a>
+      <a href="browser-check.html">Browser check</a>
+    </nav>
+    <a class="cta" href="{{ meta.REPOSITORY }}/releases">Download</a>
+  </div>
+</div>
+
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <p>Moon Uniform is made by {{ meta.AUTHOR }}. Fonts and build sources under the
+      <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>, reserved font name
+      “Moon Uniform”. Documentation and the research catalogue under
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p>Third-party charts, proposals and photographs are cited where they live and never copied into
+      the repository. The page takes its two values from the material: the buff of heavy embossing
+      stock, and the black of the type set alongside it. There is no accent colour, because on a
+      Moon page a change of state is a change of surface.</p>
+    <p><a href="{{ meta.REPOSITORY }}">Repository</a><br>
+       <a href="browser-check.html">Browser rendering check</a><br>
+       <a href="mailto:{{ meta.EMAIL }}">{{ meta.EMAIL }}</a></p>
+  </div>
+</footer>
+{% block script %}{% endblock %}
+</body>
+</html>

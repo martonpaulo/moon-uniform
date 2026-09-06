@@ -1,0 +1,54 @@
+{
+  "_comment": [
+    "Everything the project says about itself, in one file. Edit this; nothing else repeats it.",
+    "The builders write these values into the font name tables, the specimen site builds its",
+    "information table from `info`, and tests/metadata.py fails the build when a compiled binary or",
+    "a repository file disagrees with what is here.",
+    "",
+    "Entries of `info` with an empty value are simply not shown. Fill one in when you want it public;",
+    "empty it again to take it down. Order is the order they appear on the site."
+  ],
+
+  "version": "0.7",
+
+  "family": "Moon Uniform",
+  "dottyFamily": "Moon Uniform Dotty",
+  "styles": ["Light", "Regular", "Bold"],
+
+  "author": "Marton Paulo",
+  "email": "info@martonpaulo.com",
+  "copyrightYear": 2026,
+  "vendorUrl": "https://github.com/martonpaulo",
+  "repository": "https://github.com/martonpaulo/moon-uniform",
+
+  "license": {
+    "id": "OFL-1.1",
+    "url": "https://openfontlicense.org",
+    "description": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org"
+  },
+
+  "description": "Moon type (William Moon, 1845) as a uniform, monospaced, rounded-stroke font. Grade 2 contractions, numerals, punctuation, historical digit systems and the Greek, Cyrillic, Armenian and Arabic adaptations are provided as OpenType features and cmap entries. Built from the Moon Uniform catalogue.",
+  "dottyDescription": "Moon type as a 5x5 dot matrix (\"Dotty Moon\"), resampled from the Moon Uniform outlines, with the same cmap and OpenType features.",
+
+  "info": [
+    { "label": "Designer",      "value": "Marton Paulo" },
+    { "label": "Designer site", "value": "" },
+    { "label": "Foundry",       "value": "" },
+    { "label": "Version",       "value": "0.7" },
+    { "label": "Released",      "value": "" },
+    { "label": "Status",        "value": "Pre-release. The shapes and the rules are settled; the tactile evaluation is not." },
+    { "label": "Styles",        "value": "Light, Regular, Bold, and a 5 × 5 dot-matrix companion" },
+    { "label": "Formats",       "value": "OTF, hinted TTF, WOFF2" },
+    { "label": "Features",      "value": "ccmp, locl, liga, clig, calt, ss01–ss06" },
+    { "label": "Languages",     "value": "Arabic, Czech, Dutch, English, French, German, Greek, Indonesian, Italian, Polish, Portuguese, Russian, Spanish, Turkish, Vietnamese" },
+    { "label": "Scripts",       "value": "Latin, Greek, Cyrillic, Armenian, Arabic" },
+    { "label": "Licence",       "value": "SIL Open Font License 1.1" },
+    { "label": "Trademark",     "value": "" },
+    { "label": "Sample text",   "value": "the thing that counts" },
+    { "label": "Repository",    "value": "https://github.com/martonpaulo/moon-uniform" },
+    { "label": "Issues",        "value": "https://github.com/martonpaulo/moon-uniform/issues" },
+    { "label": "Contact",       "value": "info@martonpaulo.com" },
+    { "label": "Funding",       "value": "" },
+    { "label": "Credits",       "value": "" }
+  ]
+}
