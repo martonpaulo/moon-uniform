@@ -110,8 +110,12 @@ Composite glyphs occupy whole multiples of the cell. All outlines are overlap-fr
 | `liga` | th → THE, ch → CH, wh → WH (all Latin languages); whole words `and` → AND, `the` → THE (English) | Grade 1 |
 | `clig` | the four suffix signs of the 1927 key: ‑ing ‑ment ‑tion ‑ness (word-final, before plural s, or before another suffix sign) | "1927 style" |
 | `calt` | abbreviations (about … your), RNIB suffixes ‑ound ‑ence ‑ful ‑ity, word sign + suffix (know+ing → K‑:G), one-letter word signs | Grade 2 (default) |
-| `ss01` | Old-style digits ("System 1", 1877–1927): 0 = O, 1 = I, 2–9 = diagonal strokes with a tick; no numeral sign | alternate |
+| `ss01` | "Star" numerals, adopted 1847 (Everson's "System 1"): 0 = O, 1 = I, 2–9 = diagonal strokes with a tick; no numeral sign. Checked shape by shape against the plate in *The Moon System*, 1962 | alternate |
 | `ss02` | StaffsMaths digits ("System 3"): one glyph per digit, marker dot top left | alternate |
+
+There is a fourth historical numeral system the font does **not** draw: the Arabic figures used
+between 1880 and 1937 (catalogue §3d, issue #23).
+
 | `ss03` | H as a plain ring (fakoo, 1927 key, old poster), also in digit 8 | alternate |
 | `ss04` | Quotation marks as two high dots (Everson 1BEEA, conjectured) | alternate |
 | `ss05` | Moonwriter forms: letters as traced in the Possum Moonwriter writing square (A/V/K/X with one straight side, C/D as three-quarter circles, arcs with straight legs) | alternate |
