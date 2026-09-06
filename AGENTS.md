@@ -9,9 +9,12 @@
 - Repository: `martonpaulo/moon-uniform` (private until publication is authorised)
 - Public identifiers: font family `Moon Uniform`; PostScript names `MoonUniform-Light`,
   `MoonUniform-Regular`, `MoonUniform-Bold`, `MoonUniformDotty-Regular`
-- Landing page: the specimen site in `web/`, assembled by `make site` and deployed to GitHub Pages by
-  `.github/workflows/pages.yml`, at `martonpaulo.github.io/moon-uniform`. GitHub Pages needs the
-  repository to be public, or a paid plan while it is private.
+- Landing page: `https://martonpaulo.github.io/moon-uniform/`, live since 2026-09-06. The specimen
+  site lives in `web/`, is assembled by `make site` and is deployed by `.github/workflows/pages.yml`.
+  The repository is private and the site is public: that is what GitHub Pages does on a private
+  repository without a paid plan, and it is a decision, not an accident — see issue #8.
+- Secret scanning and push protection: not available on this repository (private, on a plan that does
+  not include them). The pre-publication check in the publishing conventions is the only gate.
 - License: `OFL-1.1` for the fonts and the build sources, reserved font name "Moon Uniform", in
   `OFL.txt` with `LICENSE` pointing at it; `CC-BY-4.0` for the documentation and the research
   catalogue, in `documentation-license-CC-BY-4.0.txt`. Authorship in `AUTHORS.txt` and

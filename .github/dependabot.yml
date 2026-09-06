@@ -1,0 +1,29 @@
+version: 2
+
+# The workflows pin every action to a commit SHA, which is the safe way to depend on one and also
+# the way that goes stale in silence. Dependabot is what keeps a pinned SHA current.
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: 'chore'
+    labels:
+      - 'type: maintenance'
+      - 'priority: P3'
+
+  # The build chain is what turns the sources into the committed binaries, so a version bump here can
+  # change a font. Grouped into one pull request a month: they are checked together or not at all.
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      build-chain:
+        patterns: ['*']
+    commit-message:
+      prefix: 'chore'
+    labels:
+      - 'type: maintenance'
+      - 'priority: P3'
