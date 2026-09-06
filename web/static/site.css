@@ -115,9 +115,9 @@
   --gutter:   clamp(var(--space-4), 4vw, var(--space-16));
   --gap:      clamp(var(--space-6), 3.5vw, var(--space-12));
 
-  /* A row's own horizontal room, and how far its highlight reaches past the text. They are equal
-     here, which is what puts the text on the column's edge while the highlight runs wider than it.
-     A container that holds its rows inside a box sets the bleed to zero; see the ROW rule. */
+  /* A row's own horizontal room, and how far a list of rows is widened past the column. They are
+     equal, which is what puts the text back on the column's edge while the rows and their rules
+     run wider than it. Only a list in the column is widened; see the ROW rule. */
   --row-pad:   var(--space-3);
   --row-bleed: var(--space-3);
 
@@ -206,6 +206,14 @@ a:hover {
   outline: var(--focus-width) solid var(--focus);
   outline-offset: 2px;
   border-radius: var(--radius-sm);
+}
+
+/* A control that sits flush inside a surface with a clipped, rounded edge cannot have its ring
+   drawn outside it: the surface cuts three sides off and leaves a straight blue stub crossing a
+   rounded corner. The same ring, drawn within the element, is whole. */
+.rig textarea:focus-visible,
+.seg label:has(input:focus-visible) {
+  outline-offset: calc(var(--focus-width) * -1);
 }
 
 .skip {
@@ -616,13 +624,19 @@ h3 {
 
    Edge to edge is only right if the row has an edge to spare. Without the
    padding below, the highlight stops at the first letter and sits against it.
-   The padding is then pulled back out with an equal negative margin, so the
-   text keeps the column's left edge and only the highlight runs wider.
 
-   A row that already sits inside a box — a card, a character cell — must not
-   run wider than the box, so its container sets the bleed to zero and it keeps
-   the padding alone. Its own inset is a value of --row-pad, never a padding
-   declared next to this one, so there is one way to change it. */
+   The room is taken back from the column by widening the LIST, not each row.
+   A row that widened itself came out wider than the list holding it, so the
+   rule under every row was longer than the rule the list draws above them, and
+   two rules of different lengths in one stack is a broken edge. Widened once at
+   the list, everything in it lines up by construction: the list's own rules,
+   the rows' rules and the highlights are all the same width, and the padding
+   inside each row puts the text back on the column's edge.
+
+   A list that sits inside a box — the cards, the character grid — is not in the
+   column and does not widen. Its rows keep the padding alone, and their inset is
+   a value of --row-pad rather than a padding declared next to this one, so there
+   is one way to change it. */
 .hoverable,
 .tbl tbody tr {
   transition: background var(--duration) ease;
@@ -630,6 +644,11 @@ h3 {
 
 .hoverable {
   padding-inline: var(--row-pad);
+}
+
+.claims,
+.spec,
+.steps {
   margin-inline: calc(var(--row-bleed) * -1);
 }
 
@@ -722,6 +741,39 @@ h3 {
   cursor: not-allowed;
 }
 
+/* The explanation behind a refused pointer.
+ *
+ * Anything that turns the cursor away has to say why, and the browser's own tooltip is the wrong
+ * instrument: it takes a second to appear, it is drawn in the operating system's colours rather
+ * than the page's, and it cannot be reached from the keyboard. This is one element, moved and
+ * filled by site.js, so a component asks for an explanation by carrying data-tip and nothing else.
+ *
+ * It is placed in the viewport rather than beside the element, because several of the things that
+ * need it sit inside surfaces that clip, and a tooltip drawn inside one of those would be cut in
+ * half by the box it is explaining. */
+.tip {
+  position: fixed;
+  z-index: 80;
+  max-width: min(18rem, calc(100vw - var(--space-8)));
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+  box-shadow: 0 2px 8px rgba(31, 26, 19, 0.28);
+  opacity: 0;
+  transition: opacity var(--duration) ease;
+  pointer-events: none;
+}
+
+.tip[data-shown] {
+  opacity: 1;
+}
+
 /* A table. Specimens inside one shrink to fit rather than pushing a scrollbar
    under the row.
 
@@ -772,9 +824,10 @@ h3 {
 }
 
 
-/* A definition list read as a specification sheet. */
+/* A definition list read as a specification sheet. margin-block, not margin: the inline
+   margin is the list's widening, set by the ROW rule above. */
 .spec {
-  margin: 0;
+  margin-block: 0;
 }
 
 /* The line keeps its vertical padding and takes the inset from .hoverable. */
@@ -808,7 +861,6 @@ h3 {
 /* The character grid. Each cell copies its character, which is what a specimen
    is for. */
 .chars {
-  --row-bleed: 0;             /* the cells are held inside the box, so they do not run past it */
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(var(--cell-min), 1fr));
   border-top: var(--hairline) solid var(--rule);

@@ -87,7 +87,6 @@
    --------------------------------------------------------------------------- */
 
 .cards {
-  --row-bleed: 0;             /* the cards are held inside the box, so they do not run past it */
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--hairline);
@@ -234,9 +233,9 @@
   font-weight: 700;
 }
 
+/* The offset is inset by the focus rule in site.css, which is where the reason is written. */
 .seg label:has(input:focus-visible) {
   outline: var(--focus-width) solid var(--focus);
-  outline-offset: calc(var(--focus-width) * -1);
 }
 
 .seg input {
@@ -295,8 +294,9 @@ body.is-raised .stage .mn {
    The closing list
    --------------------------------------------------------------------------- */
 
+/* margin-block, not margin: the inline margin is the list's widening, set by the ROW rule. */
 .claims {
-  margin: 0;
+  margin-block: 0;
   padding: 0;
   list-style: none;
 }

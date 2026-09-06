@@ -24,7 +24,7 @@
           <a class="cta" href="{{ meta.DOWNLOAD_URL }}">Download the fonts</a>
         {% else %}
           <span class="cta" role="link" aria-disabled="true" tabindex="0"
-                title="No public release yet">Download — not yet released</span>
+                data-tip="{{ TIP_UNRELEASED }}">Download — not yet released</span>
           <p>This is still a pre-release. The fonts will be published here once a Moon reader has
             tested them on paper.</p>
         {% endif %}

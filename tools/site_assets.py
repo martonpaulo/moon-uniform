@@ -225,6 +225,11 @@ SOURCES = {
 DOC_BASE = f'{md.REPOSITORY.rstrip("/")}/blob/main/'
 REPO_SLUG = md.REPOSITORY.rstrip('/').split('github.com/')[-1]
 
+# What a refused pointer says. Written once: the same sentence explains the held links and
+# the download button, because it is the same reason in both places.
+TIP_PRIVATE = 'The repository is still private, so this page cannot be opened yet.'
+TIP_UNRELEASED = 'No public release yet. The fonts are published once a Moon reader has tested them on paper.'
+
 
 def src(key, text):
     """Links a phrase to the source that establishes it."""
@@ -244,8 +249,7 @@ def held_link(url, text):
     the colophon and the specification table alike — so there is one state, not three.
     """
     return Markup(f'<span class="held" data-href="{html.escape(url)}" '
-                  f'title="Not public yet: the repository is still private">'
-                  f'{html.escape(text)}</span>')
+                  f'data-tip="{html.escape(TIP_PRIVATE)}">{html.escape(text)}</span>')
 
 
 def doc(path, text):
@@ -389,7 +393,7 @@ def main():
                       autoescape=True, trim_blocks=False)
     env.globals.update(moon=moon, cells=cells, grid=grid, spec=spec, figure=figure, code=code,
                        src=src, doc=doc, asset=asset, meta=md, font_facts=font_facts(),
-                       REPO_SLUG=REPO_SLUG,
+                       REPO_SLUG=REPO_SLUG, TIP_UNRELEASED=TIP_UNRELEASED,
                        PLAIN=PLAIN, LEVELS=LEVELS, WATERFALL=WATERFALL, SAMPLES=SAMPLES,
                        CSS_SAMPLE=CSS_SAMPLE,
                        CASES=CASES)
