@@ -74,10 +74,13 @@ a:hover { text-decoration-thickness: 2px; }
               background: var(--ink); color: var(--paper); text-decoration: none; }
 
 /* thin scrollbars, so a table that scrolls does not put a grey slab across the design */
-.scroll, .stage, pre { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
-.scroll::-webkit-scrollbar, .stage::-webkit-scrollbar, pre::-webkit-scrollbar { height: 8px; width: 8px; }
-.scroll::-webkit-scrollbar-thumb, .stage::-webkit-scrollbar-thumb, pre::-webkit-scrollbar-thumb {
-  background: var(--line); border-radius: 4px; }
+.scroll, .stage, pre, .what { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.scroll::-webkit-scrollbar, .stage::-webkit-scrollbar, pre::-webkit-scrollbar,
+.what::-webkit-scrollbar { height: 7px; width: 7px; }
+.scroll::-webkit-scrollbar-thumb, .stage::-webkit-scrollbar-thumb, pre::-webkit-scrollbar-thumb,
+.what::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+.scroll::-webkit-scrollbar-track, .stage::-webkit-scrollbar-track, pre::-webkit-scrollbar-track,
+.what::-webkit-scrollbar-track { background: transparent; }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 
