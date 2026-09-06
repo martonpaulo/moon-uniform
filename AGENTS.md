@@ -32,12 +32,14 @@
 - Branch policy: work on `main`.
 - Commit policy: commit at the end of every task, one commit per concern.
 - Push policy: push at the end of every task, to `main`, once a remote exists.
-- Product versioning: SemVer, currently `0.x`. The canonical source is `VERSION` in
-  [`sources/metadata.py`](sources/metadata.py), mirrored into the font `name` and `head` tables and
-  checked by `tests/metadata.py`, which also holds every other fact the project states about
-  itself — family names, copyright, contact, the specimen page's information table. Versions
-  increment only during an explicitly requested release, which updates `VERSION`, adds a
-  `CHANGELOG.md` entry, rebuilds every binary and tags the commit. `1.0` waits for tactile evaluation.
+- Product versioning: SemVer, currently `0.x`. The canonical source is `version` in
+  [`metadata.json`](metadata.json), which also holds every other fact the project states about
+  itself — family names, copyright, contact, the specimen page's information table.
+  [`sources/metadata.py`](sources/metadata.py) only loads that file for the builders and the site;
+  the version is mirrored into the font `name` and `head` tables and checked by `tests/metadata.py`.
+  Versions increment only during an explicitly requested release, which updates `metadata.json`, adds
+  a `CHANGELOG.md` entry, rebuilds every binary and tags the commit. `1.0` waits for tactile
+  evaluation.
 - Agent automation: `disabled`
 - Merge policy: merge commits only, every commit of the branch preserved. Never squash.
 - Commit subject: a commit made for an issue ends with `(#<issue number>)`.
@@ -71,7 +73,8 @@ release policy only through an explicit task that describes the migration and do
 
 | Path | Holds | Rule |
 |---|---|---|
-| `sources/` | Font sources: glyph generator, data tables, feature generator, project metadata, generated `moon.fea` | `moon.fea` is generated; never edit it by hand. `metadata.py` is the only place the version, the names and the contact address are written |
+| `metadata.json` | Every fact the project states about itself: version, names, copyright, contact, licence | The only place those values are written; `sources/metadata.py` loads it and never restates it |
+| `sources/` | Font sources: glyph generator, data tables, feature generator, metadata loader, generated `moon.fea` | `moon.fea` is generated; never edit it by hand |
 | `tools/` | Proof sheet, boustrophedon page composer, specimen sheets, specimen-site assets | Read the fonts, write into `build/` |
 | `tests/` | Regression suite, historical comparison, coverage check, fixtures | Every behaviour change adds a case with its expected glyph sequence |
 | `fonts/otf`, `fonts/ttf`, `fonts/webfonts` | The compiled fonts, one folder per format | Build output, committed so a reader needs no toolchain and so CI can prove the sources still produce them; never hand-edited |
