@@ -22,6 +22,8 @@
     <label class="sr-only" for="input">Text to set in Moon</label>
     <textarea id="input" spellcheck="false">the thing that counts is heather. commenting knowing likeness and 1927</textarea>
 
+    <p class="warn" id="warning" role="status"></p>
+    <div class="stage"><div id="output" class="live" lang="en"></div></div>
     <div class="controls">
       <span class="seg" role="radiogroup" aria-label="How much to shorten">
         {% for name, features, css in LEVELS %}
@@ -41,8 +43,6 @@
       </span>
     </div>
 
-    <p class="warn" id="warning" role="status"></p>
-    <div class="stage"><div id="output" class="live" lang="en"></div></div>
   </div>
 
   <p class="note stack-top">This box uses the real webfont, so it shows what your browser does
