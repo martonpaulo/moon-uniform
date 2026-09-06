@@ -485,6 +485,19 @@ h3 {
   text-wrap: pretty;
 }
 
+/* The page's own title, once, for every page. Without this rule an h1 fell back to the browser's
+   default 2em, which is close enough to the h2 size that a page title and the section headings
+   under it were the same size — and the two pages that did define their own h1 were then the odd
+   ones out at twice that. */
+h1 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-h1);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--track-tight);
+  overflow-wrap: break-word;   /* a long title still has to fit an enlarged text size */
+}
+
 h2 {
   margin: 0 0 var(--space-4);
   font-size: var(--text-h2);
