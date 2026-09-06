@@ -48,7 +48,11 @@ jobs:
           # ERROR fails the run. The TTFs above cover the same check, so exclude it here.
           fontbakery check-universal --no-progress --error-code-on FAIL --exclude-checkid=opentype/monospace fonts/otf/MoonUniform-*.otf
           fontbakery check-universal --no-progress --error-code-on FAIL --exclude-checkid=opentype/monospace fonts/otf/MoonUniformDotty-*.otf
-          python -m ots fonts/otf/*.otf fonts/ttf/*.ttf fonts/webfonts/*.woff2
+          # ots takes one file per run: given several it checks the first and ignores the rest,
+          # or refuses outright, depending on the version. A loop is the only form that checks all.
+          for font in fonts/otf/*.otf fonts/ttf/*.ttf fonts/webfonts/*.woff2; do
+            python -m ots "$font"
+          done
 
       - name: Proof sheets and the specimen site
         run: make proof specimen site

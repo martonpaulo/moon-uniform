@@ -99,7 +99,7 @@ for the PNG and PDF proofs.
 | `fontbakery check-universal fonts/ttf/*.ttf` | The TrueType family passes every applicable check |
 | `fontbakery check-universal --exclude-checkid=opentype/monospace fonts/otf/MoonUniform-*.otf` | The same for the CFF family |
 | `fontbakery check-universal --exclude-checkid=opentype/monospace fonts/otf/MoonUniformDotty-*.otf` | The same for the dot-matrix family |
-| `python -m ots fonts/otf/*.otf fonts/ttf/*.ttf fonts/webfonts/*.woff2` | Every binary is structurally sound |
+| `for f in fonts/otf/*.otf fonts/ttf/*.ttf fonts/webfonts/*.woff2; do python -m ots "$f"; done` | Every binary is structurally sound — `ots` takes one file per run |
 
 One fontbakery invocation per family: it treats every file in a run as one family, so checking Moon
 Uniform and Moon Uniform Dotty together reports their deliberate differences as faults.
