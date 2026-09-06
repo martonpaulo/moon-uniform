@@ -240,6 +240,17 @@ input[type="text"] {
   cursor: not-allowed;
 }
 
+/* Every control says, before it is used, that it can be. */
+select,
+textarea {
+  transition: border-color var(--duration) ease;
+}
+
+select:hover,
+textarea:hover {
+  border-color: var(--accent);
+}
+
 /* Chrome and pictures are not text: selecting them copies nothing worth
    having, and a drag across a specimen should not paint half the grid.
    Everything a reader might quote stays selectable. */
@@ -258,7 +269,9 @@ input[type="text"] {
   -webkit-user-drag: none;
 }
 
-/* Thin scrollbars, for the few boxes that can still overflow. */
+/* Scrollbars. Every box on this site that can scroll is listed here, so none of them is left with
+   the operating system's own bar in the middle of the page. The track is the sunk paper and the
+   thumb is a rule: the same two values the rest of the page is drawn with. */
 .scroll {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -266,29 +279,51 @@ input[type="text"] {
 
 .scroll,
 .stage,
-pre {
+.rows,
+.steps > div,
+pre,
+textarea {
   scrollbar-width: thin;
-  scrollbar-color: var(--rule-strong) transparent;
+  scrollbar-color: var(--rule-strong) var(--paper-sunk);
 }
 
 .scroll::-webkit-scrollbar,
 .stage::-webkit-scrollbar,
-pre::-webkit-scrollbar {
+.rows::-webkit-scrollbar,
+.steps > div::-webkit-scrollbar,
+pre::-webkit-scrollbar,
+textarea::-webkit-scrollbar {
   width: var(--space-2);
   height: var(--space-2);
 }
 
-.scroll::-webkit-scrollbar-thumb,
-.stage::-webkit-scrollbar-thumb,
-pre::-webkit-scrollbar-thumb {
-  background: var(--rule-strong);
-  border-radius: var(--radius-sm);
-}
-
 .scroll::-webkit-scrollbar-track,
 .stage::-webkit-scrollbar-track,
-pre::-webkit-scrollbar-track {
-  background: transparent;
+.rows::-webkit-scrollbar-track,
+.steps > div::-webkit-scrollbar-track,
+pre::-webkit-scrollbar-track,
+textarea::-webkit-scrollbar-track {
+  background: var(--paper-sunk);
+  border-radius: var(--radius-pill);
+}
+
+.scroll::-webkit-scrollbar-thumb,
+.stage::-webkit-scrollbar-thumb,
+.rows::-webkit-scrollbar-thumb,
+.steps > div::-webkit-scrollbar-thumb,
+pre::-webkit-scrollbar-thumb,
+textarea::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+  border-radius: var(--radius-pill);
+}
+
+.scroll::-webkit-scrollbar-thumb:hover,
+.stage::-webkit-scrollbar-thumb:hover,
+.rows::-webkit-scrollbar-thumb:hover,
+.steps > div::-webkit-scrollbar-thumb:hover,
+pre::-webkit-scrollbar-thumb:hover,
+textarea::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-soft);
 }
 
 
@@ -574,6 +609,14 @@ h3 {
   height: auto;
 }
 
+.tbl tbody tr {
+  transition: background var(--duration) ease;
+}
+
+.tbl tbody tr:hover {
+  background: var(--paper-sunk);
+}
+
 /* A definition list read as a specification sheet. */
 .spec {
   margin: 0;
@@ -605,6 +648,14 @@ h3 {
   overflow-wrap: anywhere;
 }
 
+.spec > div {
+  transition: background var(--duration) ease;
+}
+
+.spec > div:hover {
+  background: var(--paper-sunk);
+}
+
 /* The character grid. Each cell copies its character, which is what a specimen
    is for. */
 .chars {
@@ -616,6 +667,10 @@ h3 {
   overflow: hidden;
 }
 
+/* A cell answers to the pointer, but it is not a control: there is nothing here to click, so the
+   feedback is the surface changing, never the sign moving. A transform on the sign would also put
+   it on its own compositing layer, and the browser would then scale a bitmap of it — which is what
+   makes an outline look ragged. */
 .ch {
   display: flex;
   flex-direction: column;
@@ -624,19 +679,14 @@ h3 {
   gap: var(--space-2);
   aspect-ratio: 1 / 1;
   padding: var(--space-3) var(--space-1);
-  border: 0;
   border-right: var(--hairline) solid var(--rule);
   border-bottom: var(--hairline) solid var(--rule);
   background: var(--paper);
-  color: inherit;
-  font: inherit;
-  cursor: copy;
   transition: background var(--duration) ease;
 }
 
 .ch .mn {
   --sign: var(--sign-md);
-  transition: transform var(--duration) ease;
 }
 
 .ch__key {
@@ -649,29 +699,8 @@ h3 {
   background: var(--paper-sunk);
 }
 
-.ch:hover .mn {
-  transform: scale(1.125);
-}
-
 .ch:hover .ch__key {
   color: var(--accent);
-}
-
-.ch:active .mn {
-  transform: scale(0.95);
-}
-
-.ch[data-copied] {
-  background: var(--accent);
-}
-
-.ch[data-copied] .mn,
-.ch[data-copied] .ch__key {
-  color: var(--on-accent);
-}
-
-.ch[data-copied] .ch__key::after {
-  content: " copied";
 }
 
 /* A code sample, with the one control a code sample needs. */
@@ -754,6 +783,14 @@ figcaption {
   margin-top: var(--space-3);
   font-size: var(--text-sm);
   color: var(--ink-soft);
+}
+
+.figure {
+  transition: border-color var(--duration) ease;
+}
+
+.figure:hover {
+  border-color: var(--accent);
 }
 
 

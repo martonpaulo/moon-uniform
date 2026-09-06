@@ -29,7 +29,4 @@
     block.appendChild(button);
   });
 
-  document.querySelectorAll('.ch[data-char]').forEach(function (cell) {
-    cell.addEventListener('click', function () { copy(cell.getAttribute('data-char'), cell); });
-  });
 })();

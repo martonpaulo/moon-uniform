@@ -67,7 +67,7 @@ If you make modifications, please add your name and contact here.
 N: Marton Paulo
 E: info@martonpaulo.com
 W: https://github.com/martonpaulo
-D: Design, engineering and research
+D: Authoring, engineering and research
 
 The work rests on published scholarship and archival material that is cited,
 never redistributed, in docs/sources.md. Michael Everson's proposal N4128 and his

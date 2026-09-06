@@ -108,14 +108,12 @@ def cells(text, lang='en', features='', weight='Regular'):
 def grid(chars, lang='en', features='', weight='Regular'):
     """One cell per character: the sign, and under it the character it stands for.
 
-    Each cell is a button that copies its character, because copying a character out of a specimen
-    is the thing a designer came for. The stylesheet gives it the cursor and the hover that say so.
+    A cell is not a control. Copying a Moon sign would put a Latin letter on the clipboard, which is
+    not what the person clicking it wanted, so there is nothing here to click.
     """
     return Markup(''.join(
-        f'<button type="button" class="ch" data-char="{html.escape(ch, quote=True)}" '
-        f'aria-label="Copy {html.escape(ch, quote=True)}">'
-        f'{moon(ch, lang, features, weight)}'
-        f'<span class="ch__key">{html.escape(ch)}</span></button>'
+        f'<div class="ch">{moon(ch, lang, features, weight)}'
+        f'<span class="ch__key">{html.escape(ch)}</span></div>'
         for ch in chars if not ch.isspace()))
 
 
@@ -159,8 +157,8 @@ def spec():
     """
     facts = font_facts()
     rows = [
-        ('Designer', md.AUTHOR),
-        ('Designer site', md.AUTHOR_SITE),
+        ('Author', md.AUTHOR),
+        ('Author site', md.AUTHOR_SITE),
         ('Foundry', md.FOUNDRY),
         ('Version', md.VERSION),
         ('Released', md.RELEASED),
