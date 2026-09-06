@@ -118,11 +118,21 @@ between 1880 and 1937 (catalogue §3d, issue #23).
 
 | `ss03` | H as a plain ring (fakoo, 1927 key, old poster), also in digit 8 | alternate |
 | `ss04` | Quotation marks as two high dots (Everson 1BEEA, conjectured) | alternate |
-| `ss05` | Moonwriter forms: letters as traced in the Possum Moonwriter writing square (A/V/K/X with one straight side, C/D as three-quarter circles, arcs with straight legs) | alternate |
+| `ss05` | Moonwriter forms: letters as traced in the Possum Moonwriter writing square (A/V/K/X with one straight side, C/D as three-quarter circles, arcs with straight legs). Two layers of certainty — see below | alternate |
 | `ss06` | H as a solid dot, the form of the 1877 "Specimens" sheet (historical use only: at this size a solid dot is hard to tell from the comma) | alternate |
 
 Each stylistic set reaches the letters **inside** composites too, not only isolated ones: under `ss05`
 the A in `about` is a Moonwriter A, and under `ss06` the H inside digit 8 is the 1877 H.
+
+**`ss05` carries two different levels of confidence, and they must not be conflated.** The
+*principle* is attested: the Moonwriter was a machine on which the user traced each letter freehand
+inside a writing square, and RNIB's 2008 review confirms it "required drawing the Moon letters
+freehand onto a plate" (McCall and Stone, 1992). Letters constrained by that square are geometrically
+different from printed Moon, which is why the set exists. The *exact outlines* are reconstructions
+from secondary diagrams and descriptions: whether A/V/K/X really use one orthogonal side plus a
+diagonal, how far C and D close, and the arc-plus-leg treatment of B/J/F/G/U/W are unverified until
+the Possum handbook is read (#6). `tests/regression.py` freezes the current sequence so it cannot
+drift by accident; that is a guard, not evidence.
 
 Levels, from the most contracted: **Grade 2** (default) → **1927 style** (`"calt" 0`; what *The Moon Magazine* of 1927
 actually used: digraphs, THE, AND and four suffix signs, no word signs) → **Grade 1** (`"calt" 0, "clig" 0`) →
