@@ -47,6 +47,44 @@ conventions of open font projects, and documentation that cites its sources inst
   third-party charts, the Unicode proposal, photographs of unknown provenance and the RNIB font were
   removed from the working tree, with what they establish kept as description and measurement.
 
+### Research — eleven sources read in full
+
+Twelve historical and modern sources were obtained and read, and the catalogue changed where they
+disagreed with it. Nothing they establish changed a glyph, a rule or a test: the 1927 comparison
+stays at zero mismatches.
+
+- **The numeral history is dated.** *The Moon System* (Regency Press, 1962) names three systems:
+  star numerals adopted 1847, Arabic figures adopted 1880, and in 1937 "a numeral sign, which is an
+  inverted TH character". The catalogue had the first as "Even/Odd numerals, 1877–1927", did not
+  have the second at all, and had no date for the third. The eight `ss01` shapes were compared with
+  the 1962 plate and match it (#22; the Arabic set is #23).
+- **The eight base signs have names.** Sharp angle, Half circle, Rounded hook, Right angle, Line,
+  and the three pairs N Z, O H, P Q. H is not unique: it is the small circle (#24).
+- **Moon's own alphabet sheet is a source.** It states boustrophedon and the guide brackets, the
+  suffix rule, the full stop and short stop, and that the initials of Lord, God, Jesus and Christ
+  stood for those names — which §15.5 had recorded as a lead (#25).
+- **A Moon adaptation outside the 1877 plate.** William Campbell's Revised Moon type for romanised
+  Taiwanese, 1888: fewer letters, seven tone marks, redrawn shapes, Arabic figures, and no
+  boustrophedon, a century before the RNIB dropped it (#26).
+- **Moon has attested production sizes.** 8 × 8 mm (RNIB 2008) and about point 28 for dotted Moon
+  (VICTAR 2003). `make specimen` now prints 8 mm first (#27).
+- **Dotted Moon has published reader evidence.** The 5 × 5 matrix is attested, not chosen; no
+  measured difference from lined Moon; the characters teachers doubted were A K V X, then O H, then
+  N Z; and two embosser vendors produce two different standards (#28).
+- **The Duxbury corrections are applied.** Grade 1 keeps limited contractions, capitals have an
+  optional indicator, 22 × 21 is a Juliet example, and the seven candidate contractions are recorded
+  as demo-mode candidates rather than repertoire (#29).
+- **Esperanto: a documented negative.** A complete-text search of the 334-page history of the blind
+  Esperanto movement returns zero occurrences of "Moon" (#21).
+
+### Added
+- [`docs/materials.md`](docs/materials.md): what the project still wants to read, what it has read
+  with the link it was reached through, the negative results worth not repeating, and the sources
+  only a person can fetch (#30).
+- A README banner drawn from the font's own outlines by `tools/banner.py`, and the ten wanted
+  materials with who is likely to hold them.
+- `make banner`, and 8 mm on the specimen sheets.
+
 
 ## 0.7 — 2026-09-05
 - 100 % coverage of the fontvs.com language sets (Arabic, Czech, German, Greek, English, Spanish, French, Indonesian,
