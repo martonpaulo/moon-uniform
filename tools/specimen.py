@@ -6,7 +6,7 @@ instead of being dropped, and no row is drawn outside the printable area (review
 carries the font version, the cell size and a calibration ruler, so a reader can verify that the
 sheet was printed at 100 % before judging any dimension.
 
-Usage: specimen.py [--font F] [--sizes 12,16,20] [--out specimen.svg]  -> SVG + PDF + PNG per page
+Usage: specimen.py [--font F] [--sizes 8,12,16,20] [--out specimen.svg]  -> SVG + PDF + PNG per page
 """
 import argparse, os, sys, subprocess
 import uharfbuzz as hb
@@ -38,7 +38,7 @@ ROWS = [
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--font', default=os.path.join(ROOT, 'fonts', 'otf', 'MoonUniform-Bold.otf'))
-    ap.add_argument('--sizes', default='12,16,20', help='cell sizes in mm')
+    ap.add_argument('--sizes', default='8,12,16,20', help='cell sizes in mm')
     ap.add_argument('--out', default=os.path.join(ROOT, 'build', 'specimen.svg'))
     a = ap.parse_args()
     font = TTFont(a.font); upm = font['head'].unitsPerEm; glyphs = font.getGlyphSet()

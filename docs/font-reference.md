@@ -21,7 +21,7 @@ Licensed under the SIL Open Font License 1.1 (see `LICENSE`).
 | `fonts/otf`, `fonts/ttf`, `fonts/webfonts` | The compiled fonts: three static weights (stroke 70 / 95 / 130), plus the Dotty variant |
 | `tools/proof.py` | Shapes the test cases with HarfBuzz, prints the glyph names, renders the proof sheet into `build/` |
 | `tools/boustrophedon.py` | Typesets text the historical way: alternating line direction and guide brackets (or `--ltr`) |
-| `tools/specimen.py` | A4 specimen sheets at 12, 16 and 20 mm cells, Bold weight, for swell paper or embossing |
+| `tools/specimen.py` | A4 specimen sheets at 8, 12, 16 and 20 mm cells, Bold weight, for swell paper or embossing; 8 mm is the size RNIB states Moon is produced at |
 | `tools/site_assets.py` | Builds the specimen site from the templates in `web/`, shaping every fixed specimen to SVG |
 | `tests/regression.py` | Regression test: cases with their expected glyph sequences; exit 1 on mismatch |
 | `tests/compare_1927.py` | Compares the font's output for page 42 of *The Moon Magazine* (May 1927) with Everson's transcription |
@@ -310,6 +310,15 @@ small (see `../docs/figures/hinting-comparison.png`). The OTFs are unhinted, as 
   letter heights: at 12, 16 and 20 mm the Bold stroke is 1.56, 2.08 and 2.60 mm and a common dot is
   2.04, 2.72 and 3.40 mm across. Whether those work by touch is a question for a Moon reader with the
   sheet in hand, and braille norms do not answer it.
+
+  Two sources do give the sizes Moon is actually **produced** at, which is not the same as validation
+  but is the right thing to compare against. RNIB's 2008 review states that Moon is "physically
+  larger than braille (**8x8mm** compared to 4x6mm)". The 2003 *Dotted Moon* project reports its
+  embossed characters as "approximately equivalent to **point 28** in size", about 9.9 mm — and that
+  36% of the teachers surveyed thought that size was **too small** for their students, against 56%
+  who thought it about right. `tools/specimen.py` therefore prints 8 mm first, then 12, 16 and 20, so
+  the attested size and the larger ones can be compared on one desk. 8 mm is a character size in the
+  source and a cell advance on the sheet; nothing here claims they are the same measurement.
 
 ## Known limitations
 
