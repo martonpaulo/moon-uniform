@@ -1613,6 +1613,9 @@ footer a {
 .pairs {
   columns: var(--cols, 1) 13rem;
   column-gap: var(--space-8);
+  /* As wide as the columns it holds, not as wide as the measure. A two-entry list stretched over
+     the full measure put its signs half a page from their words with nothing in between. */
+  max-width: calc(var(--cols, 1) * 24rem);
   margin: 0;
 }
 
@@ -1637,7 +1640,9 @@ footer a {
 .pair {
   --row-pad: var(--space-2);
   display: grid;
-  grid-template-columns: minmax(5rem, 45%) minmax(0, 1fr);
+  /* A share of the column, but never more than 12rem: at 45% of a wide column the sign started so
+     far from its word that the two stopped reading as a pair. */
+  grid-template-columns: clamp(5rem, 45%, 12rem) minmax(0, 1fr);
   align-items: center;
   gap: var(--space-3);
   min-height: var(--space-8);
