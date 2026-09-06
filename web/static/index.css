@@ -8,8 +8,7 @@
    --------------------------------------------------------------------------- */
 
 .hero {
-  padding: clamp(var(--space-8), 5vw, var(--space-16)) 0
-           clamp(var(--space-6), 4vw, var(--space-12));
+  padding: var(--section-y) 0 var(--section-y-tight);
 }
 
 /* The title wraps. It had a non-breaking space in it, which held it on one line and pushed it off
@@ -25,7 +24,7 @@
 
 .hero .sub {
   margin: 0 0 var(--space-6);
-  font-size: clamp(var(--text-lg), 1rem + 0.5vw, var(--text-xl));
+  font-size: var(--text-lead);
   line-height: 1.5;
 }
 
@@ -35,7 +34,7 @@
 .hero .strip {
   display: none;
   width: 100%;
-  margin: 0 0 clamp(var(--space-6), 3.5vw, var(--space-8));
+  margin: 0 0 var(--space-8);
 }
 
 .hero .strip--narrow {
@@ -64,7 +63,7 @@
 
 .hero .actions p {
   margin: 0;
-  max-width: 44ch;
+  max-width: var(--measure-narrow);
   font-size: var(--text-sm);
   color: var(--ink-soft);
 }
@@ -234,8 +233,8 @@
 }
 
 .seg label:has(input:focus-visible) {
-  outline: 3px solid var(--focus);
-  outline-offset: -3px;
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: calc(var(--focus-width) * -1);
 }
 
 .seg input {

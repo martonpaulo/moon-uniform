@@ -82,6 +82,7 @@
   --text-2xl:  2rem;
   --text-h2:   clamp(1.5rem, 1rem + 2vw, 2.25rem);
   --text-h1:   clamp(2rem, 1.25rem + 4vw, 4rem);
+  --text-lead: clamp(var(--text-lg), 1rem + 0.5vw, var(--text-xl));
 
   --track-wide:  0.125em;   /* uppercase labels */
   --track-tight: -0.02em;   /* large headings */
@@ -107,9 +108,19 @@
 
   --page-max: 80rem;
   --measure:  68ch;
+  --measure-narrow: 44ch;   /* a note set beside something, not under it */
   --rail:     clamp(6rem, 11vw, 12rem);
+  --rail-term: 12rem;       /* the term column of a definition list */
+  --cell-min: 3.5rem;       /* the smallest a character cell may become */
   --gutter:   clamp(var(--space-4), 4vw, var(--space-16));
   --gap:      clamp(var(--space-6), 3.5vw, var(--space-12));
+
+  /* The vertical rhythm of a section, and of a section that carries less. Written once: three
+     different growth rates for the same idea is how a page stops feeling set. */
+  --section-y:       clamp(var(--space-8), 5vw, var(--space-16));
+  --section-y-tight: clamp(var(--space-8), 4vw, var(--space-12));
+
+  --focus-width: 3px;
 
   /* Specimen heights. In rem, so a reader who enlarges their text enlarges
      the signs with it. */
@@ -186,7 +197,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--focus);
+  outline: var(--focus-width) solid var(--focus);
   outline-offset: 2px;
   border-radius: var(--radius-sm);
 }
@@ -420,7 +431,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 .block {
-  padding: clamp(var(--space-8), 5vw, var(--space-16)) 0;
+  padding: var(--section-y) 0;
   border-top: var(--hairline) solid var(--rule);
 }
 
@@ -428,7 +439,7 @@ textarea::-webkit-scrollbar-thumb:hover {
    --bar-height, because a guess here is wrong the moment the bar wraps or the reader enlarges their
    text; the fallback is only for the first paint. */
 [id] {
-  scroll-margin-top: calc(var(--bar-height, 3rem) + var(--space-4));
+  scroll-margin-top: calc(var(--bar-height, var(--space-12)) + var(--space-4));
 }
 
 .prose p {
@@ -463,9 +474,10 @@ h2 {
 }
 
 /* The first paragraph after a heading is set larger; the step down to the rest
-   is what tells a reader where a section begins. */
+   is what tells a reader where a section begins. The same size the opening
+   sentence of the page uses, so a lead paragraph is one thing everywhere. */
 .prose > h2 + p {
-  font-size: 1.08em;
+  font-size: var(--text-lead);
 }
 
 h3 {
@@ -733,7 +745,7 @@ h3 {
 
 @media (min-width: 40rem) {
   .spec > div {
-    grid-template-columns: 12rem minmax(0, 1fr);
+      grid-template-columns: var(--rail-term) minmax(0, 1fr);
   }
 }
 
@@ -755,7 +767,7 @@ h3 {
    is for. */
 .chars {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(var(--cell-min), 1fr));
   border-top: var(--hairline) solid var(--rule);
   border-left: var(--hairline) solid var(--rule);
   border-radius: var(--radius);
@@ -1012,7 +1024,7 @@ figcaption {
 }
 
 footer {
-  padding: clamp(var(--space-8), 4vw, var(--space-12)) 0 var(--space-16);
+  padding: var(--section-y-tight) 0 var(--space-16);
   border-top: var(--hairline) solid var(--rule-strong);
   background: var(--paper-sunk);
   font-size: var(--text-sm);

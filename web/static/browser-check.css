@@ -4,13 +4,12 @@
    ========================================================================== */
 
 .intro {
-  padding: clamp(var(--space-8), 5vw, var(--space-12)) 0
-           clamp(var(--space-4), 3vw, var(--space-8));
+  padding: var(--section-y) 0 var(--section-y-tight);
 }
 
 .intro h1 {
   margin: 0 0 var(--space-3);
-  font-size: clamp(var(--text-2xl), 1.25rem + 3vw, 3rem);
+  font-size: var(--text-h1);
   font-weight: 700;
   line-height: var(--leading-tight);
   letter-spacing: var(--track-tight);
