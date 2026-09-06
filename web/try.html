@@ -28,15 +28,17 @@
         <label><input type="radio" name="level" value="{{ css }}"{{ ' checked' if not css }}> {{ name }}</label>
         {% endfor %}
       </span>
-      <label>Size <input type="range" id="size" min="24" max="120" step="2" value="48"></label>
-      <label>Weight
-        <select id="weight">
-          <option value="300">Light</option>
-          <option value="400" selected>Regular</option>
-          <option value="700">Bold</option>
-        </select>
-      </label>
-      <label><input type="checkbox" id="raised"> Raised</label>
+      <span class="controls__set">
+        <label>Size <input type="range" id="size" min="24" max="120" step="2" value="48"></label>
+        <label>Weight
+          <select id="weight">
+            <option value="300">Light</option>
+            <option value="400" selected>Regular</option>
+            <option value="700">Bold</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="raised"> Raised</label>
+      </span>
     </div>
 
     <p class="warn" id="warning" role="status"></p>

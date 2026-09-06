@@ -135,12 +135,13 @@
 
   <div class="prose">
     <h2>Short forms are whole words, not letter patterns</h2>
-    <p>A word sign or an abbreviation only stands for a word when the word stands alone. The two
-      rows below are the same letters in both columns; only the space around them differs.</p>
+    <p>A word sign or an abbreviation only stands for a word when the word stands alone. Each pair
+      below starts with the same letters. The first is one sign, because it is the whole word; the
+      second is spelled out, because those letters are only the beginning of a longer one.</p>
   </div>
 
   <div class="stack-top">
-    {{ ui.signs(BOUNDARY_ROWS, 'Text', 'Moon') }}
+    {{ ui.signs(BOUNDARY_ROWS, 'Word', 'Moon') }}
   </div>
 
   <p class="note stack-top">The two-letter pairs behave the other way round: <em>th</em>,
