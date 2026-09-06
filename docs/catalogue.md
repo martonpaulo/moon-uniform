@@ -39,9 +39,11 @@ three are never merged, because that difference is what makes the catalogue usab
 | StaffsMaths Moon | Iconic digit variant (see §3) |
 | ISO 15924 `Moon` (218) | Registered script code; Wikidata Q918391 |
 
-Grades (as in braille): **Grade 1** (one Moon character per Latin letter; Duxbury keeps only "and"), **Grade 2**
-(contracted: logograms, suffixes and word abbreviations, §5) and **Grade ½** ("everything spelled out", Duxbury
-only). The 1927 *Moon Magazine* uses an intermediate level (§15d).
+Grades (as in braille): **Grade 1** (one Moon character per Latin letter), **Grade 2** (contracted:
+logograms, suffixes and word abbreviations, §5) and **Grade ½** ("everything spelled out"). Duxbury's
+`[g1]` keeps *limited* contractions — its help gives "and" as an example, not as an inventory, and a
+run of its Mac build also kept the TH sign — so the grade names do not by themselves establish that
+two implementations agree (§5f). The 1927 *Moon Magazine* uses an intermediate level (§15d).
 
 ---
 
@@ -129,7 +131,10 @@ new and very simple forms" — twenty-seven, because the AND sign is counted wit
   in the 1877 embossed chart (Fig. 1), the 1927 cover, the poster the poster, fakoo (fakoo) and the Newcastle chart;
   (c) **half-filled small circle** (◐) in the RNIB sheet (the RNIB sheet), the RNIB font, the unattributed list and Everson's chart.
 - **Lower case** does not exist; the RNIB font and the poster map Latin lower case to the same glyphs.
-- **No capitals**: Moon does not mark capitalisation (Duxbury `[caplv1]`/`[caplv3]`).
+- **Capitals are normally not marked**, but an optional indicator exists for exceptional uses: both
+  Moon templates Duxbury ships differ in exactly one line, `[caplv1]` (suppress, recommended) against
+  `[caplv3]` (indicate), and the bundled help refers those exceptional cases to §3.4 of the RNIB
+  manual. No source in this project shows the indicator's **shape**, so the font has no capital sign.
 
 ### 2b. The Moonwriter shapes (the Moonwriter guide) differ from the charts
 
@@ -312,7 +317,7 @@ In Swedish `:A` = ä. The 1927 page (§15d) also shows the suffix before a plura
 | R | rather | same |
 | S | some | same |
 | T | that | same |
-| U | under | **Everson only**; the RNIB sheet give no word for U |
+| U | under | **Everson only**; the RNIB sheet gives no word for U. Duxbury's compiled table separately records `under` → U (§5f) — implementation evidence of a different kind, not a second chart |
 | V | very | the RNIB letter chart, the photographed RNIB sheet, Everson (wrong glyph printed), letterly |
 | W | was | RNIB sheet, Everson, letterly |
 | X | it | same |
@@ -360,9 +365,63 @@ profile would belong to an edition rather than to the script. The font does not 
 
 ### 5f. Duxbury rules (RNIB "Moon Transcribers Instruction Manual", April 1996)
 Duxbury DBT (table `eng-xukmoon`, May 1999, with RNIB and Enabling Technologies): `[g2]` Grade 2 (all
-contractions), `[g1]` Grade 1 (limited; "and" kept), `[g0.5]` fully spelled; `[caplv1]` suppresses capitals
-(recommended), `[/]` prevents contraction inside a letter group. 22 characters per line, 21 lines per page. No
-Moon-to-print. The 1996 manual is the normative Grade 2 reference and is not online.
+contractions), `[g1]` Grade 1 (**limited** contractions; the help gives "and" as an example, not an
+inventory), `[g0.5]` fully spelled; `[caplv1]` suppresses capitals (recommended), `[caplv3]`
+indicates them, `[/]` prevents contraction inside a letter group. No Moon-to-print. The 1996 manual
+is the normative Grade 2 reference; its **full text has not been obtained** — public excerpts and an
+RNIB-assisted implementation derived from it exist, which is not the same as saying no copy exists
+anywhere.
+
+**Page grid.** The often-quoted "22 characters per line, 21 lines per page" is a *worked example in
+Duxbury's help* for an Enabling Technologies Juliet embosser on 13 × 10¾ inch paper excluding
+tractor-feed margins. It is not a property of Moon.
+
+**Display with the RNIB font.** The bundled help contradicts itself: a font-specific page describes
+optional display and printing with a separately installed RNIB Moon font, listing cursor-alignment
+problems and no support in Search/Replace, while a retained August 2000 limitations page and the
+translator-detail page both say Moon-font display is unavailable. Neither has been tested on
+Windows. Both are recorded; neither is adopted.
+
+**Which package was inspected.** DBT 15.1 SR1 for Windows and for Mac carry byte-identical Moon
+data: forward table `enmocp.btb`, 19,471 bytes, header `ENMOCP 3;4 150609`; reverse-side
+`enmocb.btb`, 23,630 bytes, byte-for-byte identical to the generic English braille table
+`engbpc.btb`, which is consistent with the documented absence of Moon-to-print. The two shipped
+templates differ in exactly one line: `[g2u][caplv3]` against `[g2u][caplv1]`. Full fingerprints and
+method: [`duxbury-inspection.md`](duxbury-inspection.md) and
+[`duxbury-mac-inspection.md`](duxbury-mac-inspection.md).
+
+#### 5f-i. Candidate contractions found in Duxbury's table — not adopted
+
+These are **research candidates**, not repertoire. Each was read as a literal in the compiled table
+and then seen in a runtime translation, but every runtime run was made in demo mode, which
+deliberately inserts random `d`, `e`, `m` and `o` characters into the output. Nothing here is in
+`sources/tables.py` and nothing here is a rule until clean, licensed output confirms it.
+
+| Candidate | Suggested output | What the font does today |
+|---|---|---|
+| `under` | U | spelled out (§5c keeps the RNIB sheet's 23 word signs) |
+| `afternoon` | A F N | spelled out |
+| `today`, `to-day` | T D | spelled out |
+| `tomorrow`, `to-morrow` | T M | spelled out |
+| `tonight`, `to-night` | T N | spelled out |
+| `yesterday` | Y D | spelled out |
+| `children` | CH + N | CH I L D R E N |
+
+Three words appear in the same table as apparent exceptions — `beethoven`, `firsthand`, `outhaul` —
+where Duxbury keeps T and H as letters and this font contracts them to the TH sign. Why the records
+exist, and in which grade they apply, is unresolved.
+
+#### 5f-ii. Duxbury's grades and this font's levels are not established as equivalent
+
+Measured, not assumed. In a verified Duxbury Grade 1 run, `ch` and `wh` stayed as separate letters
+while `the` and `th` used the TH sign; this font's Grade 1 produces the CH and WH digraphs. In a
+verified Grade ½ run — "everything spelled out" — `the` still came out as the TH sign; this font
+spells it T H E. `knowing`, `likeness` and `knowledge` also differ: Duxbury kept `know` before the
+suffix and did not hyphenate `knowledge`, where this font follows Everson's K‑:G, L‑:S and K‑LEDGE.
+
+The useful question is not which is right but **which source or edition a level promises to
+reproduce**. This font's levels reproduce the RNIB sheet, Everson and the 1927 page, and
+`tests/compare_1927.py` holds them to it.
 
 ---
 
@@ -483,7 +542,11 @@ alphabet that shares a name, and one photographed page is not a chart.
   converter with digits (`#`), and (`&`), the/th (`>`), wh (`$`), ch (`%`), 8 suffixes, 23 word signs, 12
   abbreviations and `£` → `l#`. Bug: ‑ment mapped to `:m` instead of `:t`.
 - **Duxbury DBT** (commercial): English/Moon tables (`eng-xukmoon`), Grades 2/1/½, Enabling Technologies embosser
-  "Moon mode", RNIB Moon font for display.
+  "Moon mode", and — according to one bundled help page and against two others — optional display with a
+  separately installed RNIB Moon font (§5f). Its own 2003 users reported that "the software does not make use of a
+  Moon font and translated text is presented as Braille".
+- **Enterprise Moon translator**: named by the Queensland Braille Writers Association in RNIB's 2009 survey as
+  what it uses alongside Duxbury to produce dotty Moon on Everest embossers. Not inspected here.
 - **Online Moon Type Generator** (Byron Knoll): Grade 1, closed source. **dCode**, **CipherChronicle**: A–Z (dCode also
   digits). **fakoo.de**: `text2moon.html` (images in standard Moon, Dotty Moon and Moon‑9), `moon-decoder.html`,
   `moon-lesen.html`.
@@ -583,8 +646,9 @@ Sept 2026; use the Wayback Machine. bsblind.co.uk and scip.org.uk are dead.
 | **Direction** | boustrophedon with guide brackets (1877–1990) | left→right (RNIB since 1990; font; Duxbury) | — |
 
 ### 11c. Data differences
-1. **U = under** only in Everson. 2. **V** printed with the B glyph in Everson's table. 3. Duxbury's Grade 1 still
-contracts "and"; Wikipedia describes Grade 1 as one-letter-per-letter. 4. Dates: N4128 said 1945 (error), 1845 in
+1. **U = under** only in Everson. 2. **V** printed with the B glyph in Everson's table. 3. Duxbury's Grade 1 keeps limited
+contractions — "and" is its documented example, and a verified run also kept the TH sign; Wikipedia describes
+Grade 1 as one-letter-per-letter (§5f-ii). 4. Dates: N4128 said 1945 (error), 1845 in
 N4128R; 1843 (conception), 1845 (publication), 1847 (first book). 5. "40 characters" vs 79 chart positions.
 6. Languages: 80 (Moon 1872), 346 (RNIB board), "more than four hundred" (*The Moon System*, 1962), 400+
 (Newcastle), 471 (Omniglot), **476** — the figure printed in Moon's own 1898 publication list ("in 476 languages
