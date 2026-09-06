@@ -1,4 +1,4 @@
-/* The type tester: the one part of this page that uses the live webfont, and the check that says
+/* The type tester: the one page that uses the live webfont, and the check that says
    whether the reader's browser actually applied the rules. */
 (function () {
   'use strict';

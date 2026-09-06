@@ -1,0 +1,128 @@
+{% extends "_base.html" %}
+{% import "partials/macros.html" as ui %}
+{% set PAGE = 'alphabet' %}
+
+{% block title %}The alphabet — Moon Uniform{% endblock %}
+{% block description %}Every sign Moon Uniform draws: the twenty-six letters and the eight shapes they are built from, numbers and punctuation, the three weights, and the other scripts Moon was carried into.{% endblock %}
+
+{% block content %}
+
+{% call ui.section('01', 'The letters', 'letters', wide=True) %}
+
+  <div class="prose">
+    <h1>Eight shapes, turned around</h1>
+    <p>Moon kept the letters a newly blind reader already knows, and replaced the others with
+      lines, curves and angles that stay apart under a finger. Turn one of them around and it
+      becomes another letter. That is the point: fewer shapes to learn.</p>
+    <p>In this font, every shape is drawn by a rule, not by hand. Each one sits in a square cell
+      of 1000 units, inside a body of 700. A shape only changes when its rule changes.</p>
+  </div>
+
+  <div class="chars stack-top">{{ grid('ABCDEFGHIJKLMNOPQRSTUVWXYZ', features=PLAIN) }}</div>
+
+{% endcall %}
+
+
+{% call ui.section('02', 'The eight shapes', 'groups') %}
+
+  <div class="prose">
+    <h2>Learn one, and you have four letters</h2>
+    <p>The RNIB teaching manual groups the alphabet into eight base shapes: five that give four
+      letters each when turned, and three pairs. These are its own names for them.</p>
+  </div>
+
+  <table class="tbl stack-top">
+    <thead>
+      <tr>
+        <th scope="col">Shape</th>
+        <th scope="col">Letters</th>
+        <th scope="col" class="s">In Moon</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for name, letters in BASE_SIGNS %}
+      <tr>
+        <th scope="row" class="k">{{ name }}</th>
+        <td>{{ letters | join(' ') }}</td>
+        <td class="s">{{ moon(letters, features=PLAIN) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p class="note stack-top">O and H are the same shape at two sizes, which is why a chart can look
+    as though H were a ring, a half-filled circle or a solid dot: it is a small circle drawn with a
+    thick line. The font uses the half-filled form, and offers the other two as alternates.</p>
+
+{% endcall %}
+
+
+{% call ui.section('03', 'Numbers and punctuation', 'numbers', wide=True) %}
+
+  <div class="prose">
+    <h2>A sign that says “a number follows”</h2>
+    <p>A number takes two cells: Moon puts a sign in front of it, exactly as braille does, and then
+      the letters A to J stand for 1 to 0. That sign was adopted in 1937, and it is the
+      <em>the</em> sign turned upside down — a bar with the dot below instead of above.</p>
+  </div>
+
+  <div class="chars stack-top">{{ grid("0123456789.,;:'!?-()", features=PLAIN) }}</div>
+
+  <p class="note stack-top">Moon has had three numbering systems. The
+    <a href="history.html#changes">history page</a> shows what changed and when.</p>
+
+{% endcall %}
+
+
+{% call ui.section('04', 'Reading size', 'size', wide=True) %}
+
+  <div class="prose">
+    <h2>Set to be read with a finger, not an eye</h2>
+    <p>RNIB gives the size of a Moon character as about 8 × 8 mm, against 4 × 6 mm for a braille
+      cell. These are screen sizes, shown so you can see the shapes; the
+      {{ doc('tools/specimen.py', 'printable sheets') }} start at the 8 mm the guidance names.</p>
+  </div>
+
+  {{ ui.steps(WATERFALL_ROWS) }}
+
+{% endcall %}
+
+
+{% call ui.section('05', 'Weights', 'weights', wide=True) %}
+
+  <div class="prose">
+    <h2>The line is what the finger follows</h2>
+    <p>The shapes are the same in all three weights. Only the thickness of the line changes, from
+      70 units to 130 in a cell of 1000. There is also {{ meta.DOTTY_FAMILY }}, which turns the
+      same shapes into a 5 × 5 pattern of dots, for braille machines and pin displays.</p>
+  </div>
+
+  {{ ui.steps(WEIGHT_ROWS, stacked=True) }}
+
+{% endcall %}
+
+
+{% call ui.section('06', 'Other languages', 'languages') %}
+
+  <div class="prose">
+    <h2>Moon was carried into other scripts</h2>
+    <p>In the nineteenth century, Moon was adapted for many languages. Greek, Cyrillic, Armenian
+      and Arabic are in this font. The English short forms are not: they stay in English, which
+      is where they were written down. Any sign without a source is marked as a guess on the
+      <a href="research.html">research page</a>.</p>
+  </div>
+
+  <table class="tbl stack-top">
+    <tbody>
+      {% for lang, text in SAMPLES %}
+      <tr>
+        <th scope="row" class="k" lang="{{ lang }}">{{ text }}</th>
+        <td class="s">{{ moon(text, lang=lang) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+{% endcall %}
+
+{% endblock %}

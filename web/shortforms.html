@@ -1,0 +1,152 @@
+{% extends "_base.html" %}
+{% import "partials/macros.html" as ui %}
+{% set PAGE = 'shortforms' %}
+
+{% block title %}Short forms — Moon Uniform{% endblock %}
+{% block description %}Every word, ending and abbreviation that Moon writes as one sign: the two logograms, the 23 one-letter word signs, the 12 abbreviations and the 8 suffix signs, each shown in Moon.{% endblock %}
+
+{% block content %}
+
+{% call ui.section('01', 'Short forms', 'what') %}
+
+  <div class="prose">
+    <h1>Everything that becomes one sign</h1>
+    <p>Moon shortens the words and endings that come up most often. It is the same idea as braille
+      Grade 2, and for the same reason: a raised page is large, a finger reads it slowly, and every
+      cell saved is time given back to the reader.</p>
+    <p>This is the whole list. It comes from the
+      {{ doc('sources/tables.py', 'table the font is built from') }}, so the page cannot say one
+      thing while the font does another. Where a form is
+      {{ src('rnib', 'on the RNIB sheet') }} it is here; where no document shows a form, it is not
+      in the font at all.</p>
+  </div>
+
+  {{ ui.stats([
+      (SHORTFORM_COUNTS.logograms, 'logograms', 'Whole words with a sign of their own.'),
+      (SHORTFORM_COUNTS.wordsigns, 'word signs', 'One letter standing for one common word.'),
+      (SHORTFORM_COUNTS.abbreviations, 'abbreviations', 'A word cut down to two or three letters.'),
+      (SHORTFORM_COUNTS.suffixes, 'endings', 'A sign that replaces the end of a word.'),
+  ]) }}
+
+{% endcall %}
+
+
+{% call ui.section('02', 'Logograms', 'logograms') %}
+
+  <div class="prose">
+    <h2>Two words with a sign of their own</h2>
+    <p>These are not letters standing in for words. They are signs that exist only to be these two
+      words, and they are the oldest short forms in Moon: both are on Moon's own alphabet sheet.</p>
+  </div>
+
+  <div class="stack-top">
+    {{ ui.signs(LOGOGRAM_ROWS, 'Word', 'Moon') }}
+  </div>
+
+  <p class="note stack-top">The <strong>the</strong> sign does double duty: inside a word it stands
+    for the letters “th”, the way the old letter thorn did. So <em>heather</em> is written with it,
+    and so is <em>thing</em>.</p>
+
+{% endcall %}
+
+
+{% call ui.section('03', 'Word signs', 'wordsigns') %}
+
+  <div class="prose">
+    <h2>One letter, one word</h2>
+    <p>A single Moon letter, standing alone between spaces, is read as a whole word. The letter is
+      usually the first letter of that word. Inside a word it is just a letter again, so
+      <em>but</em> is one sign and <em>button</em> is spelled out.</p>
+  </div>
+
+  <div class="stack-top">
+    {{ ui.signs(WORDSIGN_ROWS, 'Word', 'Moon') }}
+  </div>
+
+  <p class="note stack-top">The letters A, I, O and Z have no word. On
+    {{ src('proposal', "Everson's chart") }} U stands for <em>under</em>, but the RNIB sheet leaves
+    it blank, so this font leaves it blank too.</p>
+
+{% endcall %}
+
+
+{% call ui.section('04', 'Abbreviations', 'abbreviations') %}
+
+  <div class="prose">
+    <h2>Words cut down to two or three letters</h2>
+    <p>Twelve words are written with only some of their letters. Like the word signs, they only
+      count when the word stands alone.</p>
+  </div>
+
+  <div class="stack-top">
+    {{ ui.signs(ABBREVIATION_ROWS, 'Word', 'Moon') }}
+  </div>
+
+{% endcall %}
+
+
+{% call ui.section('05', 'Endings', 'suffixes') %}
+
+  <div class="prose">
+    <h2>A sign that replaces the end of a word</h2>
+    <p>Moon's own alphabet sheet states the rule: words ending in <em>ing</em>, <em>ment</em>,
+      <em>tion</em> and <em>ness</em> “have the last letter put for the whole syllable, as G for
+      ING, T for MENT”, with “two dots one above the other giving notice of the contraction”. The
+      RNIB sheet adds four more endings.</p>
+  </div>
+
+  <div class="stack-top">
+    {{ ui.signs(SUFFIX_ROWS, 'Ending', 'An example word, in Moon') }}
+  </div>
+
+  <p class="note stack-top">An ending sign survives in front of a plural <em>s</em>: the 1927
+    magazine writes <em>ornaments</em> with the <em>-ment</em> sign and then an S.</p>
+
+{% endcall %}
+
+
+{% call ui.section('06', 'Put together', 'compounds') %}
+
+  <div class="prose">
+    <h2>A word sign carrying an ending</h2>
+    <p>When a word starts with a word-sign word and ends with one of the endings, both apply, joined
+      by a hyphen: <em>knowing</em> is the K sign, a hyphen, then the <em>-ing</em> sign.</p>
+  </div>
+
+  <div class="stack-top">
+    {{ ui.signs(COMPOUND_ROWS, 'Word', 'Moon') }}
+  </div>
+
+  <h3>And one word that is spelled out after the sign</h3>
+  <p class="note">This pattern is not a licence to shorten every word that happens to begin with a
+    word-sign word. Each one needs a document showing it, and so far there is one:
+    {{ src('proposal', 'Everson prints') }} <em>knowledge</em> as the K sign, a hyphen, then LEDGE.
+    <em>knowledgeable</em> is spelled out in full, because nothing shows it shortened.</p>
+
+  <div class="stack-top">
+    {{ ui.signs(SPELLED_COMPOUND_ROWS, 'Word', 'Moon') }}
+  </div>
+
+{% endcall %}
+
+
+{% call ui.section('07', 'When they do not fire', 'boundaries') %}
+
+  <div class="prose">
+    <h2>Short forms are whole words, not letter patterns</h2>
+    <p>A word sign or an abbreviation only stands for a word when the word stands alone. The two
+      rows below are the same letters in both columns; only the space around them differs.</p>
+  </div>
+
+  <div class="stack-top">
+    {{ ui.signs(BOUNDARY_ROWS, 'Text', 'Moon') }}
+  </div>
+
+  <p class="note stack-top">The two-letter pairs behave the other way round: <em>th</em>,
+    <em>ch</em> and <em>wh</em> are signs wherever they appear, inside a word as well as at its
+    edges. That is why they survive at Grade 1, when everything else has been switched off. You can
+    watch all four levels change on the <a href="try.html">try it</a> page.</p>
+
+{% endcall %}
+
+{% endblock %}

@@ -1,0 +1,167 @@
+{#
+  The shapes every page is built from. Defined once here and called, never copied into a template:
+  a section's markup, a card grid and a table of signs each exist in exactly one place, so a change
+  to the structure or to what a screen reader hears is a change in one file.
+
+  Import at the top of a page:  {% raw %}{% import "partials/macros.html" as ui %}{% endraw %}
+#}
+
+{#
+  A numbered section. The number is decoration and is hidden from the accessibility tree, so a
+  screen reader hears the heading rather than "zero one".
+
+    {% raw %}{% call ui.section('01', 'What Moon is', 'what') %} … {% endcall %}{% endraw %}
+#}
+{% macro section(number, label, id, wide=False) %}
+<section class="block" id="{{ id }}">
+  <div class="wrap grid">
+    <p class="label"><span class="n" aria-hidden="true">{{ number }}</span> {{ label }}</p>
+    <div class="field{% if wide %} field--wide{% endif %}">
+      {{ caller() }}
+    </div>
+  </div>
+</section>
+{% endmacro %}
+
+{#
+  A section with no number, for pages that read as prose rather than as a specification.
+#}
+{% macro plain_section(label, id, wide=False) %}
+<section class="block" id="{{ id }}">
+  <div class="wrap grid">
+    <p class="label">{{ label }}</p>
+    <div class="field{% if wide %} field--wide{% endif %}">
+      {{ caller() }}
+    </div>
+  </div>
+</section>
+{% endmacro %}
+
+{#
+  A row of short statements. `items` is a list of (heading, html) pairs; the heading may carry a
+  link. Used for the routes on the front page and for the points on the history page.
+#}
+{% macro cards(items) %}
+<div class="cards stack-top">
+  {% for heading, body in items %}
+  <div class="hoverable">
+    <h3>{{ heading }}</h3>
+    <p>{{ body }}</p>
+  </div>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{#
+  A table of signs: the thing on the left, the Moon on the right. `rows` is a list of
+  (key, text-to-set, features) triples; features may be an empty string for the default level.
+  The Moon cell is an image with the source text as its label, so a reader who cannot see the
+  outlines still hears what the sign says.
+#}
+{% macro signs(rows, key_head, sign_head, note_head=None) %}
+<table class="tbl">
+  <thead>
+    <tr>
+      <th scope="col">{{ key_head }}</th>
+      <th scope="col" class="s">{{ sign_head }}</th>
+      {% if note_head %}<th scope="col">{{ note_head }}</th>{% endif %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    <tr>
+      <th scope="row" class="k">{{ row[0] }}</th>
+      <td class="s">{{ moon(row[1], features=row[2]) }}</td>
+      {% if note_head %}<td>{{ row[3] }}</td>{% endif %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}
+
+{#
+  A stepped specimen: a label, then one specimen at a set size. The waterfall and the weights are
+  the same object, so they are the same macro.
+#}
+{% macro steps(rows, stacked=False) %}
+<div class="steps{% if stacked %} steps--stacked{% endif %} stack-top">
+  {% for label, css, style, text, weight in rows %}
+  <div class="hoverable">
+    <span class="px">{{ label }}</span>
+    <span class="{{ css }}"{% if style %} style="{{ style }}"{% endif %}>{{ moon(text, weight=weight) }}</span>
+  </div>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{#
+  A list of plain statements, each a bold claim and its qualification.
+#}
+{% macro claims(items) %}
+<ul class="claims stack-top">
+  {% for heading, body in items %}
+  <li class="hoverable"><strong>{{ heading }}</strong> {{ body }}</li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{#
+  A stored photograph, with the credit its licence asks for. The picture, its description and its
+  attribution travel together: `photo(key)` in tools/site_assets.py owns all three, so a page can
+  never show the image without the credit.
+#}
+{% macro photograph(key, extra='') %}
+{% set item = photo(key) %}
+<figure class="photo {{ extra }}">
+  <img src="{{ item.src }}" alt="{{ item.alt }}" loading="lazy" decoding="async">
+  <figcaption>{{ item.caption | safe }}
+    <span class="credit"><a href="{{ item.holder_url }}">{{ item.holder }}</a>,
+      <a href="{{ item.licence_url }}">{{ item.licence }}</a>.</span></figcaption>
+</figure>
+{% endmacro %}
+
+{#
+  Two photographs side by side on a wide screen, one above the other on a narrow one.
+#}
+{% macro photographs(keys) %}
+<div class="photos stack-top">
+  {% for key in keys %}{{ photograph(key) }}{% endfor %}
+</div>
+{% endmacro %}
+
+{#
+  A row of counts: the number, then what it counts. These are values with labels rather than
+  sections, so they are a description list and not headings — a screen reader announces "2,
+  logograms" instead of putting a fake heading into the page outline.
+#}
+{% macro stats(items) %}
+<dl class="cards cards--stats stack-top">
+  {% for value, label, note in items %}
+  <div class="hoverable">
+    <dt><span class="stat">{{ value }}</span> {{ label }}</dt>
+    <dd>{{ note }}</dd>
+  </div>
+  {% endfor %}
+</dl>
+{% endmacro %}
+
+{#
+  The wanted list: one block per material rather than a table. Four columns of prose cannot be made
+  to fit a narrow screen without either clipping or a sideways scroll, and each of these is a short
+  entry rather than a row of values — so it is a description list, and it reflows.
+#}
+{% macro wanted_list(items) %}
+<ol class="wanted stack-top">
+  {% for item in items %}
+  <li class="hoverable">
+    <p class="wanted__marks"><span aria-hidden="true">{{ item.marks }}</span>
+      <span class="wanted__weight">{{ item.weight }}</span></p>
+    <h3 class="wanted__name">{{ item.material }}</h3>
+    <p class="wanted__settles">{{ item.settles }}</p>
+    <p class="wanted__holder"><span class="wanted__key">Likely held by</span>
+      {% if item.holder_url %}<a href="{{ item.holder_url }}">{{ item.holder }}</a>
+      {% else %}{{ item.holder }}{% endif %}</p>
+  </li>
+  {% endfor %}
+</ol>
+{% endmacro %}

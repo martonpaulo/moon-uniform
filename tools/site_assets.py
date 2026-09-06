@@ -42,6 +42,8 @@ SCRIPTS = {'el': 'Grek', 'ru': 'Cyrl', 'hy': 'Armn', 'ar': 'Arab'}
 
 sys.path.insert(0, os.path.join(ROOT, 'sources'))
 import metadata as md   # noqa: E402
+import tables as tb     # noqa: E402  the short forms, so the page cannot disagree with the font
+import materials        # noqa: E402  the wanted list, read from docs/materials.md
 
 _fonts = {}
 
@@ -219,7 +221,75 @@ SOURCES = {
                   'Moon, Light for the Blind, London: Longmans, 1873'),
     'rnib':      ('https://www.deafblind.com/moon.html',
                   'The RNIB alphabet sheet, with the Grade 2 tables'),
+    'rutherfurd': ('https://archive.org/details/williammoonandh00ruthgoog',
+                   "Rutherfurd, William Moon and His Work for the Blind, 1898"),
+    'rnib2008':  ('https://www.rnib.org.uk/documents/1938/'
+                  'Identifying_areas_for_research_into_an_alternative_tactile_reading_code.docx',
+                  'RNIB, Identifying Areas of Research into an Alternative Tactile Reading Code, 2008'),
+    'rnib2009':  ('https://www.rnib.org.uk/documents/1940/'
+                  'International_survey_of_tactile_reading_codes.docx',
+                  'RNIB, International Survey of Tactile Reading Codes, 2009'),
+    'dotted':    ('https://web.archive.org/web/20250915070421/'
+                  'https://www.birmingham.ac.uk/documents/college-social-sciences/education/victar/'
+                  'dotted-moon.pdf',
+                  "Douglas, McLinden and McCall, Dotted Moon, University of Birmingham, 2003"),
+    'formosa':   ('https://doi.org/10.1080/00309230.2023.2269860',
+                  'Chiu, The tactile reading systems in East Asia, Paedagogica Historica, 2023'),
+    'perkins':   ('https://archive.org/details/listofmoontypebo00perk',
+                  'Perkins Institution, List of Moon Type Books in the Circulating Library, 1910'),
+    'loc':       ('https://archive.org/details/booksinmoonplace1940libr',
+                  'Library of Congress, Books in Moon Placed in the Distributing Libraries, 1941'),
 }
+
+# ---------------------------------------------------------------------- photographs
+# The only third-party images this repository stores. Each is here because its licence plainly
+# allows it and its provenance is known; everything else is linked at the institution that holds
+# it, as docs/sources.md requires. The credit line lives with the file, so a page cannot show the
+# picture without the attribution its licence asks for.
+PHOTOS = {
+    'moon': {
+        'file': 'static/images/william-moon-1873.jpg',
+        'alt': 'A photograph of William Moon in middle age, standing at a table with one hand '
+               'resting on an open embossed book. Below it his signature, "W. Moon, LL.D."',
+        'caption': 'William Moon, from the frontispiece of his own <em>Light for the Blind</em>, 1873.',
+        'holder': 'Wellcome Collection',
+        'holder_url': 'https://wellcomecollection.org/works/kvqj6gvn',
+        'licence': 'Public Domain Mark',
+        'licence_url': 'https://creativecommons.org/publicdomain/mark/1.0/',
+    },
+    'book': {
+        'file': 'static/images/light-for-the-blind-1873.jpg',
+        'alt': 'The title page of a book, reading "Light for the Blind: a history of the origin '
+               "and success of Moon's system of reading (embossed in various languages) for the "
+               'blind, by William Moon, LL.D., F.R.G.S. London: Longmans & Co., 1873."',
+        'caption': "<em>Light for the Blind</em>, 1873 — Moon's own account of the alphabet, and "
+                   'the book this project quotes most often.',
+        'holder': 'Wellcome Collection',
+        'holder_url': 'https://wellcomecollection.org/works/kvqj6gvn',
+        'licence': 'Public Domain Mark',
+        'licence_url': 'https://creativecommons.org/publicdomain/mark/1.0/',
+    },
+}
+
+
+def photo(key):
+    """One stored photograph, with the credit its licence asks for. Raises on an unknown key so a
+    typo in a template fails the build rather than shipping a broken image."""
+    if key not in PHOTOS:
+        raise SystemExit(f'photo({key!r}): no such photograph; have {sorted(PHOTOS)}')
+    item = dict(PHOTOS[key])
+    item['src'] = asset(item['file'])
+    return item
+
+
+# Where the fonts can be downloaded, and whether they can be at all.
+#
+# metadata.json's downloadUrl wins when it is set. Otherwise a project that has a release date
+# points at the code host's own "latest release" address, which is stable and exists as soon as the
+# first release is published — so cutting a release arms this button without a second edit. A
+# project with neither has no download, and the page says so rather than offering a dead link.
+DOWNLOAD_URL = md.DOWNLOAD_URL or (
+    f'{md.REPOSITORY.rstrip("/")}/releases/latest' if md.RELEASED else '')
 
 # A document in the repository, read on the code host rather than downloaded.
 DOC_BASE = f'{md.REPOSITORY.rstrip("/")}/blob/main/'
@@ -232,10 +302,13 @@ TIP_UNRELEASED = 'No public release yet. The fonts are published once a Moon rea
 
 
 def src(key, text):
-    """Links a phrase to the source that establishes it."""
+    """Links a phrase to the source that establishes it.
+
+    Markup.format rather than an f-string: it escapes a plain string and lets Markup through, so a
+    caller can pass a title in italics without the tags arriving on the page as text.
+    """
     url, title = SOURCES[key]
-    return Markup(f'<a href="{html.escape(url)}" title="{html.escape(title)}">'
-                  f'{html.escape(text)}</a>')
+    return Markup('<a href="{}" title="{}">{}</a>').format(url, title, text)
 
 
 def held_link(url, text):
@@ -248,8 +321,8 @@ def held_link(url, text):
     without being rebuilt. Every address into the repository goes through here — the prose links,
     the colophon and the specification table alike — so there is one state, not three.
     """
-    return Markup(f'<span class="held" data-href="{html.escape(url)}" '
-                  f'data-tip="{html.escape(TIP_PRIVATE)}">{html.escape(text)}</span>')
+    return Markup('<span class="held" data-href="{}" data-tip="{}">{}</span>').format(
+        url, TIP_PRIVATE, text)
 
 
 def doc(path, text):
@@ -300,6 +373,28 @@ WATERFALL = [
     ('24 px', 'var(--sign-sm)', 'commenting knowing likeness'),
 ]
 
+# A stepped specimen is (label, class, inline style, text, weight). The style carries the size
+# token so the whole ladder grows when a reader enlarges their text.
+WATERFALL_ROWS = [(label, 'mn--fixed', '--sign: ' + token, text, 'Regular')
+                  for label, token, text in WATERFALL]
+WEIGHT_ROWS = [(f'{style} \u00b7 {css}', 'mn--lg', '', 'reading by hand', style)
+               for style, css in [('Light', 300), ('Regular', 400), ('Bold', 700)]]
+
+WANTED = materials.wanted()   # docs/materials.md owns the list; tools/materials.py reads it
+
+# The eight base shapes, with the names the RNIB teaching manual gives them: five that make four
+# letters each when turned, then three pairs. Catalogue section 2 carries the source.
+BASE_SIGNS = [
+    ('Sharp angle', 'AVKX'),
+    ('Half circle', 'CDUW'),
+    ('Rounded hook', 'BJFG'),
+    ('Right angle', 'EMLY'),
+    ('Line', 'ITRS'),
+    ('N on its side', 'NZ'),
+    ('Circles', 'OH'),
+    ('Hooks', 'PQ'),
+]
+
 SAMPLES = [
     ('el', 'ΕΝ ΑΡΧΗ ΗΝ Ο ΛΟΓΟΣ'),
     ('ru', 'ОТЧЕ НАШЪ'),
@@ -319,6 +414,47 @@ CSS_SAMPLE = """@font-face {
 /* Grade 2 is what you get by default. Shorten less with these: */
 .grade-1 { font-feature-settings: "calt" 0, "clig" 0; }
 .full    { font-feature-settings: "calt" 0, "clig" 0, "liga" 0; }"""
+
+
+# ---------------------------------------------------------------- the short forms
+# Built from sources/tables.py, never typed out again: the page lists what the font actually does,
+# and a table entry added there appears here without anyone remembering to update a template.
+
+# One example word per suffix, so a reader sees the ending in a real word rather than on its own.
+SUFFIX_EXAMPLES = {'ing': 'singing', 'ment': 'payment', 'tion': 'nation', 'ness': 'kindness',
+                   'ound': 'sound', 'ence': 'silence', 'ful': 'careful', 'ity': 'city'}
+
+LOGOGRAMS = ['and', 'the']
+WORDSIGNS = sorted(w for w in tb.WORDSIGNS if w not in LOGOGRAMS)
+ABBREVIATIONS = sorted(tb.ABBREVS)
+# A word sign carries straight into a suffix: know + ing is the K sign, a hyphen, then the ing sign.
+COMPOUND_EXAMPLES = ['knowing', 'likeness', 'commenting', 'thing']
+
+# The templates receive rows, not words: a table's markup is the macro's business and building its
+# rows is Python's, so no page has to know that a row is (label, text to set, features).
+def rows(words, label=None, features=''):
+    """One table row per word: what to call it, what to set, and at which level."""
+    return [((label(w) if label else w), w, features) for w in words]
+
+
+LOGOGRAM_ROWS = rows(LOGOGRAMS)
+WORDSIGN_ROWS = rows(WORDSIGNS)
+ABBREVIATION_ROWS = rows(ABBREVIATIONS)
+SUFFIX_ROWS = [('-' + ending, SUFFIX_EXAMPLES[ending], '') for ending in tb.SUFFIXES]
+COMPOUND_ROWS = rows(COMPOUND_EXAMPLES)
+SPELLED_COMPOUND_ROWS = rows(sorted(tb.SPELLED_COMPOUNDS))
+# The same letters as a word and inside a word, so the boundary rule can be seen rather than stated.
+BOUNDARY_ROWS = [('but — the word', 'but', ''), ('button — the letters', 'button', ''),
+                 ('can — the word', 'can', ''), ('candle — the letters', 'candle', '')]
+
+# "the" is counted with the logograms, not with the one-letter word signs, which is how the RNIB
+# sheet presents it: 23 letters that stand for a word, plus the two whole-word signs.
+SHORTFORM_COUNTS = {
+    'logograms': len(LOGOGRAMS),
+    'wordsigns': len(WORDSIGNS),
+    'abbreviations': len(ABBREVIATIONS),
+    'suffixes': len(SUFFIX_ROWS),
+}
 
 
 # Every rule the browser check compares: a title, the text, its language, and the features to set.
@@ -392,10 +528,16 @@ def main():
     env = Environment(loader=FileSystemLoader(template_dir), undefined=StrictUndefined,
                       autoescape=True, trim_blocks=False)
     env.globals.update(moon=moon, cells=cells, grid=grid, spec=spec, figure=figure, code=code,
-                       src=src, doc=doc, asset=asset, meta=md, font_facts=font_facts(),
+                       src=src, doc=doc, asset=asset, photo=photo, meta=md, font_facts=font_facts(),
                        REPO_SLUG=REPO_SLUG, TIP_UNRELEASED=TIP_UNRELEASED,
-                       PLAIN=PLAIN, LEVELS=LEVELS, WATERFALL=WATERFALL, SAMPLES=SAMPLES,
-                       CSS_SAMPLE=CSS_SAMPLE,
+                       PLAIN=PLAIN, LEVELS=LEVELS, SAMPLES=SAMPLES,
+                       WATERFALL_ROWS=WATERFALL_ROWS, WEIGHT_ROWS=WEIGHT_ROWS,
+                       BASE_SIGNS=BASE_SIGNS, WANTED=WANTED,
+                       CSS_SAMPLE=CSS_SAMPLE, PAGE='', DOWNLOAD_URL=DOWNLOAD_URL,
+                       LOGOGRAM_ROWS=LOGOGRAM_ROWS, WORDSIGN_ROWS=WORDSIGN_ROWS,
+                       ABBREVIATION_ROWS=ABBREVIATION_ROWS, SUFFIX_ROWS=SUFFIX_ROWS,
+                       COMPOUND_ROWS=COMPOUND_ROWS, SPELLED_COMPOUND_ROWS=SPELLED_COMPOUND_ROWS,
+                       BOUNDARY_ROWS=BOUNDARY_ROWS, SHORTFORM_COUNTS=SHORTFORM_COUNTS,
                        CASES=CASES)
     env.filters['live_class'] = live_class
 

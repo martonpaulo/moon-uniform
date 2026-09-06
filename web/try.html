@@ -1,0 +1,89 @@
+{% extends "_base.html" %}
+{% import "partials/macros.html" as ui %}
+{% set PAGE = 'try' %}
+
+{% block title %}Try it — Moon Uniform{% endblock %}
+{% block description %}Type English and read it in Moon. Change how much the text is shortened, change the size and the weight, and see what your own browser does with the rules.{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ asset('static/try.css') }}">{% endblock %}
+{% block script %}<script src="{{ asset('static/try.js') }}"></script>{% endblock %}
+
+{% block content %}
+
+{% call ui.section('01', 'Try it', 'tester') %}
+
+  <div class="prose">
+    <h1>Type English, and read it in Moon</h1>
+    <p>The short forms live inside the font, as OpenType rules. They are set for English only, so
+      text in another language keeps all its letters.</p>
+  </div>
+
+  <div class="panel rig stack-top">
+    <label class="sr-only" for="input">Text to set in Moon</label>
+    <textarea id="input" spellcheck="false">the thing that counts is heather. commenting knowing likeness and 1927</textarea>
+
+    <div class="controls">
+      <span class="seg" role="radiogroup" aria-label="How much to shorten">
+        <label><input type="radio" name="level" value="" checked> Grade 2</label>
+        <label><input type="radio" name="level" value="g1927"> 1927</label>
+        <label><input type="radio" name="level" value="g1"> Grade 1</label>
+        <label><input type="radio" name="level" value="ghalf"> Full</label>
+      </span>
+      <label>Size <input type="range" id="size" min="24" max="120" step="2" value="48"></label>
+      <label>Weight
+        <select id="weight">
+          <option value="300">Light</option>
+          <option value="400" selected>Regular</option>
+          <option value="700">Bold</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="raised"> Raised</label>
+    </div>
+
+    <p class="warn" id="warning" role="status"></p>
+    <div class="stage"><div id="output" class="live" lang="en"></div></div>
+  </div>
+
+  <p class="note stack-top">This box uses the real webfont, so it shows what your browser does
+    with the rules. Everything else on this site is drawn from the font when the pages are built,
+    so it looks the same in every browser. To see the full list of rules in your own browser,
+    open the <a href="browser-check.html">browser check</a>.</p>
+
+{% endcall %}
+
+
+{% call ui.section('02', 'How much to shorten', 'levels') %}
+
+  <div class="prose">
+    <h2>Moon books never agreed on this</h2>
+    <p>{{ src('rnib', 'Grade 2') }} shortens the most. <em>The Moon Magazine</em> of 1927 used
+      fewer short forms. Grade 1 keeps only the two-letter pairs. Full spelling keeps every letter.
+      In this font they are switches, not four different files.</p>
+    <p>Look at the last column. A raised page is large, and a finger reads it slowly, so each
+      cell saved is real time saved for the reader. That is why short forms exist.</p>
+  </div>
+
+  <table class="tbl stack-top">
+    <thead>
+      <tr>
+        <th scope="col">Level</th>
+        <th scope="col" class="s">{{ meta.SAMPLE_TEXT }}</th>
+        <th scope="col" class="n">Cells</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for name, level in LEVELS %}
+      <tr>
+        <th scope="row" class="k">{{ name }}</th>
+        <td class="s">{{ moon(meta.SAMPLE_TEXT, features=level) }}</td>
+        <td class="n">{{ cells(meta.SAMPLE_TEXT, features=level) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p class="note stack-top">Every word, ending and abbreviation that becomes one sign is listed on
+    the <a href="shortforms.html">short forms</a> page.</p>
+
+{% endcall %}
+
+{% endblock %}

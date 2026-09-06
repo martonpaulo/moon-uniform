@@ -208,12 +208,18 @@ a:hover {
   border-radius: var(--radius-sm);
 }
 
-/* A control that sits flush inside a surface with a clipped, rounded edge cannot have its ring
-   drawn outside it: the surface cuts three sides off and leaves a straight blue stub crossing a
-   rounded corner. The same ring, drawn within the element, is whole. */
-.rig textarea:focus-visible,
-.seg label:has(input:focus-visible) {
-  outline-offset: calc(var(--focus-width) * -1);
+/* Text for a screen reader only. Not display:none and not hidden: both remove it from the
+   accessibility tree, which is the one place it has to stay. Clipped to nothing instead. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 .skip {
@@ -433,14 +439,32 @@ textarea::-webkit-scrollbar-thumb:hover {
   gap: var(--space-2) var(--gap);
 }
 
+/* Two columns, and the rail label sits on the heading's first baseline.
+   Baseline alignment rather than a nudge in pixels: the headings are clamped to the viewport, so
+   any fixed offset would be right at one width and wrong at every other. The browser measures. */
 @media (min-width: 64rem) {
   .grid {
     grid-template-columns: var(--rail) minmax(0, 1fr);
+    align-items: baseline;
   }
 }
 
 .field {
   min-width: 0;
+  max-width: var(--measure);
+}
+
+/* Prose is capped at a comfortable measure; a specimen, a character grid or a comparison table is
+   not prose. Capping those leaves a wide screen looking half-used, so a field that holds them says
+   so and takes the width the page has. */
+.field--wide {
+  max-width: none;
+}
+
+/* The prose inside such a field keeps its measure. Widening the specimens is the point; widening
+   the sentences that explain them is not. */
+.field--wide .prose,
+.field--wide > .note {
   max-width: var(--measure);
 }
 
@@ -462,10 +486,6 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 .prose p:last-child {
   margin-bottom: 0;
-}
-
-.stack-top {
-  margin-top: var(--space-6);
 }
 
 
@@ -1093,13 +1113,23 @@ figcaption {
   vertical-align: middle;
 }
 
+/* Every link, at every width. A menu folded behind a button is one more thing to find for a
+   reader who cannot see it, and six short links wrap onto a second row perfectly well. */
 .bar nav {
-  display: none;
+  display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-6);
   font-size: var(--text-xs);
   letter-spacing: var(--track-wide);
   text-transform: uppercase;
+}
+
+/* Narrow: the mark keeps the first row and the links take the next one. */
+@media (max-width: 63.99rem) {
+  .bar nav {
+    flex-basis: 100%;
+    gap: var(--space-2) var(--space-4);
+  }
 }
 
 .bar nav a {
@@ -1113,10 +1143,13 @@ figcaption {
   text-decoration: underline;
 }
 
-@media (min-width: 64rem) {
-  .bar nav {
-    display: flex;
-  }
+/* The page you are on. aria-current carries it to a screen reader; the underline and the colour
+   carry it to everyone else, so the state is never colour alone. */
+.bar nav a[aria-current="page"] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
 }
 
 footer {
@@ -1145,4 +1178,288 @@ footer p {
 
 footer a {
   color: var(--accent);
+}
+
+
+/* ===========================================================================
+   Components that were on the single specimen page and are now shared
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   Three points, side by side
+   --------------------------------------------------------------------------- */
+
+/* The hairline between cards is drawn by each card, not by letting the container's colour show
+   through the gaps: a row with fewer cards than columns would otherwise leave a block of rule
+   colour where a card is missing. */
+.cards {
+  margin: 0;               /* a dl arrives with margins of its own; a div does not */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--hairline);
+  border: var(--hairline) solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+/* Three cards or four, without a rule per count. Each card asks for 11rem, so a full-width field
+   fits four; auto-fit then collapses the tracks a shorter row does not use, and three cards stretch
+   to fill instead of leaving a gap. */
+@media (min-width: 48rem) {
+  .cards {
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  }
+}
+
+.cards > div {
+  --row-pad: var(--space-4);  /* a card is a room, not a line, so it is padded further in */
+  padding-block: var(--space-4);
+  background: var(--paper);
+  box-shadow: 0 0 0 var(--hairline) var(--rule);
+}
+
+
+.cards h3 {
+  margin: 0 0 var(--space-2);
+  color: var(--accent);
+}
+
+.cards p {
+  margin: 0;
+  font-size: var(--text-base);
+}
+
+
+/* ---------------------------------------------------------------------------
+   Stepped specimens
+
+   The waterfall and the weights are the same object: a label, then one
+   specimen at a set size.
+   --------------------------------------------------------------------------- */
+
+.steps {
+  border-top: var(--hairline) solid var(--rule);
+}
+
+.steps > div {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  border-bottom: var(--hairline) solid var(--rule);
+  overflow-x: auto;
+}
+
+
+.steps .px {
+  flex: 0 0 var(--space-16);
+}
+
+.steps--stacked > div {
+  display: block;
+}
+
+.steps--stacked .px {
+  display: block;
+  margin-bottom: var(--space-2);
+}
+
+
+/* ---------------------------------------------------------------------------
+   A list of plain statements, one per row
+   --------------------------------------------------------------------------- */
+
+/* ---------------------------------------------------------------------------
+   The closing list
+   --------------------------------------------------------------------------- */
+
+/* margin-block, not margin: the inline margin is the list's widening, set by the ROW rule. */
+.claims {
+  margin-block: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.claims li {
+  padding-block: var(--space-4);
+  border-bottom: var(--hairline) solid var(--rule);
+}
+
+
+.claims li:first-child {
+  border-top: var(--hairline) solid var(--rule);
+}
+
+.claims strong {
+  display: block;
+}
+
+
+/* ---------------------------------------------------------------------------
+   The wanted list
+
+   One block per material. A table of four prose columns cannot be made to fit
+   a narrow screen without clipping or a sideways scroll, and these are short
+   entries rather than rows of values.
+   --------------------------------------------------------------------------- */
+
+.wanted {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: wanted;
+}
+
+.wanted > li {
+  padding-block: var(--space-4);
+  border-bottom: var(--hairline) solid var(--rule);
+}
+
+.wanted > li:first-child {
+  border-top: var(--hairline) solid var(--rule);
+}
+
+.wanted__marks {
+  margin: 0;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+}
+
+/* The circles are decoration; the word beside them is what a screen reader reads, and a sighted
+   reader gets it too rather than having to decode a rating. */
+.wanted__weight {
+  margin-left: var(--space-2);
+  color: var(--ink-soft);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+}
+
+.wanted__name {
+  margin: var(--space-2) 0 var(--space-1);
+  font-size: var(--text-md);
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.wanted__settles {
+  margin: 0;
+}
+
+.wanted__holder {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.wanted__key {
+  font-weight: 700;
+}
+
+@media (min-width: 48rem) {
+  .wanted > li {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: var(--space-1) var(--space-6);
+  }
+
+  .wanted__marks,
+  .wanted__holder {
+    grid-column: 1;
+    margin: 0;
+  }
+
+  .wanted__name,
+  .wanted__settles {
+    grid-column: 2;
+  }
+
+  .wanted__name {
+    margin: 0 0 var(--space-1);
+  }
+}
+
+
+/* ---------------------------------------------------------------------------
+   Photographs
+
+   The few third-party images this project stores. They are objects in a
+   library, so they are given a mount and a caption rather than being bled to
+   the edge of the page.
+   --------------------------------------------------------------------------- */
+
+.photo {
+  margin: 0;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--hairline) solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+
+.photo figcaption {
+  margin-top: var(--space-3);
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.photo .credit {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--ink-soft);
+}
+
+.photos {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 48rem) {
+  .photos {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+/* A count and its label, inside a card. The number carries the weight; the label after it stays
+   at reading size so the pair reads as one phrase. */
+.cards--stats dt {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.cards--stats .stat {
+  display: block;
+  color: var(--ink);
+  font-size: var(--text-xl);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--track-tight);
+}
+
+.cards--stats dd {
+  margin: var(--space-2) 0 0;
+}
+
+
+/* ---------------------------------------------------------------------------
+   Utilities
+
+   Last on purpose. A utility exists to override the component it is put on, and
+   a component that zeroes its own margin is written after the utility in this
+   file — so with equal specificity the component would win and the utility
+   would silently do nothing. Keeping these at the end is what makes them work.
+   --------------------------------------------------------------------------- */
+
+/* Air between a block and whatever the prose above it ended with. */
+.stack-top {
+  margin-top: var(--space-6);
 }
