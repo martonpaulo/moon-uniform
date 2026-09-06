@@ -20,10 +20,15 @@
   overflow: hidden;
 }
 
+/* A fixed height, and no drag handle. The box is for a sentence or two; left resizable it grew to
+   whatever it was last dragged to and pushed the Moon it produces off the screen, which is the one
+   thing this panel has to keep in view. Longer text scrolls inside it. */
 .rig textarea {
   display: block;
   width: 100%;
-  min-height: var(--space-16);
+  height: var(--space-16);
+  resize: none;
+  overflow-y: auto;
   padding: var(--space-3) var(--space-4);
   border: 0;
   border-bottom: var(--hairline) solid var(--rule);
@@ -31,7 +36,6 @@
   color: var(--ink);
   font: inherit;
   font-size: var(--text-base);
-  resize: vertical;
 }
 
 /* The controls sit under the result, not between what you type and what it becomes: those two
@@ -44,7 +48,7 @@
 .rig .controls {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   border-top: var(--hairline) solid var(--rule);
@@ -55,9 +59,12 @@
   color: var(--ink-soft);
 }
 
+/* The label is the target — it wraps its control — so it carries the 24px minimum, not the 16px
+   checkbox inside it. */
 .rig .controls label {
   display: inline-flex;
   align-items: center;
+  min-height: var(--space-6);
   gap: var(--space-2);
 }
 
@@ -65,6 +72,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
+  width: 100%;
   gap: var(--space-3) var(--space-6);
 }
 
@@ -75,17 +84,26 @@
   overflow: auto;
 }
 
+/* Both rows span the panel, so they share one left edge and one right edge. Set to their content
+   they ended at two different places, and a rounded pill beside a square select was two shapes
+   doing the same job. The segments divide the width evenly. */
 .seg {
-  display: inline-flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(var(--levels, 4), minmax(0, 1fr));
+  width: 100%;
   border: var(--hairline) solid var(--rule-strong);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   overflow: hidden;
 }
 
 .seg label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-8);
   padding: var(--space-2) var(--space-3);
   border-right: var(--hairline) solid var(--rule-strong);
+  text-align: center;
   cursor: pointer;
 }
 
@@ -124,11 +142,6 @@ select {
   color: var(--ink);
   font: inherit;
   font-size: var(--text-sm);
-}
-
-input[type="range"] {
-  width: var(--space-16);
-  accent-color: var(--accent);
 }
 
 input[type="checkbox"] {
@@ -222,8 +235,4 @@ body.is-raised .stage .mn {
     border-bottom: 0;
   }
 
-  /* The size slider is the one control that gains from the full width. */
-  .rig .controls input[type="range"] {
-    width: 100%;
-  }
 }

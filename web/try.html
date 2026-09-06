@@ -25,13 +25,19 @@
     <p class="warn" id="warning" role="status"></p>
     <div class="stage"><div id="output" class="live" lang="en"></div></div>
     <div class="controls">
-      <span class="seg" role="radiogroup" aria-label="How much to shorten">
+      <span class="seg" role="radiogroup" aria-label="How much to shorten" style="--levels: {{ LEVELS | length }}">
         {% for name, features, css in LEVELS %}
         <label><input type="radio" name="level" value="{{ css }}"{{ ' checked' if not css }}> {{ name }}</label>
         {% endfor %}
       </span>
       <span class="controls__set">
-        <label>Size <input type="range" id="size" min="24" max="120" step="2" value="48"></label>
+        <label>Size
+          <select id="size">
+            {% for px in SIZES %}
+            <option value="{{ px }}"{{ ' selected' if px == SIZE_DEFAULT }}>{{ px }} px</option>
+            {% endfor %}
+          </select>
+        </label>
         <label>Weight
           <select id="weight">
             <option value="300">Light</option>

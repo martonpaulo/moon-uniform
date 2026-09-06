@@ -293,10 +293,6 @@ input[type="radio"] {
   cursor: pointer;
 }
 
-input[type="range"] {
-  cursor: ew-resize;
-}
-
 textarea,
 input[type="text"] {
   cursor: text;
@@ -1103,16 +1099,6 @@ figcaption {
   color: var(--accent);
 }
 
-/* The mark is the link to the front page, so on the front page it is the current one. It gets the
-   same underline the current nav link gets, for the same reason: aria-current tells a screen
-   reader, and the underline tells everyone else. */
-.bar .mark[aria-current="page"] {
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.35em;
-}
-
 /* The specimen box keeps room for a descender the Moon M does not have, so its ink sits above the
    middle. The nudge puts the ink's centre on the word's, and it is a margin rather than a transform
    because a transform would give the outline its own layer to be rasterised in. */
@@ -1264,9 +1250,17 @@ footer .cols {
   gap: var(--space-6) var(--space-8);
 }
 
+/* Two paragraphs and a short list of links. Three equal columns left the third one a quarter empty
+   at the right, and a block that is full on the left and empty on the right reads as shifted rather
+   than as a column that happens to be short. The links take only the room they need and sit against
+   the right edge, so the colophon fills the measure it is set in. */
 @media (min-width: 48rem) {
   footer .cols {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) max-content;
+  }
+
+  footer .cols > :last-child {
+    text-align: right;
   }
 }
 
@@ -1601,8 +1595,10 @@ footer a {
    line with the rule that separates it from the next.
    --------------------------------------------------------------------------- */
 
+/* Two limits, and the browser takes the smaller: the macro's --cols, so a short list is not split
+   into columns that cannot fill, and a column width, so a narrow screen drops to fewer. */
 .pairs {
-  columns: 13rem;
+  columns: var(--cols, 1) 13rem;
   column-gap: var(--space-8);
   margin: 0;
 }
@@ -1622,22 +1618,23 @@ footer a {
   content: " · ";
 }
 
+/* The word takes a share of the column and the sign starts straight after it. Pushed apart to the
+   two edges instead, a sign in a wide column ended up a long way from the word it belongs to, and
+   the signs in one column did not line up with each other. */
 .pair {
   --row-pad: var(--space-2);
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(5rem, 45%) minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
+  gap: var(--space-3);
   min-height: var(--space-8);
   padding-block: var(--space-2);
   border-bottom: var(--hairline) solid var(--rule);
   break-inside: avoid;          /* a pair split across two columns is unreadable */
 }
 
-/* A column's first pair needs the rule above it that the column before it had. */
-.pair:first-child {
-  border-top: var(--hairline) solid var(--rule);
-}
+/* No rule above the first pair: only the first column has a first child, so a top rule appears on
+   one column and not the others, which reads as a column that started in the wrong place. */
 
 .pair dt {
   font-weight: 600;
@@ -1645,5 +1642,5 @@ footer a {
 
 .pair dd {
   margin: 0;
-  text-align: right;
+  min-width: 0;
 }
