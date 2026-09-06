@@ -256,6 +256,18 @@ small (see `../docs/figures/hinting-comparison.png`). The OTFs are unhinted, as 
 - **Two input conventions coexist.** The keys `& > # % $ :` follow the RNIB font, so `50%` ends in CH
   and `$5` begins with WH. That is the price of keyboard compatibility, and it means plain text with
   those symbols is not the same thing as Moon input.
+- **Never feed transcribed output back in.** Text that another Moon translator has already
+  transcribed is not ordinary English, and this font will contract it a second time. Measured:
+  Duxbury's `know:g` (know + ‑ing) shaped through this font with default features gives
+  `moonK moonColon moonG` — the N O W is gone, because `know` fired the word sign again. Its `;b`
+  becomes the font's comma plus B, and its `#a+e` becomes numeral sign, A, plus, E. Turning the
+  lexical features off (`liga`, `clig`, `calt`) preserves the letters in that example but is not a
+  general adapter. Keep three things apart: plain input text, another system's transport text, and an
+  explicit Moon sign sequence.
+- **Grade names do not travel.** This font's levels reproduce the RNIB sheet, Everson and the 1927
+  page. Duxbury's `[g1]` and `[g0.5]` are not the same rules under the same names — catalogue §5f-ii
+  records the measured differences. If a document has to match a particular transcriber's output,
+  say whose.
 - **Tactile use is unvalidated.** The cell sizes on the specimen sheets are typographic advances, not
   letter heights: at 12, 16 and 20 mm the Bold stroke is 1.56, 2.08 and 2.60 mm and a common dot is
   2.04, 2.72 and 3.40 mm across. Whether those work by touch is a question for a Moon reader with the
