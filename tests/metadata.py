@@ -74,9 +74,27 @@ def check_files():
           f'CHANGELOG.md: has no section for the current version {md.VERSION}')
 
 
+def check_site_sources():
+    """The site cites a few sources by URL; docs/sources.md is the record of all of them.
+
+    A site that links somewhere the catalogue of sources does not know about is a source that
+    entered the project without being written down, which is the one thing docs/sources.md exists
+    to prevent. The comparison is by host: sources.md cites some documents by their register rather
+    than by a deep link, so a path match would fail on entries that are correctly recorded.
+    """
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    import site_assets   # noqa: E402
+
+    sources = read('docs/sources.md')
+    for key, (url, _) in site_assets.SOURCES.items():
+        host = url.split('://')[-1].split('/')[0].removeprefix('www.')
+        check(host in sources, f'site source "{key}": {host} is not recorded in docs/sources.md')
+
+
 if __name__ == '__main__':
     check_binaries()
     check_files()
+    check_site_sources()
     for message in failures:
         print('FAIL:', message)
     print(f'{"FAIL" if failures else "PASS"}: metadata is consistent ({len(failures)} failures)')

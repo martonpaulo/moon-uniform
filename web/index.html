@@ -48,8 +48,8 @@
 
       <div class="prose">
         <h2>A raised alphabet, for people who lose their sight later in life</h2>
-        <p>William Moon published it in 1845. He had gone blind himself, and he found braille hard to
-          learn. So he built an alphabet out of straight lines and curves, large enough and simple
+        <p>{{ src('light', 'William Moon published it in 1845') }}. He had gone blind himself, and he
+          found braille hard to learn. So he built an alphabet out of straight lines and curves, large enough and simple
           enough to follow with one finger. Nine of its letters are Roman letters kept as they are.
           The rest are new shapes, and many are the same shape turned around.</p>
         <p>People still read it today, mostly people who lost their sight as adults. Moon books are
@@ -65,8 +65,9 @@
         </div>
         <div class="hoverable">
           <h3>Sources</h3>
-          <p>Every sign in the font points to a document that shows it. Where no source exists, the
-            catalogue says the sign is a guess.</p>
+          <p>Every sign in the font points to a {{ doc('docs/sources.md', 'document that shows it') }}.
+            Where no source exists, the {{ doc('docs/catalogue.md', 'catalogue') }} says the sign is
+            a guess.</p>
         </div>
         <div class="hoverable">
           <h3>Free to use</h3>
@@ -133,7 +134,8 @@
 
       <div class="prose">
         <h2>Moon books never agreed on this</h2>
-        <p>Grade 2 shortens the most. <em>The Moon Magazine</em> of 1927 used fewer short forms.
+        <p>{{ src('rnib', 'Grade 2') }} shortens the most. <em>The Moon Magazine</em> of 1927 used
+          fewer short forms.
           Grade 1 keeps only the two-letter pairs. Full spelling keeps every letter. In this font
           they are switches, not four different files.</p>
         <p>Look at the last column. A raised page is large, and a finger reads it slowly, so each
@@ -259,9 +261,10 @@
 
       <figure class="stack-top">
         {{ figure('boustrophedon-1927-page-42.svg', 'A Moon page. Lines run in alternating directions, and a raised bracket at each end joins one line to the next.') }}
-        <figcaption>Page 42 of <em>The Moon Magazine</em>, May 1927, set again with this project’s
-          own tools. Those 179 words are compared with the printed original every time the font is
-          built, and they have to come out identical. That test decides whether a rule in this font
+        <figcaption>{{ src('proposal', 'Page 42 of The Moon Magazine, May 1927') }}, set again with
+          this project’s own tools. Those 179 words are
+          {{ doc('tests/compare_1927.py', 'compared with the printed original') }} every time the
+          font is built, and they have to come out identical. That test decides whether a rule in this font
           is right, and more than once it has shown that a rule was wrong.</figcaption>
       </figure>
 
@@ -280,7 +283,7 @@
         <p>In the nineteenth century, Moon was adapted for many languages. Greek, Cyrillic, Armenian
           and Arabic are in this font. The English short forms are not: they stay in English, which
           is where they were written down. Any sign without a source is marked as a guess in the
-          catalogue.</p>
+          {{ doc('docs/catalogue.md', 'catalogue') }}.</p>
       </div>
 
       <table class="tbl stack-top">
@@ -357,11 +360,14 @@
           and no test on a machine that presses paper. The sizes follow published advice, not
           measurement.</li>
         <li class="hoverable"><strong>Moon is not in Unicode.</strong> The font uses the Latin alphabet, and also the
-          code points of a 2011 proposal that was never approved.</li>
-        <li class="hoverable"><strong>Some signs are guesses.</strong> Where no document could be found, the catalogue
-          and the font manual say so, sign by sign.</li>
+          code points of a {{ src('proposal', '2011 proposal') }} that was never approved. The
+          {{ src('roadmap', 'roadmap') }} has since moved the space it would occupy.</li>
+        <li class="hoverable"><strong>Some signs are guesses.</strong> Where no document could be found, the
+          {{ doc('docs/catalogue.md', 'catalogue') }} and the
+          {{ doc('docs/font-reference.md', 'font manual') }} say so, sign by sign.</li>
         <li class="hoverable"><strong>The official Grade 2 manual is not public.</strong> What is here comes from the
-          documents that are public, and from a printed page the rules are tested against.</li>
+          {{ doc('docs/sources.md', 'documents that are public') }}, and from a
+          {{ doc('tests/compare_1927.py', 'printed page the rules are tested against') }}.</li>
       </ul>
 
     </div>

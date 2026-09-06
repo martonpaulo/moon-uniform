@@ -204,6 +204,36 @@ def spec():
         for label, value in rows if str(value).strip()))
 
 
+# The sources the page cites, so a reader can go and read the document rather than take the claim.
+# docs/sources.md stays the canonical record of every source this project consulted; these are the
+# few it links to, and tests/metadata.py checks that each one is still listed there.
+SOURCES = {
+    'proposal':  ('https://www.unicode.org/wg2/docs/n4128.pdf',
+                  'Everson, Preliminary proposal for encoding the Moon script, WG2 N4128, 2011'),
+    'roadmap':   ('https://www.unicode.org/roadmaps/smp/',
+                  'The Unicode roadmap to the Supplementary Multilingual Plane'),
+    'light':     ('https://archive.org/details/lightforblindah00moongoog',
+                  'Moon, Light for the Blind, London: Longmans, 1873'),
+    'rnib':      ('https://www.deafblind.com/moon.html',
+                  'The RNIB alphabet sheet, with the Grade 2 tables'),
+}
+
+# A document in the repository, read on the code host rather than downloaded.
+DOC_BASE = f'{md.REPOSITORY.rstrip("/")}/blob/main/'
+
+
+def src(key, text):
+    """Links a phrase to the source that establishes it."""
+    url, title = SOURCES[key]
+    return Markup(f'<a href="{html.escape(url)}" title="{html.escape(title)}">'
+                  f'{html.escape(text)}</a>')
+
+
+def doc(path, text):
+    """Links a phrase to a file in the repository."""
+    return Markup(f'<a href="{html.escape(DOC_BASE + path)}">{html.escape(text)}</a>')
+
+
 # Values the templates share, named once here rather than repeated as literals in the markup.
 PLAIN = 'calt=0,clig=0,liga=0'      # every short form off: the letters as they are
 
@@ -315,7 +345,7 @@ def main():
     env = Environment(loader=FileSystemLoader(template_dir), undefined=StrictUndefined,
                       autoescape=True, trim_blocks=False)
     env.globals.update(moon=moon, cells=cells, grid=grid, spec=spec, figure=figure, code=code,
-                       meta=md, font_facts=font_facts(),
+                       src=src, doc=doc, meta=md, font_facts=font_facts(),
                        PLAIN=PLAIN, LEVELS=LEVELS, WATERFALL=WATERFALL, SAMPLES=SAMPLES,
                        CSS_SAMPLE=CSS_SAMPLE,
                        CASES=CASES)
