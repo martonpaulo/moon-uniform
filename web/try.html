@@ -23,10 +23,9 @@
 
     <div class="controls">
       <span class="seg" role="radiogroup" aria-label="How much to shorten">
-        <label><input type="radio" name="level" value="" checked> Grade 2</label>
-        <label><input type="radio" name="level" value="g1927"> 1927</label>
-        <label><input type="radio" name="level" value="g1"> Grade 1</label>
-        <label><input type="radio" name="level" value="ghalf"> Full</label>
+        {% for name, features, css in LEVELS %}
+        <label><input type="radio" name="level" value="{{ css }}"{{ ' checked' if not css }}> {{ name }}</label>
+        {% endfor %}
       </span>
       <label>Size <input type="range" id="size" min="24" max="120" step="2" value="48"></label>
       <label>Weight
@@ -71,11 +70,11 @@
       </tr>
     </thead>
     <tbody>
-      {% for name, level in LEVELS %}
+      {% for name, features, css in LEVELS %}
       <tr>
         <th scope="row" class="k">{{ name }}</th>
-        <td class="s">{{ moon(meta.SAMPLE_TEXT, features=level) }}</td>
-        <td class="n">{{ cells(meta.SAMPLE_TEXT, features=level) }}</td>
+        <td class="s">{{ moon(meta.SAMPLE_TEXT, features=features) }}</td>
+        <td class="n">{{ cells(meta.SAMPLE_TEXT, features=features) }}</td>
       </tr>
       {% endfor %}
     </tbody>

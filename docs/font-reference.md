@@ -320,9 +320,9 @@ small (see `../docs/figures/hinting-comparison.png`). The OTFs are unhinted, as 
   records the measured differences. If a document has to match a particular transcriber's output,
   say whose.
 - **Tactile use is unvalidated.** The cell sizes on the specimen sheets are typographic advances, not
-  letter heights: at 12, 16 and 20 mm the Bold stroke is 1.56, 2.08 and 2.60 mm and a common dot is
-  2.04, 2.72 and 3.40 mm across. Whether those work by touch is a question for a Moon reader with the
-  sheet in hand, and braille norms do not answer it.
+  letter heights: at 8, 12, 16 and 20 mm the Bold stroke is 1.04, 1.56, 2.08 and 2.60 mm and a common
+  dot is 1.36, 2.04, 2.72 and 3.40 mm across. Whether those work by touch is a question for a Moon
+  reader with the sheet in hand, and braille norms do not answer it.
 
   Two sources do give the sizes Moon is actually **produced** at, which is not the same as validation
   but is the right thing to compare against. RNIB's 2008 review states that Moon is "physically
