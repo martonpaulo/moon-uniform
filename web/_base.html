@@ -5,7 +5,7 @@
   web/static/site.js (shared) and one file per page. The masthead and the colophon are partials.
   Nothing visual or behavioural is defined twice, and nothing that belongs to one page sits here.
 #}<!doctype html>
-<html lang="en">
+<html lang="en" data-repo="{{ REPO_SLUG }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,7 +15,7 @@
 <meta property="og:title" content="Moon Uniform">
 <meta property="og:description" content="A typeface for the Moon tactile alphabet, with the historical short-form rules and the sources behind them.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="static/site.css">
+<link rel="stylesheet" href="{{ asset('static/site.css') }}">
 {% block head %}{% endblock %}
 </head>
 
@@ -30,7 +30,7 @@
 
 {% include "partials/footer.html" %}
 
-<script src="static/site.js"></script>
+<script src="{{ asset('static/site.js') }}"></script>
 {% block script %}{% endblock %}
 </body>
 </html>

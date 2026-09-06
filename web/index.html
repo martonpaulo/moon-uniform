@@ -2,8 +2,8 @@
 
 {% block title %}Moon Uniform — a typeface for the Moon tactile alphabet{% endblock %}
 {% block description %}Moon Uniform sets the Moon tactile alphabet from plain English. Three weights, a dot-matrix companion, the historical short-form rules as OpenType features, and a source for every sign.{% endblock %}
-{% block head %}<link rel="stylesheet" href="static/index.css">{% endblock %}
-{% block script %}<script src="static/index.js"></script>{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ asset('static/index.css') }}">{% endblock %}
+{% block script %}<script src="{{ asset('static/index.js') }}"></script>{% endblock %}
 
 {% block content %}
 
@@ -316,7 +316,7 @@
           the font by touch, and that test comes first. When a release is published, the files will
           be OTF for desktop programs, hinted TTF for screens, and WOFF2 for the web.</p>
         <p>Until then you can build the fonts yourself from the
-          <a href="{{ meta.REPOSITORY }}">repository</a> with <code>make build</code>.</p>
+          {{ doc('', 'repository') }} with <code>make build</code>.</p>
         {% endif %}
         <p>However you get it, mark your text as English. That is the language the short forms are
           set for; unmarked text keeps every letter.</p>

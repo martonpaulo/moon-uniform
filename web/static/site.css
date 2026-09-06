@@ -698,11 +698,28 @@ h3 {
   text-decoration: none;
 }
 
+/* Nothing to press yet. An outline on the sheet still reads as a button waiting to be used, so this
+   one says otherwise in three ways at once: it is set into the paper rather than raised off it, its
+   edge is broken, and the pointer refuses. The label keeps --ink-soft, 6.9:1 on the sunk paper, so
+   "not available" is never spelled as "hard to read". */
 .cta[aria-disabled="true"],
 .cta[aria-disabled="true"]:hover {
-  background: transparent;
+  background: var(--paper-sunk);
+  border-style: dashed;
   border-color: var(--rule-strong);
   color: var(--ink-soft);
+  cursor: not-allowed;
+}
+
+/* An address into the repository, which is not public yet. It is not a link and must not look like
+   one — no accent, no pointer — but it is not ordinary text either, so it keeps a link's broken
+   underline to say that something belongs here and is not available. site.js turns these into real
+   links as soon as the repository can be read. */
+.held {
+  color: var(--ink-soft);
+  text-decoration: underline dotted var(--rule-strong);
+  text-underline-offset: 0.2em;
+  cursor: not-allowed;
 }
 
 /* A table. Specimens inside one shrink to fit rather than pushing a scrollbar

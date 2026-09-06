@@ -23,7 +23,7 @@ Templates get these functions and values:
 
 Usage: site_assets.py <template-dir> <output-dir>
 """
-import os, re, shutil, sys, html
+import os, re, shutil, sys, html, hashlib
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -125,7 +125,10 @@ def grid(chars, lang='en', features='', weight='Regular'):
 
 def linkify(value):
     if value.startswith('http'):
-        return f'<a href="{html.escape(value)}">{html.escape(value.split("://")[-1])}</a>'
+        label = value.split('://')[-1]
+        if value.startswith(md.REPOSITORY):
+            return held_link(value, label)
+        return f'<a href="{html.escape(value)}">{html.escape(label)}</a>'
     if '@' in value and ' ' not in value:
         return f'<a href="mailto:{html.escape(value)}">{html.escape(value)}</a>'
     return html.escape(value)
@@ -220,6 +223,7 @@ SOURCES = {
 
 # A document in the repository, read on the code host rather than downloaded.
 DOC_BASE = f'{md.REPOSITORY.rstrip("/")}/blob/main/'
+REPO_SLUG = md.REPOSITORY.rstrip('/').split('github.com/')[-1]
 
 
 def src(key, text):
@@ -229,9 +233,48 @@ def src(key, text):
                   f'{html.escape(text)}</a>')
 
 
+def held_link(url, text):
+    """An address into the repository, which nobody outside can open yet.
+
+    The repository is private, so an address into it is written as a held-back link rather than an
+    anchor: the address is carried in data-href and the page says plainly that it is not public.
+    site.js asks the code host once whether the repository has become readable and turns these into
+    real links if it has, so the day the repository is made public the site follows on its own,
+    without being rebuilt. Every address into the repository goes through here — the prose links,
+    the colophon and the specification table alike — so there is one state, not three.
+    """
+    return Markup(f'<span class="held" data-href="{html.escape(url)}" '
+                  f'title="Not public yet: the repository is still private">'
+                  f'{html.escape(text)}</span>')
+
+
 def doc(path, text):
-    """Links a phrase to a file in the repository."""
-    return Markup(f'<a href="{html.escape(DOC_BASE + path)}">{html.escape(text)}</a>')
+    """Points a phrase at a file in the repository."""
+    return held_link(DOC_BASE + path if path else md.REPOSITORY, text)
+
+
+def asset(path):
+    """A static file, addressed by what is in it.
+
+    Without this the browser keeps whatever copy of the stylesheet it already has, and a fix that
+    is deployed is a fix the reader does not see. The name changes when the bytes change, so a
+    cached copy is never the wrong copy.
+    """
+    with open(os.path.join(ROOT, 'web', path), 'rb') as f:
+        digest = hashlib.sha256(f.read()).hexdigest()[:8]
+    return Markup(f'{html.escape(path)}?v={digest}')
+
+
+def open_external(page):
+    """Sends every link that leaves the site to a new tab.
+
+    Written here rather than on each anchor: a rule that has to be remembered in markup is a rule
+    that will be forgotten the next time a link is added. Only links with a scheme leave the site,
+    so the masthead's own navigation and the page fragments stay in the tab the reader is in, and
+    a mail address is left to open the reader's mail program rather than a blank tab.
+    """
+    return re.sub(r'<a (?![^>]*\btarget=)(?=[^>]*href="https?://)',
+                  '<a target="_blank" rel="noopener noreferrer" ', page)
 
 
 # Values the templates share, named once here rather than repeated as literals in the markup.
@@ -331,7 +374,7 @@ def render_pages(env, template_dir, out_dir):
     for name in sorted(os.listdir(template_dir)):
         if not name.endswith('.html') or name.startswith('_'):
             continue
-        page = env.get_template(name).render()
+        page = open_external(env.get_template(name).render())
         with open(os.path.join(out_dir, name), 'w', encoding='utf-8') as f:
             f.write(page)
         written += 1
@@ -345,7 +388,8 @@ def main():
     env = Environment(loader=FileSystemLoader(template_dir), undefined=StrictUndefined,
                       autoescape=True, trim_blocks=False)
     env.globals.update(moon=moon, cells=cells, grid=grid, spec=spec, figure=figure, code=code,
-                       src=src, doc=doc, meta=md, font_facts=font_facts(),
+                       src=src, doc=doc, asset=asset, meta=md, font_facts=font_facts(),
+                       REPO_SLUG=REPO_SLUG,
                        PLAIN=PLAIN, LEVELS=LEVELS, WATERFALL=WATERFALL, SAMPLES=SAMPLES,
                        CSS_SAMPLE=CSS_SAMPLE,
                        CASES=CASES)

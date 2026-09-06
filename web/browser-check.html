@@ -2,8 +2,8 @@
 
 {% block title %}Browser rendering check — Moon Uniform{% endblock %}
 {% block description %}Compares what your browser renders with the live Moon Uniform webfont against what the font produces when it is drawn at build time, rule by rule.{% endblock %}
-{% block head %}<link rel="stylesheet" href="static/browser-check.css">{% endblock %}
-{% block script %}<script src="static/browser-check.js"></script>{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ asset('static/browser-check.css') }}">{% endblock %}
+{% block script %}<script src="{{ asset('static/browser-check.js') }}"></script>{% endblock %}
 
 {% block content %}
 
