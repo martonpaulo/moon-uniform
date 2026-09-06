@@ -205,7 +205,7 @@
 
       <div class="steps stack-top">
         {% for label, height, text in WATERFALL %}
-        <div class="hoverable hoverable--inset">
+        <div class="hoverable">
           <span class="px">{{ label }}</span>
           <span class="mn--fixed" style="--sign: {{ height }}">{{ moon(text) }}</span>
         </div>
@@ -231,7 +231,7 @@
 
       <div class="steps steps--stacked stack-top">
         {% for style, weight_class in [('Light', 300), ('Regular', 400), ('Bold', 700)] %}
-        <div class="hoverable hoverable--inset">
+        <div class="hoverable">
           <span class="px">{{ style }} · {{ weight_class }}</span>
           <span class="mn--lg">{{ moon('reading by hand', weight=style) }}</span>
         </div>
@@ -353,14 +353,14 @@
       </div>
 
       <ul class="claims stack-top">
-        <li class="hoverable hoverable--inset"><strong>Nobody has read it by touch.</strong> There has been no test with a Moon reader
+        <li class="hoverable"><strong>Nobody has read it by touch.</strong> There has been no test with a Moon reader
           and no test on a machine that presses paper. The sizes follow published advice, not
           measurement.</li>
-        <li class="hoverable hoverable--inset"><strong>Moon is not in Unicode.</strong> The font uses the Latin alphabet, and also the
+        <li class="hoverable"><strong>Moon is not in Unicode.</strong> The font uses the Latin alphabet, and also the
           code points of a 2011 proposal that was never approved.</li>
-        <li class="hoverable hoverable--inset"><strong>Some signs are guesses.</strong> Where no document could be found, the catalogue
+        <li class="hoverable"><strong>Some signs are guesses.</strong> Where no document could be found, the catalogue
           and the font manual say so, sign by sign.</li>
-        <li class="hoverable hoverable--inset"><strong>The official Grade 2 manual is not public.</strong> What is here comes from the
+        <li class="hoverable"><strong>The official Grade 2 manual is not public.</strong> What is here comes from the
           documents that are public, and from a printed page the rules are tested against.</li>
       </ul>
 

@@ -216,7 +216,6 @@
   padding: var(--space-2) var(--space-3);
   border-right: var(--hairline) solid var(--rule-strong);
   cursor: pointer;
-  transition: background var(--duration) ease, color var(--duration) ease;
 }
 
 .seg label:hover:not(:has(input:checked)) {

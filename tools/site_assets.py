@@ -200,7 +200,7 @@ def spec():
         ('Credits', ', '.join(md.CREDITS)),
     ]
     return Markup(''.join(
-        f'<div class="hoverable hoverable--inset"><dt>{html.escape(label)}</dt><dd>{linkify(str(value))}</dd></div>'
+        f'<div class="hoverable"><dt>{html.escape(label)}</dt><dd>{linkify(str(value))}</dd></div>'
         for label, value in rows if str(value).strip()))
 
 

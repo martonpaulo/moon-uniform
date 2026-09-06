@@ -215,6 +215,37 @@ a:hover {
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Kinds
+
+   Every element on this site is exactly one of five kinds, and its cursor, its
+   selectability, its border and whether it answers the pointer all follow from
+   that. Deciding the kind is the only decision; the treatment is not a matter
+   of taste and not something to remember component by component.
+
+     CONTROL   acts when it is used — a link, a button, a field, a switch.
+               Pointer cursor, accent on hover, visible focus ring, never
+               selectable.
+
+     ROW       one item in a list of items — a table row, a specification line,
+               a step, a claim, a character cell, a card. Lights up under the
+               pointer, edge to edge and square, in line with the rule that
+               separates it from the next one. Never inset: an inset widens the
+               rule with it and leaves the line sticking out past the text.
+
+     SURFACE   holds other things — a panel, a card grid, a figure, a code
+               sample. Border and radius, and no reaction of its own: a surface
+               is not a control, so it must not look like one.
+
+     MARK      a picture, not text — a Moon specimen, a rail label, a state
+               pill. Inert and unselectable, because selecting it copies
+               nothing worth having.
+
+     PROSE     running text. Selectable, and it does not react, which is
+               information too: a paragraph is not hiding an action.
+   --------------------------------------------------------------------------- */
+
+/* CONTROL ------------------------------------------------------------------ */
 /* Cursors say what a thing is: a hand for anything that acts, a beam for
    anything you type into, a barred circle for anything switched off. */
 button,
@@ -240,10 +271,14 @@ input[type="text"] {
   cursor: not-allowed;
 }
 
-/* Every control says, before it is used, that it can be. */
+/* Every control says, before it is used, that it can be. One rule; a new
+   control is added to the selector, not given a hover of its own. */
 select,
-textarea {
-  transition: border-color var(--duration) ease;
+textarea,
+.seg label,
+.code .copy {
+  transition: border-color var(--duration) ease, background var(--duration) ease,
+              color var(--duration) ease;
 }
 
 select:hover,
@@ -251,9 +286,9 @@ textarea:hover {
   border-color: var(--accent);
 }
 
-/* Chrome and pictures are not text: selecting them copies nothing worth
-   having, and a drag across a specimen should not paint half the grid.
-   Everything a reader might quote stays selectable. */
+/* MARK --------------------------------------------------------------------
+   A picture or a label, never text. Nothing here is worth putting on a
+   clipboard, and a drag across a specimen should not paint half the grid. */
 .label,
 .px,
 .who,
@@ -558,37 +593,22 @@ h3 {
    is not hiding an action.
    --------------------------------------------------------------------------- */
 
-/* The colour is the whole of it. */
-.hoverable {
-  transition: background var(--duration) ease;
-}
-
-.hoverable:hover {
-  background: var(--paper-sunk);
-}
-
-/* A row standing on its own in the field takes room around the highlight, and rounds it, so it
-   reads as the row being picked up rather than as a band ruled across the page.
-
-   A row inside a container does not: the container already provides the padding, and a rounded
-   highlight reaching past a straight border would cut across it. That is the whole difference
-   between the two, and it is why this is a separate class rather than something to remember. */
-.hoverable--inset {
-  padding-inline: var(--space-3);
-  margin-inline: calc(var(--space-3) * -1);
-  border-radius: var(--radius-sm);
-}
-
-/* A table row cannot take a margin, and its ends meet the table's own rules, so it stays square. */
+/* ROW ---------------------------------------------------------------------
+   One selector for every row on the site. A new list of things joins it by
+   taking the class, and there is nothing else to decide. */
+.hoverable,
 .tbl tbody tr {
   transition: background var(--duration) ease;
 }
 
+.hoverable:hover,
 .tbl tbody tr:hover {
   background: var(--paper-sunk);
 }
 
-/* A surface set into the sheet: the tester, the verdict, a figure, a card. */
+/* SURFACE -----------------------------------------------------------------
+   Border and radius, and no reaction: a surface is not a control, so it must
+   not behave like one under the pointer. */
 .panel {
   background: var(--paper-sunk);
   border: var(--hairline) solid var(--rule-strong);
@@ -855,7 +875,7 @@ h3 {
   letter-spacing: var(--track-wide);
   text-transform: uppercase;
   opacity: 0;
-  transition: opacity var(--duration) ease, color var(--duration) ease;
+  transition: opacity var(--duration) ease;
 }
 
 .code:hover .copy,
@@ -912,13 +932,6 @@ figcaption {
   color: var(--ink-soft);
 }
 
-.figure {
-  transition: border-color var(--duration) ease;
-}
-
-.figure:hover {
-  border-color: var(--accent);
-}
 
 
 /* ---------------------------------------------------------------------------
