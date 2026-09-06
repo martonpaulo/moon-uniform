@@ -137,8 +137,8 @@ one-command build.
 make test
 make coverage
 .venv/bin/fontbakery check-universal fonts/ttf/*.ttf
-.venv/bin/fontbakery check-universal -x opentype/monospace fonts/otf/MoonUniform-*.otf
-.venv/bin/fontbakery check-universal -x opentype/monospace fonts/otf/MoonUniformDotty-*.otf
+.venv/bin/fontbakery check-universal --exclude-checkid=opentype/monospace fonts/otf/MoonUniform-*.otf
+.venv/bin/fontbakery check-universal --exclude-checkid=opentype/monospace fonts/otf/MoonUniformDotty-*.otf
 .venv/bin/python -m ots fonts/otf/*.otf fonts/ttf/*.ttf fonts/webfonts/*.woff2
 ```
 
