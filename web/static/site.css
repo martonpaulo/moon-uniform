@@ -106,7 +106,11 @@
   --radius-pill: 999px;
   --duration:    0.15s;
 
-  --page-max: 80rem;
+  /* The page is exactly as wide as what it holds: the rail, the gap between the two columns, and
+     the measure. It used to be a round 80rem, which is wider than the content ever gets, so every
+     page sat against the left of its own box with a band of empty stock down the right. Derived
+     rather than chosen, so changing the measure or the rail moves the page with it. */
+  --page-max: calc(var(--rail) + var(--gap) + var(--measure));
   --measure:  68ch;
   --measure-narrow: 44ch;   /* a note set beside something, not under it */
   --rail:     clamp(6rem, 11vw, 12rem);
@@ -1099,6 +1103,16 @@ figcaption {
   color: var(--accent);
 }
 
+/* The mark is the link to the front page, so on the front page it is the current one. It gets the
+   same underline the current nav link gets, for the same reason: aria-current tells a screen
+   reader, and the underline tells everyone else. */
+.bar .mark[aria-current="page"] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
 /* The specimen box keeps room for a descender the Moon M does not have, so its ink sits above the
    middle. The nudge puts the ink's centre on the word's, and it is a margin rather than a transform
    because a transform would give the outline its own layer to be rasterised in. */
@@ -1142,8 +1156,11 @@ figcaption {
   }
 }
 
-/* Hidden means hidden, whatever the display rule above says. */
-.bar nav[hidden] {
+/* Hidden means hidden, whatever the display rules below say. An author's `display` beats the user
+   agent's `[hidden] { display: none }` regardless of specificity, so anything given a display here
+   has to say this too — the nav, and the button that folds it. */
+.bar nav[hidden],
+.menu[hidden] {
   display: none;
 }
 
@@ -1568,4 +1585,65 @@ footer a {
   outline: var(--focus-width) solid var(--focus);
   outline-offset: calc(var(--focus-width) * -1);
   border-radius: var(--radius-sm);
+}
+
+
+/* ---------------------------------------------------------------------------
+   Pairs — a term and its Moon sign
+
+   A word and one or two Moon cells is a narrow thing. Set one to a line and the
+   list runs down the page with the measure empty beside it, so the list flows
+   into as many columns as the measure holds. Multi-column rather than grid,
+   because a grid fills across and this has to fill down: an alphabetical list
+   is read one column at a time.
+
+   Each pair is a ROW and takes the ROW treatment — edge to edge, square, in
+   line with the rule that separates it from the next.
+   --------------------------------------------------------------------------- */
+
+.pairs {
+  columns: 13rem;
+  column-gap: var(--space-8);
+  margin: 0;
+}
+
+.pairs__head {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* One phrase, not two column headings: the list flows into several columns, so a label positioned
+   over the first one would be describing only that column. */
+.pairs__head span::before {
+  content: " · ";
+}
+
+.pair {
+  --row-pad: var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--space-8);
+  padding-block: var(--space-2);
+  border-bottom: var(--hairline) solid var(--rule);
+  break-inside: avoid;          /* a pair split across two columns is unreadable */
+}
+
+/* A column's first pair needs the rule above it that the column before it had. */
+.pair:first-child {
+  border-top: var(--hairline) solid var(--rule);
+}
+
+.pair dt {
+  font-weight: 600;
+}
+
+.pair dd {
+  margin: 0;
+  text-align: right;
 }

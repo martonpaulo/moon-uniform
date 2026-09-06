@@ -464,9 +464,11 @@ ABBREVIATION_ROWS = rows(ABBREVIATIONS)
 SUFFIX_ROWS = [('-' + ending, SUFFIX_EXAMPLES[ending], '') for ending in tb.SUFFIXES]
 COMPOUND_ROWS = rows(COMPOUND_EXAMPLES)
 SPELLED_COMPOUND_ROWS = rows(sorted(tb.SPELLED_COMPOUNDS))
-# The same letters as a word and inside a word, so the boundary rule can be seen rather than stated.
-BOUNDARY_ROWS = [('but — the word', 'but', ''), ('button — the letters', 'button', ''),
-                 ('can — the word', 'can', ''), ('candle — the letters', 'candle', '')]
+# The same letters as a word and inside a word, so the boundary rule can be seen rather than
+# stated. The words carry it on their own; a label saying which is which would be longer than the
+# entry it labels.
+BOUNDARY_ROWS = [('but', 'but', ''), ('button', 'button', ''),
+                 ('can', 'can', ''), ('candle', 'candle', '')]
 
 # "the" is counted with the logograms, not with the one-letter word signs, which is how the RNIB
 # sheet presents it: 23 letters that stand for a word, plus the two whole-word signs.

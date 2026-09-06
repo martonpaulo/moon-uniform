@@ -53,30 +53,26 @@
 {% endmacro %}
 
 {#
-  A table of signs: the thing on the left, the Moon on the right. `rows` is a list of
-  (key, text-to-set, features) triples; features may be an empty string for the default level.
-  The Moon cell is an image with the source text as its label, so a reader who cannot see the
-  outlines still hears what the sign says.
+  A list of signs: the thing on the left, the Moon on the right.
+
+  Each pair is short — a word and one or two cells — so a single column would run the length of the
+  page and leave four fifths of it empty. The list flows into as many columns as the measure holds,
+  and it flows *down* each one before starting the next, which is how an alphabetical list is read.
+
+  A description list, not a table: this is a term and what it becomes, and a screen reader announces
+  that relationship without needing header cells. `rows` is a list of (label, text to set, features)
+  triples; features may be an empty string for the default level.
 #}
-{% macro signs(rows, key_head, sign_head, note_head=None) %}
-<table class="tbl">
-  <thead>
-    <tr>
-      <th scope="col" class="k">{{ key_head }}</th>
-      <th scope="col" class="s">{{ sign_head }}</th>
-      {% if note_head %}<th scope="col">{{ note_head }}</th>{% endif %}
-    </tr>
-  </thead>
-  <tbody>
-    {% for row in rows %}
-    <tr>
-      <th scope="row" class="k">{{ row[0] }}</th>
-      <td class="s">{{ moon(row[1], features=row[2]) }}</td>
-      {% if note_head %}<td>{{ row[3] }}</td>{% endif %}
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
+{% macro signs(rows, key_head, sign_head) %}
+<p class="pairs__head">{{ key_head }}<span>{{ sign_head }}</span></p>
+<dl class="pairs">
+  {% for label, text, features in rows %}
+  <div class="pair hoverable">
+    <dt>{{ label }}</dt>
+    <dd>{{ moon(text, features=features) }}</dd>
+  </div>
+  {% endfor %}
+</dl>
 {% endmacro %}
 
 {#
