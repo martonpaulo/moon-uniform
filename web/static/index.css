@@ -87,6 +87,7 @@
    --------------------------------------------------------------------------- */
 
 .cards {
+  --row-bleed: 0;             /* the cards are held inside the box, so they do not run past it */
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--hairline);
@@ -103,7 +104,8 @@
 }
 
 .cards > div {
-  padding: var(--space-4);
+  --row-pad: var(--space-4);  /* a card is a room, not a line, so it is padded further in */
+  padding-block: var(--space-4);
   background: var(--paper);
 }
 

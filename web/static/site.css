@@ -115,6 +115,12 @@
   --gutter:   clamp(var(--space-4), 4vw, var(--space-16));
   --gap:      clamp(var(--space-6), 3.5vw, var(--space-12));
 
+  /* A row's own horizontal room, and how far its highlight reaches past the text. They are equal
+     here, which is what puts the text on the column's edge while the highlight runs wider than it.
+     A container that holds its rows inside a box sets the bleed to zero; see the ROW rule. */
+  --row-pad:   var(--space-3);
+  --row-bleed: var(--space-3);
+
   /* The vertical rhythm of a section, and of a section that carries less. Written once: three
      different growth rates for the same idea is how a page stops feeling set. */
   --section-y:       clamp(var(--space-8), 5vw, var(--space-16));
@@ -593,9 +599,8 @@ h3 {
 
    A ROW answers. Anything that is one item in a list of items — a table row, a
    specification line, a step, a card, a character cell, a claim — lifts its
-   surface under the pointer. The highlight is inset from the text and rounded,
-   so it reads as the row being picked up rather than as a band ruled across
-   the page.
+   surface under the pointer, square and edge to edge, because an inset would
+   widen the rule that separates one row from the next along with it.
 
    A CONTROL answers in the accent, because on this page the accent means
    something happens: links, buttons, the level switch, the select, the text
@@ -607,10 +612,25 @@ h3 {
 
 /* ROW ---------------------------------------------------------------------
    One selector for every row on the site. A new list of things joins it by
-   taking the class, and there is nothing else to decide. */
+   taking the class, and there is nothing else to decide.
+
+   Edge to edge is only right if the row has an edge to spare. Without the
+   padding below, the highlight stops at the first letter and sits against it.
+   The padding is then pulled back out with an equal negative margin, so the
+   text keeps the column's left edge and only the highlight runs wider.
+
+   A row that already sits inside a box — a card, a character cell — must not
+   run wider than the box, so its container sets the bleed to zero and it keeps
+   the padding alone. Its own inset is a value of --row-pad, never a padding
+   declared next to this one, so there is one way to change it. */
 .hoverable,
 .tbl tbody tr {
   transition: background var(--duration) ease;
+}
+
+.hoverable {
+  padding-inline: var(--row-pad);
+  margin-inline: calc(var(--row-bleed) * -1);
 }
 
 .hoverable:hover,
@@ -686,15 +706,20 @@ h3 {
 }
 
 /* A table. Specimens inside one shrink to fit rather than pushing a scrollbar
-   under the row. */
+   under the row.
+
+   A table row is a ROW, and it takes its room the same way: the cells carry the
+   padding, and the table is pulled out by the same amount, so the first column
+   starts on the column's edge and the highlight runs past it on both sides. */
 .tbl {
-  width: 100%;
+  width: calc(100% + var(--row-bleed) * 2);
+  margin-inline: calc(var(--row-bleed) * -1);
   border-collapse: collapse;
 }
 
 .tbl th,
 .tbl td {
-  padding: var(--space-3);
+  padding: var(--space-3) var(--row-pad);
   border-bottom: var(--hairline) solid var(--rule);
   text-align: left;
   vertical-align: middle;
@@ -766,6 +791,7 @@ h3 {
 /* The character grid. Each cell copies its character, which is what a specimen
    is for. */
 .chars {
+  --row-bleed: 0;             /* the cells are held inside the box, so they do not run past it */
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(var(--cell-min), 1fr));
   border-top: var(--hairline) solid var(--rule);
@@ -779,13 +805,14 @@ h3 {
    it on its own compositing layer, and the browser would then scale a bitmap of it — which is what
    makes an outline look ragged. */
 .ch {
+  --row-pad: var(--space-1);  /* a cell is narrow, so it keeps the smallest inset on the scale */
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
   aspect-ratio: 1 / 1;
-  padding: var(--space-3) var(--space-1);
+  padding-block: var(--space-3);
   border-right: var(--hairline) solid var(--rule);
   border-bottom: var(--hairline) solid var(--rule);
   background: var(--paper);
