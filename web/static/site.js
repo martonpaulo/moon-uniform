@@ -13,6 +13,19 @@
     navigator.clipboard.writeText(text).then(function () { confirmOn(element); });
   }
 
+  /* The bar is sticky, so an anchor has to stop below it. Its height changes when it wraps or when
+     the reader enlarges their text, so it is measured rather than assumed. */
+  var bar = document.querySelector('.bar');
+  if (bar) {
+    var publishBarHeight = function () {
+      document.documentElement.style.setProperty(
+        '--bar-height', bar.getBoundingClientRect().height + 'px');
+    };
+    publishBarHeight();
+    window.addEventListener('resize', publishBarHeight);
+    if (window.ResizeObserver) { new ResizeObserver(publishBarHeight).observe(bar); }
+  }
+
   document.querySelectorAll('.code').forEach(function (block) {
     var source = block.querySelector('code');
     if (!source || !navigator.clipboard) { return; }
