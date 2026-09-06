@@ -4,12 +4,16 @@
 The mark is the Moon M, which is what "Moon Uniform" starts with and one of the signs a reader
 learns first. Three things decide how it is drawn:
 
-* No background. A favicon sits on whatever colour the browser puts behind a tab, and a plate of
-  one colour is wrong on half of them.
-* The sign therefore has to be visible on both a light and a dark chrome, so the SVG carries its own
-  `prefers-color-scheme` rule. A browser too old to read that gets the dark ink, which is what the
-  older browsers show on their light tab strips anyway.
-* It fills the canvas. At sixteen pixels there is no room for a margin.
+* It carries its own ground. The first version was transparent, with a `prefers-color-scheme` rule
+  to swap the ink, and that fails: a browser may resolve that query against the page, against the
+  system, or not at all, and several surfaces — the bookmark bar, the address bar, a history list —
+  composite an icon onto a plate of their own choosing. Tested against a light strip, a dark strip,
+  mid grey and a coloured tab, only a self-contained tile is right on all four. So this is a piece
+  of type: the sign in paper, pressed into a block of ink.
+* It fills the tile, and it is drawn heavier than the Bold weight it comes from. A tab is sixteen
+  pixels across, and a line that is right at reading size disappears at that one, so the mark is
+  thickened the way a rasteriser thickens a stem, and for the same reason.
+* Its corner radius is the site's own, so the tile belongs to the same drawing as the page.
 
 Usage: make_favicon.py [output.svg]
 """
@@ -27,10 +31,12 @@ ROOT = os.path.dirname(HERE)
 GLYPH = 'moonM'
 SOURCE = os.path.join(ROOT, 'fonts', 'otf', 'MoonUniform-Bold.otf')
 CANVAS = 100          # the viewBox, square
-MARGIN = 8            # inside it, in the same units
+MARGIN = 20           # inside the tile, in the same units
+WEIGHT = 7            # added to the stroke, in the same units
+RADIUS = 22           # the tile's corner, matching the site's own
 
-INK_LIGHT = '#17130d'   # on a light tab strip
-INK_DARK = '#f7f1e4'    # on a dark one
+INK = '#17130d'       # the block
+PAPER = '#fbf7ef'     # the sign pressed into it
 
 
 def glyph_bounds(glyphset, name):
@@ -58,13 +64,13 @@ def build(out_path):
     pen = SVGPathPen(glyphset, ntos=lambda value: f'{value:.2f}'.rstrip('0').rstrip('.'))
     glyphset[GLYPH].draw(TransformPen(pen, (scale, 0, 0, -scale, offset_x, offset_y)))
 
+    # The stroke rides on the outline, so half of it lands outside: the mark grows by WEIGHT in
+    # total, and the round join keeps the corner the shape the letter has.
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {CANVAS} {CANVAS}">'
-        f'<style>'
-        f'path{{fill:{INK_LIGHT}}}'
-        f'@media(prefers-color-scheme:dark){{path{{fill:{INK_DARK}}}}}'
-        f'</style>'
-        f'<path d="{pen.getCommands()}"/>'
+        f'<rect width="{CANVAS}" height="{CANVAS}" rx="{RADIUS}" fill="{INK}"/>'
+        f'<path d="{pen.getCommands()}" fill="{PAPER}" stroke="{PAPER}" '
+        f'stroke-width="{WEIGHT}" stroke-linejoin="round"/>'
         f'</svg>\n'
     )
     with open(out_path, 'w', encoding='utf-8') as f:
