@@ -27,14 +27,14 @@
   }
 
   input.addEventListener('input', render);
-  size.addEventListener('input', render);
+  size.addEventListener('change', render);
   weight.addEventListener('change', render);
   levels.forEach(function (radio) { radio.addEventListener('change', render); });
   raised.addEventListener('change', function () {
     body.classList.toggle('is-raised', raised.checked);
   });
 
-  // A narrow screen starts smaller: 48 px fills it with two words.
+  // A narrow screen starts smaller: the default fills it with two words.
   if (window.matchMedia('(max-width: 40rem)').matches) { size.value = '32'; }
   render();
 

@@ -423,6 +423,11 @@ SAMPLES = [
     ('de', 'Ärger über Straße'),
 ]
 
+# The sizes the type tester offers. A short list of steps rather than a slider: a slider asks the
+# reader to hunt for a value they cannot name, and every size here is one worth looking at.
+SIZES = [24, 32, 48, 64, 96, 120]
+SIZE_DEFAULT = 48
+
 # The sample the "get it" section shows. Here rather than in the template, because the template is
 # markup and this is content the highlighter has to receive exactly as written.
 CSS_SAMPLE = """@font-face {
@@ -555,6 +560,7 @@ def main():
                        WATERFALL_ROWS=WATERFALL_ROWS, WEIGHT_ROWS=WEIGHT_ROWS,
                        BASE_SIGNS=BASE_SIGNS, WANTED=WANTED, HISTORICAL_WORDS=HISTORICAL_WORDS,
                        CSS_SAMPLE=CSS_SAMPLE, PAGE='', DOWNLOAD_URL=DOWNLOAD_URL,
+                       SIZES=SIZES, SIZE_DEFAULT=SIZE_DEFAULT,
                        LOGOGRAM_ROWS=LOGOGRAM_ROWS, WORDSIGN_ROWS=WORDSIGN_ROWS,
                        ABBREVIATION_ROWS=ABBREVIATION_ROWS, SUFFIX_ROWS=SUFFIX_ROWS,
                        COMPOUND_ROWS=COMPOUND_ROWS, SPELLED_COMPOUND_ROWS=SPELLED_COMPOUND_ROWS,

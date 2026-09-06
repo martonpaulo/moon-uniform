@@ -53,19 +53,27 @@
 {% endmacro %}
 
 {#
-  A list of signs: the thing on the left, the Moon on the right.
+  A list of signs: the thing on the left, the Moon beside it.
 
-  Each pair is short — a word and one or two cells — so a single column would run the length of the
-  page and leave four fifths of it empty. The list flows into as many columns as the measure holds,
-  and it flows *down* each one before starting the next, which is how an alphabetical list is read.
+  Each pair is short — a word and one or two cells — so a long list set one to a line would run down
+  the page with most of the measure empty. Long lists flow into columns, and they flow *down* each
+  one before starting the next, which is how an alphabetical list is read.
+
+  Short lists do not. Splitting four items into three columns leaves one, two and one, with the
+  rules ending at three different heights: it reads as broken rather than as a list. The column
+  count is therefore capped so that every column holds at least four entries — 1 column below 8
+  items, 2 below 12, 3 above — which also makes the columns come out even at each of the sizes this
+  site actually uses. Below that cap, `column-width` still drops to fewer columns on a narrow
+  screen.
 
   A description list, not a table: this is a term and what it becomes, and a screen reader announces
   that relationship without needing header cells. `rows` is a list of (label, text to set, features)
   triples; features may be an empty string for the default level.
 #}
 {% macro signs(rows, key_head, sign_head) %}
+{% set columns = 1 if rows | length < 8 else (2 if rows | length < 12 else 3) %}
 <p class="pairs__head">{{ key_head }}<span>{{ sign_head }}</span></p>
-<dl class="pairs">
+<dl class="pairs" style="--cols: {{ columns }}">
   {% for label, text, features in rows %}
   <div class="pair hoverable">
     <dt>{{ label }}</dt>
