@@ -420,6 +420,60 @@ red, conjectured in black). The same Moon glyph carries different values across 
 Greek Θ and Cyrillic Н; the C glyph is Cyrillic С and Greek Χ). Moon (1873) claims 80 languages; the Moon Printing
 Works reached 400–476.
 
+### 8a. What was actually published, by language
+
+Fulas 2021 inventories the Foreign List of Moon publications: **191 titles across 40 languages**.
+The largest groups are Arabic and Swedish (23 titles each), German (20), Tamil (19), Welsh and
+Italian (11), French (10), Dutch (9); the smallest are single titles in Portuguese, Spanish,
+Judeo-Spanish, Japanese, Latin, Luganda, Punjabi, Yoruba, Norse, Shanghai and Batta Mandailing.
+Rutherfurd's Appendix D (1898) is the same list from the publisher's side and agrees with it,
+including the three Armenian titles (Psalms 34 and 86; John chap. 3; Primer) and the single
+Portuguese one (John chap. 3) that issues #4 and #5 are trying to reach. Two further scripts appear
+there that the 1877 plate does not cover: **Armeno-Turkish** (Matthew in 2 volumes, and Matthew
+5–7) and **Azerbijan-Turkish** (4 titles).
+
+Published titles and adapted languages are different counts. The 476 of Moon's own 1898 list is the
+number of languages and dialects in which "the Lord's Prayer and other small portions of Scripture
+may be had in single sheets"; 40 is the number in which books were printed.
+
+Rutherfurd also dates one of them: on 3 January 1865 Dr Riggs, resident in Constantinople, wrote
+that "copies of the third chapter of St John's Gospel in Armenian had been sent for the instruction
+of the blind in Marsovan, Tokat, Sivas, and Harpoot". The Armenian John 3 was therefore in
+circulation by 1865, through the American mission network in Anatolia — a narrower acquisition trail
+than "c. 1850–1873".
+
+### 8b. Campbell's Revised Moon type for Taiwanese (1888), outside the 1877 plate
+
+The 1877 specimens are not the boundary of the historical multilingual record. Tasing Chiu, "The
+tactile reading systems in East Asia" (*Paedagogica Historica*, 2023), documents a separate
+adaptation: the missionary **William Campbell** studied Moon in England in 1887 and adapted it for
+**Pe̍h-ōe-jī**, the romanisation of Taiwanese, publishing four titles with the British and Foreign
+Bible Society in **April 1888** — *Primary Textbook*, *Reading Practice*, *St Matthew's Gospel*, and
+*Conversations with a Temple-keeper*.
+
+It is a Moon adaptation only in the loose sense, and the differences are the point:
+
+| | Moon | Campbell's Revised Moon type |
+|---|---|---|
+| Repertoire | 26 letters | No d, f, q, r, v, w, x, y or z: romanised Taiwanese does not use them |
+| Diacritics | none | **Seven tone marks**, set above the letter |
+| Letterforms | Moon's simplified shapes | Redrawn "more similar to the Roman alphabet" — K, P, S and T noticeably so |
+| Numerals | numeral sign, or star numerals | Ordinary Arabic figures |
+| Direction | boustrophedon | Left to right on every line |
+| Full stop | two dots side by side | unchanged |
+
+Chiu reproduces a page of *The Gospel of Matthew Adapted for Blind Readers on the Island of Formosa*
+(1888), held by **University of Glasgow Special Collections**; the page confirms each row above.
+Campbell's stated reason for dropping boustrophedon is the objection the RNIB acted on a century
+later: reversing the letter order "could make reading more difficult and reduce the willingness of
+the sighted to help blind people read".
+
+Chiu also records that a survey in **1880 found nearly half of the blind people in Glasgow who could
+read used Moon type**, which is the earliest readership figure in this catalogue.
+
+The font does not implement this adaptation. Campbell redrew the letters, so it is a different
+alphabet that shares a name, and one photographed page is not a chart.
+
 ---
 
 ## 9. Tools, implementations and fonts found on the web
