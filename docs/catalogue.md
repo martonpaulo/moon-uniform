@@ -151,9 +151,25 @@ The identity of a Moon letter lies in its **topology** (how many strokes and whe
 
 ---
 
-## 3. Digits: three systems
+## 3. Digits: four systems, three of them dated
 
-### 3a. Standard system (RNIB, Duxbury, the font, every chart in the folder)
+*The Moon System* (Regency Press, Brighton, 1962), p. 8 — reproduced as Figure 4.22 of Fulas 2021 —
+dates the changes, and its names are used here:
+
+| System | Adopted | Form | Where in this document |
+|---|---|---|---|
+| "Star" numerals | **1847** | Hooked signs: 1 a line, 0 a circle, 2–9 ticked diagonals | §3b |
+| Arabic figures | **1880** | Embossed line forms of the print digits | §3d — **not drawn by this font** |
+| Numeral sign + A–J | **1937** | An inverted TH character before the first ten letters | §3a |
+| StaffsMaths | modern | One glyph per digit | §3c |
+
+The 1962 source is explicit about the third: "In 1937 the style of Arabic numbers was discontinued
+and a numeral sign, **which is an inverted TH character**, was adopted. When placed in front of any
+of the first ten letters of the Alphabet it changes them to numbers." That is the provenance of the
+resemblance §5a warns about: the numeral sign and the THE logogram are the same character, and only
+the dot's side distinguishes them. It is by design.
+
+### 3a. Standard system, adopted 1937 (RNIB, Duxbury, the font, every modern chart)
 **Numeral sign** (horizontal bar with a dot **below**) followed by the letters A–J:
 
 | Digit | Moon | Shape |
@@ -172,14 +188,34 @@ The identity of a Moon letter lies in its **topology** (how many strokes and whe
 Proposed U+1BEBC MOON NUMERAL SIGN. **Currency**: `L` + numeral sign = pounds; `P` + numeral sign = pence.
 Decimal point = hyphen (Everson: `L ⊤ E ‑ F G` = £5.67).
 
-### 3b. Old system ("Even/Odd numerals", 1877–1927)
-Everson p. 1 ("System 1") and the 1927 cover: **0 = O, 1 = I**, 2–9 = **diagonal strokes with a short tick** at one end
+### 3b. "Star" numerals, adopted 1847 (Everson's "System 1")
+The RNIB name is **star numerals**, "the original style of numbering … by means of hooked signs"; the
+1962 source adds that they "will therefore only be found in very old books". Moon's own alphabet
+sheet lays them out under the headings "EVEN NUMERALS" and "ODD NUMERALS", which is where this
+catalogue's earlier name came from. **0 = O, 1 = I**, 2–9 = **diagonal strokes with a short tick** at one end
 (2, 3 top-left of "\"; 4, 5 bottom-left of "/"; 6, 7 top-right of "/"; 8, 9 bottom-right of "\"; horizontal tick for
-2 5 6 9, vertical for 3 4 7 8). Proposed U+1BED2–1BED9.
+2 5 6 9, vertical for 3 4 7 8). Proposed U+1BED2–1BED9. The eight shapes the font draws for `ss01`
+were compared with the 1962 plate one by one — which end carries the tick, and whether it is
+horizontal or vertical — and match it.
+
+**A date this catalogue cannot reconcile.** By the 1962 account the star numerals were replaced in
+1880, yet Everson's Figure 3 shows them on the cover key of the May 1927 magazine, inside the Arabic
+period. Either the key was reproducing a historical system, or the change was not clean. Both
+readings are recorded; neither is adopted.
 
 ### 3c. StaffsMaths (modern, for learners with learning difficulties)
 One glyph per digit, each with a marker dot at the top left: 0 circle, 1 stem, 2 π shape, 3 Ǝ, 4 square, 5 square
 with diagonal, 6 L with a blob, 7 angular 7, 8 hourglass, 9 reversed P. Proposed U+1BEE0–1BEE9.
+The 2003 *Dotted Moon* project records that "the production of maths symbols (following the 'Staff
+Maths' conventions)" was wanted in schools and that Duxbury's software could not produce them, which
+is why this set is a real convention rather than a curiosity.
+
+### 3d. Arabic figures, adopted 1880 — recorded, not drawn
+Between 1880 and 1937 Moon numerals were **Arabic figures**, drawn as embossed line forms: an
+open-topped 4, a 7 without a crossbar, a plain circle for 0. The 1962 plate shows all ten. Most of
+the surviving Moon corpus in the Perkins (1910) and Library of Congress (1941) lists was printed in
+that window, so a page reproduced from those books cannot be set with the numerals it actually used.
+The font does not draw them; whether it should is an open decision (issue #23).
 
 ---
 
@@ -220,6 +256,7 @@ mirrored, guide brackets at the ends); the RNIB standardised left→right in 199
 | **the** / **th** | short bar with a dot **above** (∸); also "th" inside words, like a thorn: `ÞAT` = that, `HEAÞER` = heather, `Þ:G` = thing | the RNIB punctuation chart, the fakoo chart ("TH(E)"), the poster, the photographed RNIB sheet, Everson p. 2, Fig. 3 ("TH, THE") | U+1BEBB | `>` |
 
 Caution: **the** (dot above the bar) and the **numeral sign** (dot below) differ only by the dot's position.
+That is deliberate: the numeral sign adopted in 1937 *is* "an inverted TH character" (§3).
 
 ### 5b. Abbreviation sign + letter = suffix
 The **abbreviation sign** (two stacked dots, U+1BEC0, key `:`) precedes a letter and shows that letters were omitted.
