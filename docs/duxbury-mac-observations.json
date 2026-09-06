@@ -1,0 +1,831 @@
+{
+  "schema_version": 1,
+  "title": "DBT for Mac 15.1 SR1 Moon research observations",
+  "observed_on": "2026-09-06",
+  "status": "Measured research evidence; not clean transcription fixtures or accepted implementation rules",
+  "repository_baseline": "80e9ba92e7bc79ce6143e35ab1d0e4cc00dc19a7",
+  "application_architecture": "arm64",
+  "demo_mode": true,
+  "dmg": {
+    "filename": "dbt-1501sr1.dmg",
+    "bytes": 85060543,
+    "sha256": "2365d0906b73700dcd99fc882c12263cc3cd9ef14b33c51e55cdf22d8d9302ba"
+  },
+  "assets": {
+    "MacOS/dbt": {
+      "bytes": 6005776,
+      "sha256": "c0d9110aebb18cde5d85795477cf90dd7807e9b5f18b53ce0292d56b32e93de1"
+    },
+    "Info.plist": {
+      "bytes": 3422,
+      "sha256": "1e4372bdfe90d7b304490e14a5c717d2fcd10477b48819c1b54526711baeeb12"
+    },
+    "MacOS/version.xml": {
+      "bytes": 551,
+      "sha256": "3b49cc6c87c9b633bcb1e821b05dfb28863b07d77bcb41b40e135692385bcb8e"
+    },
+    "Resources/enmocp.btb": {
+      "bytes": 19471,
+      "sha256": "fee03d88525c86489d27fe6c7f1e0e30c7ff640a7c265d63c1c896e187820463"
+    },
+    "Resources/enmocb.btb": {
+      "bytes": 23630,
+      "sha256": "3075502e867d24887a513623b310bf5ae9aaad3d081ed980803f664b93495419"
+    },
+    "Resources/engbpc.btb": {
+      "bytes": 23630,
+      "sha256": "3075502e867d24887a513623b310bf5ae9aaad3d081ed980803f664b93495419"
+    },
+    "Resources/Templates/English Moon - basic.dxt": {
+      "bytes": 4666,
+      "sha256": "2f7efcd0f64c676be592a16da5e1b3b1454b0083f964732224565f3c850e682d"
+    },
+    "Resources/Templates/English Moon - basic no capitals.dxt": {
+      "bytes": 4678,
+      "sha256": "a64e11a1de54b2e87803290602a19a81b0b4f758820dd2873cc0f89c7a623837"
+    },
+    "Resources/weebee.wbd": {
+      "bytes": 38146,
+      "sha256": "3ef97259c22ee4bc48496b4f90eaef198f3c564fd9f416debcfdba4e10b8579a"
+    }
+  },
+  "bundle_comparison": {
+    "installed_count": 6933,
+    "installed_bytes": 303610554,
+    "mounted_count": 6895,
+    "differences_by_kind": {
+      "additional": 38,
+      "modified": 116
+    },
+    "all_differences_are_pyc_in_pycache": true
+  },
+  "gui_profiles": [
+    {
+      "label": "gui-g05",
+      "codes": [
+        "g0.5"
+      ],
+      "corpus": "under afternoon today tomorrow tonight yesterday children again and the th ch wh firsthand Beethoven outhaul",
+      "captured_input": "\u001cg0.5\u001funder afternoon today tomorrow tonight yesterday children \nagain and the th ch wh firsthand Beethoven outhaul",
+      "output": "⠤⠤⠙⠑⠍⠕ ⠊⠝⠎⠑⠗⠞⠎ ⠙⠤⠑⠤⠍⠤⠕⠄⠎⠤⠤⠥⠝⠙⠑⠗ \n⠁⠋⠞⠑⠗⠕⠝⠕⠍⠕⠝ ⠞⠕⠙⠁⠽ ⠞⠕⠍⠕⠗⠑⠗⠕⠺ ⠞⠙⠕⠑⠝⠊⠛⠕⠓⠞ \n⠙⠽⠑⠑⠎⠞⠑⠗⠙⠁⠽ ⠉⠓⠊⠇⠙⠗⠑⠝ ⠍⠁⠛⠁⠊⠑⠝ ⠁⠝⠙⠙ ⠜ ⠙⠞⠓ \n⠉⠓ ⠺⠓ ⠋⠊⠗⠎⠞⠍⠓⠁⠝⠍⠙ ⠑⠃⠑⠑⠞⠓⠕⠧⠑⠝ ⠕⠥⠞⠕⠓⠙⠁⠥⠇",
+      "window": "gui-moon-test.dxb (3) -- New Braille Document",
+      "output_ascii": "--DEMO INSERTS D-E-M-O'S--UNDER \nAFTERONOMON TODAY TOMOREROW TDOENIGOHT \nDYEESTERDAY CHILDREN MAGAIEN ANDD > DTH \nCH WH FIRSTMHANMD EBEETHOVEN OUTOHDAUL",
+      "transcription_note": "Unicode braille mapped through the bundled Embosser Character Table; no demo letters removed.",
+      "input_verified": true
+    },
+    {
+      "label": "gui-g1-digraphs",
+      "codes": [
+        "g1",
+        "caplv1"
+      ],
+      "corpus": "and and and the the the th th th ch ch ch wh wh wh child children which",
+      "captured_input": "\u001cg1\u001f\u001ccaplv1\u001fand and and the the the th th th ch ch ch wh wh wh \nchild children which",
+      "output": "⠤⠤⠙⠑⠍⠕ ⠊⠝⠎⠑⠗⠞⠎ ⠙⠤⠑⠤⠍⠤⠕⠄⠎⠤⠤⠙⠯ ⠯⠙ ⠙⠯ ⠜ ⠜ ⠜\n⠙⠜ ⠜ ⠜ ⠍⠉⠓ ⠑⠉⠑⠓⠙ ⠉⠓ ⠺⠓ ⠺⠓ ⠺⠓ ⠉⠓⠊⠇⠙⠑ \n⠉⠍⠓⠊⠇⠙⠍⠗⠑⠝ ⠙⠺⠑⠓⠊⠉⠓⠍",
+      "window": "gui-moon-test.dxb (6) -- New Braille Document",
+      "output_ascii": "--DEMO INSERTS D-E-M-O'S--D& &D D& > > >\nD> > > MCH ECEHD CH WH WH WH CHILDE \nCMHILDMREN DWEHICHM",
+      "transcription_note": "Unicode braille mapped through the bundled Embosser Character Table; no demo letters removed.",
+      "input_verified": true
+    },
+    {
+      "label": "gui-g2-caps",
+      "codes": [
+        "g2",
+        "caplv3"
+      ],
+      "corpus": "a A b B under Under UNDER the The THE 1 12 8 0",
+      "captured_input": "\u001cg2\u001f\u001ccaplv3\u001fa A b B under Under UNDER the The THE 1 12 8 0",
+      "output": "⠤⠤⠙⠑⠍⠕ ⠊⠝⠎⠑⠗⠞⠎ ⠙⠤⠑⠤⠍⠤⠕⠄⠎⠤⠤⠙⠙⠑⠁ ⠰⠁ ⠰⠃ ⠰⠰⠃\n⠥ ⠰⠑⠥ ⠰⠰⠑⠥⠑ ⠜ ⠰⠙⠜ ⠰⠰⠜ ⠼⠑⠁ ⠙⠼⠁⠃ ⠑⠼⠓⠙ ⠼⠚",
+      "window": "gui-moon-test.dxb (5) -- New Braille Document",
+      "output_ascii": "--DEMO INSERTS D-E-M-O'S--DDEA ;A ;B ;;B\nU ;EU ;;EUE > ;D> ;;> #EA D#AB E#HD #J",
+      "transcription_note": "Unicode braille mapped through the bundled Embosser Character Table; no demo letters removed.",
+      "input_verified": true
+    },
+    {
+      "label": "gui-g2",
+      "codes": [
+        "g2",
+        "caplv1"
+      ],
+      "corpus": "under afternoon today tomorrow tonight yesterday children again and the th ch wh firsthand Beethoven outhaul",
+      "captured_input": "\u001cg2\u001f\u001ccaplv1\u001funder afternoon today tomorrow tonight yesterday \nchildren again and the th ch wh firsthand Beethoven outhaul",
+      "output": "⠤⠤⠙⠑⠍⠕ ⠊⠝⠎⠑⠗⠞⠎ ⠙⠤⠑⠤⠍⠤⠕⠄⠎⠤⠤⠕⠥ ⠁⠋⠝ ⠞⠙ ⠞⠍ \n⠞⠝ ⠙⠽⠙ ⠩⠝⠍ ⠁⠛ ⠍⠯ ⠑⠜ ⠜ ⠉⠓ ⠫ ⠋⠊⠗⠎⠞⠓⠯⠑ \n⠃⠑⠑⠞⠓⠙⠕⠧⠑⠝ ⠕⠕⠥⠞⠓⠍⠁⠥⠕⠇⠙",
+      "window": "gui-moon-test.dxb (4) -- New Braille Document",
+      "output_ascii": "--DEMO INSERTS D-E-M-O'S--OU AFN TD TM \nTN DYD %NM AG M& E> > CH $ FIRSTH&E \nBEETHDOVEN OOUTHMAUOLD",
+      "transcription_note": "Unicode braille mapped through the bundled Embosser Character Table; no demo letters removed.",
+      "input_verified": true
+    },
+    {
+      "label": "gui-g1",
+      "codes": [
+        "tx",
+        "g1"
+      ],
+      "corpus": "under afternoon today tomorrow tonight yesterday children again and the th ch wh firsthand Beethoven outhaul",
+      "captured_input": "\u001ctx\u001f\u001cg1\u001funder afternoon today tomorrow tonight yesterday children \nagain and the th ch wh firsthand Beethoven outhaul\n",
+      "input_verified": true,
+      "output": "⠤⠤⠙⠑⠍⠕ ⠊⠝⠎⠑⠗⠞⠎ ⠙⠤⠑⠤⠍⠤⠕⠄⠎⠤⠤⠍⠥⠝⠙⠑⠍⠗ \n⠑⠁⠋⠞⠍⠑⠗⠙⠝⠕⠍⠕⠑⠝ ⠙⠞⠕⠙⠁⠽ ⠞⠑⠕⠍⠕⠗⠗⠕⠺ \n⠍⠞⠙⠕⠙⠝⠊⠛⠓⠑⠞ ⠍⠽⠑⠍⠎⠞⠑⠑⠗⠑⠙⠁⠽ ⠍⠉⠓⠊⠇⠙⠗⠑⠝ \n⠁⠛⠁⠊⠝ ⠯⠙ ⠍⠜ ⠜ ⠉⠕⠓ ⠍⠺⠓ ⠋⠊⠗⠎⠞⠍⠓⠯ \n⠃⠑⠑⠞⠑⠓⠍⠕⠧⠑⠝⠙ ⠕⠥⠞⠓⠁⠥⠑⠇\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+      "output_ascii": "--DEMO INSERTS D-E-M-O'S--MUNDEMR \nEAFTMERDNOMOEN DTODAY TEOMORROW \nMTDODNIGHET MYEMSTEEREDAY MCHILDREN \nAGAIN &D M> > COH MWH FIRSTMH& \nBEETEHMOVEND OUTHAUEL\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    }
+  ],
+  "cli_cases": [
+    {
+      "id": "cli-case-00",
+      "input": "under under under",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--\n\ndmu u u\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "8d3c279d0b4d657d3d070521617cc858bb81ea2b98d4549678b7e5f60c116c8b",
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    },
+    {
+      "id": "cli-case-01",
+      "input": "afternoon afternoon afternoon",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--\n\nodafn afne mafn e\ndo\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "7690b7d6a08db044e71799194086e53ef41aed701e6143c0edb793344c848cd1",
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    },
+    {
+      "id": "cli-case-02",
+      "input": "today today today",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--\n\neetd td etdm\nd\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "f87affec6166d353ac60a3b4397a0299f173db8f524dc2c19151b556d3d3b4f7",
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    },
+    {
+      "id": "cli-case-03",
+      "input": "to-day to-day to-day",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--\n\ntde tde td\nmde\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "2bc022a9c20d0254c8b1ec391a53f467f542a73c15e9c953610a649c33e3f4a4",
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    },
+    {
+      "id": "cli-case-04",
+      "input": "tomorrow tomorrow tomorrow",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--d\n\ndtm tm tm\nom\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "f9d35750991772f131423685ffbe872722682500623a46ca0dd622d6e4559640",
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    },
+    {
+      "id": "cli-case-05",
+      "input": "to-morrow to-morrow to-morrow",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--\n\nddmtm tm tm\nedde\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "9ba26e7320eaba64136bf5ae7b018c3ecf7da79bc1bf8de00b8b83efac3be5e2",
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    },
+    {
+      "id": "cli-case-06",
+      "input": "tonight tonight tonight",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--m\n\nooetnd dtn tn\neo\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "c498307f3f7048c2b9de8b63a6d8364790978faa56f360288c7422517d9ec855",
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    },
+    {
+      "id": "cli-case-07",
+      "input": "to-night to-night to-night",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--o\n\noetn tn tn\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "ea86184add201181727a6d1324a511a04cd5e76b2c326c127639e838e37c691c",
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    },
+    {
+      "id": "cli-case-08",
+      "input": "yesterday yesterday yesterday",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--oo\n\noedyd ydd yd\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "ac81409344643bd82b8a0b4ec1b49cb0d506714217e238d845cd226aef35de15",
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    },
+    {
+      "id": "cli-case-09",
+      "input": "children children children",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--d\n\ndd%n %no %no\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "dd73d3fb673aef3f808b87903a8f9753b905674df9ec589c6c90b52161cdf229",
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    },
+    {
+      "id": "cli-case-10",
+      "input": "firsthand firsthand firsthand",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--d\n\ndmfirsth& firsth& ofirsth&e o\ndm\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "db508475615a181a8ecaafa606722a6647745e7b383db7fe34baf0453ca090f5",
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    },
+    {
+      "id": "cli-case-11",
+      "input": "Beethoven Beethoven Beethoven",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--ee\n\nembeetheoven dbeethoevend beethoevend\no\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "4e59c4a5ad1bca2b5722259c3dfc07b6dac214ad1a593a2bc264e1b743a6b85b",
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    },
+    {
+      "id": "cli-case-12",
+      "input": "outhaul outhaul outhaul",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--\n\ndouthaul outehaul oouthmadul\ne\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "6d4bdd386443d764154d1033acabba7e2206037d18db9aca7ab612761959a165",
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    },
+    {
+      "id": "cli-case-13",
+      "input": "knowledge knowledge knowledge",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--\n\nkndoewlemddged knodwdledgme dknowledge e\nd\n\nd\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "141882793cc2e3b0834eff9dd86d84a1b22f22e4b0fb09934efe3718670eef53",
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    },
+    {
+      "id": "cli-case-14",
+      "input": "knowing knowing knowing",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--\n\nmdkdnodw:ge ekmnow:g know:g\neo\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "1226943860ff597629ad864dd727b514d1c694baf3452642885fd90954fd2761",
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    },
+    {
+      "id": "cli-case-15",
+      "input": "likeness likeness likeness",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--d\n\nodlike:s ldike:s mlike:s\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "4c3eb990966377a1780892da80dfe0ee890ed072e284aeeb86faccc6f176ab15",
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    },
+    {
+      "id": "cli-case-16",
+      "input": "commenting commenting commenting",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--\n\nedocmomo:t:g com:t:ge com:t:g d\nd\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "aa7674efe08990d6d22ec3ee2d7850d55818ddbeec0e3e2bc4b29e8a6fe4a4bf",
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    },
+    {
+      "id": "cli-case-17",
+      "input": "ornaments ornaments ornaments",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--d\n\ndoornea:tso ooronea:ts orna:tmsm\nedm\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "66d728eeafc0fe9217783e9bd8d2bd1e9f43c02d230f0260dbfc647508e8b3dd",
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    },
+    {
+      "id": "cli-case-18",
+      "input": "childhood childhood childhood",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--\n\ndd%ieldhooodm %ildhmood %ildmhoood\n\nd\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "8b48c3746f311f26f896da2473a40ddde8703efb787bc8ccf6fa20d2ad34eee9",
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    },
+    {
+      "id": "cli-case-19",
+      "input": "chocolate chocolate chocolate",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--d\n\ndoo%ocomlmadte %odcolaote %odcdodlate\ndd\n\nm\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "31ff0762dff4d8f5ad1da5e967aab1e0b52eb20b5d90ff1a29b1021b9e4db4cb",
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    },
+    {
+      "id": "cli-case-20",
+      "input": "school school school",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--d\n\nods%ool s%dool s%ool\nddm\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "5dc622ff78179a21851f7d94b5a6b7bfa487b822629017f58a20a45ee347fdf4",
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    },
+    {
+      "id": "cli-case-21",
+      "input": "whisky whisky whisky",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--\n\n$oidsdkdy $iskdy $ismkyd\nmddm\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "30dd61e438a1bd7f6c6d26033c36ab08a8663f5a5373823602f43e4dfd893543",
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    },
+    {
+      "id": "cli-case-22",
+      "input": "a A b B u U but under",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--m\n\nmae a ;b ;b ;ue d;u b mu\neo\n\ne\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "dc653cce0a6645f70addbee220a61954d3aa71b8253919b501700a4a660eb57d",
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    },
+    {
+      "id": "cli-case-23",
+      "input": "0 1 2 3 4 5 6 7 8 9",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--\n\n#dj o#a #b #cm #ed #e #df d#dgo #h #id\nme\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "37d153d293e77844d4e6447995ddb9cc191d8da6ac210d09f36f879cf7297db6",
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    },
+    {
+      "id": "cli-case-24",
+      "input": "1.5 1/2 + = ; : ( ) \"x\" `x`",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--\n\nedm#a+ded #a/b plus equals d, : ( )e\n  d'x'd o\"oxe\"o\nm\n\nm\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "33b1e58d7219a0985fd789657833c87b41861e477bd18265ea082c595462e648",
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    }
+  ],
+  "cli_capitalisation_probes": [
+    {
+      "label": "caps",
+      "args": [
+        "/Applications/DBT.app/Contents/MacOS/dbt",
+        "--template:English Moon - basic",
+        "--brf:<temporary-workspace>/cli-caps.brf",
+        "<temporary-workspace>/cli-cap-probe.txt"
+      ],
+      "exit": 255,
+      "output": "--demo inserts d-e-m-o's--de\n\noda ;a e;b ;;bm ou o;u d;;u >e ;>e d;;>\n  db d;b ;;db e\no\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "option_errors": [
+        "Unknown long option 'template'"
+      ],
+      "output_sha256": "c47c0ae5b7f8553005f3ae5aea668bb211e0be5be66abb083c3e7f997f8f03bf"
+    },
+    {
+      "label": "nocaps",
+      "args": [
+        "/Applications/DBT.app/Contents/MacOS/dbt",
+        "--template:English Moon - basic no capitals",
+        "--brf:<temporary-workspace>/cli-nocaps.brf",
+        "<temporary-workspace>/cli-cap-probe.txt"
+      ],
+      "exit": 255,
+      "output": "--demo inserts d-e-m-o's--e\n\noa ma ;bo ;b u eu du > m> > db b b\ndmo\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "option_errors": [
+        "Unknown long option 'template'"
+      ],
+      "output_sha256": "b04ed965d0ec186e69e0c50269ac5169f121bd427625fc969d2169f52b75c3ff"
+    }
+  ],
+  "initial_cli_probes": [
+    {
+      "id": "candidate-g2",
+      "input": "under afternoon today tomorrow tonight yesterday children again\n",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--d\n  eu afn td tmm tn yd %n ag m\ne\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "948d27812a2a85a367c0e8b609baa3c4e1e23a43eef7422393d07f52e6be2be3",
+      "arguments": [
+        "DBT.app/Contents/MacOS/dbt",
+        "--Template:English Moon - basic no capitals",
+        "--Pagesize:24x80",
+        "--brf:<new-output-path>",
+        "<synthetic-input-path>"
+      ],
+      "option_diagnostics": [
+        "Unknown long option 'Template'"
+      ]
+    },
+    {
+      "id": "candidate-lower",
+      "input": "under afternoon today tomorrow tonight yesterday children again\n",
+      "exit_code": 255,
+      "output": "--demo inserts d-e-m-o's--e\n  meu afn dtd tmd tn ydo %n ag m\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\f",
+      "output_sha256": "538ee349c3d86d38706ab04d1cb35b1f92f5c2d0cfaad4918d84ad5cb561f0b8",
+      "arguments": [
+        "DBT.app/Contents/MacOS/dbt",
+        "--template:English Moon - basic no capitals",
+        "--pagesize:24x80",
+        "--brf:<new-output-path>",
+        "<synthetic-input-path>"
+      ],
+      "option_diagnostics": [
+        "Unknown long option 'template'"
+      ]
+    }
+  ],
+  "moon_uniform_comparison": [
+    {
+      "input": "under",
+      "features": {},
+      "glyphs": [
+        "moonU",
+        "moonN",
+        "moonD",
+        "moonE",
+        "moonR"
+      ]
+    },
+    {
+      "input": "afternoon",
+      "features": {},
+      "glyphs": [
+        "moonA",
+        "moonF",
+        "moonT",
+        "moonE",
+        "moonR",
+        "moonN",
+        "moonO",
+        "moonO",
+        "moonN"
+      ]
+    },
+    {
+      "input": "today",
+      "features": {},
+      "glyphs": [
+        "moonT",
+        "moonO",
+        "moonD",
+        "moonA",
+        "moonY"
+      ]
+    },
+    {
+      "input": "tomorrow",
+      "features": {},
+      "glyphs": [
+        "moonT",
+        "moonO",
+        "moonM",
+        "moonO",
+        "moonR",
+        "moonR",
+        "moonO",
+        "moonW"
+      ]
+    },
+    {
+      "input": "tonight",
+      "features": {},
+      "glyphs": [
+        "moonT",
+        "moonO",
+        "moonN",
+        "moonI",
+        "moonG",
+        "moonH",
+        "moonT"
+      ]
+    },
+    {
+      "input": "yesterday",
+      "features": {},
+      "glyphs": [
+        "moonY",
+        "moonE",
+        "moonS",
+        "moonT",
+        "moonE",
+        "moonR",
+        "moonD",
+        "moonA",
+        "moonY"
+      ]
+    },
+    {
+      "input": "children",
+      "features": {},
+      "glyphs": [
+        "moonCH",
+        "moonI",
+        "moonL",
+        "moonD",
+        "moonR",
+        "moonE",
+        "moonN"
+      ]
+    },
+    {
+      "input": "knowing",
+      "features": {},
+      "glyphs": [
+        "know.hy",
+        "suf_ing"
+      ]
+    },
+    {
+      "input": "likeness",
+      "features": {},
+      "glyphs": [
+        "like.hy",
+        "suf_ness"
+      ]
+    },
+    {
+      "input": "knowledge",
+      "features": {},
+      "glyphs": [
+        "know.hy",
+        "moonL",
+        "moonE",
+        "moonD",
+        "moonG",
+        "moonE"
+      ]
+    },
+    {
+      "input": "firsthand",
+      "features": {},
+      "glyphs": [
+        "moonF",
+        "moonI",
+        "moonR",
+        "moonS",
+        "moonThe",
+        "moonA",
+        "moonN",
+        "moonD"
+      ]
+    },
+    {
+      "input": "Beethoven",
+      "features": {},
+      "glyphs": [
+        "moonB",
+        "moonE",
+        "moonE",
+        "moonThe",
+        "moonO",
+        "moonV",
+        "moonE",
+        "moonN"
+      ]
+    },
+    {
+      "input": "outhaul",
+      "features": {},
+      "glyphs": [
+        "moonO",
+        "moonU",
+        "moonThe",
+        "moonA",
+        "moonU",
+        "moonL"
+      ]
+    },
+    {
+      "input": "commenting",
+      "features": {},
+      "glyphs": [
+        "moonC",
+        "moonO",
+        "moonM",
+        "suf_ment",
+        "suf_ing"
+      ]
+    },
+    {
+      "input": "school",
+      "features": {},
+      "glyphs": [
+        "moonS",
+        "moonCH",
+        "moonO",
+        "moonO",
+        "moonL"
+      ]
+    },
+    {
+      "input": "ch wh",
+      "features": {
+        "calt": false,
+        "clig": false
+      },
+      "glyphs": [
+        "moonCH",
+        "space",
+        "moonWH"
+      ]
+    },
+    {
+      "input": "the",
+      "features": {
+        "calt": false,
+        "clig": false,
+        "liga": false
+      },
+      "glyphs": [
+        "moonT",
+        "moonH",
+        "moonE"
+      ]
+    },
+    {
+      "input": ";b",
+      "features": {},
+      "glyphs": [
+        "moonComma",
+        "moonB"
+      ]
+    },
+    {
+      "input": "know:g",
+      "features": {},
+      "glyphs": [
+        "moonK",
+        "moonColon",
+        "moonG"
+      ]
+    },
+    {
+      "input": "know:g",
+      "features": {
+        "calt": false,
+        "clig": false,
+        "liga": false
+      },
+      "glyphs": [
+        "moonK",
+        "moonN",
+        "moonO",
+        "moonW",
+        "moonColon",
+        "moonG"
+      ]
+    },
+    {
+      "input": "#a+e",
+      "features": {},
+      "glyphs": [
+        "moonNumSign",
+        "moonA",
+        "moonPlus",
+        "moonE"
+      ]
+    }
+  ],
+  "crash": {
+    "captureTime": "2026-09-06 21:06:09.6308 +0200",
+    "procName": "dbt",
+    "exception": {
+      "codes": "0x0000000000000001, 0x0000000000000000",
+      "rawCodes": [
+        1,
+        0
+      ],
+      "type": "EXC_BAD_ACCESS",
+      "signal": "SIGSEGV",
+      "subtype": "KERN_INVALID_ADDRESS at 0x0000000000000000"
+    },
+    "termination": {
+      "flags": 0,
+      "code": 11,
+      "namespace": "SIGNAL",
+      "indicator": "Segmentation fault: 11",
+      "byProc": "exc handler"
+    },
+    "faultingThread": 0,
+    "faultingThreadFrames": [
+      {
+        "symbol": "wxObject::IsKindOf(wxClassInfo const*) const",
+        "symbolLocation": 16,
+        "imageIndex": 2,
+        "imageOffset": 471372
+      },
+      {
+        "symbol": "xvt_vobj_destroy(wxWindow*)",
+        "symbolLocation": 36,
+        "imageIndex": 0,
+        "imageOffset": 2716852
+      },
+      {
+        "symbol": "dbtWindSpecs::Delete()",
+        "symbolLocation": 172,
+        "imageIndex": 0,
+        "imageOffset": 1210360
+      },
+      {
+        "symbol": "dbtSelectAndInsertFile(dbtWindSpecs*)",
+        "symbolLocation": 932,
+        "imageIndex": 0,
+        "imageOffset": 982444
+      },
+      {
+        "symbol": "do_EDITING_MB",
+        "symbolLocation": 8780,
+        "imageIndex": 0,
+        "imageOffset": 633380
+      },
+      {
+        "symbol": "task_eh(wxWindow*, s_event*)",
+        "symbolLocation": 980,
+        "imageIndex": 0,
+        "imageOffset": 528352
+      },
+      {
+        "symbol": "dxwxXVTTaskWin::OnMenu(wxCommandEvent&)",
+        "symbolLocation": 124,
+        "imageIndex": 0,
+        "imageOffset": 2664564
+      },
+      {
+        "symbol": "wxEventHashTable::HandleEvent(wxEvent&, wxEvtHandler*)",
+        "symbolLocation": 280,
+        "imageIndex": 2,
+        "imageOffset": 950596
+      },
+      {
+        "symbol": "wxEvtHandler::ProcessEventLocally(wxEvent&)",
+        "symbolLocation": 112,
+        "imageIndex": 2,
+        "imageOffset": 954640
+      },
+      {
+        "symbol": "wxEvtHandler::ProcessEvent(wxEvent&)",
+        "symbolLocation": 112,
+        "imageIndex": 2,
+        "imageOffset": 954280
+      },
+      {
+        "symbol": "wxWindowBase::TryAfter(wxEvent&)",
+        "symbolLocation": 128,
+        "imageIndex": 2,
+        "imageOffset": 2870572
+      },
+      {
+        "symbol": "wxWindowBase::TryAfter(wxEvent&)",
+        "symbolLocation": 128,
+        "imageIndex": 2,
+        "imageOffset": 2870572
+      }
+    ],
+    "reproduction_context": {
+      "occurrences_observed": 1,
+      "codes": [
+        "g0.5",
+        "caplv1"
+      ],
+      "action": "Edit > Insert File; confirm Import File with English Moon - basic no capitals",
+      "input_encoding": "ASCII",
+      "inserted_text": "the the the and and and th th th ch ch ch wh wh wh other mother child children which",
+      "session_context": "One scratch print document and six scratch braille translations; demo mode"
+    }
+  },
+  "cli_configuration": {
+    "template": "English Moon - basic no capitals",
+    "argument_shape": [
+      "DBT.app/Contents/MacOS/dbt",
+      "--template:English Moon - basic no capitals",
+      "--brf:<new-output-path>",
+      "<synthetic-input-path>"
+    ],
+    "input_encoding": "ASCII",
+    "timeout_seconds": 12,
+    "mode": "demo; output contamination retained",
+    "applies_to": "cli_cases; capitalisation probes record their own arguments"
+  },
+  "gui_configuration": {
+    "initial_template": "English Moon - basic no capitals",
+    "code_entry": "F9 dialog, verified as U+001C code U+001F at start of complete AXValue",
+    "input_comparison": "Exact corpus after explicit prefix removal and display-whitespace folding",
+    "output_representation": "Unicode braille plus reversible ASCII transcription using bundled Embosser Character Table",
+    "scope": "Only scratch document and its translated counterparts",
+    "trailing_padding_note": "Some GUI captures omit trailing LF page-padding; no in-text characters or demo letters were removed."
+  }
+}

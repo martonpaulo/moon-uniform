@@ -157,6 +157,7 @@ parameter. So `gftools builder` does not apply here; `make build` is the one-com
 | [`docs/product.md`](docs/product.md) | What this project is, who it is for, and what it will never do |
 | [`docs/sources.md`](docs/sources.md) | Every source consulted: what it is, when it was read, what it establishes, where to obtain it |
 | [`docs/duxbury-inspection.md`](docs/duxbury-inspection.md) | Complete Duxbury Moon research: evidence, binary candidates, limitations, proposed improvements and context for the next agent |
+| [`docs/duxbury-mac-inspection.md`](docs/duxbury-mac-inspection.md) | Mac runtime research: grade differences, demo observations, transport compatibility, crash evidence and proposed next steps |
 | [`CHANGELOG.md`](CHANGELOG.md), [`FONTLOG.txt`](FONTLOG.txt) | What changed, in the project's own format and in the SIL one |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to add short forms, glyphs and languages |
 
