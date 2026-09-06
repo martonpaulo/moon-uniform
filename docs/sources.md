@@ -78,6 +78,17 @@ Perkins, *List of Moon type books* (1910); the Pennsylvania Home Teaching Societ
 Allen, *Finger Reading* (1929); Rutherfurd, *William Moon and His Work for the Blind* (1898); the AFB
 *Manuals for Instruction in Braille and Moon Type* (1958); Moon Society teaching manual (1943).
 
+### Received material-priority report
+
+The owner supplied `moon-uniform-source-material-priorities.md` on 2026-09-06. It is archived
+byte-for-byte as [`research/material-priorities.md`](research/material-priorities.md): 50,182 bytes,
+SHA-256 `2e6c7db1b638f855644cb02eb3fe7fa7d8dba90ee3f0e769dd7fa9b34459a9c3`.
+Its acquisition priorities, source-availability claims and issue references are received research,
+not independently revalidated facts or accepted instructions. No acquisition request, issue update
+or proposed research pass was performed merely because the document recommends one. The supplied
+Markdown hard line breaks are preserved with the original content. Referenced third-party source
+documents are cited, not copied into the repository.
+
 ## 5. What this repository stores
 
 | Kind | Where | Licence |
