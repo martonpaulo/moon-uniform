@@ -67,24 +67,24 @@ was read and what it settled is recorded in [`sources.md`](sources.md).
 All sources in the folder agree on the 26 modern shapes. Approximate Unicode look-alike in the third column; the
 description is what counts.
 
-| Latin | Shape (visual description) | ≈ | Proposed Unicode (Everson) | Rotation families |
+| Latin | Shape (visual description) | ≈ | Proposed Unicode (Everson) | Base sign (RNIB names) |
 |---|---|---|---|---|
-| A | Two strokes forming an angle open downwards | Λ | U+1BEA0 MOON LETTER A | Λ V < > (A V K X) |
-| B | Vertical stem with a curve at the bottom turning right (U without its right side) | ᒐ | U+1BEA1 | hook: B J F G |
-| C | Semicircle open to the right | C | U+1BEA2 | C Ɔ ∪ ∩ (C D U W) |
+| A | Two strokes forming an angle open downwards | Λ | U+1BEA0 MOON LETTER A | **Sharp angle**: A V K X |
+| B | Vertical stem with a curve at the bottom turning right (U without its right side) | ᒐ | U+1BEA1 | **Rounded hook**: B J F G |
+| C | Semicircle open to the right | C | U+1BEA2 | **Half circle**: C D U W |
 | D | Semicircle open to the left | Ɔ | U+1BEA3 | |
-| E | Vertical stem + horizontal bar at the top to the right (corner ┌) | Γ | U+1BEA4 | corners: E L M Y |
+| E | Vertical stem + horizontal bar at the top to the right (corner ┌) | Γ | U+1BEA4 | **Right angle**: E M L Y |
 | F | Vertical stem with a curve at the top to the right ("walking stick") | ⌈ rounded | U+1BEA5 | |
 | G | Vertical stem with a curve at the top to the left (mirrored F) | ⌉ rounded | U+1BEA6 | |
-| H | Small circle, half filled (bold form) | ◐ / o | U+1BEA7 | unique |
-| I | One vertical stem | \| | U+1BEA8 | strokes: I T R S |
+| H | Small circle, half filled (bold form) | ◐ / o | U+1BEA7 | **Circles**: O H (H is the small one) |
+| I | One vertical stem | \| | U+1BEA8 | **Line**: I T R S |
 | J | Vertical stem with a curve at the bottom to the left | J | U+1BEA9 | |
 | K | Angle open to the right | < | U+1BEAA | |
 | L | Stem + bar at the bottom to the right (corner └) | L | U+1BEAB | |
 | M | Bar at the top + stem on the right (corner ┐) | ┐ | U+1BEAC | |
-| N | Vertical zigzag (capital N) | N | U+1BEAD | N Z |
+| N | Vertical zigzag (capital N) | N | U+1BEAD | **N on its side**: N Z |
 | O | Circle | O | U+1BEAE | |
-| P | Horizontal bar with a short acute hook at the **left** end, upwards | ∠ | U+1BEAF | P Q |
+| P | Horizontal bar with a short acute hook at the **left** end, upwards | ∠ | U+1BEAF | **Hooks**: P Q |
 | Q | Horizontal bar with a short acute hook at the **right** end, upwards | mirrored ∠ | U+1BEB0 | |
 | R | Diagonal from top-left to bottom-right | \ | U+1BEB1 | |
 | S | Diagonal from bottom-left to top-right | / | U+1BEB2 | |
@@ -96,11 +96,31 @@ description is what counts.
 | Y | Bar at the bottom + stem on the right (corner ┘) | ┘ | U+1BEB8 | |
 | Z | Horizontal zigzag (capital Z) | Z | U+1BEB9 | |
 
-Moon's own remarks (Fig. 1 of 1877): "eight of the Roman letters unaltered, fourteen others with parts left out,
-and five new and very simple forms"; "five of the forms, each turned four different ways, make twenty letters".
-Moon (1873, *Light for the Blind*, p. 7): the alphabet "consists of only nine characters of the simplest formation
-placed in various positions". Newcastle Vision Support: "14 characters used at various angles" (counting the physical
-printing types: 14 for the alphabet + 12 for contractions and punctuation).
+**Eight base signs.** The names in the last column are the RNIB manual's own, from the page
+reproduced as Figure 4.21 of Fulas 2021: five groups of four (Sharp angle, Half circle, Rounded
+hook, Right angle, Line) and then "three pairs of letters" — N Z ("N on its side"), O H ("Circles")
+and P Q ("Hooks"). Five groups plus three pairs is the **eight characters** that RNIB's 2008 and
+2009 research reports count, and Moon's own *Simplified Alphabet* sheet arranges the letters the
+same way under the heading "Classified Alphabet", with the AND sign inside the N Z group. The manual
+notes one exception: in the Rounded hook column "two characters are used, viz., B and J".
+
+RNIB's 2008 report describes the same grouping in prose but folds P and Q into the hook group; the
+manual plate keeps them apart, and this catalogue follows the plate.
+
+Two shapes were checked against the embossed chart at native resolution rather than taken from a
+redrawing: **P and Q** carry the hook at the left and right end respectively, pointing upwards, as
+described above; and **H** is a small ring with a stroke thick enough to leave only a pinhole, which
+is why the same sign is read as a ring, a half-filled circle and a solid dot across the sources
+(§11b).
+
+Counts of the basic shapes disagree, and each belongs to its source: **eight** signs (the RNIB
+manual's classified alphabet, and RNIB 2008/2009); **nine** characters "of the simplest formation
+placed in various positions" (Moon, 1873, *Light for the Blind*, p. 7); **fourteen** physical
+printing types for the alphabet, plus twelve for contractions and punctuation (Newcastle Vision
+Support); and Moon's own composition claim, printed on the reading key and repeated by Rutherfurd
+(1898, p. 14): "eight of the Roman letters unaltered, fourteen others with parts left out, and five
+new and very simple forms" — twenty-seven, because the AND sign is counted with the letters — plus
+"five of the forms, each turned four different ways, make twenty letters".
 
 **Shape variants across sources** (full matrix in §11):
 - **H**: (a) **solid dot** in the 1877 foreign-language specimens (Fig. 2: "OU\ ΓΛ−•Γ\" = OUR FATHER); (b) **thick ring**
@@ -456,8 +476,12 @@ Sept 2026; use the Wayback Machine. bsblind.co.uk and scip.org.uk are dead.
 1. **U = under** only in Everson. 2. **V** printed with the B glyph in Everson's table. 3. Duxbury's Grade 1 still
 contracts "and"; Wikipedia describes Grade 1 as one-letter-per-letter. 4. Dates: N4128 said 1945 (error), 1845 in
 N4128R; 1843 (conception), 1845 (publication), 1847 (first book). 5. "40 characters" vs 79 chart positions.
-6. Languages: 80 (Moon 1872), 346 (RNIB board), 400+ (Newcastle), 471 (Omniglot), 476 (ja.wikipedia). 7. Basic
-shapes: 9 (Moon 1873) vs 14 physical types vs "5 forms × 4 rotations" (1877) vs 6 patterns (fakoo). 8. letterly maps
+6. Languages: 80 (Moon 1872), 346 (RNIB board), "more than four hundred" (*The Moon System*, 1962), 400+
+(Newcastle), 471 (Omniglot), **476** — the figure printed in Moon's own 1898 publication list ("in 476 languages
+and dialects", Rutherfurd 1898, Appendix D) and footnoted there as the number he ultimately reached. Separately,
+Fulas 2021 inventories **191 published Moon titles across 40 languages** in the Foreign List, which is the count of
+books rather than of single-sheet adaptations. 7. Basic shapes: 8 (RNIB manual and RNIB 2008/2009) vs 9 (Moon 1873)
+vs 14 physical types vs "5 forms × 4 rotations" (1877) vs 6 patterns (fakoo); see §2. 8. letterly maps
 ‑ment to `:m` (bug). 9. No glyphs for `;` or accented letters in the RNIB font; fakoo recommends AE OU UE SS for
 umlauts; Everson records `:A` = ä in Swedish. 10. Names of the 3-dot signs: "parenthesis" (RNIB, 1927),
 "Klammer/Anführung" (fakoo), "LEFT/RIGHT PARENTHESIS" (Everson).
