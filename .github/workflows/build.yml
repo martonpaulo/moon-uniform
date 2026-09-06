@@ -44,8 +44,10 @@ jobs:
       - name: Font binary checks
         run: |
           fontbakery check-universal --no-progress --error-code-on FAIL fonts/ttf/*.ttf
-          fontbakery check-universal --no-progress --error-code-on FAIL fonts/otf/MoonUniform-*.otf
-          fontbakery check-universal --no-progress --error-code-on FAIL fonts/otf/MoonUniformDotty-*.otf
+          # opentype/monospace crashes on CFF fonts (fontbakery issue 4829: KeyError 'glyf'), and an
+          # ERROR fails the run. The TTFs above cover the same check, so exclude it here.
+          fontbakery check-universal --no-progress --error-code-on FAIL -x opentype/monospace fonts/otf/MoonUniform-*.otf
+          fontbakery check-universal --no-progress --error-code-on FAIL -x opentype/monospace fonts/otf/MoonUniformDotty-*.otf
           python -m ots fonts/otf/*.otf fonts/ttf/*.ttf fonts/webfonts/*.woff2
 
       - name: Proof sheets and the specimen site

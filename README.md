@@ -137,17 +137,17 @@ one-command build.
 make test
 make coverage
 .venv/bin/fontbakery check-universal fonts/ttf/*.ttf
-.venv/bin/fontbakery check-universal fonts/otf/MoonUniform-*.otf
-.venv/bin/fontbakery check-universal fonts/otf/MoonUniformDotty-*.otf
+.venv/bin/fontbakery check-universal -x opentype/monospace fonts/otf/MoonUniform-*.otf
+.venv/bin/fontbakery check-universal -x opentype/monospace fonts/otf/MoonUniformDotty-*.otf
 .venv/bin/python -m ots fonts/otf/*.otf fonts/ttf/*.ttf fonts/webfonts/*.woff2
 ```
 
 One invocation per family: fontbakery treats every file in a run as one family, so checking Moon
 Uniform and Moon Uniform Dotty together reports their deliberate differences as faults.
 
-`check-universal` reports no failures on any binary. It raises one ERROR on the CFF fonts, which is
-[fontbakery issue 4829](https://github.com/fonttools/fontbakery/issues/4829), a crash in its own
-monospace check, not a fault in the font.
+`check-universal` reports no failures on any binary. `opentype/monospace` is excluded from the CFF
+runs because it crashes on them — [fontbakery issue 4829](https://github.com/fonttools/fontbakery/issues/4829),
+a fault in the tool rather than in the font. The TrueType run covers the same check.
 
 Rendering is verified in Chrome (HarfBuzz) and Safari (CoreText). Windows and DirectWrite are not
 tested. The specimen site sidesteps the question: every fixed specimen on it is an outline shaped at
