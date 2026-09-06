@@ -65,15 +65,19 @@
   }
 
   function report(matched, checked) {
+    var panel = document.getElementById('verdict');
     var line = document.getElementById('verdict-line');
     var detail = document.getElementById('verdict-detail');
+
+    panel.setAttribute('data-result',
+      !checked ? 'none' : (matched === checked ? 'all' : 'some'));
 
     if (!checked) {
       line.textContent = 'The webfont did not load.';
       detail.textContent = 'Nothing could be compared. The drawn rendering below is not affected: ' +
         'it is an outline.';
     } else if (matched === checked) {
-      line.textContent = 'Your browser applies every rule in this font.';
+      line.textContent = 'Everything matches. Your browser applies every rule in this font.';
       detail.textContent = 'All ' + checked + ' cases set in the same number of Moon cells as the ' +
         'drawn outline.';
     } else {

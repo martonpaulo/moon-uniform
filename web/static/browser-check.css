@@ -20,10 +20,28 @@
   margin: 0 0 var(--space-4);
 }
 
-/* The verdict, stated once and plainly, with the browser that produced it. */
+/* The verdict, stated once and plainly, with the browser that produced it. When every rule is
+   applied the panel says so in the accent, because that is the answer the reader came for and it
+   should not look like a neutral notice. */
 .verdict {
   margin: var(--space-6) 0 0;
   padding: var(--space-4);
+}
+
+.verdict[data-result="all"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.verdict[data-result="all"] .agent {
+  color: var(--on-accent);
+  opacity: 0.75;
+}
+
+.verdict[data-result="some"] {
+  border-color: var(--ink);
+  border-width: 2px;
 }
 
 .verdict strong {

@@ -269,6 +269,32 @@ textarea:hover {
   -webkit-user-drag: none;
 }
 
+/* Scrollbars, including the window's own, so the bar down the side of the page belongs to the page
+   rather than to the operating system. The track is the sunk paper and the thumb is a rule: the
+   same two values the rest of the page is drawn with. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) var(--paper-sunk);
+}
+
+html::-webkit-scrollbar {
+  width: var(--space-3);
+  height: var(--space-3);
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--paper-sunk);
+}
+
+html::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+  border: 3px solid var(--paper-sunk);
+  border-radius: var(--radius-pill);
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-soft);
+}
 /* Scrollbars. Every box on this site that can scroll is listed here, so none of them is left with
    the operating system's own bar in the middle of the page. The track is the sunk paper and the
    thumb is a rule: the same two values the rest of the page is drawn with. */

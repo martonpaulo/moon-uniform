@@ -19,7 +19,7 @@
         is the same text drawn when this page was built, which is what the font actually says. Where
         the two differ, your browser is the reason.</p>
 
-      <div class="panel verdict">
+      <div class="panel verdict" id="verdict">
         <strong id="verdict-line">Measuring…</strong>
         <span id="verdict-detail"></span>
         <p class="agent" id="agent"></p>
@@ -32,7 +32,7 @@
 
 <section class="block">
   <div class="wrap grid">
-    <p class="label"><span class="n">A</span> Rule by rule</p>
+    <p class="label">Rule by rule</p>
     <div class="field">
 
       {% for title, text, lang, level in CASES %}

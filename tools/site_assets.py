@@ -86,14 +86,16 @@ def moon(text, lang='en', features='', weight='Regular'):
     font, names, advances = shape(text, lang, features, weight)
     glyphset = font.getGlyphSet()
     width = int(sum(advances)) or UPM
-    paths, x = [], 0
+
+    # One path for the whole line, not one per glyph. Each edge is then antialiased once, in a
+    # single pass over one compound shape, which is the standard remedy for the artefacts that
+    # appear where a renderer antialiases many adjacent shapes independently.
+    pen = SVGPathPen(glyphset)
+    x = 0
     for name, advance in zip(names, advances):
-        pen = SVGPathPen(glyphset)
         glyphset[name].draw(TransformPen(pen, (1, 0, 0, -1, x, 0)))
-        d = pen.getCommands()
-        if d:
-            paths.append(f'<path d="{d}"/>')
         x += advance
+    outline = pen.getCommands()
     # --w is the aspect ratio, so the stylesheet can size a specimen by height in running text or by
     # width in the masthead without knowing anything about the string.
     aspect = width / (ASCENT + DESCENT)
@@ -101,7 +103,7 @@ def moon(text, lang='en', features='', weight='Regular'):
         f'<svg class="mn" role="img" aria-label="{html.escape(text)}" '
         f'data-cells="{round(width / UPM, 2):g}" viewBox="0 -{ASCENT} {width} {ASCENT + DESCENT}" '
         f'style="--w:{aspect:.4f}" preserveAspectRatio="xMinYMid meet" focusable="false">'
-        f'<g fill="currentColor">{"".join(paths)}</g></svg>')
+        f'<path fill="currentColor" d="{outline}"/></svg>')
 
 
 def cells(text, lang='en', features='', weight='Regular'):
