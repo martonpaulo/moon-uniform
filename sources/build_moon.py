@@ -640,7 +640,10 @@ def build(out_path, fea_path=None, ttf=False, style='Regular'):
             print('ttfautohint skipped:', e)
         if hinted:   # a hinted font must round ppem to integers, or the instructions see fractional sizes
             from fontTools.ttLib import TTFont as _TTFont
-            f = _TTFont(out_path)
+            # recalcTimestamp defaults to True on a plain TTFont, and then save() stamps the current
+            # time into head.modified. FontBuilder turns it off, which is why the OTFs are stable;
+            # turn it off here too, or the fixed epoch set two lines below is undone by the save.
+            f = _TTFont(out_path, recalcTimestamp=False)
             f['head'].flags |= 1 << 3
             # ttfautohint stamps its own build time into head; put the fixed one back.
             f['head'].created = f['head'].modified = timestampSinceEpoch(BUILD_EPOCH)
@@ -662,5 +665,5 @@ if __name__ == '__main__':
         build(otf, fea, ttf=False, style=style)
         build(os.path.join(FONTS_DIR, 'ttf', name + '.ttf'), fea, ttf=True, style=style)
         webfont = os.path.join(FONTS_DIR, 'webfonts', name + '.woff2')
-        w = TTFont(otf); w.flavor = 'woff2'; w.save(webfont)
+        w = TTFont(otf, recalcTimestamp=False); w.flavor = 'woff2'; w.save(webfont)
         print('wrote', webfont)
