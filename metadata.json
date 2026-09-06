@@ -66,6 +66,7 @@
   "trademark": "",
   "vendorUrl": "https://github.com/martonpaulo",
   "repository": "https://github.com/martonpaulo/moon-uniform",
+  "siteUrl": "https://martonpaulo.github.io/moon-uniform/",
   "downloadUrl": "",
   "description": "Moon type (William Moon, 1845) as a uniform, monospaced, rounded-stroke font. Grade 2 contractions, numerals, punctuation, historical digit systems and the Greek, Cyrillic, Armenian and Arabic adaptations are provided as OpenType features and cmap entries. Built from the Moon Uniform catalogue.",
   "dottyDescription": "Moon type as a 5x5 dot matrix (\"Dotty Moon\"), resampled from the Moon Uniform outlines, with the same cmap and OpenType features."

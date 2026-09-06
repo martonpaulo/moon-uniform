@@ -3,9 +3,12 @@
 {% set PAGE = 'try' %}
 {% set rail = namespace(n = 0) %}
 
-{% block title %}Try it — Moon Uniform{% endblock %}
-{% block description %}Type English and read it in Moon. Change how much the text is shortened, change the size and the weight, and see what your own browser does with the rules.{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ asset('static/try.css') }}">{% endblock %}
+{% block head %}
+{# This page sets live text in the webfont, so it is worth fetching before the stylesheet
+   asks for it. Every other page draws its specimens as outlines and never loads it. #}
+<link rel="preload" href="fonts/webfonts/MoonUniform-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ asset('static/try.css') }}">
+{% endblock %}
 {% block script %}<script src="{{ asset('static/try.js') }}"></script>{% endblock %}
 
 {% block content %}
@@ -58,7 +61,6 @@
 
 {% endcall %}
 
-
 {% call ui.section(rail, 'How much to shorten', 'levels') %}
 
   <div class="prose">
@@ -90,7 +92,7 @@
   </table>
 
   <p class="note stack-top">Every word, ending and abbreviation that becomes one sign is listed on
-    the <a href="shortforms.html">short forms</a> page.</p>
+    the <a href="short-forms.html">short forms</a> page.</p>
 
 {% endcall %}
 

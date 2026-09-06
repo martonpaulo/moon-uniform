@@ -23,7 +23,7 @@ Templates get these functions and values:
 
 Usage: site_assets.py <template-dir> <output-dir>
 """
-import os, re, shutil, sys, html, hashlib
+import os, re, shutil, sys, html, hashlib, json, datetime
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -241,6 +241,202 @@ SOURCES = {
     'loc':       ('https://archive.org/details/booksinmoonplace1940libr',
                   'Library of Congress, Books in Moon Placed in the Distributing Libraries, 1941'),
 }
+
+# ------------------------------------------------------------------------------ pages
+# Every page, once. The navigation, the <title>, the description, the canonical URL, the sitemap
+# and the structured data all read this, so a page is described in one place and cannot say one
+# thing in the tab and another in a search result.
+#
+# The titles lead with what someone would search for — "Moon type", "the Moon alphabet" — rather
+# than with the family name, because a stranger looking for this subject does not know the name
+# yet. The front page is the exception: it is the one page where the name is the thing being
+# looked for. Titles stay under about 60 characters and descriptions under about 160, which is
+# roughly what a result listing shows before it truncates.
+PAGES = [
+    {
+        'id': 'home',
+        'file': 'index.html',
+        'nav': 'Home',
+        'title': f'{md.FAMILY} — a free font for Moon type',
+        'description': 'Moon Uniform sets Moon type — the raised alphabet blind people read by '
+                       'touch — from plain English. Three weights, a dotted variant, a source for '
+                       'every sign.',
+        'priority': '1.0',
+    },
+    {
+        'id': 'try',
+        'file': 'try.html',
+        'nav': 'Try it',
+        'title': 'Try Moon type — type English, read it in Moon',
+        'description': 'Type any English text and read it in Moon type. Change how much it is '
+                       'shortened, change the size and the weight, and see what your browser makes '
+                       'of the rules.',
+        'priority': '0.9',
+    },
+    {
+        'id': 'alphabet',
+        'file': 'alphabet.html',
+        'nav': 'Alphabet',
+        'title': 'The Moon alphabet — all 26 letters and their shapes',
+        'description': 'The complete Moon alphabet: 26 letters built from eight base shapes turned '
+                       'around, with the numbers, the punctuation and the scripts Moon was carried '
+                       'into.',
+        'priority': '0.9',
+    },
+    {
+        'id': 'shortforms',
+        'file': 'short-forms.html',
+        'nav': 'Short forms',
+        'title': 'Moon type short forms — every word sign and ending',
+        'description': 'Every contraction in Moon type: two logograms, 23 one-letter word signs, 12 '
+                       'abbreviations and 8 ending signs, each shown in Moon with its rule.',
+        'priority': '0.9',
+    },
+    {
+        'id': 'history',
+        'file': 'history.html',
+        'nav': 'History',
+        'title': 'What is Moon type? A short history of the alphabet',
+        'description': 'Moon type explained in plain English: who William Moon was, why the letters '
+                       'look as they do, how the books were printed and read, and who reads Moon '
+                       'today.',
+        'priority': '0.9',
+    },
+    {
+        'id': 'research',
+        'file': 'research.html',
+        'nav': 'Research',
+        'title': 'Moon type research — the source behind every sign',
+        'description': 'How this project knows what it knows about Moon type: the document behind '
+                       'each sign, the 1927 page the rules are tested on, and which signs are '
+                       'guesses.',
+        'priority': '0.8',
+    },
+    {
+        'id': 'check',
+        'file': 'browser-check.html',
+        'nav': 'Browser check',
+        'title': 'Moon type in your browser — a rendering check',
+        'description': 'Does your browser apply the Moon type short-form rules? Each case is set '
+                       'twice — by your browser, and drawn from the font — and compared rule by '
+                       'rule.',
+        'priority': '0.5',
+    },
+]
+
+PAGE_BY_ID = {page['id']: page for page in PAGES}
+PAGE_BY_FILE = {page['file']: page for page in PAGES}
+
+
+def json_ld(page):
+    """The structured data for one page, as a JSON-LD graph.
+
+    Search engines read the page's own text first; this only states plainly what the text already
+    says, so that a machine does not have to infer it. Nothing here is a claim the page does not
+    make: the licence, the author and the subject are the ones recorded in metadata.json.
+    """
+    author = {'@type': 'Person', 'name': md.AUTHOR, 'email': md.EMAIL}
+    site = {
+        '@type': 'WebSite',
+        '@id': md.SITE_URL + '#website',
+        'url': md.SITE_URL,
+        'name': md.FAMILY,
+        'description': PAGE_BY_ID['home']['description'],
+        'inLanguage': 'en',
+        'publisher': author,
+    }
+    graph = [site, {
+        '@type': 'WebPage',
+        '@id': page_url(page['file']) + '#page',
+        'url': page_url(page['file']),
+        'name': page['title'],
+        'description': page['description'],
+        'inLanguage': 'en',
+        'isPartOf': {'@id': md.SITE_URL + '#website'},
+        'about': {'@id': md.SITE_URL + '#moon-type'},
+    }]
+
+    # The subject of the whole site, defined once and referred to from every page.
+    graph.append({
+        '@type': 'Thing',
+        '@id': md.SITE_URL + '#moon-type',
+        'name': 'Moon type',
+        'alternateName': ['Moon alphabet', 'Moon writing', 'Moon System of Embossed Reading'],
+        'description': 'A raised alphabet for reading by touch, published by William Moon in 1845 '
+                       'for people who lose their sight later in life and find braille hard to learn.',
+        'sameAs': [
+            'https://en.wikipedia.org/wiki/Moon_type',
+            'https://www.wikidata.org/wiki/Q918391',
+        ],
+    })
+
+    if page['id'] != 'home':
+        graph.append({
+            '@type': 'BreadcrumbList',
+            'itemListElement': [
+                {'@type': 'ListItem', 'position': 1, 'name': 'Moon Uniform', 'item': md.SITE_URL},
+                {'@type': 'ListItem', 'position': 2, 'name': page['nav'],
+                 'item': page_url(page['file'])},
+            ],
+        })
+
+    if page['id'] == 'home':
+        graph.append({
+            '@type': 'CreativeWork',
+            '@id': md.SITE_URL + '#font',
+            'name': md.FAMILY,
+            'url': md.SITE_URL,
+            'description': md.DESCRIPTION,
+            'author': author,
+            'creator': author,
+            'license': md.LICENSE_URL,
+            'copyrightYear': md.COPYRIGHT_YEAR,
+            'copyrightHolder': author,
+            'inLanguage': 'en',
+            'isAccessibleForFree': True,
+            'version': md.VERSION,
+            'codeRepository': md.REPOSITORY,
+            'about': {'@id': md.SITE_URL + '#moon-type'},
+            'keywords': ', '.join(KEYWORDS),
+        })
+
+    if page['id'] == 'history':
+        graph.append({
+            '@type': 'Article',
+            'headline': page['title'],
+            'description': page['description'],
+            'author': author,
+            'publisher': author,
+            'inLanguage': 'en',
+            'mainEntityOfPage': {'@id': page_url(page['file']) + '#page'},
+            'about': {'@id': md.SITE_URL + '#moon-type'},
+        })
+
+    return Markup(json.dumps({'@context': 'https://schema.org', '@graph': graph},
+                             indent=2, ensure_ascii=False))
+
+
+# The subjects this site is actually about, written once. They belong in the titles, the
+# descriptions and the prose, which is where a search engine reads them; the keywords meta tag has
+# been ignored for twenty years and is not emitted.
+KEYWORDS = [
+    'Moon type', 'Moon alphabet', 'Moon writing', 'William Moon', 'tactile reading',
+    'raised alphabet', 'blind', 'font', 'typeface', 'OpenType', 'braille alternative',
+    'Grade 2 contractions', 'dotted Moon', 'embossed reading',
+]
+
+
+def page_url(file):
+    """The canonical address of a page. The front page is the site root, not /index.html: two
+    addresses for one page is the oldest way to split a page's own ranking in half."""
+    return md.SITE_URL if file == 'index.html' else md.SITE_URL + file
+
+
+def page_href(file):
+    """What a link inside the site points at. The front page is the directory, so an internal link
+    and the canonical address agree; linking to index.html instead names the same page twice."""
+    return './' if file == 'index.html' else file
+
 
 # ---------------------------------------------------------------------- photographs
 # The only third-party images this repository stores. Each is here because its licence plainly
@@ -523,6 +719,39 @@ def live_class(features):
     return LIVE_CLASSES.get(features, '')
 
 
+def write_sitemap(out_dir):
+    """A sitemap listing every page, so a crawler does not have to discover them by following links.
+
+    lastmod is the day the site was built rather than a per-page date: the pages are generated from
+    the fonts and the tables in this repository, so any of them can change on any build, and a
+    per-page date that never moves is worse than none.
+    """
+    day = datetime.date.today().isoformat()
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for page in PAGES:
+        lines += ['  <url>',
+                  f'    <loc>{html.escape(page_url(page["file"]))}</loc>',
+                  f'    <lastmod>{day}</lastmod>',
+                  f'    <priority>{page["priority"]}</priority>',
+                  '  </url>']
+    lines.append('</urlset>')
+    path = os.path.join(out_dir, 'sitemap.xml')
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(lines) + '\n')
+    print(f'wrote {path} ({len(PAGES)} pages)')
+
+
+def write_robots(out_dir):
+    """Everything is public and indexable; the file exists to point at the sitemap and to stop a
+    crawler guessing that something here is off limits."""
+    path = os.path.join(out_dir, 'robots.txt')
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write('User-agent: *\nAllow: /\n\n'
+                f'Sitemap: {md.SITE_URL}sitemap.xml\n')
+    print(f'wrote {path}')
+
+
 def copy_assets(template_dir, out_dir):
     """Copies web/static verbatim. Stylesheets and scripts are files, not strings in a template."""
     source = os.path.join(template_dir, 'static')
@@ -555,6 +784,8 @@ def main():
                       autoescape=True, trim_blocks=False)
     env.globals.update(moon=moon, cells=cells, grid=grid, spec=spec, figure=figure, code=code,
                        src=src, doc=doc, asset=asset, photo=photo, meta=md, font_facts=font_facts(),
+                       PAGES=PAGES, PAGE_BY_ID=PAGE_BY_ID, page_url=page_url,
+                       page_href=page_href, json_ld=json_ld,
                        REPO_SLUG=REPO_SLUG, TIP_UNRELEASED=TIP_UNRELEASED,
                        PLAIN=PLAIN, LEVELS=LEVELS, SAMPLES=SAMPLES,
                        WATERFALL_ROWS=WATERFALL_ROWS, WEIGHT_ROWS=WEIGHT_ROWS,
@@ -571,6 +802,8 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     render_pages(env, template_dir, out_dir)
     copy_assets(template_dir, out_dir)
+    write_sitemap(out_dir)
+    write_robots(out_dir)
 
 
 if __name__ == '__main__':

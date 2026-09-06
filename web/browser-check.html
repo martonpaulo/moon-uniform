@@ -1,9 +1,12 @@
 {% extends "_base.html" %}
 {% set PAGE = 'check' %}
 
-{% block title %}Browser rendering check — Moon Uniform{% endblock %}
-{% block description %}Compares what your browser renders with the live Moon Uniform webfont against what the font produces when it is drawn at build time, rule by rule.{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ asset('static/browser-check.css') }}">{% endblock %}
+{% block head %}
+{# This page sets live text in the webfont, so it is worth fetching before the stylesheet
+   asks for it. Every other page draws its specimens as outlines and never loads it. #}
+<link rel="preload" href="fonts/webfonts/MoonUniform-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ asset('static/browser-check.css') }}">
+{% endblock %}
 {% block script %}<script src="{{ asset('static/browser-check.js') }}"></script>{% endblock %}
 
 {% block content %}
@@ -13,9 +16,9 @@
     <p class="label"><span class="n" aria-hidden="true">01</span> Check</p>
     <div class="field prose">
 
-      <h1>Browser rendering check</h1>
-      <p>Moon Uniform keeps the short-form rules inside the font. Browsers do not all apply them in
-        the same way, and some do not tell the font what language the text is in.</p>
+      <h1>Moon type in your browser</h1>
+      <p>Moon Uniform keeps the Moon type short-form rules inside the font. Browsers do not all
+        apply them in the same way, and some do not tell the font what language the text is in.</p>
       <p>Each case below is set twice. First your browser sets it with the real webfont. Below that
         is the same text drawn when this page was built, which is what the font actually says. Where
         the two differ, your browser is the reason.</p>
@@ -29,7 +32,6 @@
     </div>
   </div>
 </section>
-
 
 <section class="block">
   <div class="wrap grid">

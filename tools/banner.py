@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
-"""README banner: the family name and the alphabet, set in the font itself.
+"""The two pictures of the font that are not specimens on the site.
 
 Everything here is drawn from Moon Uniform's own outlines, shaped with HarfBuzz, so the picture is
 the font rather than a drawing of it. The background is opaque and light, because a transparent PNG
-with dark strokes disappears in a dark-themed README.
+with dark strokes disappears in a dark-themed README and behind a social preview.
 
-Usage: banner.py [font.otf] [output.png]   -> SVG next to the PNG
+  banner        docs/figures/banner.png, for the README: the name over the alphabet.
+  social card   web/static/images/social-card.png, at the 1200x630 every social and search preview
+                crops from. It is committed because it has to be fetchable at a URL before anyone
+                has run a build.
+
+Usage: banner.py                    writes both
+       banner.py [font.otf] [out.png]   writes only the banner, to that path
 """
 import os
 import subprocess
@@ -64,6 +70,57 @@ def paths(glyphs, placed, size, x0, y0):
     return parts
 
 
+def render(parts, width, height, png_path):
+    """Writes the SVG beside the PNG, and rasterises it at its natural size."""
+    svg_path = os.path.splitext(png_path)[0] + '.svg'
+    os.makedirs(os.path.dirname(png_path), exist_ok=True)
+    with open(svg_path, 'w', encoding='utf-8') as fh:
+        fh.write('\n'.join(parts))
+    subprocess.run(['rsvg-convert', '-w', str(width), '-h', str(height), '-o', png_path, svg_path],
+                   check=True)
+    print(f'wrote {os.path.relpath(png_path, ROOT)} and {os.path.relpath(svg_path, ROOT)}')
+
+
+def social_card(glyphs, path):
+    """The picture a link to this site shows when it is shared.
+
+    1200 x 630 is what every service crops to, and the safe area is the middle: a name near the
+    edges is the first thing a thumbnail loses. The card says what the site is in words as well as
+    in Moon, because a preview is often the only thing a person reads before deciding to click.
+    """
+    width, height = 1200, 630
+    name_placed, name_width = shape(metadata.FAMILY.upper(), {})
+    plain = {'liga': False, 'clig': False, 'calt': False}
+    abc_placed, abc_width = shape('ABCDEFGHIJKLMNOPQRSTUVWXYZ', plain)
+
+    pad = 110
+    name_size = min(190, (width - 2 * pad) / name_width * UPM)
+    abc_size = min(58, (width - 2 * pad) / abc_width * UPM)
+    name_w = name_width * name_size / UPM
+    abc_w = abc_width * abc_size / UPM
+
+    y_name = 300
+    y_abc = 420
+
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+             f'viewBox="0 0 {width} {height}">',
+             f'<rect width="{width}" height="{height}" fill="{PAPER}"/>',
+             f'<rect x="0" y="0" width="{width}" height="10" fill="{INK}"/>']
+    parts += paths(glyphs, name_placed, name_size, (width - name_w) / 2, y_name)
+    parts += paths(glyphs, abc_placed, abc_size, (width - abc_w) / 2, y_abc)
+    parts.append(f'<text x="{width / 2:.0f}" y="150" text-anchor="middle" '
+                 f'font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700" '
+                 f'fill="{INK}">Moon Uniform</text>')
+    parts.append(f'<text x="{width / 2:.0f}" y="200" text-anchor="middle" '
+                 f'font-family="Helvetica, Arial, sans-serif" font-size="26" fill="{LABEL}">'
+                 f'A free font for Moon type, the raised alphabet read by touch</text>')
+    parts.append(f'<text x="{width / 2:.0f}" y="{height - 70}" text-anchor="middle" '
+                 f'font-family="Helvetica, Arial, sans-serif" font-size="22" fill="{LABEL}" '
+                 f'letter-spacing="5">MOON UNIFORM &#183; A&#8211;Z</text>')
+    parts.append('</svg>')
+    render(parts, width, height, path)
+
+
 def main():
     glyphs = TTFont(FONT).getGlyphSet()
 
@@ -93,12 +150,11 @@ def main():
                  f'letter-spacing="6">MOON UNIFORM &#183; A&#8211;Z</text>')
     parts.append('</svg>')
 
-    svg_path = os.path.splitext(OUT)[0] + '.svg'
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(svg_path, 'w', encoding='utf-8') as fh:
-        fh.write('\n'.join(parts))
-    subprocess.run(['rsvg-convert', '-w', str(WIDTH), '-o', OUT, svg_path], check=True)
-    print(f'wrote {os.path.relpath(OUT, ROOT)} and {os.path.relpath(svg_path, ROOT)}')
+    render(parts, WIDTH, height, OUT)
+
+    # Only when writing to the default place: a caller that asked for one banner gets one banner.
+    if len(sys.argv) <= 2:
+        social_card(glyphs, os.path.join(ROOT, 'web', 'static', 'images', 'social-card.png'))
 
 
 if __name__ == '__main__':

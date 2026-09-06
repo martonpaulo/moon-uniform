@@ -1,0 +1,49 @@
+{#
+  The page GitHub Pages serves when an address does not exist. It is deliberately not in PAGES: it
+  has no canonical address of its own, must not appear in the sitemap, and must not be indexed.
+  It extends nothing, because the shell's head is built around a page that has a canonical URL.
+#}
+<!doctype html>
+<html lang="en" data-repo="{{ REPO_SLUG }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — {{ meta.FAMILY }}</title>
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#1c5a49">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ asset('static/site.css') }}">
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+{% include "partials/bar.html" %}
+
+<main id="main">
+  <section class="block" id="gone">
+    <div class="wrap grid">
+      <p class="label"><span class="n" aria-hidden="true">404</span> Not found</p>
+      <div class="field">
+        <div class="prose">
+          <h1>There is nothing at this address</h1>
+          <p>The page you asked for does not exist here. It may have been renamed, or the link that
+            brought you may be out of date. Every page on this site is listed below.</p>
+        </div>
+
+        <ul class="claims stack-top">
+          {% for page in PAGES %}
+          <li class="hoverable"><strong><a href="{{ page_href(page.file) }}">{{ page.nav }}</a></strong>
+            {{ page.description }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+{% include "partials/footer.html" %}
+
+<script src="{{ asset('static/site.js') }}"></script>
+</body>
+</html>

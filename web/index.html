@@ -3,8 +3,6 @@
 {% set PAGE = 'home' %}
 {% set rail = namespace(n = 0) %}
 
-{% block title %}Moon Uniform — a typeface for the Moon tactile alphabet{% endblock %}
-{% block description %}Moon Uniform sets the Moon tactile alphabet from plain English. Three weights, a dot-matrix companion, the historical short-form rules as OpenType features, and a source for every sign.{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ asset('static/index.css') }}">{% endblock %}
 
 {% block content %}
@@ -17,9 +15,9 @@
       <span class="strip strip--narrow">{{ moon('MOON', features=PLAIN, weight='Bold') }}</span>
 
       <h1>Moon Uniform</h1>
-      <p class="sub">A typeface for Moon, the raised alphabet that blind people read with a
-        fingertip. You type English; the font sets it in Moon, with the short forms that Moon books
-        have always used.</p>
+      <p class="sub">A free typeface for <strong>Moon type</strong>, the raised alphabet that
+        blind people read with a fingertip. You type English; the font sets it in Moon, with the
+        short forms that Moon books have always used.</p>
 
       <div class="actions">
         {% if DOWNLOAD_URL %}
@@ -42,11 +40,10 @@
   </div>
 </section>
 
-
 {% call ui.section(rail, 'What Moon is', 'what') %}
 
   <div class="prose">
-    <h2>A raised alphabet, for people who lose their sight later in life</h2>
+    <h2>Moon type: a raised alphabet for people who lose their sight later in life</h2>
     <p>{{ src('light', 'William Moon published it in 1845') }}. He had gone blind himself, and he
       found braille hard to learn. So he built an alphabet out of straight lines and curves, large enough and simple
       enough to follow with one finger. Nine of its letters are Roman letters kept as they are.
@@ -76,7 +73,6 @@
 
 {% endcall %}
 
-
 {% call ui.section(rail, 'The family', 'family') %}
 
   <div class="prose">
@@ -94,7 +90,6 @@
   </div>
 
 {% endcall %}
-
 
 {% call ui.section(rail, 'Where to go', 'pages') %}
 
@@ -114,7 +109,7 @@
         and the other languages Moon was carried into.</p>
     </div>
     <div class="hoverable">
-      <h3><a href="history.html">History</a></h3>
+      <h3><a href="history.html">What is Moon type?</a></h3>
       <p>Who William Moon was, why the letters look like that, how the books were printed, and
         who reads Moon now.</p>
     </div>
@@ -126,7 +121,6 @@
   </div>
 
 {% endcall %}
-
 
 {% call ui.section(rail, 'Get it', 'get') %}
 
@@ -155,7 +149,6 @@
     specimens on this site are drawings rather than live text.</p>
 
 {% endcall %}
-
 
 {% call ui.section(rail, 'Specifications', 'specs') %}
   <dl class="spec">{{ spec() }}</dl>

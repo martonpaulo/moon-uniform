@@ -46,6 +46,7 @@ TRADEMARK = DATA['trademark']
 
 VENDOR_URL = DATA['vendorUrl']
 REPOSITORY = DATA['repository']
+SITE_URL = DATA['siteUrl']          # where the specimen site is published, with a trailing slash
 DOWNLOAD_URL = DATA['downloadUrl']
 
 DESCRIPTION = DATA['description']

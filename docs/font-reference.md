@@ -23,15 +23,16 @@ Licensed under the SIL Open Font License 1.1 (see `LICENSE`).
 | `tools/boustrophedon.py` | Typesets text the historical way: alternating line direction and guide brackets (or `--ltr`) |
 | `tools/specimen.py` | A4 specimen sheets at 8, 12, 16 and 20 mm cells, Bold weight, for swell paper or embossing; 8 mm is the size RNIB states Moon is produced at |
 | `tools/site_assets.py` | Builds the specimen site from the templates in `web/`, shaping every fixed specimen to SVG |
-| `tools/banner.py` | The README illustration: the family name and A–Z, drawn from the font's own outlines |
+| `tools/banner.py` | The README illustration and the 1200×630 social card, both drawn from the font's own outlines |
 | `tools/materials.py` | Reads the wanted list from `docs/materials.md`, for the README and the site |
 | `tests/regression.py` | Regression test: cases with their expected glyph sequences; exit 1 on mismatch |
 | `tests/compare_1927.py` | Compares the font's output for page 42 of *The Moon Magazine* (May 1927) with Everson's transcription |
 | `tests/layout.py`, `tests/dot_matrix.py` | Page-layout contracts, and distinctness in every reduced output |
 | `tests/metadata.py` | Proves the binaries and the repository files still agree with `metadata.json` |
 | `tests/wanted.py` | Proves the README's copy of the wanted list still agrees with `docs/materials.md` |
+| `tests/seo.py` | Proves every page has one title, one description and one canonical address, and that the sitemap lists them all |
 | `tests/coverage_fontvs.py` | Reproduces the fontvs.com language-support figures (downloads its `languages.msgpack` at run time) |
-| `web/` | The specimen site: one Jinja template per page (home, try, alphabet, short forms, history, research, browser check), the shared `_base.html`, and the macros in `web/partials/` |
+| `web/` | The specimen site: one Jinja template per page (home, try, alphabet, short forms, history, research, browser check), a 404 page, the shared `_base.html`, and the macros in `web/partials/`. `PAGES` in `tools/site_assets.py` owns each page's title, description and address |
 | `OFL.txt` | SIL Open Font License 1.1 |
 
 Rebuild and check:

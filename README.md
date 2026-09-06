@@ -84,12 +84,13 @@ Three commands cover normal work:
 
 To look at the result:
 
-- **`make site`** builds the specimen site into `build/site/index.html`.
+- **`make site`** builds the specimen site into `build/site/index.html`, with its sitemap and
+  `robots.txt`.
 - **`make proof`** writes the feature proof sheet, shaped with HarfBuzz, to `build/`.
 - **`make specimen`** writes printable A4 tactile sheets at 8, 12, 16 and 20 mm. 8 mm is the size
   RNIB states Moon is produced at; the rest are larger for comparison.
 - **`make boustrophedon`** sets the 1927 page in the historical alternating layout.
-- **`make banner`** redraws the README illustration from the current build.
+- **`make banner`** redraws the README illustration and the social card from the current build.
 
 Before a release, run `make coverage` to confirm that every target language still reaches full
 character coverage, and check the binaries:

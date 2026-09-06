@@ -3,15 +3,12 @@
 {% set PAGE = 'alphabet' %}
 {% set rail = namespace(n = 0) %}
 
-{% block title %}The alphabet — Moon Uniform{% endblock %}
-{% block description %}Every sign Moon Uniform draws: the twenty-six letters and the eight shapes they are built from, numbers and punctuation, the three weights, and the other scripts Moon was carried into.{% endblock %}
-
 {% block content %}
 
 {% call ui.section(rail, 'The letters', 'letters') %}
 
   <div class="prose">
-    <h1>Eight shapes, turned around</h1>
+    <h1>The Moon alphabet: eight shapes, turned around</h1>
     <p>Moon kept the letters a newly blind reader already knows, and replaced the others with
       lines, curves and angles that stay apart under a finger. Turn one of them around and it
       becomes another letter. That is the point: fewer shapes to learn.</p>
@@ -22,7 +19,6 @@
   <div class="chars stack-top">{{ grid('ABCDEFGHIJKLMNOPQRSTUVWXYZ', features=PLAIN) }}</div>
 
 {% endcall %}
-
 
 {% call ui.section(rail, 'The eight shapes', 'groups') %}
 
@@ -57,7 +53,6 @@
 
 {% endcall %}
 
-
 {% call ui.section(rail, 'Numbers and punctuation', 'numbers') %}
 
   <div class="prose">
@@ -74,7 +69,6 @@
 
 {% endcall %}
 
-
 {% call ui.section(rail, 'Reading size', 'size') %}
 
   <div class="prose">
@@ -88,7 +82,6 @@
 
 {% endcall %}
 
-
 {% call ui.section(rail, 'Weights', 'weights') %}
 
   <div class="prose">
@@ -101,7 +94,6 @@
   {{ ui.steps(WEIGHT_ROWS, stacked=True) }}
 
 {% endcall %}
-
 
 {% call ui.section(rail, 'Other languages', 'languages') %}
 
