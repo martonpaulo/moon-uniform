@@ -532,15 +532,6 @@ h3 {
   color: var(--ink-soft);
 }
 
-.label .n {
-  display: block;
-  margin-bottom: var(--space-1);
-  font-size: var(--text-xl);
-  line-height: 1;
-  letter-spacing: 0;
-  color: var(--accent);
-}
-
 .note {
   font-size: var(--text-sm);
   color: var(--ink-soft);
