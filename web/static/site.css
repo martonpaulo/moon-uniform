@@ -1119,11 +1119,17 @@ figcaption {
 @media (max-width: 63.99rem) {
   .bar nav {
     flex-basis: 100%;
-    gap: var(--space-2) var(--space-4);
+    gap: 0 var(--space-4);
   }
 }
 
+/* The link's text is 12px, which would leave a 19px target: under the 24px WCAG 2.2 asks for, and
+   these are a list of links rather than words inside a sentence, so the exception does not apply.
+   The padding is vertical only, so the row's rhythm is unchanged and the gap still separates them. */
 .bar nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-6);
   color: var(--ink-soft);
   text-decoration: none;
   white-space: nowrap;
@@ -1453,4 +1459,29 @@ footer a {
 /* Air between a block and whatever the prose above it ended with. */
 .stack-top {
   margin-top: var(--space-6);
+}
+
+
+/* A card whose heading is a link: the whole card is the target, not the fifteen pixels of the
+   heading itself. The pseudo-element covers the card, so the accessible name stays the heading's
+   text and the markup keeps one link rather than wrapping the whole block in an anchor. */
+.cards > div:has(h3 a) {
+  position: relative;
+}
+
+.cards h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* The ring has to be drawn round the card it now covers, not round the words. */
+.cards h3 a:focus-visible {
+  outline: none;
+}
+
+.cards > div:has(h3 a:focus-visible) {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: calc(var(--focus-width) * -1);
+  border-radius: var(--radius-sm);
 }
