@@ -15,16 +15,18 @@ Templates get these functions and values:
     moon(text, lang='en', features='', weight='Regular')   inline SVG of the shaped text
     cells(text, ...)                                       how many Moon cells it occupies
     grid(chars, ...)                                       one labelled cell per character
-    spec()                                                 the information table from metadata.py
+    spec()                                                 the specification table from metadata.json
+    figure(name, label)                                    a figure from build/, inlined and recoloured
     meta                                                   sources/metadata.py itself
     font_facts                                             counts read from the compiled font
 
 Usage: site_assets.py <template-dir> <output-dir>
 """
-import os, sys, html
+import os, re, sys, html
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markupsafe import Markup
 
@@ -71,17 +73,22 @@ def shape(text, lang, features, weight):
 
 
 def moon(text, lang='en', features='', weight='Regular'):
-    """The text, shaped and drawn as outlines. currentColor so the stylesheet still owns the colour."""
+    """The text, shaped and drawn as outlines. currentColor so the stylesheet still owns the colour.
+
+    The coordinates are flipped and offset as the path is drawn, rather than by a transform on the
+    element. Font space runs upwards and SVG space downwards, and a rasteriser that has to apply a
+    negative scale before antialiasing gives visibly rougher edges than one handed final numbers.
+    """
     font, names, advances = shape(text, lang, features, weight)
     glyphset = font.getGlyphSet()
     width = int(sum(advances)) or UPM
     paths, x = [], 0
     for name, advance in zip(names, advances):
         pen = SVGPathPen(glyphset)
-        glyphset[name].draw(pen)
+        glyphset[name].draw(TransformPen(pen, (1, 0, 0, -1, x, 0)))
         d = pen.getCommands()
         if d:
-            paths.append(f'<path transform="translate({int(x)},0)" d="{d}"/>')
+            paths.append(f'<path d="{d}"/>')
         x += advance
     # --w is the aspect ratio, so the stylesheet can size a specimen by height in running text or by
     # width in the masthead without knowing anything about the string.
@@ -89,8 +96,8 @@ def moon(text, lang='en', features='', weight='Regular'):
     return Markup(
         f'<svg class="mn" role="img" aria-label="{html.escape(text)}" '
         f'data-cells="{round(width / UPM, 2):g}" viewBox="0 -{ASCENT} {width} {ASCENT + DESCENT}" '
-        f'style="--w:{aspect:.4f}" preserveAspectRatio="xMinYMid meet">'
-        f'<g transform="scale(1,-1)" fill="currentColor">{"".join(paths)}</g></svg>')
+        f'style="--w:{aspect:.4f}" preserveAspectRatio="xMinYMid meet" focusable="false">'
+        f'<g fill="currentColor">{"".join(paths)}</g></svg>')
 
 
 def cells(text, lang='en', features='', weight='Regular'):
@@ -111,6 +118,23 @@ def linkify(value):
     if '@' in value and ' ' not in value:
         return f'<a href="mailto:{html.escape(value)}">{html.escape(value)}</a>'
     return html.escape(value)
+
+
+def figure(name, label):
+    """Inlines a figure from build/ so it takes the page's colours instead of arriving as an image.
+
+    tools/boustrophedon.py writes a standalone SVG with a white ground and black marks, which is
+    right for a file on its own and wrong on a warm sheet: a pure white rectangle in the middle of
+    the page reads as a hole. Inlined, the ground goes and the marks become currentColor.
+    """
+    path = os.path.join(ROOT, 'build', name)
+    with open(path, encoding='utf-8') as f:
+        svg = f.read()
+    svg = re.sub(r'<rect[^>]*fill="white"[^>]*/>', '', svg, count=1)
+    svg = svg.replace(' fill="black"', '')
+    svg = svg.replace('<svg ', f'<svg class="figure" role="img" aria-label="{html.escape(label)}" '
+                               'fill="currentColor" ', 1)
+    return Markup(svg)
 
 
 def font_facts():
@@ -158,7 +182,8 @@ def main():
     template_dir, out_dir = sys.argv[1], sys.argv[2]
     env = Environment(loader=FileSystemLoader(template_dir), undefined=StrictUndefined,
                       autoescape=True, trim_blocks=False)
-    env.globals.update(moon=moon, cells=cells, grid=grid, spec=spec, meta=md, font_facts=font_facts())
+    env.globals.update(moon=moon, cells=cells, grid=grid, spec=spec, figure=figure,
+                       meta=md, font_facts=font_facts())
 
     os.makedirs(out_dir, exist_ok=True)
     written = 0

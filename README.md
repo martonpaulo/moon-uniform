@@ -5,14 +5,14 @@
 [![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-1C5A49)](documentation-license-CC-BY-4.0.txt)
 [![Specimen](https://img.shields.io/badge/specimen-martonpaulo.github.io-1C5A49)](https://martonpaulo.github.io/moon-uniform/)
 
-An open font family and research toolkit for the **Moon tactile alphabet**, the raised alphabet
-William Moon published in 1845 for people who lose their sight later in life and find braille hard
-to learn. The font draws the script, applies the historical short-form rules to ordinary English,
-and cites a source for every sign it contains.
+An open font family and research toolkit for the **Moon tactile alphabet**. Moon is the raised
+alphabet William Moon published in 1845, for people who lose their sight later in life and find
+braille hard to learn. This font draws the script, applies the historical short-form rules to
+ordinary English, and names a source for every sign it contains.
 
-Setting Moon has meant choosing between a 1998 freeware font that knows nothing about short forms
-and commercial transcription software aimed at embossers. This is the third option: a font that
-carries the rules, and the research that says where each rule comes from.
+Until now, setting Moon meant choosing between a 1998 free font that knows nothing about short
+forms, and commercial transcription software made for embossing machines. This is a third option: a
+font that carries the rules, together with the research that says where each rule came from.
 
 **[Specimen and type tester →](https://martonpaulo.github.io/moon-uniform/)**
 
@@ -37,12 +37,10 @@ carries the rules, and the research that says where each rule comes from.
 
 <br />
 
-## 🚀 Quick start
+## 🌱 Quick start
 
-> [!NOTE]
-> There is no public release yet. Version 0.7 is a pre-release: the shapes and the rules are
-> settled, but nobody has read the font by touch, and that test comes first. Build it yourself in
-> the meantime.
+There is no public release yet. Version 0.7 is a pre-release: the shapes and the rules are settled,
+but nobody has read the font by touch, and that test comes first. Until then, build it yourself:
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -74,37 +72,38 @@ and type ordinary English. On the web:
 override with `make PY=/path/to/python`. Requirements: Python 3.11+, and `rsvg-convert` (librsvg)
 for the PNG and PDF proofs.
 
-**Every day**
+Three commands cover normal work:
 
-| Command | What it does | When to run it |
-| :--- | :--- | :--- |
-| `make build` | Feature file, three weights in OTF, TTF and WOFF2, and the Dotty variant | After changing anything in `sources/` |
-| `make test` | Regression, the 1927 page, layout, dot-matrix and metadata contracts | Before every commit |
-| `make all` | Both of the above | When in doubt |
+- **`make build`** — the feature file, three weights in OTF, TTF and WOFF2, and the Dotty variant.
+  Run it after changing anything in `sources/`.
+- **`make test`** — regression, the 1927 page, layout, dot-matrix and metadata contracts. Run it
+  before every commit.
+- **`make all`** — both, which is what to run when you are not sure.
 
-**Looking at the result**
+To look at the result:
 
-| Command | What it produces | Where it lands |
-| :--- | :--- | :--- |
-| `make site` | The specimen site, every specimen shaped to SVG | `build/site/index.html` |
-| `make proof` | The feature proof sheet, shaped with HarfBuzz | `build/proof-features.png` |
-| `make specimen` | Printable A4 tactile sheets at 12, 16 and 20 mm | `build/specimen-*.svg` |
-| `make boustrophedon` | The 1927 page in the historical alternating layout | `build/boustrophedon-*.svg` |
+- **`make site`** builds the specimen site into `build/site/index.html`.
+- **`make proof`** writes the feature proof sheet, shaped with HarfBuzz, to `build/`.
+- **`make specimen`** writes printable A4 tactile sheets at 12, 16 and 20 mm.
+- **`make boustrophedon`** sets the 1927 page in the historical alternating layout.
 
-**Before a release**
+Before a release, run `make coverage` to confirm that every target language still reaches full
+character coverage, and check the binaries:
 
-| Command | What it proves |
-| :--- | :--- |
-| `make coverage` | Every target language still reaches full character coverage (downloads language data) |
-| `fontbakery check-universal fonts/ttf/*.ttf` | The TrueType family passes every applicable check |
-| `fontbakery check-universal --exclude-checkid=opentype/monospace fonts/otf/MoonUniform-*.otf` | The same for the CFF family |
-| `fontbakery check-universal --exclude-checkid=opentype/monospace fonts/otf/MoonUniformDotty-*.otf` | The same for the dot-matrix family |
-| `for f in fonts/otf/*.otf fonts/ttf/*.ttf fonts/webfonts/*.woff2; do python -m ots "$f"; done` | Every binary is structurally sound — `ots` takes one file per run |
+```bash
+fontbakery check-universal fonts/ttf/*.ttf
+fontbakery check-universal --exclude-checkid=opentype/monospace fonts/otf/MoonUniform-*.otf
+fontbakery check-universal --exclude-checkid=opentype/monospace fonts/otf/MoonUniformDotty-*.otf
+for f in fonts/otf/*.otf fonts/ttf/*.ttf fonts/webfonts/*.woff2; do python -m ots "$f"; done
+```
 
-One fontbakery invocation per family: it treats every file in a run as one family, so checking Moon
-Uniform and Moon Uniform Dotty together reports their deliberate differences as faults.
-`opentype/monospace` is excluded from the CFF runs because it crashes on them
-([fontbakery issue 4829](https://github.com/fonttools/fontbakery/issues/4829)); the TrueType run
+Two things about those commands. fontbakery treats every file in one run as one family, so Moon
+Uniform and Moon Uniform Dotty are checked separately; run together, their deliberate differences
+are reported as faults. And `ots` takes one file per run, which is why it is a loop: given several
+files it checks the first and ignores the rest.
+
+`opentype/monospace` is left out of the CFF runs because it crashes on them
+([fontbakery issue 4829](https://github.com/fonttools/fontbakery/issues/4829)). The TrueType run
 covers the same ground.
 
 Continuous integration runs all of it, and fails when the committed fonts no longer match the

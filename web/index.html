@@ -50,6 +50,13 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
                 padding: .9rem 1rem; font: inherit; font-size: .95rem; resize: vertical;
                 min-height: 4.5rem; background: var(--paper); color: var(--ink); }
 .rig .stage { padding: 1.5rem 1rem; overflow: auto; max-height: 60vh; background: var(--paper-2); }
+/* Relief, not a ghost. The sign keeps a real edge against the sheet: a light top-left highlight, a
+   firm bottom-right shadow, and a face a shade darker than the panel it sits on. A raised line on
+   paper is low contrast, but it is never invisible, and neither is this. */
+body.emboss .live, body.emboss .stage .mn {
+  color: #ded2ba;
+  filter: drop-shadow(-1px -1px 0 #fffdf7) drop-shadow(1.5px 2px 1.5px rgba(84, 62, 26, .75));
+}
 .warn { display: none; margin: 0; padding: .85rem 1rem; font-size: .86rem;
         background: var(--accent); color: var(--on-accent); }
 .warn.on { display: block; }
@@ -66,8 +73,11 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
 .spec dd { margin: 0; overflow-wrap: anywhere; }
 
 figure { margin: 0; }
-figure img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line);
-             border-radius: 8px; }
+/* The page is drawn, not photographed: it takes the sheet's own colour, and the border is the edge
+   of a sheet rather than the frame of an image. */
+.figure { display: block; width: 100%; height: auto; color: var(--ink); background: var(--paper-2);
+          border: 1px solid var(--line-2); border-radius: 8px; padding: .5rem;
+          shape-rendering: geometricPrecision; }
 figcaption { margin-top: .8rem; font-size: .88rem; color: var(--mid); }
 
 .claims { margin: 0; padding: 0; list-style: none; }
@@ -288,8 +298,7 @@ figcaption { margin-top: .8rem; font-size: .88rem; color: var(--mid); }
           several cells in one piece, and the finger has to meet them in the order it is travelling.</p>
       </div>
       <figure style="margin-top:1.6rem">
-        <img src="figures/boustrophedon-1927-page-42.svg" width="814" height="1030" loading="lazy"
-             alt="A Moon page. Lines run in alternating directions and a raised bracket at each end joins one line to the next.">
+        {{ figure('boustrophedon-1927-page-42.svg', 'A Moon page. Lines run in alternating directions, and a raised bracket at each end joins one line to the next.') }}
         <figcaption>Page 42 of <em>The Moon Magazine</em>, May 1927, set again with this project’s
           own tools. Those 179 words are compared with the printed original every time the font is
           built, and they have to come out identical. That test decides whether a rule in this font
