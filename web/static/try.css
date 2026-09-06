@@ -34,7 +34,11 @@
   resize: vertical;
 }
 
-/* Two deliberate rows rather than an accidental wrap. The level switch is the wide control and
+/* The controls sit under the result, not between what you type and what it becomes: those two
+   belong next to each other, and a block of switches between them broke the one thing this panel
+   exists to show.
+
+   Two deliberate rows rather than an accidental wrap. The level switch is the wide control and
    takes the first line; size, weight and raised are the three small ones and share the second.
    Left to wrap on its own, the row put three controls on one line and left "raised" alone below. */
 .rig .controls {
@@ -43,7 +47,7 @@
   align-items: flex-start;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
-  border-bottom: var(--hairline) solid var(--rule);
+  border-top: var(--hairline) solid var(--rule);
   background: var(--paper);
   font-size: var(--text-xs);
   letter-spacing: var(--track-wide);
