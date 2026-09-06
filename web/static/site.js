@@ -176,3 +176,57 @@
   }
 
 })();
+
+
+/* The narrow-screen menu.
+
+   The links are in the markup and reachable without this file. All this does is fold them behind a
+   button when the bar is too narrow to hold them, and unfold them again when it is not — so a
+   reader with no JavaScript keeps every link, and a reader with a phone gets a menu rather than
+   two rows of small text.
+
+   The button carries the state in aria-expanded; the nav is hidden with the hidden attribute, which
+   takes it out of the accessibility tree as well as out of the layout. Nothing here is decorative:
+   Escape closes it, focus returns to the button, and following a link closes it too. */
+(function () {
+  'use strict';
+
+  var button = document.getElementById('menu-button');
+  var nav = document.getElementById('site-nav');
+  if (!button || !nav) { return; }
+
+  var narrow = window.matchMedia('(max-width: 63.99rem)');
+
+  function open(state) {
+    button.setAttribute('aria-expanded', String(state));
+    nav.hidden = !state;
+  }
+
+  function apply() {
+    if (narrow.matches) {
+      button.hidden = false;
+      open(false);
+    } else {
+      button.hidden = true;
+      open(true);          // wide: the links are the bar, and the button is gone
+    }
+  }
+
+  button.addEventListener('click', function () {
+    open(button.getAttribute('aria-expanded') !== 'true');
+  });
+
+  nav.addEventListener('click', function (event) {
+    if (narrow.matches && event.target.closest('a')) { open(false); }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape' || !narrow.matches) { return; }
+    if (button.getAttribute('aria-expanded') !== 'true') { return; }
+    open(false);
+    button.focus();
+  });
+
+  narrow.addEventListener('change', apply);
+  apply();
+})();

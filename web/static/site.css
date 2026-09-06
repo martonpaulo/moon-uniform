@@ -454,20 +454,6 @@ textarea::-webkit-scrollbar-thumb:hover {
   max-width: var(--measure);
 }
 
-/* Prose is capped at a comfortable measure; a specimen, a character grid or a comparison table is
-   not prose. Capping those leaves a wide screen looking half-used, so a field that holds them says
-   so and takes the width the page has. */
-.field--wide {
-  max-width: none;
-}
-
-/* The prose inside such a field keeps its measure. Widening the specimens is the point; widening
-   the sentences that explain them is not. */
-.field--wide .prose,
-.field--wide > .note {
-  max-width: var(--measure);
-}
-
 .block {
   padding: var(--section-y) 0;
   border-top: var(--hairline) solid var(--rule);
@@ -521,6 +507,17 @@ h3 {
   letter-spacing: var(--track-wide);
   text-transform: uppercase;
   color: var(--ink-soft);
+}
+
+/* The rail number. Decoration, so it is hidden from the accessibility tree in the markup: a screen
+   reader hears the section's name, not "zero one". */
+.label .n {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: var(--text-xl);
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--accent);
 }
 
 .label {
@@ -826,6 +823,13 @@ h3 {
   color: var(--ink-soft);
 }
 
+/* A column as wide as its own content, for a short value that must not wrap. `.k` and `.n` are
+   this plus their own alignment; `.fit` is it on its own, for a column that is neither. */
+.tbl .fit {
+  width: 1%;
+  white-space: nowrap;
+}
+
 .tbl .s {
   width: 99%;
 }
@@ -1115,12 +1119,92 @@ figcaption {
   text-transform: uppercase;
 }
 
-/* Narrow: the mark keeps the first row and the links take the next one. */
+/* Narrow: the mark and the menu button share the first row, and the links — when the button opens
+   them — take the next one as a column, so each is a full-width row rather than a word in a wrapped
+   line. A row lights up edge to edge and square, as every other row on the site does. */
 @media (max-width: 63.99rem) {
   .bar nav {
     flex-basis: 100%;
-    gap: 0 var(--space-4);
+    flex-direction: column;
+    gap: 0;
+    margin-top: var(--space-2);
+    border-top: var(--hairline) solid var(--rule);
   }
+
+  .bar nav a {
+    min-height: var(--space-8);
+    padding-inline: var(--space-1);
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+
+  .bar nav a:last-child {
+    border-bottom: 0;
+  }
+}
+
+/* Hidden means hidden, whatever the display rule above says. */
+.bar nav[hidden] {
+  display: none;
+}
+
+/* CONTROL: the menu button. It only exists on a narrow screen, and site.js reveals it there. */
+.menu {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--space-6);
+  padding: var(--space-1) var(--space-2);
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+}
+
+.menu:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Three bars, drawn rather than typed, so no icon font or image is needed for them. The middle one
+   is the element's own box; the other two are its edges. */
+.menu__bars {
+  position: relative;
+  width: 1em;
+  height: var(--hairline);
+  background: currentColor;
+}
+
+.menu__bars::before,
+.menu__bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: var(--hairline);
+  background: currentColor;
+}
+
+.menu__bars::before { top: -0.32em; }
+.menu__bars::after  { top:  0.32em; }
+
+/* Open: the bars become a cross, so the button says which way it will go. */
+.menu[aria-expanded="true"] .menu__bars {
+  background: transparent;
+}
+
+.menu[aria-expanded="true"] .menu__bars::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.menu[aria-expanded="true"] .menu__bars::after {
+  top: 0;
+  transform: rotate(-45deg);
 }
 
 /* The link's text is 12px, which would leave a 19px target: under the 24px WCAG 2.2 asks for, and

@@ -1,13 +1,14 @@
 {% extends "_base.html" %}
 {% import "partials/macros.html" as ui %}
 {% set PAGE = 'shortforms' %}
+{% set rail = namespace(n = 0) %}
 
 {% block title %}Short forms — Moon Uniform{% endblock %}
 {% block description %}Every word, ending and abbreviation that Moon writes as one sign: the two logograms, the 23 one-letter word signs, the 12 abbreviations and the 8 suffix signs, each shown in Moon.{% endblock %}
 
 {% block content %}
 
-{% call ui.section('Short forms', 'what') %}
+{% call ui.section(rail, 'Short forms', 'what') %}
 
   <div class="prose">
     <h1>Everything that becomes one sign</h1>
@@ -31,7 +32,7 @@
 {% endcall %}
 
 
-{% call ui.section('Logograms', 'logograms') %}
+{% call ui.section(rail, 'Logograms', 'logograms') %}
 
   <div class="prose">
     <h2>Two words with a sign of their own</h2>
@@ -50,7 +51,7 @@
 {% endcall %}
 
 
-{% call ui.section('Word signs', 'wordsigns') %}
+{% call ui.section(rail, 'Word signs', 'wordsigns') %}
 
   <div class="prose">
     <h2>One letter, one word</h2>
@@ -70,7 +71,7 @@
 {% endcall %}
 
 
-{% call ui.section('Abbreviations', 'abbreviations') %}
+{% call ui.section(rail, 'Abbreviations', 'abbreviations') %}
 
   <div class="prose">
     <h2>Words cut down to two or three letters</h2>
@@ -85,7 +86,7 @@
 {% endcall %}
 
 
-{% call ui.section('Endings', 'suffixes') %}
+{% call ui.section(rail, 'Endings', 'suffixes') %}
 
   <div class="prose">
     <h2>A sign that replaces the end of a word</h2>
@@ -105,7 +106,7 @@
 {% endcall %}
 
 
-{% call ui.section('Put together', 'compounds') %}
+{% call ui.section(rail, 'Put together', 'compounds') %}
 
   <div class="prose">
     <h2>A word sign carrying an ending</h2>
@@ -130,7 +131,7 @@
 {% endcall %}
 
 
-{% call ui.section('When they do not fire', 'boundaries') %}
+{% call ui.section(rail, 'When they do not fire', 'boundaries') %}
 
   <div class="prose">
     <h2>Short forms are whole words, not letter patterns</h2>

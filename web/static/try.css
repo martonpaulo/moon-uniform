@@ -145,3 +145,62 @@ body.is-raised .stage .mn {
   filter: drop-shadow(-1px -1px 0 #fffdf7)
           drop-shadow(2px 2px 2px rgba(84, 62, 26, 0.75));
 }
+
+
+/* ---------------------------------------------------------------------------
+   The tester on a narrow screen
+
+   A pill that wraps is not a pill: the radius clips the second row and the
+   segments stop lining up. Below the width that holds four segments in a line,
+   the switch becomes a two-by-two grid of square segments — the same treatment
+   every other ROW on the site gets, edge to edge and square — and the
+   remaining controls stack instead of competing for one line.
+   --------------------------------------------------------------------------- */
+
+@media (max-width: 40rem) {
+  .rig .controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-4);
+  }
+
+  .rig .controls label {
+    justify-content: space-between;
+  }
+
+  /* A checkbox writes its box before its word, so with the rest of the row reading label-then-
+     control it would be the one that reads the other way. Reversed, every row lines up. */
+  .rig .controls label:has(input[type="checkbox"]) {
+    flex-direction: row-reverse;
+  }
+
+  .seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: var(--radius-sm);
+  }
+
+  .seg label {
+    justify-content: center;
+    min-height: var(--space-8);
+    padding-inline: var(--space-2);
+    border-right: var(--hairline) solid var(--rule-strong);
+    border-bottom: var(--hairline) solid var(--rule-strong);
+    text-align: center;
+  }
+
+  /* The right-hand column has no neighbour to its right, and the last row none below it. */
+  .seg label:nth-child(2n),
+  .seg label:last-child {
+    border-right: 0;
+  }
+
+  .seg label:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  /* The size slider is the one control that gains from the full width. */
+  .rig .controls input[type="range"] {
+    width: 100%;
+  }
+}
