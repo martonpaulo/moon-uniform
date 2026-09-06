@@ -57,6 +57,8 @@ was read and what it settled is recorded in [`sources.md`](sources.md).
 | **Everson, N4128 / N4128R** (2011) | The Unicode proposal: repertoire, character names, three numeral systems, conjectured punctuation, language extensions, and five historical figures reproduced from 1877 and 1927 | Code points (§7), the extensions (§8), the compounds of §5b, and the 1927 page that the font is tested against |
 | **The Moon Magazine**, May 1927 (via Everson's figures 3 and 4) | The cover key and an embossed page | The 1927 contraction level (§15) and the historical test |
 | **Moon, *Light for the Blind*** (1873, 1877; public domain) | The origin of the system, the 1877 chart and the language specimens | The count of basic shapes (§2), the language adaptations (§8) |
+| **Moon, *A Simplified Alphabet for the use of the Blind*** (embossed sheet, 104 Queen's Road, Brighton; copy at the Library Company of Philadelphia, photographed in Fulas 2021) | The letters, the classified alphabet in eight groups, the even/odd numerals, and a block of printed instructions | The reading direction and guide brackets (§4), the suffix rule (§5b), the Holy-name initials (§5c), the full stop and short stop (§4) |
+| ***The Moon System*** (Regency Press, Brighton, 1962; RNIB manual page and numeral plate, photographed in Fulas 2021) | The eight base signs with their names, and the three dated numeral systems | The base-sign names of §2 and the whole of §3 |
 | **fakoo.de** (chart, verbal description, Moonwriter guide) | A German reading of every sign, and the letters as traced on a Moonwriter | The shape descriptions of §2, the Moonwriter forms of §2b, and the `;` decision (§11b) |
 | **Wikimedia Commons** and **Wikipedia** | A vector chart, the punctuation category, numeral tables | The variant punctuation of §11b and a second reading of the numerals (§3) |
 | **RNIB MOON font** (1998, freeware non-commercial) | 84 glyphs and a keyboard convention | The key map of §6. Its outlines were never used |
@@ -224,8 +226,8 @@ The font does not draw them; whether it should is an open decision (issue #23).
 | Sign | Shape | Sources in the folder | Proposed Unicode | RNIB font key |
 |---|---|---|---|---|
 | Comma (and semicolon, per fakoo) | 1 dot on the baseline | RNIB, fakoo, Commons, Everson | U+1BEBD | `,` |
-| Full stop | 2 dots side by side on the baseline | same | U+1BEBE | `.` |
-| "Short stop" (1927) | 1 dot (= comma) | Everson fig. 3, Commons | — | — |
+| Full stop | 2 dots side by side on the baseline | same; **Moon's own sheet**: "Two dots side by side are used for a FULL STOP" | U+1BEBE | `.` |
+| "Short stop" (1927) | 1 dot (= comma) | Everson fig. 3, Commons; **Moon's own sheet**: "a single dot for any SHORTER STOP" | — | — |
 | Colon | 2 stacked dots (**same shape** as the abbreviation sign) | RNIB, fakoo, Commons | — | `:` |
 | Apostrophe | 1 high dot | same | U+1BEBF | `'` |
 | Exclamation | vertical stem with a dot below | same | U+1BEC3 | `!` |
@@ -234,15 +236,21 @@ The font does not draw them; whether it should is an open decision (issue #23).
 | Open parenthesis / open quote | 3 dots, apex **up** (∴) | RNIB, fakoo, Commons | U+1BEC1 | `(` |
 | Close parenthesis / close quote | 3 dots, apex **down** (∵) | same | U+1BEC2 | `)` |
 | Plus | 5 dots in a cross | fakoo, Everson (conjectured) | U+1BEEB | `*` |
-| Verse divider | two horizontal bars (=) | Everson p. 2 and fig. 3 | U+1BEC5 | `_` |
+| Verse divider | two horizontal bars (=) | Everson p. 2 and fig. 3; **Moon's own sheet**: "Verses are divided by two short lines one above the other" | U+1BEC5 | `_` |
 | Quotation (conjectured) | 2 high dots | Everson p. 7 | U+1BEEA | `"` |
 | Middle dot (conjectured) | 1 dot at mid height | Everson p. 7 | U+1BEEC | (`+` gives 1 high dot) |
 | Solidus (conjectured) | 4 dots on a diagonal | Everson p. 7 | U+1BEED | `/` |
 | Equals (conjectured) | 3 dots (2 above, 1 below right) | Everson p. 7 | U+1BEEE | `=` |
-| Guide brackets (boustrophedon) | top/bottom halves of large parentheses joining the end of a line to the next | Everson pp. 6–7 and fig. 4 | U+1BEFC–1BEFF | — |
+| Guide brackets (boustrophedon) | top/bottom halves of large parentheses joining the end of a line to the next | Everson pp. 6–7 and fig. 4; **Moon's own sheet**: "the brackets guide the finger from line to line" | U+1BEFC–1BEFF | — |
 
 Reading direction: until c. 1990 books were boustrophedon (line 1 left→right, line 2 right→left, glyphs not
-mirrored, guide brackets at the ends); the RNIB standardised left→right in 1990.
+mirrored, guide brackets at the ends); the RNIB standardised left→right in 1990. Moon states the rule
+and its reason on his own alphabet sheet: "The first line of reading is read from left to right, and
+the second from right to left, **to prevent the reader losing his place**; the brackets guide the
+finger from line to line." The objection that eventually ended the practice is just as old: William
+Campbell abandoned it for his Taiwanese adaptation in 1888 because reversing the letter order
+"could make reading more difficult and reduce the willingness of the sighted to help blind people
+read" (§8b).
 
 ---
 
@@ -260,6 +268,10 @@ That is deliberate: the numeral sign adopted in 1937 *is* "an inverted TH charac
 
 ### 5b. Abbreviation sign + letter = suffix
 The **abbreviation sign** (two stacked dots, U+1BEC0, key `:`) precedes a letter and shows that letters were omitted.
+Moon states the rule on his own alphabet sheet: "Words ending in ING, MENT, TION, and NESS, have the
+**last letter put for the whole syllable**, as G for ING, T for MENT, &c. Two dots one above the
+other giving notice of the contraction." That is the rule the font's `clig` feature implements, and
+it explains why the four signs are `:G :T :N :S` rather than initials.
 
 | Suffix | Moon | Sources |
 |---|---|---|
@@ -308,6 +320,13 @@ In Swedish `:A` = ä. The 1927 page (§15d) also shows the suffix before a plura
 | Z | (none) | — |
 | WH | which | RNIB sheet, Everson, letterly |
 | CH | child | same |
+
+**A different set, in an earlier edition.** Moon's own *Simplified Alphabet* sheet states: "The first
+letters of LORD, GOD, JESUS, and CHRIST always stand for those Holy names." So in the editions that
+sheet accompanied, **L = Lord, G = God, J = Jesus, C = Christ** — four values that collide with the
+modern *like*, *go*, *just* and *can*. This was recorded in §15.5 as a lead from a Perkins Archive
+plate; it is attested. There is no single expansion table for all historical Moon, and a religious
+profile would belong to an edition rather than to the script. The font does not offer one.
 
 ### 5d. Multi-letter abbreviations
 
@@ -659,9 +678,10 @@ Recorded here so they are not lost, and marked for what they are: leads, not fin
   place to store text.
 - A Unicode memorandum from **2002** (L2/02-067) predates Everson's proposal by nine years and
   describes alternating lines without mirrored characters, from a reader's own experience.
-- A Perkins Archive plate shows that in one edition **the initials of Lord, God, Jesus and Christ
-  stood for those names**, which collides with the later values of L, G, J and C. There is no single
-  expansion table for all historical Moon; a religious profile would belong to an edition.
+- ~~A Perkins Archive plate shows that in one edition the initials of Lord, God, Jesus and Christ
+  stood for those names.~~ **Settled, and no longer a lead**: Moon's own *Simplified Alphabet* sheet
+  states the rule outright, so it is attested and recorded in §5c. The conclusion stands: there is no
+  single expansion table for all historical Moon, and a religious profile would belong to an edition.
 - The 1877 catalogue lists a **Portuguese John 3** and an **Armenian primer**. The second is a more
   direct route to a complete Armenian alphabet than inferring one from shapes.
 - The 1877 specimens include **Ningbo and Hindustani**, so "no Moon source covers those scripts" is
