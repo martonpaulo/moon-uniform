@@ -512,6 +512,56 @@ h3 {
    Components
    --------------------------------------------------------------------------- */
 
+/* ---------------------------------------------------------------------------
+   Hover
+
+   One rule for the whole site, so there is no question about what answers the
+   pointer and what does not.
+
+   A ROW answers. Anything that is one item in a list of items — a table row, a
+   specification line, a step, a card, a character cell, a claim — lifts its
+   surface under the pointer. The highlight is inset from the text and rounded,
+   so it reads as the row being picked up rather than as a band ruled across
+   the page.
+
+   A CONTROL answers in the accent, because on this page the accent means
+   something happens: links, buttons, the level switch, the select, the text
+   area, the figure's border.
+
+   EVERYTHING ELSE does not answer, and that is information too: running text
+   is not hiding an action.
+   --------------------------------------------------------------------------- */
+
+.hoverable {
+  padding-inline: var(--space-3);
+  margin-inline: calc(var(--space-3) * -1);
+  border-radius: var(--radius-sm);
+  transition: background var(--duration) ease;
+}
+
+.hoverable:hover {
+  background: var(--paper-sunk);
+}
+
+/* A table row cannot take a margin, so it is inset through its own cells. */
+.tbl tbody tr {
+  transition: background var(--duration) ease;
+}
+
+.tbl tbody tr:hover {
+  background: var(--paper-sunk);
+}
+
+.tbl tbody tr > :first-child {
+  border-start-start-radius: var(--radius-sm);
+  border-end-start-radius: var(--radius-sm);
+}
+
+.tbl tbody tr > :last-child {
+  border-start-end-radius: var(--radius-sm);
+  border-end-end-radius: var(--radius-sm);
+}
+
 /* A surface set into the sheet: the tester, the verdict, a figure, a card. */
 .panel {
   background: var(--paper-sunk);
@@ -621,23 +671,17 @@ h3 {
   height: auto;
 }
 
-.tbl tbody tr {
-  transition: background var(--duration) ease;
-}
-
-.tbl tbody tr:hover {
-  background: var(--paper-sunk);
-}
 
 /* A definition list read as a specification sheet. */
 .spec {
   margin: 0;
 }
 
+/* The line keeps its vertical padding and takes the inset from .hoverable. */
 .spec > div {
   display: grid;
   gap: var(--space-1) var(--space-6);
-  padding: var(--space-3) 0;
+  padding-block: var(--space-3);
   border-bottom: var(--hairline) solid var(--rule);
 }
 
@@ -660,13 +704,6 @@ h3 {
   overflow-wrap: anywhere;
 }
 
-.spec > div {
-  transition: background var(--duration) ease;
-}
-
-.spec > div:hover {
-  background: var(--paper-sunk);
-}
 
 /* The character grid. Each cell copies its character, which is what a specimen
    is for. */
@@ -683,6 +720,13 @@ h3 {
    feedback is the surface changing, never the sign moving. A transform on the sign would also put
    it on its own compositing layer, and the browser would then scale a bitmap of it — which is what
    makes an outline look ragged. */
+/* The cell is already a box in a grid, so it takes the shared hover colour but not its inset. */
+.ch.hoverable {
+  padding-inline: var(--space-1);
+  margin-inline: 0;
+  border-radius: 0;
+}
+
 .ch {
   display: flex;
   flex-direction: column;
@@ -707,9 +751,6 @@ h3 {
   transition: color var(--duration) ease;
 }
 
-.ch:hover {
-  background: var(--paper-sunk);
-}
 
 .ch:hover .ch__key {
   color: var(--accent);

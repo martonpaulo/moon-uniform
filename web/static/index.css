@@ -106,12 +106,8 @@
 .cards > div {
   padding: var(--space-4);
   background: var(--paper);
-  transition: background var(--duration) ease;
 }
 
-.cards > div:hover {
-  background: var(--paper-sunk);
-}
 
 .cards h3 {
   margin: 0 0 var(--space-2);
@@ -139,15 +135,11 @@
   display: flex;
   align-items: baseline;
   gap: var(--space-4);
-  padding: var(--space-4) 0;
+  padding-block: var(--space-4);
   border-bottom: var(--hairline) solid var(--rule);
   overflow-x: auto;
-  transition: background var(--duration) ease;
 }
 
-.steps > div:hover {
-  background: var(--paper-sunk);
-}
 
 .steps .px {
   flex: 0 0 var(--space-16);
@@ -310,14 +302,10 @@ body.is-raised .stage .mn {
 }
 
 .claims li {
-  padding: var(--space-4) 0;
+  padding-block: var(--space-4);
   border-bottom: var(--hairline) solid var(--rule);
-  transition: color var(--duration) ease;
 }
 
-.claims li:hover strong {
-  color: var(--accent);
-}
 
 .claims li:first-child {
   border-top: var(--hairline) solid var(--rule);

@@ -116,7 +116,7 @@ def grid(chars, lang='en', features='', weight='Regular'):
     not what the person clicking it wanted, so there is nothing here to click.
     """
     return Markup(''.join(
-        f'<div class="ch">{moon(ch, lang, features, weight)}'
+        f'<div class="ch hoverable">{moon(ch, lang, features, weight)}'
         f'<span class="ch__key">{html.escape(ch)}</span></div>'
         for ch in chars if not ch.isspace()))
 
@@ -198,7 +198,7 @@ def spec():
         ('Credits', ', '.join(md.CREDITS)),
     ]
     return Markup(''.join(
-        f'<div><dt>{html.escape(label)}</dt><dd>{linkify(str(value))}</dd></div>'
+        f'<div class="hoverable"><dt>{html.escape(label)}</dt><dd>{linkify(str(value))}</dd></div>'
         for label, value in rows if str(value).strip()))
 
 
