@@ -217,7 +217,8 @@ brackets). They are not assigned by Unicode; they work with this font only.
 `src/build_dotty.py` produces two different things.
 
 **Moon Uniform Dotty** resamples every outline on a 5×5 grid and draws it as dots, the form braille
-embossers print. It keeps the cmap and the features of the main family. A reduction is only shippable
+embossers print. The grid is attested, not chosen: the 2003 VICTAR *Dotted Moon* project describes
+production "through various configurations of a **five-by-five matrix** of closely aligned dots". It keeps the cmap and the features of the main family. A reduction is only shippable
 if it does not merge signs that mean different things, so `tests/dot_matrix.py` compares every
 drawing and allows a match only when the glyphs resolve to the same base cells: a bare digit really is
 its letter's shape, and the decimal point really is the hyphen. One equivalence is recorded rather
@@ -231,6 +232,43 @@ geometric sample merges B with L and E with F, so the transport is an explicit c
 construction. It is this project's own encoding, close in spirit to Alexander Fakoó's Moon-9 but not
 derived from it. Line breaks survive, and a character it has no code for raises an error instead of
 disappearing.
+
+### What is known about reading dotted Moon, and what is not
+
+`tests/dot_matrix.py` proves that no two signs with different meanings share a drawing. That is a
+proof about the drawing, not about a finger. The reader-side evidence comes from other people's
+work, and it is worth stating precisely because it is the closest thing this project has to a
+tactile result.
+
+**Douglas, McLinden and McCall, *An investigation into the potential of embossed 'dotted' Moon as a
+production method for children using Moon as a route to literacy*** (VICTAR, University of
+Birmingham, DfES SEN Small Grants Programme TO45, 2003) — twelve Moon readers observed, 25 teachers
+surveyed, production on an Enabling Technologies Juliet pro-embosser driven by Duxbury DBT Win 10.4:
+
+- All participants decoded dotted Moon, and **no conclusive evidence** was found that dotted Moon
+  was harder or easier to decode than lined Moon. Where reading speed, comprehension and accuracy
+  could be measured, neither medium was better. McCall, Douglas and McLinden (2007) report the same,
+  and RNIB's 2008 review summarises it as "no differences in reading speed, comprehension or
+  accuracy between the two".
+- Teachers named particular characters as unacceptable or doubtful **in dotted form**: the
+  **A K V X** group above all (X unacceptable to 7 of 25, K to 6), then **O H** (H to 4), then
+  **N Z**. Nobody objected to B F G J, E M L Y, or I T R S. Those are exactly the groups whose
+  members differ only by rotation (A K V X, N Z) or only by size (O H), which is what a 5 × 5 sample
+  has least room to carry. The observed readers did not bear the concern out.
+- Reading errors were classified as **rotation/reversal** (M read as E), **salient feature** (I read
+  as L), combinations of the two, and — specific to the dotted form — **confusion with braille**,
+  since both are made of dots. Some readers also had a negative emotional response to dotted Moon
+  because of that resemblance.
+- **There is more than one dotted-Moon standard.** The project used an Enabling Technologies
+  embosser; "an alternative method of dotted Moon production is possible using some Index Braille
+  embossers", and any distribution "would ideally be in both standards". Moon Uniform Dotty matches
+  neither vendor exactly: it is a font, and what an embosser prints is decided by the embosser.
+- Dotted Moon loses something lined Moon has: "the ability to manipulate the size of 'lined' Moon
+  characters without losing the 'whole'". As a font, Dotty scales; on an embosser, dot spacing does
+  not.
+
+None of this is a measurement of Moon Uniform Dotty. It is what to ask when a device is finally
+available (issue #10), and it names the six characters to look at first.
 
 ## Line breaking (verified in Chrome)
 
