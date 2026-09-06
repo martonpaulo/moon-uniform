@@ -7,26 +7,18 @@
 #}
 
 {#
-  A numbered section. The number is decoration and is hidden from the accessibility tree, so a
-  screen reader hears the heading rather than "zero one".
+  A section: a rail label on the left, the content on the right.
 
-    {% raw %}{% call ui.section('01', 'What Moon is', 'what') %} … {% endcall %}{% endraw %}
-#}
-{% macro section(number, label, id, wide=False) %}
-<section class="block" id="{{ id }}">
-  <div class="wrap grid">
-    <p class="label"><span class="n" aria-hidden="true">{{ number }}</span> {{ label }}</p>
-    <div class="field{% if wide %} field--wide{% endif %}">
-      {{ caller() }}
-    </div>
-  </div>
-</section>
-{% endmacro %}
+  One shape for every section on every page. There is no numbered variant: numbering read as a
+  sequence the reader was meant to follow, it differed between pages, and it had to be renumbered
+  by hand whenever a section moved.
 
-{#
-  A section with no number, for pages that read as prose rather than as a specification.
+    {% raw %}{% call ui.section('What Moon is', 'what') %} … {% endcall %}{% endraw %}
+
+  `wide` releases the field from the prose measure, for a section whose content is a specimen, a
+  character grid or a comparison table rather than sentences.
 #}
-{% macro plain_section(label, id, wide=False) %}
+{% macro section(label, id, wide=False) %}
 <section class="block" id="{{ id }}">
   <div class="wrap grid">
     <p class="label">{{ label }}</p>
