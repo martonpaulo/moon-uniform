@@ -84,7 +84,8 @@ To look at the result:
 
 - **`make site`** builds the specimen site into `build/site/index.html`.
 - **`make proof`** writes the feature proof sheet, shaped with HarfBuzz, to `build/`.
-- **`make specimen`** writes printable A4 tactile sheets at 12, 16 and 20 mm.
+- **`make specimen`** writes printable A4 tactile sheets at 8, 12, 16 and 20 mm. 8 mm is the size
+  RNIB states Moon is produced at; the rest are larger for comparison.
 - **`make boustrophedon`** sets the 1927 page in the historical alternating layout.
 
 Before a release, run `make coverage` to confirm that every target language still reaches full
