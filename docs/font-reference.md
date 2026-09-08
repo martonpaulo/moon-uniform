@@ -51,14 +51,22 @@ grades and features; Windows (DirectWrite) is not tested.
 
 ## Binary checks, and the warnings that stay
 
-`fontbakery check-universal` reports no failures on any binary. Six warnings remain on every build.
-They are decisions, not oversights, and each one is here so that a future reader does not have to
-work out whether it matters.
+`fontbakery check-universal` reports no failures on any binary. Six checks warn on every build, and
+because `opentype/monospace` warns twice there are seven rows below. They are decisions, not
+oversights, and each one is here so that a future reader does not have to work out whether it
+matters.
+
+Run the command on one family at a time, from one directory: given the OTFs and the TTFs together
+fontbakery reads them as a single family and reports failures that are only the same font counted
+twice, and `Moon Uniform Dotty` is its own family with its own ink extent. On a CFF binary,
+`opentype/monospace` and `soft_hyphen` end in `ERROR: KeyError 'glyf'` — both reach for a table an
+OTF does not have. That is a fault in the tool, not in the font, which is why the command above
+names the TTFs.
 
 | Warning | Why it stays |
 |---|---|
-| `opentype/monospace: mono-outliers` | Every advance is a whole number of cells, but a composite carries several of them, so the widths are not all equal. The check reports the composites. |
-| `opentype/monospace: bad-numberOfHMetrics` | The recommendation to compress `hmtx` to three entries assumes every advance is identical. Applying it here would discard the composite widths. |
+| `opentype/monospace: mono-outliers` | Every advance is a whole number of cells, but a composite carries several of them, so the widths are not all equal. The check reports the composites. It cannot be silenced by unsetting the monospaced flags: fontbakery decides the font is monospaced from the ASCII advances, of which 91 of 92 are one cell, so clearing `post.isFixedPitch` and PANOSE would leave this warning in place and add a `mono-bad-panose` failure beside it. |
+| `opentype/monospace: bad-numberOfHMetrics` | `hmtx` stores full metrics up to `numberOfHMetrics` and then only left side bearings, so the recommended 3 is reachable only when every advance after the third is identical. 139 glyphs here carry an advance other than one cell, which puts the floor at 141 whatever the glyph order is. fontTools already trims what it can: the value is 256. |
 | `opentype/xavgcharwidth` | `xAvgCharWidth` is deliberately the cell width rather than the mean of the advances: Windows GDI uses it as the step of a monospaced font, and the step here is one cell. |
 | `soft_hyphen` | U+00AD maps to the zero-width glyph because Moon does not write it. Removing it from the cmap would make an invisible formatting character render as a missing glyph, which is worse. |
 | `contour_count` | The check compares against contour counts typical of Latin letters. Moon letters are single strokes, arcs and dots, so they do not match. |

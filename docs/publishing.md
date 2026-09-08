@@ -64,9 +64,10 @@ Every one of these already runs; the point is that a release must not skip them.
 | The binaries are well formed | `fontbakery check-universal --error-code-on FAIL` | Name-table, metric and table faults that break a font in one application and not another |
 | The binaries survive sanitisation | `python -m ots <font>` | Structures a browser's font sanitiser would reject, leaving the page with no font at all |
 
-Six fontbakery warnings are deliberate and each one is explained in
-[`font-reference.md`](font-reference.md). A warning that is not on that list is not yet understood,
-and understanding it is part of the release rather than after it.
+Six fontbakery checks warn deliberately, and each one is explained in
+[`font-reference.md`](font-reference.md), which also says why the command names the TTFs and one
+family at a time. A warning that is not on that list is not yet understood, and understanding it is
+part of the release rather than after it.
 
 ## 5. The version is the version everywhere
 
