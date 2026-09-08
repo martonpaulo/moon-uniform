@@ -123,10 +123,12 @@ def build_dotty(fea_path=None):
     fb.setupOS2(sTypoAscender=800, sTypoDescender=-200, sTypoLineGap=0,
                 usWinAscent=max(900, int(math.ceil(max(b[3] for b in ink)))),
                 usWinDescent=max(200, int(math.ceil(-min(b[1] for b in ink)))),
-                sxHeight=350, sCapHeight=700, fsType=0, fsSelection=0x40 | 0x80, xAvgCharWidth=bm.ADV, version=4,
+                sxHeight=350, sCapHeight=700, fsType=0, fsSelection=0x40 | 0x80, version=4,
                 usWeightClass=400, ulCodePageRange1=(1 << 0) | (1 << 2) | (1 << 3) | (1 << 6),
                 panose=dict(bFamilyType=2, bSerifStyle=11, bWeight=6, bProportion=9, bContrast=1,
                             bStrokeVariation=1, bArmStyle=2, bLetterForm=1, bMidline=1, bXHeight=3))
+    # Derived from hmtx, as in build_moon.py; the reasoning is written there.
+    fb.font['OS/2'].recalcAvgCharWidth(fb.font)
     fb.font['head'].fontRevision = float(bm.VERSION)
     fb.font['head'].created = fb.font['head'].modified = timestampSinceEpoch(BUILD_EPOCH)
     fb.setupPost(isFixedPitch=1)

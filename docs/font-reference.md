@@ -51,8 +51,8 @@ grades and features; Windows (DirectWrite) is not tested.
 
 ## Binary checks, and the warnings that stay
 
-`fontbakery check-universal` reports no failures on any binary. Six checks warn on every build, and
-because `opentype/monospace` warns twice there are seven rows below. They are decisions, not
+`fontbakery check-universal` reports no failures on any binary. Five checks warn on every build, and
+because `opentype/monospace` warns twice there are six rows below. They are decisions, not
 oversights, and each one is here so that a future reader does not have to work out whether it
 matters.
 
@@ -67,13 +67,19 @@ names the TTFs.
 |---|---|
 | `opentype/monospace: mono-outliers` | Every advance is a whole number of cells, but a composite carries several of them, so the widths are not all equal. The check reports the composites. It cannot be silenced by unsetting the monospaced flags: fontbakery decides the font is monospaced from the ASCII advances, of which 91 of 92 are one cell, so clearing `post.isFixedPitch` and PANOSE would leave this warning in place and add a `mono-bad-panose` failure beside it. |
 | `opentype/monospace: bad-numberOfHMetrics` | `hmtx` stores full metrics up to `numberOfHMetrics` and then only left side bearings, so the recommended 3 is reachable only when every advance after the third is identical. 139 glyphs here carry an advance other than one cell, which puts the floor at 141 whatever the glyph order is. fontTools already trims what it can: the value is 256. |
-| `opentype/xavgcharwidth` | `xAvgCharWidth` is deliberately the cell width rather than the mean of the advances: Windows GDI uses it as the step of a monospaced font, and the step here is one cell. |
 | `soft_hyphen` | U+00AD maps to the zero-width glyph because Moon does not write it. Removing it from the cmap would make an invisible formatting character render as a missing glyph, which is worse. |
 | `contour_count` | The check compares against contour counts typical of Latin letters. Moon letters are single strokes, arcs and dots, so they do not match. |
 | `math_signs_width` | Several mathematical signs are composites, so they occupy more than one cell and cannot share a width with the single-cell ones. |
 | `alt_caron` | Concerns the comma-shaped caron of ď ť ľ. Moon has no diacritics: those characters fall back to the base letter, so there is no caron to shape. |
 
-Two warnings were removed rather than explained. `ligature_carets` was real: a shortened word is one
+Three warnings were removed rather than explained. `xavgcharwidth` was the most recent:
+`xAvgCharWidth` carried the cell width, 1000, on the reasoning that Windows GDI reads it as the step
+of a monospaced font. From OS/2 version 3 the spec defines the field as the mean of every positive advance, which
+here is 1674, and this family has never been tested on Windows or DirectWrite — an untested benefit
+against a certain deviation. Both builders now derive it from `hmtx` with
+`OS/2.recalcAvgCharWidth`, so it cannot drift from the repertoire.
+
+`ligature_carets` was real: a shortened word is one
 glyph covering several cells, and without caret positions a text cursor has nowhere to go inside it.
 `sources/gen_fea.py` now emits a `GDEF` table with a caret at every cell boundary, and an even
 division for the one-cell ligatures, whose text still has two or three characters behind it.
