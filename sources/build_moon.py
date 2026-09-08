@@ -610,11 +610,15 @@ def build(out_path, fea_path=None, ttf=False, style='Regular'):
                 sxHeight=350, sCapHeight=700, fsType=0, usWeightClass=weight_class, version=4,
                 fsSelection=(0x20 if style == 'Bold' else 0x40) | 0x80,             # BOLD or REGULAR, + USE_TYPO_METRICS
                 ulCodePageRange1=(1 << 0) | (1 << 2) | (1 << 3) | (1 << 6),        # Latin 1, Cyrillic, Greek, Arabic
-                # Deliberately the cell width, not the mean of the advances: Windows GDI uses
-                # xAvgCharWidth as the step of a monospaced font, and the step here is one cell.
-                xAvgCharWidth=ADV,
                 panose=dict(bFamilyType=2, bSerifStyle=11, bWeight=6, bProportion=9, bContrast=1,
                             bStrokeVariation=1, bArmStyle=2, bLetterForm=1, bMidline=1, bXHeight=3))
+    # From OS/2 version 3 the spec defines this as the mean of every positive advance, so it is
+    # derived from hmtx rather than declared. It used to be the cell width, on the reasoning that
+    # Windows GDI reads it as the step of a monospaced font — but this family has never been tested
+    # on Windows or DirectWrite, so that was an untested benefit paid for with a certain deviation
+    # from the spec. The composites make the mean 1674, well above the 1000 a cell is; a consumer
+    # that wants the step should read an advance, which is what the grid actually promises.
+    fb.font['OS/2'].recalcAvgCharWidth(fb.font)
     fb.font['head'].fontRevision = float(VERSION)
     fb.font['head'].macStyle = 1 if style == 'Bold' else 0
     fb.font['head'].created = fb.font['head'].modified = timestampSinceEpoch(BUILD_EPOCH)

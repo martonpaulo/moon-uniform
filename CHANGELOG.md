@@ -33,6 +33,14 @@ conventions of open font projects, and documentation that cites its sources inst
 - `AUTHORS.txt`, `CONTRIBUTORS.txt`, and `make build` beside `make test`.
 
 ### Changed
+- The fonts state one address. `vendorUrl` and `authorSite` in `metadata.json` are both
+  `https://martonpaulo.com`, so name ID 0, name ID 11 and the new name ID 12 agree; the notice at the
+  head of `OFL.txt` and the `W:` field in `FONTLOG.txt` are now checked against `metadata.json` so
+  the two hand-written copies cannot drift.
+- `OS/2.xAvgCharWidth` is derived from `hmtx` rather than declared as the cell width: from OS/2
+  version 3 the spec defines it as the mean of every positive advance, which is 1674 here. The old
+  value of 1000 served an untested claim about Windows GDI. Five fontbakery checks now warn where
+  six did.
 - Font metadata passes `fontbakery check-universal` with no failure on every binary: Macintosh name
   records dropped, `usWinAscent`/`usWinDescent` measured from the drawn extent instead of assumed,
   `head.flags` bit 3 set on the hinted TrueType files, RIBBI style linking through name IDs 16 and 17,
