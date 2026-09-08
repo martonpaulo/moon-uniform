@@ -88,6 +88,7 @@
   --track-tight: -0.02em;   /* large headings */
   --leading-body: 1.6;
   --leading-tight: 1.15;
+  --leading-relaxed: 1.4;   /* a lead paragraph: larger type wants less air */
 
   /* Space — quarter-rem base, doubling ------------------------------------ */
   --space-1:  0.25rem;
@@ -104,7 +105,33 @@
   --radius-sm:   0.25rem;
   --radius:      0.5rem;
   --radius-pill: 999px;
-  --duration:    0.15s;
+
+  /* Motion. Three durations and two curves, and nothing else on the site.
+
+     The curve carries more of this than the number. `ease` starts and ends
+     slowly, which is right for something crossing the page; `ease-out` leaves
+     at once and decelerates into its end state, never overshooting, which is
+     what a sheet of paper does and what every hover here uses.
+
+       fast   a press, and anything that has to be there before the eye asks
+       —      the standard: colour, surface and border under the pointer
+       slow   something arriving: a passage on load, a page on navigation
+
+     The old single value was 0.15s, which answers a pointer the way a switch
+     answers a finger. The same change over 0.45s on an ease-out reads as the
+     surface taking the pointer instead. */
+  --duration-fast: 0.2s;
+  --duration:      0.45s;
+  --duration-slow: 0.7s;
+  --ease:     cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --press:    0.985;        /* a control gives under the finger, by a hair */
+  --enter-stagger: 0.09s;   /* one line arrives this long after the last */
+
+  /* The smallest a control may be in either direction. WCAG 2.2 asks for 24px
+     and Apple's guidance for 44; this is a page about an alphabet read by
+     people who cannot see it well, so it takes the larger of the two. */
+  --touch-target: 2.75rem;
 
   /* The page is exactly as wide as what it holds: the rail, the gap between the two columns, and
      the measure. It used to be a round 80rem, which is wider than the content ever gets, so every
@@ -162,8 +189,14 @@
   box-sizing: border-box;
 }
 
+/* Every heading on this site is a link target — the rail numbers a section and the bar links to
+   it — so a jump is the ordinary way to move around here. Jumping without the travel leaves the
+   reader to work out from scratch where they landed; the travel says which way the page went.
+   Turned off again under reduced motion, where it is the one thing an author cannot hand to the
+   `transition-duration` override below: `scroll-behavior` is not a transition. */
 html {
   -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -194,16 +227,26 @@ svg {
   color: var(--on-accent);
 }
 
+/* The underline is never absent and never moves. What changes under the pointer is how much of
+   the accent is in it: half at rest, all of it when the link is being pointed at. Thickness used
+   to be what answered, 1px to 2px, and a line that thickens cannot be eased — it steps, because
+   the browser can only draw a whole device pixel. Colour eases, so the link fills in instead.
+
+   Half, not the portfolio's 40%: the resting line has to stay findable for a reader who is here
+   because they cannot see well. The word itself keeps the full accent, 7.3:1 on the sheet. */
 a {
   color: var(--accent);
   text-decoration: underline;
   text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 50%, transparent);
   text-underline-offset: 0.2em;
+  transition: color var(--duration) var(--ease-out),
+              text-decoration-color var(--duration) var(--ease-out);
 }
 
 a:hover {
   color: var(--accent-dark);
-  text-decoration-thickness: 2px;
+  text-decoration-color: currentColor;
 }
 
 :focus-visible {
@@ -241,12 +284,101 @@ a:hover {
   text-decoration: none;
 }
 
+/* ---------------------------------------------------------------------------
+   Motion
+
+   Two kinds, each with one job, and nothing else on the site moves.
+
+   ARRIVAL. The top of a page settles into place instead of being there
+   already: each line rises the smallest step on the scale and fades in, one
+   after the last. It runs on load and on nothing else. Nothing here animates
+   on scroll — a page that withholds its own text until it is scrolled at is a
+   page that cannot be read with a screen reader, a keyboard or a print button.
+
+   PASSAGE. The seven pages are one document, and the browser's own navigation
+   draws them as seven files: a flash of white, then a new page fully formed.
+   A cross-fade between the two is all it takes for the reader to keep their
+   place. It is a browser feature and it degrades to exactly today's behaviour
+   where it is not implemented.
+
+   Response — what a control does under the pointer — is not here. It belongs
+   to the control, next to the rest of what that control looks like.
+   --------------------------------------------------------------------------- */
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration);
+  animation-timing-function: var(--ease);
+}
+
+/* The first block of the page, whichever page it is: the rail label, and each thing in the field
+   beside it. Written as a selector rather than a class so a new page arrives the same way without
+   remembering to ask for it, and scoped to `:first-child` so nothing below the fold can be caught
+   animating where the reader cannot see it happen. */
+main > :first-child .label,
+main > :first-child .field > * {
+  animation: enter var(--duration-slow) var(--ease-out) both;
+}
+
+main > :first-child .field > :nth-child(2) { animation-delay: calc(1 * var(--enter-stagger)); }
+main > :first-child .field > :nth-child(3) { animation-delay: calc(2 * var(--enter-stagger)); }
+main > :first-child .field > :nth-child(4) { animation-delay: calc(3 * var(--enter-stagger)); }
+main > :first-child .field > :nth-child(5) { animation-delay: calc(4 * var(--enter-stagger)); }
+
+/* Past the fifth, everything arrives with the fifth. Six steps of 90 ms is over half a second
+   before the last line appears, and a reader waiting on a paragraph is a reader being made to
+   watch an animation. */
+main > :first-child .field > :nth-child(n + 6) {
+  animation-delay: calc(5 * var(--enter-stagger));
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-4));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* A fade with no movement, for the arrival alone. WCAG 2.3.3 is about motion, and a change of
+   opacity is not motion; a hard cut is, however, still the thing this setting exists to avoid, so
+   the page keeps its fade and loses its rise. Everything else stops. */
+@keyframes enter-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+
+  main > :first-child .label,
+  main > :first-child .field > * {
+    animation: enter-fade var(--duration-fast) var(--ease-out) both !important;
+    animation-duration: var(--duration-fast) !important;
+    animation-delay: 0s !important;
   }
 }
 
@@ -308,13 +440,42 @@ select,
 textarea,
 .seg label,
 .code .copy {
-  transition: border-color var(--duration) ease, background var(--duration) ease,
-              color var(--duration) ease;
+  transition: border-color var(--duration) var(--ease-out), background var(--duration) var(--ease-out),
+              color var(--duration) var(--ease-out);
 }
 
 select:hover,
 textarea:hover {
   border-color: var(--accent);
+}
+
+/* And every control that is pressed rather than typed into gives under the finger and comes back.
+   It is the one gesture on the site that is not a change of colour, and it is what separates a
+   control from a region of the page. A specimen never gets it: scaling an outline hands it to the
+   compositor, which then draws a bitmap of it, and that is what makes a Moon sign look ragged.
+   Same selector rule as above — a new button joins the list rather than inventing its own.
+
+   Free-standing buttons only. The level switch is not here: its segments sit flush against each
+   other inside one clipped border, so a segment that shrinks opens a sliver of paper along the
+   edges it shares, and the switch reads as coming apart rather than as being pressed. It answers
+   with its surface, like every other row on the site. */
+.cta,
+.menu,
+.code .copy {
+  transition: border-color var(--duration) var(--ease-out), background var(--duration) var(--ease-out),
+              color var(--duration) var(--ease-out), transform var(--duration) var(--ease-out);
+}
+
+.cta:active,
+.menu:active,
+.code .copy:active {
+  transform: scale(var(--press));
+  transition-duration: var(--duration-fast);
+}
+
+/* Nothing to press, so nothing gives. */
+[aria-disabled="true"]:active {
+  transform: none;
 }
 
 /* MARK --------------------------------------------------------------------
@@ -479,9 +640,17 @@ textarea::-webkit-scrollbar-thumb:hover {
    Type
    --------------------------------------------------------------------------- */
 
+/* The two algorithms are not interchangeable, and this had them the wrong way round. `balance`
+   evens the lines of a short block and is meant for headings; browsers cap it at a handful of
+   lines for that reason. `pretty` leaves the block alone and only prevents the last line being a
+   single word, which is a paragraph's problem, not a heading's. */
 h1,
 h2,
 h3 {
+  text-wrap: balance;
+}
+
+p {
   text-wrap: pretty;
 }
 
@@ -511,6 +680,7 @@ h2 {
    sentence of the page uses, so a lead paragraph is one thing everywhere. */
 .prose > h2 + p {
   font-size: var(--text-lead);
+  line-height: var(--leading-relaxed);
 }
 
 h3 {
@@ -660,7 +830,7 @@ h3 {
    is one way to change it. */
 .hoverable,
 .tbl tbody tr {
-  transition: background var(--duration) ease;
+  transition: background var(--duration) var(--ease-out);
 }
 
 .hoverable {
@@ -717,8 +887,10 @@ h3 {
 .cta {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-6);
   border: var(--hairline) solid var(--accent);
   border-radius: var(--radius-pill);
   background: var(--accent);
@@ -787,7 +959,9 @@ h3 {
   text-align: left;
   box-shadow: 0 2px 8px rgba(31, 26, 19, 0.28);
   opacity: 0;
-  transition: opacity var(--duration) ease;
+  /* Fast: an explanation the reader has already asked for by pointing at the thing. The standard
+     duration would keep them waiting for the answer to a question they have finished asking. */
+  transition: opacity var(--duration-fast) var(--ease-out);
   pointer-events: none;
 }
 
@@ -913,7 +1087,7 @@ h3 {
   border-right: var(--hairline) solid var(--rule);
   border-bottom: var(--hairline) solid var(--rule);
   background: var(--paper);
-  transition: background var(--duration) ease;
+  transition: background var(--duration) var(--ease-out);
 }
 
 .ch .mn {
@@ -923,7 +1097,7 @@ h3 {
 .ch__key {
   font-size: var(--text-xs);
   color: var(--ink-soft);
-  transition: color var(--duration) ease;
+  transition: color var(--duration) var(--ease-out);
 }
 
 
@@ -1011,7 +1185,10 @@ h3 {
   letter-spacing: var(--track-wide);
   text-transform: uppercase;
   opacity: 0;
-  transition: opacity var(--duration) ease;
+  /* Fast, and the one control on the site that does not take --touch-target. It appears because a
+     pointer is already over the code sample, and it is 25px tall — over the 24px WCAG 2.2 asks
+     for. At 44px it would cover the first line of the code it is offering to copy. */
+  transition: opacity var(--duration-fast) var(--ease-out);
 }
 
 .code:hover .copy,
@@ -1145,7 +1322,6 @@ figcaption {
   }
 
   .bar nav a {
-    min-height: var(--space-8);
     padding-inline: var(--space-1);
     border-bottom: var(--hairline) solid var(--rule);
   }
@@ -1168,8 +1344,8 @@ figcaption {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  min-height: var(--space-6);
-  padding: var(--space-1) var(--space-2);
+  min-height: var(--touch-target);
+  padding: var(--space-1) var(--space-3);
   border: var(--hairline) solid var(--rule-strong);
   border-radius: var(--radius-sm);
   background: var(--paper);
@@ -1223,13 +1399,14 @@ figcaption {
   transform: rotate(-45deg);
 }
 
-/* The link's text is 12px, which would leave a 19px target: under the 24px WCAG 2.2 asks for, and
-   these are a list of links rather than words inside a sentence, so the exception does not apply.
-   The padding is vertical only, so the row's rhythm is unchanged and the gap still separates them. */
+/* The link's text is 12px, which would leave a 19px target. This used to take the 24px WCAG 2.2
+   asks for; it now takes --touch-target, the larger figure, for the reason written beside that
+   token. The room is vertical only, so the gap still separates them and nothing moves sideways —
+   but the bar itself grows from 48px to 60px, which is the visible price of the decision. */
 .bar nav a {
   display: inline-flex;
   align-items: center;
-  min-height: var(--space-6);
+  min-height: var(--touch-target);
   color: var(--ink-soft);
   text-decoration: none;
   white-space: nowrap;

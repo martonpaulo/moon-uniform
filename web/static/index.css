@@ -17,10 +17,13 @@
   line-height: 1;
 }
 
+/* The opening sentence of the site is a lead paragraph, and a lead paragraph is one thing
+   everywhere: the size and the leading both come from the scale, so this one and the one under
+   every h2 are set alike. The 1.5 that used to be typed here was neither. */
 .hero .sub {
   margin: 0 0 var(--space-6);
   font-size: var(--text-lead);
-  line-height: 1.5;
+  line-height: var(--leading-relaxed);
 }
 
 /* The alphabet runs edge to edge on a wide screen. Twenty-six cells across a
