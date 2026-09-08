@@ -59,12 +59,12 @@
   color: var(--ink-soft);
 }
 
-/* The label is the target — it wraps its control — so it carries the 24px minimum, not the 16px
+/* The label is the target — it wraps its control — so it carries the minimum, not the 16px
    checkbox inside it. */
 .rig .controls label {
   display: inline-flex;
   align-items: center;
-  min-height: var(--space-6);
+  min-height: var(--touch-target);
   gap: var(--space-2);
 }
 
@@ -101,7 +101,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: var(--space-8);
+  min-height: var(--touch-target);
   padding: var(--space-2) var(--space-3);
   border-right: var(--hairline) solid var(--rule-strong);
   text-align: center;
@@ -136,6 +136,7 @@
 }
 
 select {
+  min-height: var(--touch-target);
   padding: var(--space-1) var(--space-2);
   border: var(--hairline) solid var(--rule-strong);
   border-radius: var(--radius-sm);
@@ -219,7 +220,6 @@ body.is-raised .stage .mn {
 
   .seg label {
     justify-content: center;
-    min-height: var(--space-8);
     padding-inline: var(--space-2);
     border-right: var(--hairline) solid var(--rule-strong);
     border-bottom: var(--hairline) solid var(--rule-strong);
