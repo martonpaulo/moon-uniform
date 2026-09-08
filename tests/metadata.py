@@ -47,6 +47,9 @@ def check_binaries():
         check(n.get(5) == f'Version {md.VERSION}', f'{base}: version string is {n.get(5)!r}')
         check(n.get(6) == md.psname(style, family), f'{base}: PostScript name is {n.get(6)!r}')
         check(n.get(11) == md.VENDOR_URL, f'{base}: vendor URL is {n.get(11)!r}')
+        # name ID 12 is present exactly when metadata.json has an author site, and absent otherwise:
+        # an empty record is a blank field in a font manager, which is worse than no field.
+        check(n.get(12) == (md.AUTHOR_SITE or None), f'{base}: designer URL is {n.get(12)!r}')
         check(n.get(14) == md.LICENSE_URL, f'{base}: licence URL is {n.get(14)!r}')
         check(all(r.platformID == 3 for r in font['name'].names),
               f'{base}: carries Macintosh name records, which fontbakery rejects')

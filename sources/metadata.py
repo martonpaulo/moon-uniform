@@ -67,8 +67,14 @@ def psname(style, family=FAMILY):
 
 
 def name_table(style, family=FAMILY, description=DESCRIPTION):
-    """The name records shared by every binary. RIBBI style linking is applied by the caller."""
-    return {
+    """The name records shared by every binary. RIBBI style linking is applied by the caller.
+
+    A field left empty in metadata.json is left out of the table rather than written as an empty
+    string: a font manager showing a blank designer URL is worse than one showing none, and the
+    specimen site's specification table already works this way. name ID 12 is the one such field
+    today; trademark, if it is ever filled, joins the same rule.
+    """
+    names = {
         'uniqueFontIdentifier': f'{family} {style} {VERSION}',
         'fullName': f'{family} {style}',
         'psName': psname(style, family),
@@ -81,3 +87,9 @@ def name_table(style, family=FAMILY, description=DESCRIPTION):
         'licenseDescription': LICENSE_DESCRIPTION,
         'licenseInfoURL': LICENSE_URL,
     }
+    # name ID 12, the designer's own address, as distinct from name ID 11, which is where the font
+    # is made and published. They differ here: the work is published from a GitHub account and the
+    # person who did it has a site of their own.
+    if AUTHOR_SITE:
+        names['designerURL'] = AUTHOR_SITE
+    return names
