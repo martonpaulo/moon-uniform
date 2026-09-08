@@ -66,7 +66,7 @@ If you make modifications, please add your name and contact here.
 
 N: Marton Paulo
 E: info@martonpaulo.com
-W: https://github.com/martonpaulo
+W: https://martonpaulo.com
 D: Authoring, engineering and research
 
 The work rests on published scholarship and archival material that is cited,
