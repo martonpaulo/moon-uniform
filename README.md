@@ -1,4 +1,4 @@
-# Moon Uniform
+# 🌓 Moon Uniform
 
 [![Build and check](https://github.com/martonpaulo/moon-uniform/actions/workflows/build.yml/badge.svg)](https://github.com/martonpaulo/moon-uniform/actions/workflows/build.yml)
 [![Fonts: OFL 1.1](https://img.shields.io/badge/fonts-OFL%201.1-1C5A49)](OFL.txt)
@@ -20,7 +20,7 @@ font that carries the rules, together with the research that says where each rul
 
 <br />
 
-## 🌓 What it does
+## What it does
 
 - **Sets Moon from plain English.** Type `the thing that counts`; the font produces the shortened
   Moon a reader expects, through OpenType features. Nothing is transliterated by hand.
