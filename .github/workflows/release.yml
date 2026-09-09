@@ -49,14 +49,18 @@ jobs:
       # sources/metadata.py, the one reader of metadata.json, rather than pattern-matched out of a
       # source file — which is how this check came to be looking for a literal that had moved.
       - name: Check the tag against the recorded version
+        env:
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
         run: |
-          tag='${{ github.event.inputs.tag || github.ref_name }}'
+          tag="$TAG"
           version=$(python -c "import sys; sys.path.insert(0, 'sources'); import metadata; print(metadata.VERSION)")
           test "$tag" = "v$version" || { echo "tag $tag does not match version $version"; exit 1; }
 
       - name: Assemble the distribution
+        env:
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
         run: |
-          tag='${{ github.event.inputs.tag || github.ref_name }}'
+          tag="$TAG"
           dir="MoonUniform-${tag#v}"
           mkdir -p "dist/$dir"
           cp -r fonts/otf fonts/ttf fonts/webfonts "dist/$dir/"
@@ -67,8 +71,9 @@ jobs:
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
         run: |
-          tag='${{ github.event.inputs.tag || github.ref_name }}'
+          tag="$TAG"
           gh release create "$tag" --title "Moon Uniform ${tag#v}" \
             --notes "See CHANGELOG.md for what changed. The archive carries the OTF, TTF and WOFF2 files, the licences, the FONTLOG and the documentation of this release. The fonts are unsigned; fonts need no code signature." \
             dist/*.zip fonts/otf/*.otf fonts/ttf/*.ttf fonts/webfonts/*.woff2

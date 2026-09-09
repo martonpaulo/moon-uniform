@@ -57,7 +57,7 @@ boustrophedon:
 site: boustrophedon
 	rm -rf build/site
 	mkdir -p build/site/fonts/webfonts build/site/fonts/otf
-	cp web/favicon.svg build/site/
+	cp web/favicon.svg web/CNAME build/site/
 	$(PY) tools/site_assets.py web build/site
 	cp fonts/webfonts/*.woff2 build/site/fonts/webfonts/
 	cp fonts/otf/*.otf build/site/fonts/otf/
