@@ -3,7 +3,7 @@
 [![Build and check](https://github.com/martonpaulo/moon-uniform/actions/workflows/build.yml/badge.svg)](https://github.com/martonpaulo/moon-uniform/actions/workflows/build.yml)
 [![Fonts: OFL 1.1](https://img.shields.io/badge/fonts-OFL%201.1-1C5A49)](OFL.txt)
 [![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-1C5A49)](documentation-license-CC-BY-4.0.txt)
-[![Specimen](https://img.shields.io/badge/specimen-martonpaulo.github.io-1C5A49)](https://martonpaulo.github.io/moon-uniform/)
+[![Specimen](https://img.shields.io/badge/specimen-moon.martonpaulo.com-1C5A49)](https://moon.martonpaulo.com/)
 
 ![The words "Moon Uniform" and the twenty-six letters A to Z, set in the Moon alphabet using this font](docs/figures/banner.png)
 
@@ -16,7 +16,7 @@ Until now, setting Moon meant choosing between a 1998 free font that knows nothi
 forms, and commercial transcription software made for embossing machines. This is a third option: a
 font that carries the rules, together with the research that says where each rule came from.
 
-**[Specimen and type tester →](https://martonpaulo.github.io/moon-uniform/)**
+**[Specimen and type tester →](https://moon.martonpaulo.com/)**
 
 <br />
 
@@ -213,7 +213,7 @@ a copy, or work at one of these institutions, [get in touch](mailto:info@martonp
   store text in.
 - **Rendering varies by browser.** Chrome (HarfBuzz) and Safari (CoreText) are verified; Windows and
   DirectWrite are not. The specimen site avoids the question by drawing every fixed specimen at
-  build time, and its [browser check](https://martonpaulo.github.io/moon-uniform/browser-check.html)
+  build time, and its [browser check](https://moon.martonpaulo.com/browser-check.html)
   measures what a given browser actually does.
 
 <br />
