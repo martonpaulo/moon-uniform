@@ -28,6 +28,7 @@ test:
 	$(PY) tests/metadata.py
 	$(PY) tests/wanted.py
 	$(PY) tests/seo.py
+	$(PY) tests/repository_links.py
 
 coverage:
 	$(PY) tests/coverage_fontvs.py

@@ -32,6 +32,10 @@ The fonts are public artefacts; the repository is a separate decision, and it ha
   conventions is what stands in for them.
 - **The contact address must be the project's own**, `info@martonpaulo.com`, everywhere including
   commit authorship. `tests/metadata.py` proves the tree; the history has to be checked separately.
+- **The specimen site learns the new visibility on its next deploy.** Whether its repository links
+  are real or held back is decided when `.github/workflows/pages.yml` builds it, and a change of
+  visibility raises no event, so run `gh workflow run pages.yml` after making the repository public.
+  A published release needs nothing: the finished Release run starts that workflow itself.
 
 ## 3. The licence obligations are met
 

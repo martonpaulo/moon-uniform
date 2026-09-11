@@ -14,6 +14,16 @@ on:
       - 'tools/site_assets.py'
       - 'tools/boustrophedon.py'
       - '.github/workflows/pages.yml'
+  # A published release changes what the page offers for download, so it rebuilds the site. This
+  # listens for the Release workflow finishing rather than for the release event: that workflow
+  # publishes with GITHUB_TOKEN, and an event raised by GITHUB_TOKEN starts no workflow; and a
+  # release event runs on the tag, which the github-pages environment does not allow to deploy
+  # (main only). workflow_run runs on main. Making the repository public raises no event at all:
+  # the site shows it on the next push that touches the paths above, or on a manual run
+  # (`gh workflow run pages.yml`), which docs/publishing.md lists as part of publishing.
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -26,6 +36,8 @@ concurrency:
 
 jobs:
   build:
+    # A failed release published nothing, so there is nothing new to show.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -41,8 +53,27 @@ jobs:
           sudo apt-get update && sudo apt-get install -y librsvg2-bin
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+      # Whether the repository is public, and its latest release, are written into the pages rather
+      # than asked for by every reader's browser (sources/metadata.py reads these two variables).
+      # contents: read is enough for both calls. No release is a 404 and means none; any other
+      # failure stops the deploy, and the site already published stays as it is.
+      - name: Ask the code host what the page may link to
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          visibility=$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)
+          if ! latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .html_url 2>release.err); then
+            grep -q 'HTTP 404' release.err || { cat release.err; exit 1; }
+            latest=''
+          fi
+          rm -f release.err
+          echo "repository: $visibility; latest release: ${latest:-none}"
+          echo "REPOSITORY_VISIBILITY=$visibility" >> "$GITHUB_ENV"
+          echo "LATEST_RELEASE_URL=$latest" >> "$GITHUB_ENV"
       - name: Assemble the site
         run: make site
+      - name: Check the pages carry that answer
+        run: python tests/repository_links.py
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
