@@ -20,7 +20,6 @@ forms**, and **commercial transcription software made for embossing machines**. 
 option: a font that carries the rules, together with the research that says where each rule came
 from.
 
-<br />
 
 ---
 
@@ -120,7 +119,6 @@ The workflows use no repository secrets. Pages and Release authenticate with the
 `GITHUB_TOKEN` (`github.token`), which GitHub provides to the run; nothing has to be configured for
 them to work.
 
-<br />
 
 ---
 
@@ -225,7 +223,6 @@ a copy, or work at one of these institutions, [get in touch](mailto:info@martonp
 
 <!-- wanted:end -->
 
-<br />
 
 ---
 
