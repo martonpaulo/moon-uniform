@@ -19,6 +19,7 @@ Until now, setting Moon meant choosing between a **1998 free font that knows not
 forms**, and **commercial transcription software made for embossing machines**. This is a third
 option: a font that carries the rules, together with the research that says where each rule came
 from.
+
 <br />
 
 ---
@@ -118,6 +119,7 @@ offline. Four variables exist, and all four are optional.
 The workflows use no repository secrets. Pages and Release authenticate with the built-in
 `GITHUB_TOKEN` (`github.token`), which GitHub provides to the run; nothing has to be configured for
 them to work.
+
 <br />
 
 ---
@@ -222,6 +224,7 @@ a copy, or work at one of these institutions, [get in touch](mailto:info@martonp
 ●●●● foundational · ●●●○ very high · ●●○○ high. The full queue, what has already been read, and which searches came back empty are in [`docs/materials.md`](docs/materials.md).
 
 <!-- wanted:end -->
+
 <br />
 
 ---
