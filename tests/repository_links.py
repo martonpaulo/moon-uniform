@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Every address into the repository is decided when the site is built, never by the reader's browser.
 
-The Pages workflow tells the build whether the repository is public and where its latest release is
+The Deploy workflow tells the build whether the repository is public and where its latest release is
 (REPOSITORY_VISIBILITY and LATEST_RELEASE_URL, read by sources/metadata.py). This checks the four
 states that answer can take, with the markup each one must produce written out below before the
 build is asked. A private repository holds every link back, a public one links it, and a release is

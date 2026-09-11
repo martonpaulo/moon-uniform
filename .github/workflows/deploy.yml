@@ -1,4 +1,4 @@
-name: Pages
+name: Deploy
 
 # The specimen site is built, not committed: `make site` shapes every fixed specimen into SVG with
 # the same HarfBuzz the tests use, so the page does not depend on a browser applying the font's
@@ -13,14 +13,14 @@ on:
       - 'metadata.json'
       - 'tools/site_assets.py'
       - 'tools/boustrophedon.py'
-      - '.github/workflows/pages.yml'
+      - '.github/workflows/deploy.yml'
   # A published release changes what the page offers for download, so it rebuilds the site. This
   # listens for the Release workflow finishing rather than for the release event: that workflow
   # publishes with GITHUB_TOKEN, and an event raised by GITHUB_TOKEN starts no workflow; and a
   # release event runs on the tag, which the github-pages environment does not allow to deploy
   # (main only). workflow_run runs on main. Making the repository public raises no event at all:
   # the site shows it on the next push that touches the paths above, or on a manual run
-  # (`gh workflow run pages.yml`), which docs/publishing.md lists as part of publishing.
+  # (`gh workflow run deploy.yml`), which docs/publishing.md lists as part of publishing.
   workflow_run:
     workflows: [Release]
     types: [completed]

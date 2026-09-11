@@ -6,7 +6,7 @@
 
 Set and study Moon tactile text — an open font family that applies the historical contraction rules and cites the source of every sign.
 
-[![Build and check](https://github.com/martonpaulo/moon-uniform/actions/workflows/build.yml/badge.svg)](https://github.com/martonpaulo/moon-uniform/actions/workflows/build.yml) [![Release](https://github.com/martonpaulo/moon-uniform/actions/workflows/release.yml/badge.svg)](https://github.com/martonpaulo/moon-uniform/actions/workflows/release.yml) [![Python 3.12](https://img.shields.io/badge/Python-3.12-1C5A49)](https://www.python.org/) [![fontTools 4.64](https://img.shields.io/badge/fontTools-4.64-1C5A49)](https://github.com/fonttools/fonttools) [![fontbakery 1.1](https://img.shields.io/badge/fontbakery-1.1-1C5A49)](https://github.com/fonttools/fontbakery)
+[![Validate](https://github.com/martonpaulo/moon-uniform/actions/workflows/validate.yml/badge.svg)](https://github.com/martonpaulo/moon-uniform/actions/workflows/validate.yml) [![Release](https://github.com/martonpaulo/moon-uniform/actions/workflows/release.yml/badge.svg)](https://github.com/martonpaulo/moon-uniform/actions/workflows/release.yml) [![Python 3.12](https://img.shields.io/badge/Python-3.12-1C5A49)](https://www.python.org/) [![fontTools 4.64](https://img.shields.io/badge/fontTools-4.64-1C5A49)](https://github.com/fonttools/fonttools) [![fontbakery 1.1](https://img.shields.io/badge/fontbakery-1.1-1C5A49)](https://github.com/fonttools/fontbakery)
 
 </div>
 
@@ -111,8 +111,8 @@ offline. Four variables exist, and all four are optional.
 | :--- | :--- | :--- |
 | `PY` | `make PY=/path/to/python` | Overrides the interpreter. Defaults to `.venv/bin/python` when it exists, `python3` otherwise |
 | `SOURCE_DATE_EPOCH` | Environment, at build time | Fixes the timestamp written into the binaries, so a rebuild is byte-identical. Defaults to a fixed epoch |
-| `REPOSITORY_VISIBILITY` | Set by the Pages workflow | Whether the specimen site may link into this repository, decided at build time instead of by the reader's browser |
-| `LATEST_RELEASE_URL` | Set by the Pages workflow | The release the site offers for download, or empty when there is none |
+| `REPOSITORY_VISIBILITY` | Set by the Deploy workflow | Whether the specimen site may link into this repository, decided at build time instead of by the reader's browser |
+| `LATEST_RELEASE_URL` | Set by the Deploy workflow | The release the site offers for download, or empty when there is none |
 
 The workflows use no repository secrets. Pages and Release authenticate with the built-in
 `GITHUB_TOKEN` (`github.token`), which GitHub provides to the run; nothing has to be configured for
