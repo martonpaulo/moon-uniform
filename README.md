@@ -1,11 +1,11 @@
 # 🌓 Moon Uniform
 
+![Moon Uniform: an open-source typeface for Moon type, the raised alphabet read by touch, with the word Moon and the letters A to Z set in it](web/social-card.jpg)
+
 [![Build and check](https://github.com/martonpaulo/moon-uniform/actions/workflows/build.yml/badge.svg)](https://github.com/martonpaulo/moon-uniform/actions/workflows/build.yml)
 [![Fonts: OFL 1.1](https://img.shields.io/badge/fonts-OFL%201.1-1C5A49)](OFL.txt)
 [![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-1C5A49)](documentation-license-CC-BY-4.0.txt)
 [![Specimen](https://img.shields.io/badge/specimen-moon.martonpaulo.com-1C5A49)](https://moon.martonpaulo.com/)
-
-![The words "Moon Uniform" and the twenty-six letters A to Z, set in the Moon alphabet using this font](docs/figures/banner.png)
 
 An open font family and research toolkit for the **Moon tactile alphabet**. Moon is the raised
 alphabet William Moon published in 1845, for people who lose their sight later in life and find
@@ -90,7 +90,8 @@ To look at the result:
 - **`make specimen`** writes printable A4 tactile sheets at 8, 12, 16 and 20 mm. 8 mm is the size
   RNIB states Moon is produced at; the rest are larger for comparison.
 - **`make boustrophedon`** sets the 1927 page in the historical alternating layout.
-- **`make banner`** redraws the README illustration and the social card from the current build.
+- **`make banner`** redraws `docs/figures/banner.png`, the name over the alphabet, from the current
+  build. **`make social-card`** renders the card at the top of this README.
 
 Before a release, run `make coverage` to confirm that every target language still reaches full
 character coverage, and check the binaries:
