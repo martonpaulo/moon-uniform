@@ -1,45 +1,37 @@
-# 🌓 Moon Uniform
+<div align="center">
 
-![Moon Uniform: an open-source typeface for Moon type, the raised alphabet read by touch, with the word Moon and the letters A to Z set in it](web/social-card.jpg)
+<img src="web/social-card.jpg" width="100%" alt="Moon Uniform: an open-source typeface for Moon type, the raised alphabet read by touch, with the word Moon and the letters A to Z set in it">
+
+# Moon Uniform
+
+---
+
+Set and study Moon tactile text — an open font family that applies the historical contraction rules and cites the source of every sign.
 
 [![Build and check](https://github.com/martonpaulo/moon-uniform/actions/workflows/build.yml/badge.svg)](https://github.com/martonpaulo/moon-uniform/actions/workflows/build.yml)
-[![Fonts: OFL 1.1](https://img.shields.io/badge/fonts-OFL%201.1-1C5A49)](OFL.txt)
-[![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-1C5A49)](documentation-license-CC-BY-4.0.txt)
-[![Specimen](https://img.shields.io/badge/specimen-moon.martonpaulo.com-1C5A49)](https://moon.martonpaulo.com/)
+[![Release](https://github.com/martonpaulo/moon-uniform/actions/workflows/release.yml/badge.svg)](https://github.com/martonpaulo/moon-uniform/actions/workflows/release.yml)
+
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-1C5A49)](https://www.python.org/)
+[![fontTools 4.64](https://img.shields.io/badge/fontTools-4.64-1C5A49)](https://github.com/fonttools/fonttools)
+[![fontbakery 1.1](https://img.shields.io/badge/fontbakery-1.1-1C5A49)](https://github.com/fonttools/fontbakery)
+
+</div>
 
 An open font family and research toolkit for the **Moon tactile alphabet**. Moon is the raised
 alphabet William Moon published in 1845, for people who lose their sight later in life and find
 braille hard to learn. This font draws the script, applies the historical short-form rules to
 ordinary English, and names a source for every sign it contains.
 
-Until now, setting Moon meant choosing between a 1998 free font that knows nothing about short
-forms, and commercial transcription software made for embossing machines. This is a third option: a
-font that carries the rules, together with the research that says where each rule came from.
-
-**[Specimen and type tester →](https://moon.martonpaulo.com/)**
-
-<br />
-
-## What it does
-
-- **Sets Moon from plain English.** Type `the thing that counts`; the font produces the shortened
-  Moon a reader expects, through OpenType features. Nothing is transliterated by hand.
-- **Offers the levels Moon actually used.** Grade 2 by default, the level *The Moon Magazine*
-  printed in 1927, Grade 1, and full spelling — each a switch, not a separate font.
-- **Reproduces a documented historical page exactly.** Page 42 of the May 1927 magazine, as
-  transcribed by Michael Everson, comes out with zero mismatches over its 179 words. That comparison
-  runs on every build.
-- **Keeps the historical variants.** Old-style and StaffsMaths digits, the 1877 letter shapes, and
-  the forms traced on a Possum Moonwriter, all as switchable alternates.
-- **Covers the adaptations Moon had.** Greek, Cyrillic, Armenian and Arabic, with what is attested
-  kept apart from what is a guess.
-- **Produces what a transcriber needs.** Three weights, a dot-matrix variant for braille embossers,
-  a braille transport encoding, printable specimen sheets for swell paper, and a page composer for
-  the historical alternating-line layout.
+Until now, setting Moon meant choosing between a **1998 free font that knows nothing about short
+forms**, and **commercial transcription software made for embossing machines**. This is a third
+option: a font that carries the rules, together with the research that says where each rule came
+from.
 
 <br />
 
-## 🌱 Quick start
+---
+
+## 🌱 Quick Start
 
 There is no public release yet. Version 0.7 is a pre-release: the shapes and the rules are settled,
 but nobody has read the font by touch, and that test comes first. Until then, build it yourself:
@@ -114,6 +106,43 @@ covers the same ground.
 
 Continuous integration runs all of it, and fails when the committed fonts no longer match the
 sources.
+
+<br />
+
+## 🔐 Secrets and variables
+
+This repository holds no credentials, and a local build reads none: `make all` runs entirely
+offline. Four variables exist, and all four are optional.
+
+| Variable | Where | What it does |
+| :--- | :--- | :--- |
+| `PY` | `make PY=/path/to/python` | Overrides the interpreter. Defaults to `.venv/bin/python` when it exists, `python3` otherwise |
+| `SOURCE_DATE_EPOCH` | Environment, at build time | Fixes the timestamp written into the binaries, so a rebuild is byte-identical. Defaults to a fixed epoch |
+| `REPOSITORY_VISIBILITY` | Set by the Pages workflow | Whether the specimen site may link into this repository, decided at build time instead of by the reader's browser |
+| `LATEST_RELEASE_URL` | Set by the Pages workflow | The release the site offers for download, or empty when there is none |
+
+The workflows use no repository secrets. Pages and Release authenticate with the built-in
+`GITHUB_TOKEN` (`github.token`), which GitHub provides to the run; nothing has to be configured for
+them to work.
+
+<br />
+
+## What it does
+
+- **Sets Moon from plain English.** Type `the thing that counts`; the font produces the shortened
+  Moon a reader expects, through OpenType features. Nothing is transliterated by hand.
+- **Offers the levels Moon actually used.** Grade 2 by default, the level *The Moon Magazine*
+  printed in 1927, Grade 1, and full spelling — each a switch, not a separate font.
+- **Reproduces a documented historical page exactly.** Page 42 of the May 1927 magazine, as
+  transcribed by Michael Everson, comes out with zero mismatches over its 179 words. That comparison
+  runs on every build.
+- **Keeps the historical variants.** Old-style and StaffsMaths digits, the 1877 letter shapes, and
+  the forms traced on a Possum Moonwriter, all as switchable alternates.
+- **Covers the adaptations Moon had.** Greek, Cyrillic, Armenian and Arabic, with what is attested
+  kept apart from what is a guess.
+- **Produces what a transcriber needs.** Three weights, a dot-matrix variant for braille embossers,
+  a braille transport encoding, printable specimen sheets for swell paper, and a page composer for
+  the historical alternating-line layout.
 
 <br />
 
@@ -199,7 +228,7 @@ a copy, or work at one of these institutions, [get in touch](mailto:info@martonp
 
 <br />
 
-## ⚠️ Limitations
+## Limitations
 
 - **Not a certified transcription.** The complete RNIB Grade 2 has exceptions no font can express.
   For official transcription, use dedicated software. What this font does is documented, tested and
@@ -214,12 +243,11 @@ a copy, or work at one of these institutions, [get in touch](mailto:info@martonp
   store text in.
 - **Rendering varies by browser.** Chrome (HarfBuzz) and Safari (CoreText) are verified; Windows and
   DirectWrite are not. The specimen site avoids the question by drawing every fixed specimen at
-  build time, and its [browser check](https://moon.martonpaulo.com/browser-check.html)
-  measures what a given browser actually does.
+  build time, and its browser-check page measures what a given browser actually does.
 
 <br />
 
-## 📄 Licence
+## License and attribution
 
 The fonts and the build sources are under the [SIL Open Font License 1.1](OFL.txt), with the
 reserved font name "Moon Uniform". The documentation and the research catalogue are under
