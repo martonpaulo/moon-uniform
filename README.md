@@ -26,7 +26,7 @@ from.
 
 <br />
 
-## 🌱 Quick Start
+## Quick Start
 
 There is no public release yet. Version 0.7 is a pre-release: the shapes and the rules are settled,
 but nobody has read the font by touch, and that test comes first. Until then, build it yourself:
@@ -55,7 +55,7 @@ and type ordinary English. On the web:
 
 <br />
 
-## 🛠 Commands
+## Commands
 
 `make` is the only interface. It uses `.venv/bin/python` when that exists and `python3` otherwise;
 override with `make PY=/path/to/python`. Requirements: Python 3.11+, and `rsvg-convert` (librsvg)
@@ -104,7 +104,7 @@ sources.
 
 <br />
 
-## 🔐 Secrets and variables
+## Secrets and variables
 
 This repository holds no credentials, and a local build reads none: `make all` runs entirely
 offline. Four variables exist, and all four are optional.
