@@ -27,26 +27,17 @@ from.
 <br />
 
 ## 🌱 Quick Start
-There is no public release yet. Version 0.7 is a pre-release: the shapes and the rules are settled,
-but nobody has read the font by touch, and that test comes first. Until then, build it yourself:
+Python 3.11+, plus `rsvg-convert` (librsvg) for the PNG and PDF proofs.
 
 ```bash
+git clone https://github.com/martonpaulo/moon-uniform.git
+cd moon-uniform
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 make all
 ```
 
-That builds every binary into [`fonts/`](fonts/) and runs the whole test suite. Install
-`fonts/otf/MoonUniform-Regular.otf` for reading on screen, or `MoonUniform-Bold.otf` for embossing,
-and type ordinary English. On the web:
-
-```html
-<style>
-  @font-face { font-family: "Moon Uniform"; src: url("MoonUniform-Regular.woff2") format("woff2"); }
-  .moon { font-family: "Moon Uniform"; }
-  .moon-grade1 { font-feature-settings: "calt" 0, "clig" 0; }
-</style>
-<p class="moon" lang="en">the thing that counts is heather</p>
-```
+Install `fonts/otf/MoonUniform-Regular.otf` for reading on screen, or `MoonUniform-Bold.otf` for
+embossing, and type ordinary English.
 
 > [!IMPORTANT]
 > Mark the text as English. The short forms are registered under the `latn/ENG` language system, so
@@ -55,67 +46,39 @@ and type ordinary English. On the web:
 <br />
 
 ## 🛠 Commands
-`make` is the only interface. It uses `.venv/bin/python` when that exists and `python3` otherwise;
-override with `make PY=/path/to/python`. Requirements: Python 3.11+, and `rsvg-convert` (librsvg)
-for the PNG and PDF proofs.
 
-Three commands cover normal work:
+| Command | What it does |
+| :--- | :--- |
+| `make all` | Runs the full gate: builds every binary into `fonts/`, then the whole test suite |
+| `make build` | Builds the feature file, three weights in OTF, TTF and WOFF2, and the Dotty variant. Run it after changing anything in `sources/` |
+| `make test` | Runs the regression, 1927-page, layout, dot-matrix, metadata, wanted-list and SEO contracts |
+| `make coverage` | Confirms that every target language still reaches full character coverage. Run it before a release |
+| `make site` | Assembles the specimen site into `build/site/`, with its sitemap and `robots.txt` |
+| `make proof` | Writes the feature proof sheet, shaped with HarfBuzz, to `build/` |
+| `make specimen` | Writes printable A4 tactile sheets at 8, 12, 16 and 20 mm; 8 mm is the size RNIB states Moon is produced at |
+| `make boustrophedon` | Sets the 1927 page in the historical alternating layout |
+| `make banner` | Redraws `docs/figures/banner.png`, the name over the alphabet, from the current build |
+| `make social-card` | Renders the card at the top of this README; needs Playwright and ImageMagick |
+| `make wanted` | Rewrites this README's copy of the wanted list from `docs/materials.md` |
+| `make features`, `make fonts`, `make dotty` | Build one stage of `make build` on its own |
+| `make clean` | Deletes `build/`, the generated proofs, sheets and assembled site |
+| `fontbakery check-universal fonts/ttf/*.ttf` | Checks the TrueType binaries before a release |
+| `fontbakery check-universal --exclude-checkid=opentype/monospace fonts/otf/MoonUniform-*.otf` | Checks the CFF binaries, one family per run, because fontbakery reads a whole run as one family and reports Dotty's deliberate differences as faults; `opentype/monospace` crashes on CFF ([fontbakery issue 4829](https://github.com/fonttools/fontbakery/issues/4829)) and the TrueType run covers the same ground |
+| `python -m ots fonts/otf/MoonUniform-Regular.otf` | Sanitises one binary per run, so loop over the files rather than passing several |
 
-- **`make build`** — the feature file, three weights in OTF, TTF and WOFF2, and the Dotty variant.
-  Run it after changing anything in `sources/`.
-- **`make test`** — regression, the 1927 page, layout, dot-matrix and metadata contracts. Run it
-  before every commit.
-- **`make all`** — both, which is what to run when you are not sure.
-
-To look at the result:
-
-- **`make site`** builds the specimen site into `build/site/index.html`, with its sitemap and
-  `robots.txt`.
-- **`make proof`** writes the feature proof sheet, shaped with HarfBuzz, to `build/`.
-- **`make specimen`** writes printable A4 tactile sheets at 8, 12, 16 and 20 mm. 8 mm is the size
-  RNIB states Moon is produced at; the rest are larger for comparison.
-- **`make boustrophedon`** sets the 1927 page in the historical alternating layout.
-- **`make banner`** redraws `docs/figures/banner.png`, the name over the alphabet, from the current
-  build. **`make social-card`** renders the card at the top of this README.
-
-Before a release, run `make coverage` to confirm that every target language still reaches full
-character coverage, and check the binaries:
-
-```bash
-fontbakery check-universal fonts/ttf/*.ttf
-fontbakery check-universal --exclude-checkid=opentype/monospace fonts/otf/MoonUniform-*.otf
-fontbakery check-universal --exclude-checkid=opentype/monospace fonts/otf/MoonUniformDotty-*.otf
-for f in fonts/otf/*.otf fonts/ttf/*.ttf fonts/webfonts/*.woff2; do python -m ots "$f"; done
-```
-
-Two things about those commands. fontbakery treats every file in one run as one family, so Moon
-Uniform and Moon Uniform Dotty are checked separately; run together, their deliberate differences
-are reported as faults. And `ots` takes one file per run, which is why it is a loop: given several
-files it checks the first and ignores the rest.
-
-`opentype/monospace` is left out of the CFF runs because it crashes on them
-([fontbakery issue 4829](https://github.com/fonttools/fontbakery/issues/4829)). The TrueType run
-covers the same ground.
-
-Continuous integration runs all of it, and fails when the committed fonts no longer match the
-sources.
+`make` uses `.venv/bin/python` when it exists and `python3` otherwise, and continuous integration runs all of it, failing when the committed fonts no longer match the sources.
 
 <br />
 
 ## 🔐 Secrets and variables
-This repository holds no credentials, and a local build reads none: `make all` runs entirely
-offline. Four variables exist, and all four are optional.
+This repository holds no credentials, a local build reads none, and the workflows authenticate with the built-in `GITHUB_TOKEN` that GitHub provides to the run.
 
-| Variable | Where | What it does |
+| Name | Where | What for |
 | :--- | :--- | :--- |
-| `PY` | `make PY=/path/to/python` | Overrides the interpreter. Defaults to `.venv/bin/python` when it exists, `python3` otherwise |
-| `SOURCE_DATE_EPOCH` | Environment, at build time | Fixes the timestamp written into the binaries, so a rebuild is byte-identical. Defaults to a fixed epoch |
-| `REPOSITORY_VISIBILITY` | Set by the Deploy workflow | Whether the specimen site may link into this repository, decided at build time instead of by the reader's browser |
-| `LATEST_RELEASE_URL` | Set by the Deploy workflow | The release the site offers for download, or empty when there is none |
-
-The workflows use no repository secrets. Pages and Release authenticate with the built-in
-`GITHUB_TOKEN` (`github.token`), which GitHub provides to the run; nothing has to be configured for
-them to work.
+| `PY` | `make PY=/path/to/python` | Optional. Overrides the interpreter, which defaults to `.venv/bin/python` when it exists and `python3` otherwise |
+| `SOURCE_DATE_EPOCH` | Environment, at build time | Optional. Fixes the timestamp written into the binaries, so a rebuild is byte-identical. Defaults to a fixed epoch |
+| `REPOSITORY_VISIBILITY` | Set by the Deploy workflow | Optional. Whether the specimen site may link into this repository, decided at build time instead of by the reader's browser |
+| `LATEST_RELEASE_URL` | Set by the Deploy workflow | Optional. The release the site offers for download, or empty when there is none |
 
 ---
 
@@ -137,6 +100,17 @@ them to work.
 - **Produces what a transcriber needs.** Three weights, a dot-matrix variant for braille embossers,
   a braille transport encoding, printable specimen sheets for swell paper, and a page composer for
   the historical alternating-line layout.
+
+On the web, load the WOFF2 and switch levels with feature settings:
+
+```html
+<style>
+  @font-face { font-family: "Moon Uniform"; src: url("MoonUniform-Regular.woff2") format("woff2"); }
+  .moon { font-family: "Moon Uniform"; }
+  .moon-grade1 { font-feature-settings: "calt" 0, "clig" 0; }
+</style>
+<p class="moon" lang="en">the thing that counts is heather</p>
+```
 
 <br />
 
@@ -226,6 +200,8 @@ a copy, or work at one of these institutions, [get in touch](mailto:info@martonp
 
 ## Limitations
 
+- **Not released yet.** Version 0.7 is a pre-release: the shapes and the rules are settled, but
+  nobody has read the font by touch, and that test comes first. Build it yourself until then.
 - **Not a certified transcription.** The complete RNIB Grade 2 has exceptions no font can express.
   For official transcription, use dedicated software. What this font does is documented, tested and
   bounded; what it does not do is listed in the font manual.
@@ -245,14 +221,12 @@ a copy, or work at one of these institutions, [get in touch](mailto:info@martonp
 
 ## License and attribution
 
-The fonts and the build sources are under the [SIL Open Font License 1.1](OFL.txt), with the
-reserved font name "Moon Uniform". The documentation and the research catalogue are under
-[CC BY 4.0](documentation-license-CC-BY-4.0.txt). Authorship is recorded in
-[`AUTHORS.txt`](AUTHORS.txt) and [`CONTRIBUTORS.txt`](CONTRIBUTORS.txt).
+[SIL Open Font License 1.1](OFL.txt) © 2026 Marton Paulo, with the reserved font name "Moon Uniform".
 
-This repository stores no third-party material. The charts, proposals, photographs and fonts behind
-the research are cited in [`docs/sources.md`](docs/sources.md) at the places they can be obtained,
-and what they establish lives here as description and measurement, not as copies.
+The documentation and the research catalogue are under [CC BY 4.0](documentation-license-CC-BY-4.0.txt).
 
-Moon Uniform is an independent project. It is not affiliated with the RNIB, with Moon Literacy, or
-with any organisation that publishes in Moon.
+Authorship is recorded in [`AUTHORS.txt`](AUTHORS.txt) and [`CONTRIBUTORS.txt`](CONTRIBUTORS.txt).
+
+This repository stores no third-party material; the charts, proposals, photographs and fonts behind the research are cited in [`docs/sources.md`](docs/sources.md) at the places they can be obtained.
+
+Moon Uniform is an independent project, not affiliated with the RNIB, with Moon Literacy, or with any organisation that publishes in Moon.
