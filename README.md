@@ -24,6 +24,8 @@ from.
 
 ---
 
+<br />
+
 ## 🌱 Quick Start
 
 There is no public release yet. Version 0.7 is a pre-release: the shapes and the rules are settled,
