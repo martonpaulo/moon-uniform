@@ -259,7 +259,7 @@ PAGES = [
         'id': 'home',
         'file': 'index.html',
         'nav': 'Home',
-        'title': f'{md.FAMILY} · A free font for Moon type',
+        'title': f'{md.FAMILY} · Free font for Moon type, the tactile alphabet',
         'description': 'Moon Uniform sets Moon type — the raised alphabet blind people read by '
                        'touch — from plain English. Three weights, a dotted variant, a source for '
                        'every sign.',

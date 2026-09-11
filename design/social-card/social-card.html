@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Moon Uniform social card. Source of truth for web/social-card.jpg, served at
+     https://moon.martonpaulo.com/social-card.jpg (1200x630). Never edit the JPEG.
+     Render on a Mac (the drawn interface uses the system font): make social-card
+     System, grid and contrast rules: the social card standard (skill-deck#261).
+     Fonts: Gabarito and Figtree (OFL, fonts/*-OFL.txt), the typefaces of martonpaulo.com. -->
+<meta charset="utf-8">
+<title>Moon Uniform social card</title>
+<style>
+@font-face { font-family: "Gabarito"; font-weight: 700; src: url(fonts/gabarito-latin-700-normal.woff2); }
+@font-face { font-family: "Figtree"; font-weight: 400; src: url(fonts/figtree-latin-400-normal.woff2); }
+@font-face { font-family: "Figtree"; font-weight: 500; src: url(fonts/figtree-latin-500-normal.woff2); }
+@font-face { font-family: "Figtree"; font-weight: 600; src: url(fonts/figtree-latin-600-normal.woff2); }
+@font-face { font-family: "Figtree"; font-weight: 700; src: url(fonts/figtree-latin-700-normal.woff2); }
+html, body { margin: 0; }
+.card { position: relative; width: 1200px; height: 630px; overflow: hidden; font-family: "Figtree", sans-serif;
+        color: var(--ink); background: var(--gradient); }
+.card::before { content: ""; position: absolute; inset: 0; background: var(--glow, none); }
+/* One grid for every card: the copy block is centred vertically in a 440px column at x=96;
+   the product visual always starts at x=600, a fixed gutter. */
+.copy { position: absolute; left: 96px; top: 50%; transform: translateY(-50%); width: 440px; z-index: 2; }
+.icon { width: 104px; height: 104px; display: block; margin-bottom: 30px; filter: drop-shadow(0 16px 26px rgba(0,0,0,.22)); }
+.eyebrow { display: inline-block; margin: 0 0 20px; padding: 8px 16px; border-radius: 999px;
+           background: var(--pill-bg); border: 1px solid var(--pill-line);
+           font-weight: 700; font-size: 19px; letter-spacing: .1em; text-transform: uppercase; }
+h1 { margin: 0; font: 700 88px/1 "Gabarito", sans-serif; letter-spacing: -0.03em; }
+.promise { margin: 20px 0 0; font-weight: 500; font-size: 38px; line-height: 1.2; letter-spacing: -0.01em;
+           color: var(--ink-soft); text-wrap: balance; }
+.domain { margin: 34px 0 0; font-size: 24px; font-weight: 500; color: var(--ink-soft); }
+/* The drawn interface: the system font, the way the real app renders. */
+.ui { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; color: #1f2937; }
+.win { position: absolute; background: #fff; border-radius: 22px;
+       box-shadow: 0 40px 80px rgba(15,23,42,.30), 0 8px 20px rgba(15,23,42,.12); }
+.bar { height: 11px; border-radius: 6px; background: #e5e7eb; }
+
+.card { --gradient: linear-gradient(135deg,#123a2d 0%,#17473a 40%,#1f5a48 70%,#3b7d64 100%); --glow: radial-gradient(640px 520px at 94% 55%,rgba(210,240,220,.2),transparent 65%); --ink: #fff; --ink-soft: rgba(255,255,255,.92);
+        --pill-bg: rgba(255,255,255,.13); --pill-line: rgba(255,255,255,.36); }
+@font-face { font-family: "Moon Uniform"; font-weight: 400; src: url(../../fonts/webfonts/MoonUniform-Regular.woff2); }
+@font-face { font-family: "Moon Uniform"; font-weight: 700; src: url(../../fonts/webfonts/MoonUniform-Bold.woff2); }
+.sheet{left:600px;top:50%;transform:translateY(-50%);width:760px;height:500px;border-radius:16px;background:#f8f4ec;overflow:hidden;padding:34px 40px;box-sizing:border-box}
+.sheet .lab{display:flex;justify-content:space-between;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6b6457}
+.sheet .lab b{color:#1f5c46;font-weight:700}
+.mo{font-family:"Moon Uniform";font-feature-settings:"calt" 0,"clig" 0,"liga" 0;color:#1c1a15;white-space:nowrap;line-height:1}
+.big{font-weight:700;font-size:124px;margin:44px 0 38px;color:#1f5c46;letter-spacing:.02em}
+.abc{font-weight:400;font-size:40px;letter-spacing:.06em;margin-bottom:18px}
+.meta{position:absolute;left:40px;bottom:30px;right:0;border-top:1px solid #e4dccb;padding-top:14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#6b6457;white-space:nowrap}
+</style>
+<div class="card">
+  <div class="copy">
+    
+    <p class="eyebrow">Open-source typeface</p>
+    <h1>Moon Uniform</h1>
+    <p class="promise">Moon type, the raised alphabet read by touch</p>
+    <p class="domain">moon.martonpaulo.com</p>
+  </div>
+  <div class="win sheet ui">
+    <div class="lab"><b>Specimen</b></div>
+    <div class="mo big">MOON</div>
+    <div class="mo abc">ABCDEFGHIJKLM</div>
+    <div class="mo abc">NOPQRSTUVWXYZ</div>
+    <div class="meta">Light, Regular, Bold and Dotty &nbsp;·&nbsp; 1394 code points &nbsp;·&nbsp; OFL-1.1</div>
+  </div>
+</div>

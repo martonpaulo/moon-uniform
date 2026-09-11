@@ -88,9 +88,9 @@ def check_table(fail):
         if not url.startswith(md.SITE_URL):
             fail(f'{page["file"]}: canonical {url} is not under {md.SITE_URL}')
 
-    card = os.path.join(TEMPLATES, 'static', 'images', 'social-card.png')
+    card = os.path.join(TEMPLATES, 'social-card.jpg')
     if not os.path.exists(card):
-        fail('web/static/images/social-card.png is missing; run `make banner`')
+        fail('web/social-card.jpg is missing; run `make social-card`')
 
 
 def check_built(fail):
