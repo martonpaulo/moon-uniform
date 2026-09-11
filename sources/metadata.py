@@ -60,6 +60,17 @@ COPYRIGHT = f'Copyright {COPYRIGHT_YEAR} {AUTHOR} ({VENDOR_URL})'
 # specifies. 2026-01-01T00:00:00Z.
 BUILD_EPOCH = int(os.environ.get('SOURCE_DATE_EPOCH') or 1767225600)
 
+# Two facts about the code host rather than about the project, so metadata.json cannot hold them:
+# whether a stranger can read the repository, and the address of its latest release. The Pages
+# workflow asks GitHub for both with its own token and passes them in the environment, and the site
+# is built with the answer written into its links. A local build has no token and no network to
+# ask, so it takes the safe answer — private, no release — and every address into the repository is
+# held back: the wrong way to be wrong here is to send a reader to a page that is not there.
+# The published site reflects a change on its next deploy. A finished Release run starts one; a
+# change of visibility has no event, so it waits for the next push or a manual run of the workflow.
+REPOSITORY_PUBLIC = os.environ.get('REPOSITORY_VISIBILITY') == 'public'
+LATEST_RELEASE_URL = os.environ.get('LATEST_RELEASE_URL', '')
+
 
 def psname(style, family=FAMILY):
     """PostScript name: the family without spaces, a hyphen, the style."""

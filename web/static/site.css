@@ -928,8 +928,8 @@ h3 {
 
 /* An address into the repository, which is not public yet. It is not a link and must not look like
    one — no accent, no pointer — but it is not ordinary text either, so it keeps a link's broken
-   underline to say that something belongs here and is not available. site.js turns these into real
-   links as soon as the repository can be read. */
+   underline to say that something belongs here and is not available. The build writes real links
+   instead once the repository is public (tools/site_assets.py, repo_link). */
 .held {
   color: var(--ink-soft);
   text-decoration: underline dotted var(--rule-strong);

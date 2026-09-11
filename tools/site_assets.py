@@ -130,7 +130,7 @@ def linkify(value):
     if value.startswith('http'):
         label = value.split('://')[-1]
         if value.startswith(md.REPOSITORY):
-            return held_link(value, label)
+            return repo_link(value, label)
         return f'<a href="{html.escape(value)}">{html.escape(label)}</a>'
     if '@' in value and ' ' not in value:
         return f'<a href="mailto:{html.escape(value)}">{html.escape(value)}</a>'
@@ -481,16 +481,18 @@ def photo(key):
 
 # Where the fonts can be downloaded, and whether they can be at all.
 #
-# metadata.json's downloadUrl wins when it is set. Otherwise a project that has a release date
-# points at the code host's own "latest release" address, which is stable and exists as soon as the
-# first release is published — so cutting a release arms this button without a second edit. A
-# project with neither has no download, and the page says so rather than offering a dead link.
-DOWNLOAD_URL = md.DOWNLOAD_URL or (
-    f'{md.REPOSITORY.rstrip("/")}/releases/latest' if md.RELEASED else '')
+# metadata.json's downloadUrl wins when it is set. Next comes the latest release the code host
+# reported to the build, but only for a public repository: the workflow asks with its own token,
+# which can see a private repository's releases, and a reader without one would get a 404. Then a
+# project that has a release date points at the code host's own "latest release" address, which is
+# stable and exists as soon as the first release is published. A project with none of these has no
+# download, and the page says so rather than offering a dead link.
+DOWNLOAD_URL = (md.DOWNLOAD_URL
+                or (md.LATEST_RELEASE_URL if md.REPOSITORY_PUBLIC else '')
+                or (f'{md.REPOSITORY.rstrip("/")}/releases/latest' if md.RELEASED else ''))
 
 # A document in the repository, read on the code host rather than downloaded.
 DOC_BASE = f'{md.REPOSITORY.rstrip("/")}/blob/main/'
-REPO_SLUG = md.REPOSITORY.rstrip('/').split('github.com/')[-1]
 
 # What a refused pointer says. Written once: the same sentence explains the held links and
 # the download button, because it is the same reason in both places.
@@ -508,23 +510,25 @@ def src(key, text):
     return Markup('<a href="{}" title="{}">{}</a>').format(url, title, text)
 
 
-def held_link(url, text):
-    """An address into the repository, which nobody outside can open yet.
+def repo_link(url, text):
+    """An address into the repository, written as whatever the build was told the repository is.
 
-    The repository is private, so an address into it is written as a held-back link rather than an
-    anchor: the address is carried in data-href and the page says plainly that it is not public.
-    site.js asks the code host once whether the repository has become readable and turns these into
-    real links if it has, so the day the repository is made public the site follows on its own,
-    without being rebuilt. Every address into the repository goes through here — the prose links,
-    the colophon and the specification table alike — so there is one state, not three.
+    A public repository gets an ordinary link. A private one gets a held-back link instead of an
+    anchor: the address is carried in data-href and the page says plainly that it is not public,
+    rather than sending the reader to a 404. The decision is made once, at build time, from
+    metadata.REPOSITORY_PUBLIC, so the page makes no request to the code host to find out. Every
+    address into the repository goes through here — the prose links, the colophon and the
+    specification table alike — so there is one state, not three.
     """
+    if md.REPOSITORY_PUBLIC:
+        return Markup('<a href="{}">{}</a>').format(url, text)
     return Markup('<span class="held" data-href="{}" data-tip="{}">{}</span>').format(
         url, TIP_PRIVATE, text)
 
 
 def doc(path, text):
     """Points a phrase at a file in the repository."""
-    return held_link(DOC_BASE + path if path else md.REPOSITORY, text)
+    return repo_link(DOC_BASE + path if path else md.REPOSITORY, text)
 
 
 def asset(path):
@@ -786,7 +790,7 @@ def main():
                        src=src, doc=doc, asset=asset, photo=photo, meta=md, font_facts=font_facts(),
                        PAGES=PAGES, PAGE_BY_ID=PAGE_BY_ID, page_url=page_url,
                        page_href=page_href, json_ld=json_ld,
-                       REPO_SLUG=REPO_SLUG, TIP_UNRELEASED=TIP_UNRELEASED,
+                       TIP_UNRELEASED=TIP_UNRELEASED,
                        PLAIN=PLAIN, LEVELS=LEVELS, SAMPLES=SAMPLES,
                        WATERFALL_ROWS=WATERFALL_ROWS, WEIGHT_ROWS=WEIGHT_ROWS,
                        BASE_SIGNS=BASE_SIGNS, WANTED=WANTED, HISTORICAL_WORDS=HISTORICAL_WORDS,
