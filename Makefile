@@ -1,7 +1,7 @@
 # Moon Uniform build: features -> fonts -> dotty variant -> tests -> proofs
 PY ?= $(shell test -x .venv/bin/python && echo .venv/bin/python || echo python3)
 
-.PHONY: all build features fonts dotty test proof coverage specimen boustrophedon banner wanted site clean
+.PHONY: all build features fonts dotty test proof coverage specimen boustrophedon banner social-card wanted site clean
 
 all: build test
 
@@ -39,11 +39,16 @@ proof:
 specimen:
 	$(PY) tools/specimen.py
 
-# The two pictures of the font that are not specimens on the site: the README illustration and the
-# 1200x630 card a shared link shows. Both are committed, because both have to be fetchable before
-# anyone has run a build.
+# The README illustration, drawn from the font's own outlines.
 banner:
 	$(PY) tools/banner.py
+
+# The 1200x630 card a shared link shows, committed because it has to be fetchable before anyone
+# has run a build. Rendered on a Mac (the drawn sheet uses the system font) from the webfonts.
+social-card:
+	npx --yes playwright@1.63.0 screenshot --viewport-size="1200,630" \
+		"file://$(CURDIR)/design/social-card/social-card.html" $${TMPDIR:-/tmp}/moon-card.png
+	magick $${TMPDIR:-/tmp}/moon-card.png -strip -quality 92 -sampling-factor 4:4:4 -interlace Plane web/social-card.jpg
 
 # docs/materials.md owns the wanted list; this writes the README's copy of it. tests/wanted.py
 # fails when the copy has fallen behind.
@@ -58,7 +63,7 @@ boustrophedon:
 site: boustrophedon
 	rm -rf build/site
 	mkdir -p build/site/fonts/webfonts build/site/fonts/otf
-	cp web/favicon.svg web/favicon.ico web/apple-touch-icon.png web/CNAME build/site/
+	cp web/favicon.svg web/favicon.ico web/apple-touch-icon.png web/social-card.jpg web/CNAME build/site/
 	$(PY) tools/site_assets.py web build/site
 	cp fonts/webfonts/*.woff2 build/site/fonts/webfonts/
 	cp fonts/otf/*.otf build/site/fonts/otf/
