@@ -4,8 +4,6 @@
 
 # Moon Uniform
 
----
-
 Set and study Moon tactile text — an open font family that applies the historical contraction rules and cites the source of every sign.
 
 [![Build and check](https://github.com/martonpaulo/moon-uniform/actions/workflows/build.yml/badge.svg)](https://github.com/martonpaulo/moon-uniform/actions/workflows/build.yml)
