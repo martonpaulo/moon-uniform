@@ -4,3 +4,6 @@ __pycache__/
 .venv/
 build/
 tests/.languages.json
+
+# Editor and agent local run configuration
+.claude/
