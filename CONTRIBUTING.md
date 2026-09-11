@@ -12,14 +12,14 @@ Everything is generated from three small files; edit them, rebuild, and run the 
 2. Regenerate and rebuild: `make build`.
 3. Add a case with its expected glyph sequence to `tests/regression.py`, then run
    `python3 tests/regression.py` and `python3 tests/compare_1927.py` (the 1927 page must stay at 0 mismatches).
-4. Record the source of the new sign in `../docs/catalogue.md` (section 5) — nothing goes into the font
+4. Record the source of the new sign in `docs/catalogue.md` (section 5) — nothing goes into the font
    without a source; extensions that are not attested must be labelled as such.
 
 ## Add a glyph
 
 Draw it in `sources/build_moon.py` with the primitives (`seg`, `poly`, `arc`, `ring`, `dot`, `disc`) inside the
-700×700 body (x 150–850, y 0–700). Map it with `@glyph('name', 'chars')` or add it to `COMPOSITES` / `PROPOSED`.
-Run `python3 proof.py` and look at `../build/proof-features.png`.
+700×700 body (x 150–850, y 0–700). Map it with `@glyph('name', 'chars')`, or add it to `COMPOSITES` in the same file, or to `PROPOSED`
+in `sources/tables.py`. Run `make proof` and look at `build/proof-features.png`.
 
 ## Add a language
 
