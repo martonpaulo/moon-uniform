@@ -6,12 +6,7 @@
 
 Set and study Moon tactile text — an open font family that applies the historical contraction rules and cites the source of every sign.
 
-[![Build and check](https://github.com/martonpaulo/moon-uniform/actions/workflows/build.yml/badge.svg)](https://github.com/martonpaulo/moon-uniform/actions/workflows/build.yml)
-[![Release](https://github.com/martonpaulo/moon-uniform/actions/workflows/release.yml/badge.svg)](https://github.com/martonpaulo/moon-uniform/actions/workflows/release.yml)
-
-[![Python 3.12](https://img.shields.io/badge/Python-3.12-1C5A49)](https://www.python.org/)
-[![fontTools 4.64](https://img.shields.io/badge/fontTools-4.64-1C5A49)](https://github.com/fonttools/fonttools)
-[![fontbakery 1.1](https://img.shields.io/badge/fontbakery-1.1-1C5A49)](https://github.com/fonttools/fontbakery)
+[![Build and check](https://github.com/martonpaulo/moon-uniform/actions/workflows/build.yml/badge.svg)](https://github.com/martonpaulo/moon-uniform/actions/workflows/build.yml) [![Release](https://github.com/martonpaulo/moon-uniform/actions/workflows/release.yml/badge.svg)](https://github.com/martonpaulo/moon-uniform/actions/workflows/release.yml) [![Python 3.12](https://img.shields.io/badge/Python-3.12-1C5A49)](https://www.python.org/) [![fontTools 4.64](https://img.shields.io/badge/fontTools-4.64-1C5A49)](https://github.com/fonttools/fonttools) [![fontbakery 1.1](https://img.shields.io/badge/fontbakery-1.1-1C5A49)](https://github.com/fonttools/fontbakery)
 
 </div>
 
