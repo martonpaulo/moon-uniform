@@ -31,6 +31,12 @@ TEMPLATES = os.path.join(ROOT, 'web')
 TITLE_MAX = 60
 DESCRIPTION_MIN, DESCRIPTION_MAX = 70, 160
 
+# The title pattern every martonpaulo.com site shares: the page first and the brand last, joined by
+# a spaced middle dot. The front page turns it round, brand first and then what the site does.
+# A not-found page is "Page not found" under the same brand.
+SEPARATOR = ' · '
+NOT_FOUND_TITLE = f'Page not found{SEPARATOR}{md.FAMILY}'
+
 # Every page's head has to carry these, or the page is describing itself to nobody.
 REQUIRED_META = [
     ('canonical', r'<link rel="canonical" href="([^"]+)"'),
@@ -66,6 +72,14 @@ def check_table(fail):
     for page in site.PAGES:
         if len(page['title']) > TITLE_MAX:
             fail(f'{page["file"]}: title is {len(page["title"])} characters, over {TITLE_MAX}')
+        parts = page['title'].split(SEPARATOR)
+        brand, rest = (parts[0], parts[1:]) if page['id'] == 'home' else (parts[-1], parts[:-1])
+        if len(parts) != 2 or brand != md.FAMILY or not rest[0] or md.FAMILY in rest[0]:
+            where = 'first' if page['id'] == 'home' else 'last'
+            fail(f'{page["file"]}: title "{page["title"]}" must be two parts joined by '
+                 f'"{SEPARATOR}", with {md.FAMILY} {where}')
+        if re.search(r' [|—–:] ', page['title']):
+            fail(f'{page["file"]}: title "{page["title"]}" uses a separator other than "{SEPARATOR}"')
         length = len(page['description'])
         if not DESCRIPTION_MIN <= length <= DESCRIPTION_MAX:
             fail(f'{page["file"]}: description is {length} characters, outside '
@@ -101,12 +115,24 @@ def check_built(fail):
         if not title or title.group(1) != page['title']:
             fail(f'{page["file"]}: the title tag does not match the page table')
 
+        # A shared link shows the same words as the tab.
+        for label, pattern in (('og:title', r'<meta property="og:title" content="([^"]+)"'),
+                               ('twitter:title', r'<meta name="twitter:title" content="([^"]+)"')):
+            match = re.search(pattern, head)
+            if match and match.group(1) != page['title']:
+                fail(f'{page["file"]}: {label} is "{match.group(1)}", expected "{page["title"]}"')
+
     # A page nobody should index must say so, and must not be advertised.
     not_found = os.path.join(BUILD, '404.html')
     if os.path.exists(not_found):
         with open(not_found, encoding='utf-8') as f:
-            if 'noindex' not in f.read():
-                fail('404.html does not carry noindex')
+            html = f.read()
+        if 'noindex' not in html:
+            fail('404.html does not carry noindex')
+        title = re.search(r'<title>([^<]+)</title>', html)
+        if not title or title.group(1) != NOT_FOUND_TITLE:
+            fail(f'404.html: title is "{title.group(1) if title else ""}", '
+                 f'expected "{NOT_FOUND_TITLE}"')
 
     sitemap_path = os.path.join(BUILD, 'sitemap.xml')
     if not os.path.exists(sitemap_path):
