@@ -120,13 +120,16 @@
      The old single value was 0.15s, which answers a pointer the way a switch
      answers a finger. The same change over 0.45s on an ease-out reads as the
      surface taking the pointer instead. */
-  --duration-fast: 0.2s;
-  --duration:      0.45s;
-  --duration-slow: 0.7s;
+  /* Short on purpose. A page that arrives over 0.7 s with a 90 ms stagger reads as a slow site,
+     not as a considered one: the content is there, the reader is just not allowed to see it yet.
+     Everything settles within about half a second now. Same scale as martonpaulo.com. */
+  --duration-fast: 0.15s;
+  --duration:      0.25s;
+  --duration-slow: 0.3s;    /* the arrival */
   --ease:     cubic-bezier(0.25, 0.1, 0.25, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --press:    0.985;        /* a control gives under the finger, by a hair */
-  --enter-stagger: 0.09s;   /* one line arrives this long after the last */
+  --enter-stagger: 0.04s;   /* one line arrives this long after the last */
 
   /* The smallest a control may be in either direction. WCAG 2.2 asks for 24px
      and Apple's guidance for 44; this is a page about an alphabet read by
