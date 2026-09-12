@@ -35,7 +35,7 @@
   background: var(--paper);
   color: var(--ink);
   font: inherit;
-  font-size: var(--text-base);
+  font-size: var(--text-md);
 }
 
 /* The controls sit under the result, not between what you type and what it becomes: those two
@@ -54,7 +54,7 @@
   border-top: var(--hairline) solid var(--rule);
   background: var(--paper);
   font-size: var(--text-xs);
-  letter-spacing: var(--track-wide);
+  letter-spacing: var(--tracking-eyebrow);
   text-transform: uppercase;
   color: var(--ink-soft);
 }
@@ -120,7 +120,7 @@
 .seg label:has(input:checked) {
   background: var(--accent);
   color: var(--on-accent);
-  font-weight: 700;
+  font-weight: var(--weight-display);
 }
 
 /* The offset is inset by the focus rule in site.css, which is where the reason is written. */

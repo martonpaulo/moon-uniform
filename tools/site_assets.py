@@ -545,16 +545,32 @@ def asset(path):
     return Markup(f'{html.escape(path)}?v={digest}')
 
 
+# The arrow every link that leaves the site carries, and no link within it does. One icon and one
+# implementation, marked aria-hidden because the arrow repeats nothing a screen reader needs: the
+# link already says where it goes.
+EXTERNAL_ICON = ('<svg class="external-icon" viewBox="0 0 12 12" width="12" height="12" fill="none" '
+                 'aria-hidden="true" focusable="false"><path d="M3.6 8.4 8.4 3.6M4.8 3.6h3.6v3.6" '
+                 'stroke="currentColor" stroke-width="1.5" stroke-linecap="round" '
+                 'stroke-linejoin="round"/></svg>')
+
+
 def open_external(page):
-    """Sends every link that leaves the site to a new tab.
+    """Sends every link that leaves the site to a new tab, and marks it as leaving.
 
     Written here rather than on each anchor: a rule that has to be remembered in markup is a rule
     that will be forgotten the next time a link is added. Only links with a scheme leave the site,
     so the masthead's own navigation and the page fragments stay in the tab the reader is in, and
     a mail address is left to open the reader's mail program rather than a blank tab.
+
+    The same pass appends the arrow, so the two halves of "this link leaves the site" — where it
+    opens and what it looks like — are decided in one place and can never disagree.
     """
-    return re.sub(r'<a (?![^>]*\btarget=)(?=[^>]*href="https?://)',
+    page = re.sub(r'<a (?![^>]*\btarget=)(?=[^>]*href="https?://)',
                   '<a target="_blank" rel="noopener noreferrer" ', page)
+    return re.sub(r'(<a [^>]*href="https?://[^"]*"[^>]*>)((?:(?!</a>).)*?)</a>',
+                  lambda m: m.group(0) if 'external-icon' in m.group(2)
+                  else f'{m.group(1)}{m.group(2)}{EXTERNAL_ICON}</a>',
+                  page, flags=re.S)
 
 
 # Values the templates share, named once here rather than repeated as literals in the markup.
