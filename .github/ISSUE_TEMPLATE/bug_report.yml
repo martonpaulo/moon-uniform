@@ -1,0 +1,73 @@
+name: Bug report
+description: Report a sign, a rule or a build that does not behave the way it should.
+title: "bug: "
+labels: ["type: bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Moon Uniform applies the historical short-form rules through OpenType features, and those
+        features only fire when the text is marked as English. If a word keeps its letters where
+        you expected a short form, check the language of the run first.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: The text you set, and what the font produced.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect instead?
+      description: When a historical source says otherwise, name it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+
+  - type: input
+    id: application
+    attributes:
+      label: Application and operating system
+      description: Where the text was set — the application and its version, and the OS.
+      placeholder: "Pages 14.2, macOS 26.1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: binary
+    attributes:
+      label: Which binary
+      options:
+        - OTF
+        - TTF
+        - WOFF2
+        - Dot-matrix variant
+        - Built from source
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Font version
+      description: From the font's Info panel, or the release you downloaded.
+      placeholder: "0.7"
+    validations:
+      required: true
+
+  - type: input
+    id: language
+    attributes:
+      label: Language the run is marked as
+      placeholder: "English (en)"
+    validations:
+      required: true
