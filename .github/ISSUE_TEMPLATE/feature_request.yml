@@ -1,0 +1,28 @@
+name: Feature request
+description: Propose a sign, a rule, an alternate or a tool that Moon Uniform should carry.
+title: "feat: "
+labels: ["type: feature"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should it do?
+      description: |
+        For a sign or a rule, name the source that attests it — a printed page, a transcription, a
+        catalogue entry. What is attested is kept apart from what is a guess.
+    validations:
+      required: true
+
+  - type: textarea
+    id: today
+    attributes:
+      label: What do you do today instead?
+    validations:
+      required: true
