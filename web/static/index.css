@@ -22,7 +22,7 @@
    every h2 are set alike. The 1.5 that used to be typed here was neither. */
 .hero .sub {
   margin: 0 0 var(--space-6);
-  font-size: var(--text-lead);
+  font-size: var(--text-lg);
   line-height: var(--leading-relaxed);
 }
 
@@ -74,7 +74,7 @@
   padding-top: var(--space-4);
   border-top: var(--hairline) solid var(--rule);
   font-size: var(--text-xs);
-  letter-spacing: var(--track-wide);
+  letter-spacing: var(--tracking-eyebrow);
   text-transform: uppercase;
   color: var(--ink-soft);
 }
