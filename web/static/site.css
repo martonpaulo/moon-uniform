@@ -999,7 +999,7 @@ h3 {
   background: var(--ink);
   color: var(--paper);
   font-size: var(--text-xs);
-  line-height: 1.4;
+  line-height: var(--leading-relaxed);
   letter-spacing: 0;
   text-transform: none;
   text-align: left;
