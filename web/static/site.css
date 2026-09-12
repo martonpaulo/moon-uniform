@@ -67,10 +67,9 @@
   --focus:       #0b3fbe;
 
   /* Type ------------------------------------------------------------------ */
-  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-             "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas,
-               "Liberation Mono", monospace;
+  /* The two canonical fleet system stacks (skill-deck/docs/typography-standard.md). */
+  --font-ui: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
   --text-2xs:  0.6875rem;   /* 11 px — the smallest label */
   --text-xs:   0.75rem;     /* 12 px */
