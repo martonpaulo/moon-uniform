@@ -4,25 +4,19 @@ name: Deploy
 # the same HarfBuzz the tests use, so the page does not depend on a browser applying the font's
 # OpenType features. It publishes what the fonts in this commit actually produce.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'web/**'
-      - 'fonts/**'
-      - 'sources/**'
-      - 'metadata.json'
-      - 'tools/site_assets.py'
-      - 'tools/boustrophedon.py'
-      - '.github/workflows/deploy.yml'
+  # Deploy never revalidates: it waits for Validate to pass on main and publishes the exact commit
+  # Validate checked (fleet convention, skill-deck #263). Every push to main therefore publishes
+  # once, after Validate, instead of racing it.
+  #
   # A published release changes what the page offers for download, so it rebuilds the site. This
   # listens for the Release workflow finishing rather than for the release event: that workflow
   # publishes with GITHUB_TOKEN, and an event raised by GITHUB_TOKEN starts no workflow; and a
   # release event runs on the tag, which the github-pages environment does not allow to deploy
   # (main only). workflow_run runs on main. Making the repository public raises no event at all:
-  # the site shows it on the next push that touches the paths above, or on a manual run
+  # the site shows it on the next push to main, or on a manual run
   # (`gh workflow run deploy.yml`), which docs/publishing.md lists as part of publishing.
   workflow_run:
-    workflows: [Release]
+    workflows: [Validate, Release]
     types: [completed]
   workflow_dispatch:
 
@@ -36,14 +30,24 @@ concurrency:
 
 jobs:
   build:
-    # A failed release published nothing, so there is nothing new to show.
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    # Validate: only a successful push run on main. Release: a failed release published nothing, so
+    # there is nothing new to show. Release runs on a tag, which is why the trigger has no branch
+    # filter and the branch is checked here instead.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      (github.event.workflow_run.name == 'Release' ||
+      (github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main')))
     runs-on: ubuntu-latest
     permissions:
       contents: read
       pages: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The commit Validate passed; after a release, main as it stands.
+          ref: ${{ github.event.workflow_run.name == 'Validate' && github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.12'
