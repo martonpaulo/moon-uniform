@@ -3,6 +3,7 @@ __pycache__/
 .DS_Store
 .venv/
 build/
+.scratch/
 tests/.languages.json
 
 # Editor and agent local run configuration

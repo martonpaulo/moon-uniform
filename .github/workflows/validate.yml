@@ -24,44 +24,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      # The fonts in fonts/ are committed, so a build that changes them means the sources and the
-      # binaries disagree: that is a failure, not a diff to accept. The generated text files are
-      # compared byte for byte; the fonts are compared table by table, because ttfautohint's
-      # instructions and brotli's compression differ between machines without the font differing.
-      - name: Build from sources
-        run: |
-          cp -R fonts /tmp/committed-fonts
-          make build
-      - name: Fail if the generated files are out of date
-        run: git diff --exit-code --stat -- sources/moon.fea docs/braille-transport-table.md
-      - name: Fail if the committed fonts no longer match the sources
-        run: python tools/compare_fonts.py /tmp/committed-fonts fonts
-
-      - name: Tests
-        run: make test
-      # One invocation per family: fontbakery treats everything in a run as one family, so checking
-      # Moon Uniform and Moon Uniform Dotty together reports their deliberate differences as faults.
-      - name: Font binary checks
-        run: |
-          fontbakery check-universal --no-progress --error-code-on FAIL fonts/ttf/*.ttf
-          # opentype/monospace crashes on CFF fonts (fontbakery issue 4829: KeyError 'glyf'), and an
-          # ERROR fails the run. The TTFs above cover the same check, so exclude it here.
-          fontbakery check-universal --no-progress --error-code-on FAIL --exclude-checkid=opentype/monospace fonts/otf/MoonUniform-*.otf
-          fontbakery check-universal --no-progress --error-code-on FAIL --exclude-checkid=opentype/monospace fonts/otf/MoonUniformDotty-*.otf
-          # ots takes one file per run: given several it checks the first and ignores the rest,
-          # or refuses outright, depending on the version. A loop is the only form that checks all.
-          for font in fonts/otf/*.otf fonts/ttf/*.ttf fonts/webfonts/*.woff2; do
-            python -m ots "$font"
-          done
-
-      - name: Proof sheets and the specimen site
-        run: make proof specimen site
-      # make test ran this against the page table alone, because there was no site to read yet.
-      # With one built, it also checks the rendered head, the sitemap and robots.txt.
-      - name: Check the built site describes itself
-        run: |
-          python tests/seo.py
-          python tests/repository_links.py
+      # The same gate a person runs before a commit: build, the generated-file and committed-font
+      # comparisons, the test suite, the font binary checks, and the built site. Its reasons are
+      # written beside the target in the Makefile.
+      - name: Validate
+        run: make validate
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: proofs

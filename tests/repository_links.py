@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.join(ROOT, 'sources'))
 import metadata as md   # noqa: E402
 
 BUILD = os.path.join(ROOT, 'build', 'site')
-SITE_JS = os.path.join(ROOT, 'web', 'static', 'site.js')
+SITE_JS = os.path.join(ROOT, 'site', 'static', 'site.js')
 
 RELEASE = 'https://github.com/martonpaulo/moon-uniform/releases/tag/v9.9'
 DOC = 'https://github.com/martonpaulo/moon-uniform/blob/main/docs/catalogue.md'
@@ -83,7 +83,7 @@ def check_script(fail):
         script = f.read()
     for word in ('api.github.com', 'sessionStorage', 'data-repo'):
         if word in script:
-            fail(f'web/static/site.js still mentions {word}; the repository state is a build decision')
+            fail(f'site/static/site.js still mentions {word}; the repository state is a build decision')
 
 
 def check_built(fail):

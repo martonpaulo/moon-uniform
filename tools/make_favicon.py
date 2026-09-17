@@ -79,4 +79,4 @@ def build(out_path):
 
 
 if __name__ == '__main__':
-    build(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'web', 'favicon.svg'))
+    build(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'site', 'favicon.svg'))

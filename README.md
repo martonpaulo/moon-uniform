@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="web/social-card.jpg" width="100%" alt="Moon Uniform: an open-source typeface for Moon type, the raised alphabet read by touch, with the word Moon and the letters A to Z set in it">
+<img src="site/social-card.jpg" width="100%" alt="Moon Uniform: an open-source typeface for Moon type, the raised alphabet read by touch, with the word Moon and the letters A to Z set in it">
 
 # Moon Uniform
 
@@ -49,7 +49,8 @@ embossing, and type ordinary English.
 
 | Command | What it does |
 | :--- | :--- |
-| `make all` | Runs the full gate: builds every binary into `fonts/`, then the whole test suite |
+| `make validate` | Runs the full gate continuous integration runs: rebuilds and compares the committed fonts and generated files, runs the test suite, the fontbakery and OTS checks, and builds the proofs, specimens and site |
+| `make all` | Builds and tests: builds every binary into `fonts/`, then the whole test suite |
 | `make build` | Builds the feature file, three weights in OTF, TTF and WOFF2, and the Dotty variant. Run it after changing anything in `sources/` |
 | `make test` | Runs the regression, 1927-page, layout, dot-matrix, metadata, wanted-list and SEO contracts |
 | `make coverage` | Confirms that every target language still reaches full character coverage. Run it before a release |
@@ -64,9 +65,10 @@ embossing, and type ordinary English.
 | `make clean` | Deletes `build/`, the generated proofs, sheets and assembled site |
 | `fontbakery check-universal fonts/ttf/*.ttf` | Checks the TrueType binaries before a release |
 | `fontbakery check-universal --exclude-checkid=opentype/monospace fonts/otf/MoonUniform-*.otf` | Checks the CFF binaries, one family per run, because fontbakery reads a whole run as one family and reports Dotty's deliberate differences as faults; `opentype/monospace` crashes on CFF ([fontbakery issue 4829](https://github.com/fonttools/fontbakery/issues/4829)) and the TrueType run covers the same ground |
+| `make font-checks` | Runs the three fontbakery runs above and OTS over every binary, one file per run |
 | `python -m ots fonts/otf/MoonUniform-Regular.otf` | Sanitises one binary per run, so loop over the files rather than passing several |
 
-`make` uses `.venv/bin/python` when it exists and `python3` otherwise, and continuous integration runs all of it, failing when the committed fonts no longer match the sources.
+`make` uses `.venv/bin/python` when it exists and `python3` otherwise, and continuous integration runs `make validate`, failing when the committed fonts no longer match the sources.
 
 <br />
 
@@ -122,7 +124,7 @@ On the web, load the WOFF2 and switch levels with feature settings:
 | Add a short form | A row in [`sources/tables.py`](sources/tables.py), a case in [`tests/regression.py`](tests/regression.py), then `make all` |
 | Change a glyph | The primitives in [`sources/build_moon.py`](sources/build_moon.py) |
 | Change the OpenType rules | [`sources/gen_fea.py`](sources/gen_fea.py) — `sources/moon.fea` is generated from it |
-| Change the site | The Jinja templates in [`web/`](web/), then `make site` |
+| Change the site | The Jinja templates in [`site/`](site/), then `make site` |
 
 > [!WARNING]
 > `fonts/` and `sources/moon.fea` are build output. Editing them by hand is undone by the next
@@ -141,7 +143,7 @@ Laid out the way font projects are, so anyone who has seen one knows where to lo
 | [`fonts/otf/`](fonts/otf/), [`fonts/ttf/`](fonts/ttf/), [`fonts/webfonts/`](fonts/webfonts/) | The compiled fonts, one folder per format |
 | [`tools/`](tools/) | Proof sheet, specimen sheets, page composer, site builder, font comparison |
 | [`tests/`](tests/) | Regression, the 1927 comparison, layout, dot-matrix, metadata and coverage |
-| [`web/`](web/) | The specimen site's templates |
+| [`site/`](site/) | The specimen site's templates |
 | [`docs/`](docs/) | Catalogue, product definition, font manual, sources, figures |
 | `build/` | Generated proofs, sheets and the assembled site; never committed |
 
