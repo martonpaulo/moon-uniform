@@ -40,7 +40,6 @@
   Versions increment only during an explicitly requested release, which updates `metadata.json`, adds
   a `CHANGELOG.md` entry, rebuilds every binary and tags the commit. `1.0` waits for tactile
   evaluation.
-- Agent automation: `disabled`
 - Merge policy: merge commits only, every commit of the branch preserved. Never squash.
 - Commit subject: a commit made for an issue ends with `(#<issue number>)`.
 - Delete branches after merge: enabled
