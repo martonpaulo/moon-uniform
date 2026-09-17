@@ -2,8 +2,10 @@
 
 ## Project identity and policy
 
-- Project name: `moon-uniform`
-- Public name: `Moon Uniform`
+- Display name: `Moon Uniform`
+- Code name: `MoonUniform`
+- Slug: `moon-uniform`
+- Identifier name: `moonuniform`
 - Benefit-first description: Set and study Moon tactile text — an open font family that applies the
   historical contraction rules and cites the source of every sign.
 - Repository: `martonpaulo/moon-uniform` (private until publication is authorised)
@@ -203,7 +205,7 @@ the existing one does not fit. Deviating is allowed; deviating silently produces
 - Update the smallest canonical documentation section when a durable contract changes.
 - Keep the README easy to scan: benefit, behavior, requirements, setup, usage, validation,
   limitations, license.
-- Use the recorded `Public name` as the README H1. Every fenced code block created or materially
+- Use the recorded `Display name` as the README H1. Every fenced code block created or materially
   edited has an explicit language identifier.
 - Maintain `CHANGELOG.md`, since the project intends public releases.
 - Preserve third-party licenses, copyright and attribution. `docs/sources.md` is the
