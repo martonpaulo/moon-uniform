@@ -1,9 +1,49 @@
 # Moon Uniform build: features -> fonts -> dotty variant -> tests -> proofs
 PY ?= $(shell test -x .venv/bin/python && echo .venv/bin/python || echo python3)
 
-.PHONY: all build features fonts dotty test proof coverage specimen boustrophedon banner social-card wanted site clean
+.PHONY: all validate check-generated font-checks build features fonts dotty test proof coverage specimen boustrophedon banner social-card wanted site clean
 
 all: build test
+
+# The one task entry point, and exactly what continuous integration runs. The fonts in fonts/ are
+# committed, so a build that changes them means the sources and the binaries disagree: that is a
+# failure, not a diff to accept. The generated text files are compared byte for byte; the fonts are
+# compared table by table, because ttfautohint's instructions and brotli's compression differ
+# between machines without the font differing. seo.py and repository_links.py run again at the
+# end: make test ran them against the page table alone, and with a built site they also check the
+# rendered head, the sitemap and robots.txt.
+COMMITTED_FONTS := build/committed-fonts
+
+validate:
+	rm -rf $(COMMITTED_FONTS)
+	mkdir -p build
+	cp -R fonts $(COMMITTED_FONTS)
+	$(MAKE) build
+	$(MAKE) check-generated
+	$(PY) tools/compare_fonts.py $(COMMITTED_FONTS) fonts
+	rm -rf $(COMMITTED_FONTS)
+	$(MAKE) test
+	$(MAKE) font-checks
+	$(MAKE) proof specimen site
+	$(PY) tests/seo.py
+	$(PY) tests/repository_links.py
+
+check-generated:
+	git diff --exit-code --stat -- sources/moon.fea docs/braille-transport-table.md
+
+# One invocation per family: fontbakery treats everything in a run as one family, so checking
+# Moon Uniform and Moon Uniform Dotty together reports their deliberate differences as faults.
+# opentype/monospace crashes on CFF fonts (fontbakery issue 4829: KeyError 'glyf'), and an ERROR
+# fails the run; the TTFs cover the same check, so the OTF runs exclude it. ots takes one file per
+# run: given several it checks the first and ignores the rest, or refuses outright, depending on
+# the version. A loop is the only form that checks all.
+font-checks:
+	$(PY) -m fontbakery check-universal --no-progress --error-code-on FAIL fonts/ttf/*.ttf
+	$(PY) -m fontbakery check-universal --no-progress --error-code-on FAIL --exclude-checkid=opentype/monospace fonts/otf/MoonUniform-*.otf
+	$(PY) -m fontbakery check-universal --no-progress --error-code-on FAIL --exclude-checkid=opentype/monospace fonts/otf/MoonUniformDotty-*.otf
+	for font in fonts/otf/*.otf fonts/ttf/*.ttf fonts/webfonts/*.woff2; do \
+		$(PY) -m ots "$$font" || exit 1; \
+	done
 
 # 'build' is the one-command build every font repository is expected to have
 build: features fonts dotty
@@ -48,7 +88,7 @@ banner:
 social-card:
 	npx --yes playwright@1.63.0 screenshot --viewport-size="1200,630" \
 		"file://$(CURDIR)/design/social-card/social-card.html" $${TMPDIR:-/tmp}/moon-card.png
-	magick $${TMPDIR:-/tmp}/moon-card.png -strip -quality 92 -sampling-factor 4:4:4 -interlace Plane web/social-card.jpg
+	magick $${TMPDIR:-/tmp}/moon-card.png -strip -quality 92 -sampling-factor 4:4:4 -interlace Plane site/social-card.jpg
 
 # docs/materials.md owns the wanted list; this writes the README's copy of it. tests/wanted.py
 # fails when the copy has fallen behind.
@@ -58,13 +98,13 @@ wanted:
 boustrophedon:
 	$(PY) tools/boustrophedon.py --features calt=0 --cells 33 --cell 22 --out build/boustrophedon-1927-page-42.svg tests/fixtures/moon_magazine_1927_p42.txt
 
-# The published site. web/ holds the pages; the fonts and the figure are copied in, so the
+# The published site. site/ holds the pages; the fonts and the figure are copied in, so the
 # assembled tree is what is served and what is previewed locally (open build/site/index.html).
 site: boustrophedon
 	rm -rf build/site
 	mkdir -p build/site/fonts/webfonts build/site/fonts/otf
-	cp web/favicon.svg web/favicon.ico web/apple-touch-icon.png web/social-card.jpg web/CNAME build/site/
-	$(PY) tools/site_assets.py web build/site
+	cp site/favicon.svg site/favicon.ico site/apple-touch-icon.png site/social-card.jpg site/CNAME build/site/
+	$(PY) tools/site_assets.py site build/site
 	cp fonts/webfonts/*.woff2 build/site/fonts/webfonts/
 	cp fonts/otf/*.otf build/site/fonts/otf/
 	@echo "site assembled in build/site"

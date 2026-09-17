@@ -133,7 +133,7 @@ documents are cited, not copied into the repository.
 | Documentation and the catalogue | [`.`](.) | CC BY 4.0 |
 | Figures | [`figures/`](figures/) | Rendered from this project's own fonts, CC BY 4.0 |
 | The received audit's evidence | [`research/`](research/) | Produced for the project owner; see [`research/README.md`](research/README.md) |
-| Two historical photographs | [`../web/static/images/`](../web/static/images/) | **Public Domain Mark**, digitised by the Wellcome Collection — the only third-party images stored here, and the exception the rule below allows |
+| Two historical photographs | [`../site/static/images/`](../site/static/images/) | **Public Domain Mark**, digitised by the Wellcome Collection — the only third-party images stored here, and the exception the rule below allows |
 
 **The two photographs, in full.** Both come from the Wellcome Collection's digitisation of
 [*Light for the Blind*, 1873](https://wellcomecollection.org/works/kvqj6gvn), which the Wellcome

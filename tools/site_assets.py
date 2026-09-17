@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the specimen site: Jinja templates in web/, shaped Moon specimens, into build/site/.
+"""Builds the specimen site: Jinja templates in site/, shaped Moon specimens, into build/site/.
 
 The published page cannot rely on the browser to draw Moon. The contractions are chained contextual
 substitutions registered under one language system, and how much of that an engine applies — and
@@ -540,7 +540,7 @@ def asset(path):
     is deployed is a fix the reader does not see. The name changes when the bytes change, so a
     cached copy is never the wrong copy.
     """
-    with open(os.path.join(ROOT, 'web', path), 'rb') as f:
+    with open(os.path.join(ROOT, 'site', path), 'rb') as f:
         digest = hashlib.sha256(f.read()).hexdigest()[:8]
     return Markup(f'{html.escape(path)}?v={digest}')
 
@@ -775,7 +775,7 @@ def write_robots(out_dir):
 
 
 def copy_assets(template_dir, out_dir):
-    """Copies web/static verbatim. Stylesheets and scripts are files, not strings in a template."""
+    """Copies site/static verbatim. Stylesheets and scripts are files, not strings in a template."""
     source = os.path.join(template_dir, 'static')
     if not os.path.isdir(source):
         return

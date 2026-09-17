@@ -22,7 +22,7 @@ Licensed under the SIL Open Font License 1.1 (see `LICENSE`).
 | `tools/proof.py` | Shapes the test cases with HarfBuzz, prints the glyph names, renders the proof sheet into `build/` |
 | `tools/boustrophedon.py` | Typesets text the historical way: alternating line direction and guide brackets (or `--ltr`) |
 | `tools/specimen.py` | A4 specimen sheets at 8, 12, 16 and 20 mm cells, Bold weight, for swell paper or embossing; 8 mm is the size RNIB states Moon is produced at |
-| `tools/site_assets.py` | Builds the specimen site from the templates in `web/`, shaping every fixed specimen to SVG |
+| `tools/site_assets.py` | Builds the specimen site from the templates in `site/`, shaping every fixed specimen to SVG |
 | `tools/banner.py` | The README illustration and the 1200×630 social card, both drawn from the font's own outlines |
 | `tools/materials.py` | Reads the wanted list from `docs/materials.md`, for the README and the site |
 | `tests/regression.py` | Regression test: cases with their expected glyph sequences; exit 1 on mismatch |
@@ -32,7 +32,7 @@ Licensed under the SIL Open Font License 1.1 (see `LICENSE`).
 | `tests/wanted.py` | Proves the README's copy of the wanted list still agrees with `docs/materials.md` |
 | `tests/seo.py` | Proves every page has one title, one description and one canonical address, and that the sitemap lists them all |
 | `tests/coverage_fontvs.py` | Reproduces the fontvs.com language-support figures (downloads its `languages.msgpack` at run time) |
-| `web/` | The specimen site: one Jinja template per page (home, try, alphabet, short forms, history, research, browser check), a 404 page, the shared `_base.html`, and the macros in `web/partials/`. `PAGES` in `tools/site_assets.py` owns each page's title, description and address |
+| `site/` | The specimen site: one Jinja template per page (home, try, alphabet, short forms, history, research, browser check), a 404 page, the shared `_base.html`, and the macros in `site/partials/`. `PAGES` in `tools/site_assets.py` owns each page's title, description and address |
 | `OFL.txt` | SIL Open Font License 1.1 |
 
 Rebuild and check:
@@ -301,7 +301,7 @@ available (issue #10), and it names the six characters to look at first.
 ## Line breaking (verified in Chrome)
 
 Composite glyphs (about, necessary, £5.67, K‑:G …) are single glyphs and never break; every word
-measures as one box, widths are exact multiples of the cell, and columns align (`web/browser-check.html`,
+measures as one box, widths are exact multiples of the cell, and columns align (`site/browser-check.html`,
 "Line breaking" section).
 
 ## Hinting

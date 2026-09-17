@@ -24,7 +24,7 @@ import site_assets as site   # noqa: E402
 import metadata as md        # noqa: E402
 
 BUILD = os.path.join(ROOT, 'build', 'site')
-TEMPLATES = os.path.join(ROOT, 'web')
+TEMPLATES = os.path.join(ROOT, 'site')
 
 # A result listing shows roughly this much before it truncates. Longer is not penalised, it is
 # simply not read; shorter than the lower bound is a description that says too little to click.
@@ -90,7 +90,7 @@ def check_table(fail):
 
     card = os.path.join(TEMPLATES, 'social-card.jpg')
     if not os.path.exists(card):
-        fail('web/social-card.jpg is missing; run `make social-card`')
+        fail('site/social-card.jpg is missing; run `make social-card`')
 
 
 def check_built(fail):

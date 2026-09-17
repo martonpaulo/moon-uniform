@@ -10,7 +10,7 @@
 - Public identifiers: font family `Moon Uniform`; PostScript names `MoonUniform-Light`,
   `MoonUniform-Regular`, `MoonUniform-Bold`, `MoonUniformDotty-Regular`
 - Landing page: `https://moon.martonpaulo.com/`, live since 2026-09-06. The specimen
-  site lives in `web/`, is assembled by `make site` and is deployed by `.github/workflows/deploy.yml`.
+  site lives in `site/`, is assembled by `make site` and is deployed by `.github/workflows/deploy.yml`.
   The repository is private and the site is public: that is what GitHub Pages does on a private
   repository on a paid plan, and it is a decision, not an accident — see issue #8.
 - Secret scanning and push protection: not available on this repository (private, on a plan that does
@@ -57,6 +57,13 @@
   actually does, so a reader on an untested engine finds out rather than being told.
 - Skills baseline revision: `cb0247845389b2e48b8204832c4d59fd0c1fe07c`
 - Skills baseline applied: `2026-09-06`
+- Skills baseline divergence `font-convention-root-files`: `OFL.txt`, `FONTLOG.txt`, `AUTHORS.txt`,
+  `CONTRIBUTORS.txt` and `CITATION.cff` stay at the root with their conventional capitalised names,
+  because font and citation tooling looks for them there. The project layout counts these as fixed
+  by the toolchain, so nothing moves (skill-deck#286).
+- Skills baseline divergence `committed-font-binaries`: `fonts/` is build output and is committed
+  deliberately, so a reader needs no toolchain and `make validate` can prove the sources still
+  produce the same fonts (skill-deck#286).
 
 Treat these values as stable project decisions. Change an established identifier, license,
 visibility, branch policy, versioning model, landing-page contract, agent-automation decision, or
@@ -67,6 +74,17 @@ release policy only through an explicit task that describes the migration and do
 This repository owns no skills of its own. Every task follows normal skill triggering, and no
 project skill claims a job here that a general one would otherwise do. Record a skill in this
 section if one is ever added, naming what it owns and what it defers to.
+
+## Agent skill paths
+
+- Product definition: [`docs/product.md`](docs/product.md)
+- Research notes: `docs/research/`
+- Architecture decision records: `docs/adr/` (create only when a decision needs its rationale recorded)
+- Handoffs: `.scratch/handoffs/`
+- Prototypes: `.scratch/prototypes/`
+
+Do not create empty artifact directories. A path becomes material only when its owning workflow
+writes a real artifact.
 
 ## Instruction hierarchy and sources of truth
 
@@ -92,11 +110,12 @@ section if one is ever added, naming what it owns and what it defers to.
 | `tools/` | Proof sheet, boustrophedon page composer, specimen sheets, specimen-site assets | Read the fonts, write into `build/` |
 | `tests/` | Regression suite, historical comparison, coverage check, fixtures | Every behaviour change adds a case with its expected glyph sequence |
 | `fonts/otf`, `fonts/ttf`, `fonts/webfonts` | The compiled fonts, one folder per format | Build output, committed so a reader needs no toolchain and so CI can prove the sources still produce them; never hand-edited |
-| `web/` | Specimen site: one Jinja template per page, `_base.html`, the shared macros in `partials/`, and `static/` | Built by `make site` into `build/site/`; `moon()` shapes every fixed specimen to SVG at build time, so the page never depends on the browser applying the features. Structure repeated on more than one page is a macro, not a copy. `static/images/` holds the only third-party images in the repository, and their licence and credit are in [`docs/sources.md`](docs/sources.md) |
+| `site/` | Specimen site: one Jinja template per page, `_base.html`, the shared macros in `partials/`, and `static/` | Built by `make site` into `build/site/`; `moon()` shapes every fixed specimen to SVG at build time, so the page never depends on the browser applying the features. Structure repeated on more than one page is a macro, not a copy. `static/images/` holds the only third-party images in the repository, and their licence and credit are in [`docs/sources.md`](docs/sources.md) |
 | `docs/` | Catalogue, product definition, font reference, sources, material tracker, figures, received research | `docs/figures/` holds only images rendered from this project's own fonts. `docs/materials.md` owns the wanted list; the README and the site read it through `tools/materials.py` |
 | `build/` | Proof sheets, specimen pages, composed pages | Generated output, never committed |
 
-Rebuild with `make build`, check with `make test`, both with `make all`. `make` targets are the canonical commands; a documented command
+Rebuild with `make build`, check with `make test`, both with `make all`; `make validate` is the full
+gate continuous integration runs. `make` targets are the canonical commands; a documented command
 that no target runs is a defect.
 
 ## The patterns this project repeats
@@ -195,7 +214,8 @@ the existing one does not fit. Deviating is allowed; deviating silently produces
 
 - Add or update focused tests for changed behavior, and state the expected result before running.
 - Run the smallest relevant check while iterating; inspect the first useful failure before rerunning.
-- Once stable, run `make test`, and `make coverage` when the cmap changed.
+- Once stable, run `make test`, and `make coverage` when the cmap changed. Before a commit that
+  touches the build, run `make validate`, the gate continuous integration runs.
 - Never claim a check passed unless it ran. Report exact skips, blockers and residual risk.
 - Tactile and cross-platform claims need evidence from the device or engine in question. An untested
   environment is reported as untested.
