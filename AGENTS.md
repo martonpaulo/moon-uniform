@@ -205,6 +205,8 @@ the existing one does not fit. Deviating is allowed; deviating silently produces
 - Update the smallest canonical documentation section when a durable contract changes.
 - Keep the README easy to scan: benefit, behavior, requirements, setup, usage, validation,
   limitations, license.
+- In documentation and interfaces: no rocket emoji; tables only for tabular reference; at most one alert
+  per section; plain international English; check widths across the whole page, not one viewport.
 - Use the recorded `Display name` as the README H1. Every fenced code block created or materially
   edited has an explicit language identifier.
 - Maintain `CHANGELOG.md`, since the project intends public releases.
