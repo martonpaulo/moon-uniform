@@ -17,8 +17,10 @@ permissions:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, ci-runner]  # skill-deck#1008: the Hetzner runner, no Actions minutes
     steps:
+      - name: Check the runner's disk and memory
+        run: ci-runner-health
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.inputs.tag || github.ref }}
