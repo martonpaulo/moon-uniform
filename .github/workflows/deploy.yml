@@ -56,7 +56,7 @@ jobs:
           cache: pip
       - name: Install the build chain
         run: |
-          sudo apt-get update && sudo apt-get install -y librsvg2-bin
+          command -v rsvg-convert >/dev/null || { sudo apt-get update && sudo apt-get install -y librsvg2-bin; }
           python -m pip install --upgrade pip
           pip install -r requirements.txt
       # Whether the repository is public, and its latest release, are written into the pages rather
