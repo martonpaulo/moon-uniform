@@ -143,12 +143,17 @@
   --touch-target: 2.75rem;
 
   /* The page is exactly as wide as what it holds: the rail, the gap between the two columns, and
-     the measure. It used to be a round 80rem, which is wider than the content ever gets, so every
-     page sat against the left of its own box with a band of empty stock down the right. Derived
-     rather than chosen, so changing the measure or the rail moves the page with it. */
-  --page-max: calc(var(--rail) + var(--gap) + var(--measure));
-  --measure:  68ch;
-  --measure-narrow: 44ch;   /* a note set beside something, not under it */
+     the content column. It used to be a round 80rem, which is wider than the content ever gets, so
+     every page sat against the left of its own box with a band of empty stock down the right.
+     Derived rather than chosen, so changing the column or the rail moves the page with it.
+
+     The column is the page's one text width: text fills it and takes no reading measure of its
+     own (interface standard rule 17, workbench#2124). It is in rem, not ch, because a ch is the
+     width of a zero in whichever font the element using it is set in, so the old 68ch was a
+     different width on the page box and on a paragraph set larger. 58rem is what 68ch gave the
+     page box in the body font. */
+  --page-max: calc(var(--rail) + var(--gap) + var(--column));
+  --column:   58rem;
   --rail:     clamp(6rem, 11vw, 12rem);
   --rail-term: 12rem;       /* the term column of a definition list */
   --cell-min: 3.5rem;       /* the smallest a character cell may become */
@@ -212,6 +217,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  /* The scrollbar's room is kept on every page, so a short page and a long one put their text on
+     the same left edge at the same window width. */
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -605,8 +613,8 @@ textarea::-webkit-scrollbar-thumb:hover {
 /* ---------------------------------------------------------------------------
    Layout
 
-   One grid and one measure. Every section sits on the same two columns — a
-   rail for the label, a field for the content — and the measure governs
+   One grid and one column. Every section sits on the same two columns — a
+   rail for the label, a field for the content — and the field's width governs
    headings, paragraphs, tables and grids alike, so nothing on the page ends on
    a line of its own.
    --------------------------------------------------------------------------- */
@@ -644,7 +652,6 @@ footer {
 
 .field {
   min-width: 0;
-  max-width: var(--measure);
 }
 
 .block {
@@ -659,11 +666,11 @@ footer {
   scroll-margin-top: calc(var(--bar-height, var(--space-12)) + var(--space-4));
 }
 
-.prose p {
+.flow p {
   margin: 0 0 var(--space-3);
 }
 
-.prose p:last-child {
+.flow p:last-child {
   margin-bottom: 0;
 }
 
@@ -710,7 +717,7 @@ h2 {
 /* The first paragraph after a heading is set larger; the step down to the rest
    is what tells a reader where a section begins. The same size the opening
    sentence of the page uses, so a lead paragraph is one thing everywhere. */
-.prose > h2 + p {
+.flow > h2 + p {
   font-size: var(--text-lg);
   line-height: var(--leading-relaxed);
 }

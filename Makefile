@@ -118,6 +118,7 @@ clean:
 .PHONY: baseline-checks
 baseline-checks:
 	python3 scripts/text_check.py .
+	python3 scripts/text_width_check.py site
 	python3 scripts/issue_links.py . --repo martonpaulo/moon-uniform
 	python3 scripts/dry_check.py
 	python3 scripts/sleep_guard.py .

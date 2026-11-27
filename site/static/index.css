@@ -61,7 +61,6 @@
 
 .hero .actions p {
   margin: 0;
-  max-width: var(--measure-narrow);
   font-size: var(--text-sm);
   color: var(--ink-soft);
 }

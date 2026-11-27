@@ -42,7 +42,7 @@
 
 {% call ui.section(rail, 'What Moon is', 'what') %}
 
-  <div class="prose">
+  <div class="flow">
     <h2>Moon type: a raised alphabet for people who lose their sight later in life</h2>
     <p>{{ src('light', 'William Moon published it in 1845') }}. He had gone blind himself, and he
       found braille hard to learn. So he built an alphabet out of straight lines and curves, large enough and simple
@@ -75,7 +75,7 @@
 
 {% call ui.section(rail, 'The family', 'family') %}
 
-  <div class="prose">
+  <div class="flow">
     <h2>Three weights, and a fourth that is made of dots</h2>
     <p>The shapes do not change between the weights. Only the thickness of the line changes, because
       the line is what the finger follows. Bold is the one to emboss.</p>
@@ -83,7 +83,7 @@
 
   {{ ui.steps(WEIGHT_ROWS, stacked=True) }}
 
-  <div class="prose stack-top">
+  <div class="flow stack-top">
     <p>{{ meta.DOTTY_FAMILY }} turns the same shapes into a 5 × 5 pattern of dots, which is how a
       braille machine prints Moon. The <a href="{{ page_href('alphabet.html') }}">alphabet page</a> has the whole
       repertoire, and the <a href="{{ page_href('try.html') }}">type tester</a> sets your own words in it.</p>
@@ -93,7 +93,7 @@
 
 {% call ui.section(rail, 'Where to go', 'pages') %}
 
-  <div class="prose">
+  <div class="flow">
     <h2>Four ways into this</h2>
   </div>
 
@@ -124,7 +124,7 @@
 
 {% call ui.section(rail, 'Get it', 'get') %}
 
-  <div class="prose">
+  <div class="flow">
     <h2>Install it, or use it on a web page</h2>
     {% if DOWNLOAD_URL %}
     <p>Each release has OTF for desktop programs, hinted TTF for screens, and WOFF2 for the web.</p>

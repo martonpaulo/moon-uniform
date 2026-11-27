@@ -6,6 +6,9 @@ Fixes for every finding of the independent audit of 0.7, a repository reorganise
 conventions of open font projects, and documentation that cites its sources instead of storing them.
 
 ### Changed
+- Site text fills its column: the reading caps in `ch` are gone, the page column is `--column`
+  in rem, `.prose` is renamed `.flow`, and every page reserves the scrollbar's space so short and
+  long pages share one left edge. `scripts/text_width_check.py site` runs in `make validate`.
 - Each site page is served at a folder address (`/try/`, `/alphabet/`) and the old `/<name>.html`
   addresses answer with a redirect page, so no address on the site shows a file extension ([#46](https://github.com/martonpaulo/moon-uniform/issues/46)).
 
