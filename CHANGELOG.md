@@ -7,7 +7,7 @@ conventions of open font projects, and documentation that cites its sources inst
 
 ### Changed
 - Each site page is served at a folder address (`/try/`, `/alphabet/`) and the old `/<name>.html`
-  addresses answer with a redirect page, so no address on the site shows a file extension (#46).
+  addresses answer with a redirect page, so no address on the site shows a file extension ([#46](https://github.com/martonpaulo/moon-uniform/issues/46)).
 
 ### Fixed
 - English contractions no longer reach other languages or scripts: the lexical features are
