@@ -113,6 +113,7 @@ New material this project did not previously know about, recorded so it is not l
 | Nelson Coon papers, "Lecture – Moon Type, 1949–1954" | M3 | Named in a Perkins finding aid; not digitised | [Perkins finding aid](https://www.perkins.org/finding-aid/embossed-writing-systems-and-printing-samples-collection/) |
 | The 24 US distributing libraries of 1941 | M3 | Where Moon books physically went; several still exist | Listed in the LOC 1941 item above |
 | AFB, *Manuals for Instruction in Braille and Moon Type*, 1958, 11 pp. | M3 | An independent instructional snapshot | Catalogued in the [Migel Library dictionary catalogue](https://archive.org/stream/dictionarycatalo01mary/dictionarycatalo01mary_djvu.txt) |
+| "Possum Moon Writer", a video in which a museum director demonstrates the machine | M2 | May show letters being traced in the writing square, the nearest thing to the handbook that is public ([#6](https://github.com/martonpaulo/moon-uniform/issues/6)). Found by a web search on 2026-11-27 and not yet watched; who posted it is unconfirmed | [YouTube `Vz7FKBDCEQI`](https://www.youtube.com/watch?v=Vz7FKBDCEQI) |
 | Moon Society teaching set, 1943 | M3 | Alphabet, digits, signs and finger-training material in one object | [Museum record 423743](https://museum.social-tech.ru/eksponat/423743/) |
 
 ---
