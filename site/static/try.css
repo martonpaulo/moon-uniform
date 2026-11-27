@@ -108,9 +108,12 @@
   cursor: pointer;
 }
 
-.seg label:hover:not(:has(input:checked)) {
-  background: var(--paper-sunk);
-  color: var(--accent);
+/* Pointer only, as every hover in site.css's Interaction section. */
+@media (hover: hover) and (pointer: fine) {
+  .seg label:hover:not(:has(input:checked)) {
+    background: var(--paper-sunk);
+    color: var(--accent);
+  }
 }
 
 .seg label:last-child {

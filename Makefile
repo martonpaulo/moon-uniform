@@ -11,7 +11,7 @@ all: build test
 # compared table by table, because ttfautohint's instructions and brotli's compression differ
 # between machines without the font differing. seo.py and repository_links.py run again at the
 # end: make test ran them against the page table alone, and with a built site they also check the
-# rendered head, the sitemap and robots.txt.
+# rendered head, the sitemap and robots.txt; site_assets.py checks the built site's asset versions.
 COMMITTED_FONTS := build/committed-fonts
 
 validate:
@@ -27,6 +27,7 @@ validate:
 	$(MAKE) proof specimen site
 	$(PY) tests/seo.py
 	$(PY) tests/repository_links.py
+	$(PY) tests/site_assets.py
 	$(MAKE) baseline-checks
 
 check-generated:

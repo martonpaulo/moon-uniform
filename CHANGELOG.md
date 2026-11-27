@@ -37,6 +37,10 @@ conventions of open font projects, and documentation that cites its sources inst
 - `AUTHORS.txt`, `CONTRIBUTORS.txt`, and `make build` beside `make test`.
 
 ### Changed
+- The specimen site follows the frame of the 2026-09-26 site standard: every local file a page or a
+  stylesheet names, fonts and icons included, carries a content version; the external-link arrow is
+  one CSS rule; stacking uses `--z-` tokens; and hover reactions apply to a fine pointer only.
+  `tests/site_assets.py` checks the built site.
 - The fonts state one address. `vendorUrl` and `authorSite` in `metadata.json` are both
   `https://martonpaulo.com`, so name ID 0, name ID 11 and the new name ID 12 agree; the notice at the
   head of `OFL.txt` and the `W:` field in `FONTLOG.txt` are now checked against `metadata.json` so

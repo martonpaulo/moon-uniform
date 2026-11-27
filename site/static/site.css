@@ -175,6 +175,12 @@
   --sign-lg: 2.5rem;
   --sign-xl: 3rem;
 
+  /* Stacking. Every z-index on the site is one of these, in this order, so two
+     layers never fight over a number chosen on the spot. */
+  --z-header: 40;   /* the sticky bar */
+  --z-skip:   60;   /* the skip link, above the bar it skips */
+  --z-tip:    80;   /* the tooltip, above everything */
+
   color-scheme: light;
 }
 
@@ -260,11 +266,6 @@ a {
               text-decoration-color var(--duration) var(--ease-out);
 }
 
-a:hover {
-  color: var(--accent-dark);
-  text-decoration-color: currentColor;
-}
-
 :focus-visible {
   outline: var(--focus-width) solid var(--focus);
   outline-offset: 2px;
@@ -293,7 +294,7 @@ a:hover {
 .skip:focus {
   left: var(--space-3);
   top: var(--space-3);
-  z-index: 60;
+  z-index: var(--z-skip);
   padding: var(--space-3) var(--space-4);
   background: var(--ink);
   color: var(--paper);
@@ -458,11 +459,6 @@ textarea,
 .code .copy {
   transition: border-color var(--duration) var(--ease-out), background var(--duration) var(--ease-out),
               color var(--duration) var(--ease-out);
-}
-
-select:hover,
-textarea:hover {
-  border-color: var(--accent);
 }
 
 /* And every control that is pressed rather than typed into gives under the finger and comes back.
@@ -879,11 +875,6 @@ h3 {
   margin-inline: calc(var(--row-bleed) * -1);
 }
 
-.hoverable:hover,
-.tbl tbody tr:hover {
-  background: var(--paper-sunk);
-}
-
 /* SURFACE -----------------------------------------------------------------
    Border and radius, and no reaction: a surface is not a control, so it must
    not behave like one under the pointer. */
@@ -945,21 +936,11 @@ h3 {
   box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
-.cta:hover {
-  background: var(--accent-dark);
-  border-color: var(--accent-dark);
-  color: var(--on-accent);
-  text-decoration: none;
-  transform: translateY(-1px);
-  box-shadow: 0 12px 28px color-mix(in srgb, var(--accent) 34%, transparent);
-}
-
 /* Nothing to press yet. An outline on the sheet still reads as a button waiting to be used, so this
    one says otherwise in three ways at once: it is set into the paper rather than raised off it, its
    edge is broken, and the pointer refuses. The label keeps --ink-soft, 6.9:1 on the sunk paper, so
    "not available" is never spelled as "hard to read". */
-.cta[aria-disabled="true"],
-.cta[aria-disabled="true"]:hover {
+.cta[aria-disabled="true"] {
   background: var(--paper-sunk);
   border-style: dashed;
   border-color: var(--rule-strong);
@@ -992,7 +973,7 @@ h3 {
  * half by the box it is explaining. */
 .tip {
   position: fixed;
-  z-index: 80;
+  z-index: var(--z-tip);
   max-width: min(18rem, calc(100vw - var(--space-8)));
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
@@ -1147,10 +1128,6 @@ h3 {
 }
 
 
-.ch:hover .ch__key {
-  color: var(--accent);
-}
-
 /* A code sample: the language it is in, the one control it needs, and highlighting done when the
    page was built.
 
@@ -1242,11 +1219,6 @@ h3 {
   opacity: 1;
 }
 
-.code .copy:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
 .code .copy[data-copied] {
   opacity: 1;
   background: var(--accent);
@@ -1300,7 +1272,7 @@ figcaption {
 .bar {
   position: sticky;
   top: 0;
-  z-index: 40;
+  z-index: var(--z-header);
   background: var(--paper-sunk);
   border-bottom: var(--hairline) solid var(--rule-strong);
 }
@@ -1329,10 +1301,6 @@ figcaption {
   font-weight: var(--weight-display);
   text-decoration: none;
   white-space: nowrap;
-}
-
-.bar .mark:hover {
-  color: var(--accent);
 }
 
 /* The specimen box keeps room for a descender the Moon M does not have, so its ink sits above the
@@ -1403,11 +1371,6 @@ figcaption {
   text-transform: uppercase;
 }
 
-.menu:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
 /* Three bars, drawn rather than typed, so no icon font or image is needed for them. The middle one
    is the element's own box; the other two are its edges. */
 .menu__bars {
@@ -1458,11 +1421,6 @@ figcaption {
   white-space: nowrap;
 }
 
-.bar nav a:hover {
-  color: var(--accent);
-  text-decoration: underline;
-}
-
 /* The page you are on. aria-current carries it to a screen reader; the underline and the colour
    carry it to everyone else, so the state is never colour alone. */
 .bar nav a[aria-current="page"] {
@@ -1508,16 +1466,21 @@ footer a {
   color: var(--accent);
 }
 
-/* Every link that leaves the site carries this, and no link within it does. The
-   markup is written once by tools/site_assets.py (open_external), which is also
-   where the link gets rel="noopener noreferrer". */
-.external-icon {
+/* Every link that leaves the site carries this arrow, and no link within it does:
+   only a link with a scheme leaves, and every address inside the site is relative.
+   It is drawn here once rather than written into each link. tools/site_assets.py
+   (open_external) gives the same links their new tab and rel="noopener noreferrer". */
+a[href^="http"]::after {
+  content: "";
+  display: inline-block;
   flex: none;
   width: 0.7em;
   height: 0.7em;
   margin-left: 0.35em;
   vertical-align: baseline;
   opacity: 0.8;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.6 8.4 8.4 3.6M4.8 3.6h3.6v3.6'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 
@@ -1896,4 +1859,73 @@ footer a {
 .pair dd {
   margin: 0;
   min-width: 0;
+}
+
+
+/* ===========================================================================
+   Interaction
+
+   Every reaction to a pointer resting on something, in one place. Under
+   (hover: hover) and (pointer: fine) only: a finger has no resting state, and a
+   phone that keeps a tapped control in its hover colour, or lifted, leaves the
+   page looking pressed after the finger has gone. The copy button's reveal is
+   not here: it stays with .code, because a tap has to reveal it too.
+   =========================================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    color: var(--accent-dark);
+    text-decoration-color: currentColor;
+  }
+
+  select:hover,
+  textarea:hover {
+    border-color: var(--accent);
+  }
+
+  .hoverable:hover,
+  .tbl tbody tr:hover {
+    background: var(--paper-sunk);
+  }
+
+  .cta:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+    color: var(--on-accent);
+    text-decoration: none;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--accent) 34%, transparent);
+  }
+
+  /* Nothing to press yet, so nothing lifts: the disabled look from .cta stays. */
+  .cta[aria-disabled="true"]:hover {
+    background: var(--paper-sunk);
+    border-color: var(--rule-strong);
+    color: var(--ink-soft);
+    transform: none;
+    box-shadow: none;
+  }
+
+  .ch:hover .ch__key {
+    color: var(--accent);
+  }
+
+  .code .copy:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .bar .mark:hover {
+    color: var(--accent);
+  }
+
+  .menu:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .bar nav a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
 }

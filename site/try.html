@@ -6,7 +6,7 @@
 {% block head %}
 {# This page sets live text in the webfont, so it is worth fetching before the stylesheet
    asks for it. Every other page draws its specimens as outlines and never loads it. #}
-<link rel="preload" href="{{ TO_ROOT }}fonts/webfonts/MoonUniform-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ asset('fonts/webfonts/MoonUniform-Regular.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ asset('static/try.css') }}">
 {% endblock %}
 {% block script %}<script src="{{ asset('static/try.js') }}"></script>{% endblock %}

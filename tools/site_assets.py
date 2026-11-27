@@ -552,26 +552,49 @@ def doc(path, text):
     return repo_link(DOC_BASE + path if path else md.REPOSITORY, text)
 
 
+# A relative font address inside a stylesheet, such as url("../fonts/webfonts/X.woff2").
+CSS_FONT_URL = re.compile(r'url\("\.\./(fonts/[^"?#]+)"\)')
+
+
+def published_bytes(path):
+    """The bytes the deploy publishes at a site path: a file of site/, or a font of fonts/.
+
+    A stylesheet is published with its font addresses versioned (versioned_css), so its own
+    version follows the fonts it names as well as its own text.
+    """
+    if path.startswith('fonts/'):
+        with open(os.path.join(ROOT, path), 'rb') as f:
+            return f.read()
+    with open(os.path.join(ROOT, 'site', path), 'rb') as f:
+        data = f.read()
+    if path.endswith('.css'):
+        data = versioned_css(data.decode('utf-8')).encode('utf-8')
+    return data
+
+
+def versioned(path):
+    """A site path with the version of what is published there: <path>?v=<8 hex of its sha256>."""
+    return f'{path}?v={hashlib.sha256(published_bytes(path)).hexdigest()[:8]}'
+
+
 @pass_context
 def asset(context, path):
     """A static file, relative to the page asking, addressed by what is in it.
 
     Without this the browser keeps whatever copy of the stylesheet it already has, and a fix that
     is deployed is a fix the reader does not see. The name changes when the bytes change, so a
-    cached copy is never the wrong copy.
+    cached copy is never the wrong copy. Every local file a page names goes through here: the
+    stylesheets, scripts, images, icons and the fonts it preloads (site standard of 2026-09-26).
     """
-    with open(os.path.join(ROOT, 'site', path), 'rb') as f:
-        digest = hashlib.sha256(f.read()).hexdigest()[:8]
-    return Markup(f'{html.escape(context.get("TO_ROOT", "") + path)}?v={digest}')
+    return Markup(html.escape(context.get('TO_ROOT', '') + versioned(path)))
 
 
-# The arrow every link that leaves the site carries, and no link within it does. One icon and one
-# implementation, marked aria-hidden because the arrow repeats nothing a screen reader needs: the
-# link already says where it goes.
-EXTERNAL_ICON = ('<svg class="external-icon" viewBox="0 0 12 12" width="12" height="12" fill="none" '
-                 'aria-hidden="true" focusable="false"><path d="M3.6 8.4 8.4 3.6M4.8 3.6h3.6v3.6" '
-                 'stroke="currentColor" stroke-width="1.5" stroke-linecap="round" '
-                 'stroke-linejoin="round"/></svg>')
+def versioned_css(text):
+    """A stylesheet with each font it loads addressed by the font's content, as asset() does.
+
+    The address must match the page's preload of the same font, or the browser fetches it twice.
+    """
+    return CSS_FONT_URL.sub(lambda m: f'url("../{versioned(m.group(1))}")', text)
 
 
 def open_external(page):
@@ -582,15 +605,11 @@ def open_external(page):
     so the masthead's own navigation and the page fragments stay in the tab the reader is in, and
     a mail address is left to open the reader's mail program rather than a blank tab.
 
-    The same pass appends the arrow, so the two halves of "this link leaves the site" — where it
-    opens and what it looks like — are decided in one place and can never disagree.
+    What it looks like is site.css's a[href^="http"]::after, drawn once in CSS on the same test,
+    a scheme in the address, so the two halves of "this link leaves the site" cannot disagree.
     """
-    page = re.sub(r'<a (?![^>]*\btarget=)(?=[^>]*href="https?://)',
+    return re.sub(r'<a (?![^>]*\btarget=)(?=[^>]*href="https?://)',
                   '<a target="_blank" rel="noopener noreferrer" ', page)
-    return re.sub(r'(<a [^>]*href="https?://[^"]*"[^>]*>)((?:(?!</a>).)*?)</a>',
-                  lambda m: m.group(0) if 'external-icon' in m.group(2)
-                  else f'{m.group(1)}{m.group(2)}{EXTERNAL_ICON}</a>',
-                  page, flags=re.S)
 
 
 # Values the templates share, named once here rather than repeated as literals in the markup.
@@ -795,13 +814,21 @@ def write_robots(out_dir):
 
 
 def copy_assets(template_dir, out_dir):
-    """Copies site/static verbatim. Stylesheets and scripts are files, not strings in a template."""
+    """Copies site/static. Stylesheets and scripts are files, not strings in a template.
+
+    A stylesheet is the one file changed on the way: its font addresses are versioned, so it is
+    written exactly as published_bytes() hashed it.
+    """
     source = os.path.join(template_dir, 'static')
     if not os.path.isdir(source):
         return
     target = os.path.join(out_dir, 'static')
     shutil.rmtree(target, ignore_errors=True)
     shutil.copytree(source, target)
+    for name in sorted(os.listdir(target)):
+        if name.endswith('.css'):
+            with open(os.path.join(target, name), 'wb') as f:
+                f.write(published_bytes(f'static/{name}'))
     print(f'copied {source} -> {target}')
 
 
