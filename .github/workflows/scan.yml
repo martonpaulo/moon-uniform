@@ -1,0 +1,36 @@
+# Scan (bench-setup ci-pipelines.md, "Scan for vulnerabilities each week"): a new advisory arrives
+# without a push, so the build chain in requirements.txt is audited each Monday and on demand.
+# pip-audit resolves the floors in requirements.txt to what a fresh install would get. A red run is
+# the report: GitHub mails the owner, and the fix is a dependency update or a recorded reason. No
+# secret: the token only reads.
+name: Scan
+
+on:
+  schedule:
+    - cron: "37 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scan
+  cancel-in-progress: false
+
+jobs:
+  vulnerabilities:
+    runs-on: [self-hosted, ci-runner]  # skill-deck#1008: the Hetzner runner, no Actions minutes
+    timeout-minutes: 15
+    steps:
+      - name: Check the runner's disk and memory
+        run: ci-runner-health
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: pip-audit
+        run: |
+          # A venv, since the self-hosted runner's system Python refuses a pip install (PEP 668).
+          python3 -m venv "$RUNNER_TEMP/pip-audit"
+          "$RUNNER_TEMP/pip-audit/bin/pip" install --quiet pip-audit==2.9.0
+          "$RUNNER_TEMP/pip-audit/bin/python" -m pip_audit --strict -r requirements.txt

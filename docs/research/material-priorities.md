@@ -97,7 +97,7 @@ This is the primary table to keep updated.
 |---:|---|---|---|---|---|---|---|
 | 1 | `MAT-RNIB-1996` | **M0** | RNIB, _Moon Transcribers Instruction Manual_ (Apr 1996) | `MISSING` + partial witnesses | **No complete copy located** | Request from RNIB Heritage / Cecil Rosen Research Library / Archive | Authoritative Grade 2 rules, exceptions, capitals, numerals, page layout |
 | 2 | `MAT-RNIB-2008` | **M1** | _Identifying Areas of Research into an Alternative Tactile Reading Code_ | `FULL-UNREVIEWED` | **Yes, official RNIB DOCX** | Download, hash, read completely | Modern target users, tactile-code requirements, research gaps |
-| 3 | `MAT-DOTTED-2003` | **M1** | Douglas, McLinden & McCall, _Dotted Moon_ report | `FULL-UNREVIEWED` | **Yes, official University of Birmingham PDF** | Download, hash, read completely | Direct evidence for dotted Moon, tactile use, embossers, Issues #1/#10 |
+| 3 | `MAT-DOTTED-2003` | **M1** | Douglas, McLinden & McCall, _Dotted Moon_ report | `FULL-UNREVIEWED` | **Yes, official University of Birmingham PDF** | Download, hash, read completely | Direct evidence for dotted Moon, tactile use, embossers, Issues [#1](https://github.com/martonpaulo/moon-uniform/issues/1)/#10 |
 | 4 | `MAT-RNIB-2009` | **M1** | _International Survey of Tactile Reading Codes_ | `FULL-UNREVIEWED` | **Yes, official RNIB DOCX** | Download, hash, read completely | International tactile-code context and user needs |
 | 5 | `MAT-RNIB-2011` | **M1** | Cryer, Home & Wilkins, _User Requirements for Moon_ | `MISSING` | **No original located** | Request original from RNIB | Expert requirements for modern Moon users and teachers |
 | 6 | `MAT-DBT-RUNTIME` | **M1** | Duxbury DBT clean English/Moon runtime | `NEEDS-RUNTIME` | Installer/demo free; **clean output not free in demo** | Obtain legitimate clean runtime or vendor-generated test output | Differential oracle for Grade ½/1/2, contractions, capitals, punctuation |
@@ -106,12 +106,12 @@ This is the primary table to keep updated.
 | 9 | `MAT-PERKINS-1910` | **M1** | _List of Moon Type Books in the Circulating Library_ | `FULL-UNREVIEWED` | **Yes, HathiTrust Full View** | Read all 9 pages and extract titles/holdings | Discovery multiplier for surviving Moon books |
 | 10 | `MAT-LOC-MOON-1941` | **M1** | LOC, _Books in Moon Placed in the Distributing Libraries_ | `FULL-UNREVIEWED` | **Yes, HathiTrust Full View** | Extract every title/library/edition | Discovery multiplier for 20th-century Moon holdings |
 | 11 | `MAT-MAG-1927` | **M1** | _The Moon Magazine_, vol. 86 no. 5, May 1927 | `PARTIAL` | **No full issue located** | Locate complete fascicle / request scan | Larger historical corpus for contractions, punctuation, layout |
-| 12 | `MAT-ARMENIAN-CORPUS` | **M1** | Armenian Moon books: Psalms 34/86, John 3, Primer | `CATALOGUED` | **No page scans located** | Trace copies through RNIB/Perkins/APH/BL/other tactile collections | Could resolve most/all missing Armenian mapping in Issue #4 |
-| 13 | `MAT-PORTUGUESE-JOHN3` | **M1** | Portuguese _John, chap. 3_ in Moon | `CATALOGUED` | **No page scans located** | Trace surviving copy and obtain readable pages | Historical Portuguese accents, punctuation, possible abbreviations, Issue #5 |
-| 14 | `MAT-MOONWRITER-1986` | **M2** | Possum Moon-Writer _User's Handbook_ | `CATALOGUED` / `MISSING` | **No handbook scan located** | Request scan from APH using accession 1992.359 | Verify `ss05` letterforms and stroke geometry, Issue #6 |
+| 12 | `MAT-ARMENIAN-CORPUS` | **M1** | Armenian Moon books: Psalms 34/86, John 3, Primer | `CATALOGUED` | **No page scans located** | Trace copies through RNIB/Perkins/APH/BL/other tactile collections | Could resolve most/all missing Armenian mapping in Issue [#4](https://github.com/martonpaulo/moon-uniform/issues/4) |
+| 13 | `MAT-PORTUGUESE-JOHN3` | **M1** | Portuguese _John, chap. 3_ in Moon | `CATALOGUED` | **No page scans located** | Trace surviving copy and obtain readable pages | Historical Portuguese accents, punctuation, possible abbreviations, Issue [#5](https://github.com/martonpaulo/moon-uniform/issues/5) |
+| 14 | `MAT-MOONWRITER-1986` | **M2** | Possum Moon-Writer _User's Handbook_ | `CATALOGUED` / `MISSING` | **No handbook scan located** | Request scan from APH using accession 1992.359 | Verify `ss05` letterforms and stroke geometry, Issue [#6](https://github.com/martonpaulo/moon-uniform/issues/6) |
 | 15 | `MAT-AFB-1958` | **M2** | AFB, _Manuals for Instruction in Braille and Moon Type_ | `CATALOGUED` | **No pamphlet scan located** | Request 11-page pamphlet from AFB/Migel holdings | Independent 1958 instructional snapshot |
 | 16 | `MAT-MOONSOCIETY-1943` | **M2** | Moon Society teaching set / Hilda Bradfield | `PARTIAL` | Museum page/video, not page-complete | Request full page images | Teaching practice, alphabet/numbers/signs, finger-training material |
-| 17 | `MAT-ESPERANTO-HISTORY` | **M2** | Blind Esperanto historical corpus | `FULL-UNREVIEWED` / partial subitems | **At least one major PDF is complete/free** | Mine for Moon references and alternative tactile-code evidence | Issue #21 historical search |
+| 17 | `MAT-ESPERANTO-HISTORY` | **M2** | Blind Esperanto historical corpus | `FULL-UNREVIEWED` / partial subitems | **At least one major PDF is complete/free** | Mine for Moon references and alternative tactile-code evidence | Issue [#21](https://github.com/martonpaulo/moon-uniform/issues/21) historical search |
 | 18 | `MAT-WAIT-1916` | **M3** | Wait, _New Aspects of the Uniform Type Folly_ | `FULL-UNREVIEWED` | **Yes, free PDF** | Read for Moon-specific claims and references | Historical context and citation leads |
 | 19 | `MAT-NIB-CAT-1915` | **M3** | National Institute for the Blind supplementary catalogue | `CATALOGUED` / search-only | **No: HathiTrust is limited/search-only** | Seek another scan or library reproduction | Book-title and publication discovery |
 | 20 | `MAT-PERKINS-VISUAL` | **M2** | Perkins Moon visual/archive holdings | `PARTIAL` | **Yes to online images; reuse restricted** | Systematically inspect all Moon images and finding aids | Primary visual evidence and archival leads |
@@ -159,7 +159,7 @@ Duxbury says its tables are based on the April 1996 RNIB manual and were develop
 
 ### Related issues
 
-- **#3** Obtain the RNIB Grade 2 manual and check contraction rules.
+- **[#3](https://github.com/martonpaulo/moon-uniform/issues/3)** Obtain the RNIB Grade 2 manual and check contraction rules.
 - Indirectly affects any future claim of certified or normative transcription.
 
 ### Acquisition route
@@ -252,8 +252,8 @@ Its executive summary reports that:
 
 This is directly relevant to:
 
-- **Issue #1** tactile evaluation;
-- **Issue #10** dot-matrix/braille-device distinctions;
+- **Issue [#1](https://github.com/martonpaulo/moon-uniform/issues/1)** tactile evaluation;
+- **Issue [#10](https://github.com/martonpaulo/moon-uniform/issues/10)** dot-matrix/braille-device distinctions;
 - design assumptions in `MoonUniformDotty`;
 - future embosser testing.
 
@@ -599,7 +599,7 @@ Existence is confirmed. **Readable page scans have not been located.**
 
 ### Issue impact
 
-Directly relevant to **Issue #4**, which currently has only a small set of Armenian letters attested.
+Directly relevant to **Issue [#4](https://github.com/martonpaulo/moon-uniform/issues/4)**, which currently has only a small set of Armenian letters attested.
 
 A sufficiently complete Armenian Psalm text could exercise many more Armenian characters than the small known specimen.
 
@@ -663,7 +663,7 @@ The physical handbook is confirmed. No complete scan has been located.
 
 ### Issue impact
 
-Directly relevant to **Issue #6**.
+Directly relevant to **Issue [#6](https://github.com/martonpaulo/moon-uniform/issues/6)**.
 
 ### Request wording
 
@@ -768,7 +768,7 @@ Austrian National Library planned-languages digital collection lists the title:
 
 https://www.onb.ac.at/eo/sammlungen/kolekto-por-planlingvoj/digitaj-dokumentoj/libroj
 
-### Why this matters for Issue #21
+### Why this matters for Issue [#21](https://github.com/martonpaulo/moon-uniform/issues/21)
 
 No historical Moon adaptation for Esperanto has yet been located.
 
@@ -958,17 +958,17 @@ Treat the thesis bibliography as a graph of archives and catalogues, not just a 
 
 | GitHub issue | Materials most likely to advance it |
 |---|---|
-| **#1 — tactile evaluation** | Dotted Moon 2003; RNIB 2008; RNIB 2009; RNIB 2011; actual Moon readers; physical embossing |
-| **#2 — Windows/DirectWrite** | No major external historical source required; runtime/device testing |
-| **#3 — RNIB Grade 2 manual** | RNIB 1996 manual; Duxbury clean runtime; Duxbury documentation |
-| **#4 — Armenian mapping** | Armenian Psalms 34/86; Armenian John 3; Armenian Primer; Fulas; historical catalogues |
-| **#5 — Portuguese Moon material** | Portuguese John 3; Fulas; foreign-language catalogues |
-| **#6 — Possum Moonwriter** | APH accession 1992.359 handbook; Moonwriter archival literature |
-| **#7 — Google Fonts** | Not primarily source-blocked |
-| **#8 — repository public/private** | Not source-blocked |
-| **#9 — 1.0 release** | Blocked mainly by Issue #1 |
-| **#10 — dot-matrix/braille output** | Dotted Moon 2003; real embosser/refreshable device testing |
-| **#21 — Esperanto** | Blind Esperanto history; Adams 1913; planned-language archives; RNIB/Perkins/APH catalogues |
+| **[#1](https://github.com/martonpaulo/moon-uniform/issues/1) — tactile evaluation** | Dotted Moon 2003; RNIB 2008; RNIB 2009; RNIB 2011; actual Moon readers; physical embossing |
+| **[#2](https://github.com/martonpaulo/moon-uniform/issues/2) — Windows/DirectWrite** | No major external historical source required; runtime/device testing |
+| **[#3](https://github.com/martonpaulo/moon-uniform/issues/3) — RNIB Grade 2 manual** | RNIB 1996 manual; Duxbury clean runtime; Duxbury documentation |
+| **[#4](https://github.com/martonpaulo/moon-uniform/issues/4) — Armenian mapping** | Armenian Psalms 34/86; Armenian John 3; Armenian Primer; Fulas; historical catalogues |
+| **[#5](https://github.com/martonpaulo/moon-uniform/issues/5) — Portuguese Moon material** | Portuguese John 3; Fulas; foreign-language catalogues |
+| **[#6](https://github.com/martonpaulo/moon-uniform/issues/6) — Possum Moonwriter** | APH accession 1992.359 handbook; Moonwriter archival literature |
+| **[#7](https://github.com/martonpaulo/moon-uniform/issues/7) — Google Fonts** | Not primarily source-blocked |
+| **[#8](https://github.com/martonpaulo/moon-uniform/issues/8) — repository public/private** | Not source-blocked |
+| **[#9](https://github.com/martonpaulo/moon-uniform/issues/9) — 1.0 release** | Blocked mainly by Issue [#1](https://github.com/martonpaulo/moon-uniform/issues/1) |
+| **[#10](https://github.com/martonpaulo/moon-uniform/issues/10) — dot-matrix/braille output** | Dotted Moon 2003; real embosser/refreshable device testing |
+| **[#21](https://github.com/martonpaulo/moon-uniform/issues/21) — Esperanto** | Blind Esperanto history; Adams 1913; planned-language archives; RNIB/Perkins/APH catalogues |
 
 ---
 

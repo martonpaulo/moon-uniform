@@ -45,7 +45,7 @@ check(lines[1] == ['moonA', 'moonB'], f'second line should hold the two cells of
 check(list(reversed(lines[1])) == ['moonB', 'moonA'], 'a reverse line must present the cells right to left')
 
 # an ignorable character occupies no cell at all
-cells = [name for name, is_space in bou.shape_cells(hbfont, font, 'a​b', {}, upm)]
+cells = [name for name, is_space in bou.shape_cells(hbfont, font, 'a\u200bb', {}, upm)]
 check(cells == ['moonA', 'moonB'], f'zero-width characters must not take a cell, got {cells}')
 
 # --- F05: specimen completeness and page bounds -----------------------------------------------

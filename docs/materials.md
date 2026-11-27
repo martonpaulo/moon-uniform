@@ -11,6 +11,15 @@ the input it was and is never edited. This file is the working answer to it.
 Every row carries a link, including the rows that are done, so anything can be opened again without
 rediscovering where it lives.
 
+## Contents
+
+- [How to read the states](#how-to-read-the-states)
+- [1. Wanted — the ten that would change the most](#1-wanted--the-ten-that-would-change-the-most)
+- [2. Read](#2-read)
+- [3. Leads found while reading](#3-leads-found-while-reading)
+- [4. Things a machine could not fetch](#4-things-a-machine-could-not-fetch)
+- [5. Rules this tracker follows](#5-rules-this-tracker-follows)
+
 ## How to read the states
 
 | State | Meaning |
@@ -31,15 +40,15 @@ targeted, **M3** context.
 
 | # | Material | Priority | State | Where it is | What it would settle |
 |---|---|---|---|---|---|
-| 1 | RNIB, *Moon Transcribers Instruction Manual*, April 1996 | **M0** | Not located | [RNIB Research Library](https://www.rnib.org.uk/professionals/research-and-data/the-rnib-research-library/), [RNIB Archive](https://www.rnib.org.uk/professionals/research-and-data/rnib-archive/) | The normative Grade 2 rules, the complete exception list, and §3.4 — the capital indicator's shape (#3) |
+| 1 | RNIB, *Moon Transcribers Instruction Manual*, April 1996 | **M0** | Not located | [RNIB Research Library](https://www.rnib.org.uk/professionals/research-and-data/the-rnib-research-library/), [RNIB Archive](https://www.rnib.org.uk/professionals/research-and-data/rnib-archive/) | The normative Grade 2 rules, the complete exception list, and §3.4 — the capital indicator's shape ([#3](https://github.com/martonpaulo/moon-uniform/issues/3)) |
 | 2 | *The Moon System*, Regency Press, Brighton, 1962 — complete | **M1** | Partial (two plates) | RNIB; no copy located. Two pages survive as photographs in [Fulas 2021](https://repositorio.pucsp.br/jspui/handle/handle/24546), p. 230 | It already settled the numeral history and the eight base signs from two pages. The rest is likely to settle as much again |
 | 3 | Moon, *A Simplified Alphabet for the use of the Blind* — an original sheet | **M1** | Partial (one photograph) | [Library Company of Philadelphia](https://librarycompany.org/); one photograph in Fulas 2021, p. 218 | Moon's own instructions at full resolution: the classified alphabet, the star numerals, and whether other editions of the sheet differ |
-| 4 | Armenian Moon: *Psalms 34 and 86*; *John, chap. 3*; *Primer* — and Armeno-Turkish *Matthew* (2 vols) | **M1** | Catalogued | No copy located. Listed in [Rutherfurd 1898, Appendix D](https://archive.org/details/williammoonandh00ruthgoog). Two archives hold the right kind of material: the [Bible Society archive at Cambridge](https://www.lib.cam.ac.uk/collections/departments/bible-societys-library/collections) — Moon published his foreign list with the BFBS, and its [manuscripts](https://archivesearch.lib.cam.ac.uk/repositories/2/resources/1172) run to some 500 items in about 180 languages — and the [ABCFM archives at Harvard](https://library.harvard.edu/collections/american-board-commissioners-foreign-missions-archives), because John 3 was circulating in Anatolia by January 1865 through Dr Riggs, an American Board missionary | The 26 Armenian letters Everson leaves blank (#4) |
-| 5 | Portuguese *John, chap. 3* | **M1** | Catalogued | No copy located. Listed in the same two catalogues; c. 1850–1873. The [Bible Society archive at Cambridge](https://www.lib.cam.ac.uk/collections/departments/bible-societys-library/collections) is the same route as item 4, and the likelier of the two for a Portuguese scripture portion | Whether Portuguese Moon marked accents, and whether it contracted anything (#5) |
+| 4 | Armenian Moon: *Psalms 34 and 86*; *John, chap. 3*; *Primer* — and Armeno-Turkish *Matthew* (2 vols) | **M1** | Catalogued | No copy located. Listed in [Rutherfurd 1898, Appendix D](https://archive.org/details/williammoonandh00ruthgoog). Two archives hold the right kind of material: the [Bible Society archive at Cambridge](https://www.lib.cam.ac.uk/collections/departments/bible-societys-library/collections) — Moon published his foreign list with the BFBS, and its [manuscripts](https://archivesearch.lib.cam.ac.uk/repositories/2/resources/1172) run to some 500 items in about 180 languages — and the [ABCFM archives at Harvard](https://library.harvard.edu/collections/american-board-commissioners-foreign-missions-archives), because John 3 was circulating in Anatolia by January 1865 through Dr Riggs, an American Board missionary | The 26 Armenian letters Everson leaves blank ([#4](https://github.com/martonpaulo/moon-uniform/issues/4)) |
+| 5 | Portuguese *John, chap. 3* | **M1** | Catalogued | No copy located. Listed in the same two catalogues; c. 1850–1873. The [Bible Society archive at Cambridge](https://www.lib.cam.ac.uk/collections/departments/bible-societys-library/collections) is the same route as item 4, and the likelier of the two for a Portuguese scripture portion | Whether Portuguese Moon marked accents, and whether it contracted anything ([#5](https://github.com/martonpaulo/moon-uniform/issues/5)) |
 | 6 | Cryer, Home & Wilkins, *User Requirements for Moon*, RNIB, 2011 | **M1** | Not located | RNIB. Known only from [a later citation](https://pmc.ncbi.nlm.nih.gov/articles/PMC6884670/); request it with item 1 | What teachers and specialists said Moon readers actually need |
 | 7 | *The Moon Magazine*, vol. 86 no. 5, May 1927 — the complete issue | **M1** | Partial (cover key and p. 42, via Everson) | RNIB Archive, British Library, Perkins — and [US libraries received it monthly](https://archive.org/details/booksinmoonplace1940libr) into the 1940s | Many pages of running text instead of one, to test the contraction rules against |
 | 8 | Clean Duxbury English/Moon output, outside demo mode | **M1** | Needs a person | Any licensed user, or Duxbury Systems; the corpus to run is in [`duxbury-mac-inspection.md`](duxbury-mac-inspection.md) | Whether seven candidate contractions found in its tables are real rules (catalogue §5f-i) |
-| 9 | Possum Moon-Writer *User's Handbook* (draft, with tactile graphics) | **M2** | Needs a person | [The Dot Experience](https://thedotexperience.org/), formerly the APH Museum, accession **1992.359**. A [Perkins Archive photograph](https://www.flickr.com/photos/perkinsarchive/9009763170) shows the machine | Whether the `ss05` letterforms and their stroke order are right (#6) |
+| 9 | Possum Moon-Writer *User's Handbook* (draft, with tactile graphics) | **M2** | Needs a person | [The Dot Experience](https://thedotexperience.org/), formerly the APH Museum, accession **1992.359**. A [Perkins Archive photograph](https://www.flickr.com/photos/perkinsarchive/9009763170) shows the machine | Whether the `ss05` letterforms and their stroke order are right ([#6](https://github.com/martonpaulo/moon-uniform/issues/6)) |
 | 10 | Campbell, *The Gospel of Matthew Adapted for Blind Readers on the Island of Formosa*, 1888 | **M2** | Partial (one page) | [University of Glasgow Special Collections](https://www.gla.ac.uk/myglasgow/library/collections/specialcollections/); one page is reproduced in [Chiu 2023](https://doi.org/10.1080/00309230.2023.2269860) | The complete Revised Moon alphabet and its seven tone marks (§8b) |
 
 Requests to institutions should quote the exact title. For item 1, add "section 3.4" — it identifies
@@ -75,7 +84,7 @@ A search that found nothing is a result, and repeating it is waste.
 
 | Question | What was searched | Result |
 |---|---|---|
-| Is there a historical Moon adaptation for Esperanto? | *Historio de la Esperanto-movado inter la blinduloj*, complete text, 334 pages | **Zero** occurrences of "Moon". Strong negative for the main historical corpus of the blind Esperanto movement; it does not prove no adaptation ever existed (#21) |
+| Is there a historical Moon adaptation for Esperanto? | *Historio de la Esperanto-movado inter la blinduloj*, complete text, 334 pages | **Zero** occurrences of "Moon". Strong negative for the main historical corpus of the blind Esperanto movement; it does not prove no adaptation ever existed ([#21](https://github.com/martonpaulo/moon-uniform/issues/21)) |
 | Does Wait 1916 say anything about Moon? | Complete pamphlet, 27 pages | "Moon type" appears in the title only. No Moon-specific factual claim, and no citation lead |
 | Does the Perkins 1910 list hold foreign-language Moon? | Complete 9-page list | English titles only. Useful for the survival record, useless for letterforms |
 | Do the RNIB 2008 and 2009 reports illustrate the alphabet? | Both DOCX files, all embedded media | The Appendix 1 figure is an **unresolved embedded-object placeholder**, not a chart. Only the prose description survives |

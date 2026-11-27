@@ -8,6 +8,28 @@ repository. This document preserves that report and adds the context needed to r
 The Portuguese HTML and private visual appendix remain outside Git. No proposed catalogue-rule,
 font, source-code or configuration change is implemented by archiving this report.
 
+## Contents
+
+- [For the next agent: start here](#for-the-next-agent-start-here)
+- [Assessment](#assessment)
+- [Scope and approach](#scope-and-approach)
+- [Inputs and identity](#inputs-and-identity)
+- [Extraction and checks](#extraction-and-checks)
+- [Located Moon assets](#located-moon-assets)
+- [Confirmed configuration and documented rules](#confirmed-configuration-and-documented-rules)
+- [Compiled rule evidence](#compiled-rule-evidence)
+- [Help evidence and conflicts](#help-evidence-and-conflicts)
+- [Candidate rules and their significance](#candidate-rules-and-their-significance)
+- [Corrections I propose for the catalogue](#corrections-i-propose-for-the-catalogue)
+- [Architectural and product considerations](#architectural-and-product-considerations)
+- [Prioritised follow-up proposals](#prioritised-follow-up-proposals)
+- [Visual evidence](#visual-evidence)
+- [Completed original investigation and report validation](#completed-original-investigation-and-report-validation)
+- [Validation boundary and next evidence](#validation-boundary-and-next-evidence)
+- [Appendix A: reproducing the static extraction](#appendix-a-reproducing-the-static-extraction)
+- [Appendix B: running DBT on a Mac](#appendix-b-running-dbt-on-a-mac)
+- [Archival validation](#archival-validation)
+
 ## For the next agent: start here
 
 ### Objective and authority

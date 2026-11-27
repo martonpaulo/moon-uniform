@@ -27,6 +27,7 @@ validate:
 	$(MAKE) proof specimen site
 	$(PY) tests/seo.py
 	$(PY) tests/repository_links.py
+	$(MAKE) baseline-checks
 
 check-generated:
 	git diff --exit-code --stat -- sources/moon.fea docs/braille-transport-table.md
@@ -111,3 +112,11 @@ site: boustrophedon
 
 clean:
 	rm -rf sources/__pycache__ tests/__pycache__ tools/__pycache__ build/site
+
+# The Workbench baseline's repository checks, unchanged copies under scripts/ (#44).
+.PHONY: baseline-checks
+baseline-checks:
+	python3 scripts/text_check.py .
+	python3 scripts/issue_links.py . --repo martonpaulo/moon-uniform
+	python3 scripts/dry_check.py
+	python3 scripts/sleep_guard.py .

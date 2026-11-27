@@ -10,6 +10,17 @@ owner's explicit authorisation, and [`product.md`](product.md) records that this
 publish on its own initiative. This file exists so that when the decision is made, the conditions
 are already known rather than discovered halfway through.
 
+## Contents
+
+- [1. The gate that comes before all the others](#1-the-gate-that-comes-before-all-the-others)
+- [2. The repository can be made public](#2-the-repository-can-be-made-public)
+- [3. The licence obligations are met](#3-the-licence-obligations-are-met)
+- [4. The binaries are correct, and it is proved rather than assumed](#4-the-binaries-are-correct-and-it-is-proved-rather-than-assumed)
+- [5. The version is the version everywhere](#5-the-version-is-the-version-everywhere)
+- [6. What a release contains](#6-what-a-release-contains)
+- [7. If the family is ever submitted to Google Fonts](#7-if-the-family-is-ever-submitted-to-google-fonts)
+- [8. Things that are explicitly not required](#8-things-that-are-explicitly-not-required)
+
 ## 1. The gate that comes before all the others
 
 **Nobody has read this font by touch.** Stroke weights and cell sizes are typographic decisions

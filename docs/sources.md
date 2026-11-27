@@ -17,6 +17,16 @@ rediscovered. What is still **wanted**, and who holds it, is tracked separately 
 
 ---
 
+## Contents
+
+- [1. The primary sources of the script](#1-the-primary-sources-of-the-script)
+- [2. Standards and infrastructure](#2-standards-and-infrastructure)
+- [2b. Modern research on Moon readers](#2b-modern-research-on-moon-readers)
+- [2c. Historical catalogues and holdings](#2c-historical-catalogues-and-holdings)
+- [3. Leads not yet obtained](#3-leads-not-yet-obtained)
+- [4. Other sources consulted](#4-other-sources-consulted)
+- [5. What this repository stores](#5-what-this-repository-stores)
+
 ## 1. The primary sources of the script
 
 | Source | Where to obtain it | Access | What it established here | Rights |
@@ -72,7 +82,7 @@ Read in full on 2026-09-06; all public domain.
 | **Library of Congress, Division for the Blind.** *Books in Moon Placed in the Distributing Libraries, July 1940 – June 1941*, Washington: GPO, 1941 | [Internet Archive](https://archive.org/details/booksinmoonplace1940libr) · [HathiTrust](https://catalog.hathitrust.org/Record/102604622) | The **24 US distributing libraries** that held Moon; that Moon books were produced by both the Moon Society in London and the **Braille Institute of America**; and that *Moon Magazine* was still monthly and reaching US libraries in 1940–41 — a route to the complete May 1927 issue |
 | **Pennsylvania Home Teaching Society.** *Catalogue of Books in the "Moon" Type for the Blind*, 1914 and 1924 | [1914](https://archive.org/details/catalogueofbooks00penn_0) · [1924](https://archive.org/details/catalogueofbooks00penn_1) | That American Moon was uncontracted: the society adopted Moon's type "**with its full orthography**, as being the simplest and best suited to the requirements of those who have hardened fingers". A fully spelled level is historical practice, not only a Duxbury code |
 | **Wait, William B.** *New Aspects of the Uniform Type Folly*, New York: Bradstreet Press, 1916 | [Internet Archive PDF](https://archive.org/download/newaspectsofunif00wait/newaspectsofunif00wait.pdf) | **Nothing.** "Moon type" appears in the title and nowhere else in the 27 pages. Recorded so the lead is not chased again |
-| ***Historio de la Esperanto-movado inter la blinduloj***, 334 pp. | [Bitoteko PDF](https://bitoteko.esperanto.es/xmlui/bitstream/handle/11013/5231/Historio_de_la_Esperanto-movado_inter_la_blinduloj_2p.pdf?isAllowed=y&sequence=1) | **Nothing, and that is the finding.** A complete-text search of the main history of the blind Esperanto movement returns **zero** occurrences of "Moon". Strong negative evidence for issue #21; it does not prove no adaptation ever existed |
+| ***Historio de la Esperanto-movado inter la blinduloj***, 334 pp. | [Bitoteko PDF](https://bitoteko.esperanto.es/xmlui/bitstream/handle/11013/5231/Historio_de_la_Esperanto-movado_inter_la_blinduloj_2p.pdf?isAllowed=y&sequence=1) | **Nothing, and that is the finding.** A complete-text search of the main history of the blind Esperanto movement returns **zero** occurrences of "Moon". Strong negative evidence for issue [#21](https://github.com/martonpaulo/moon-uniform/issues/21); it does not prove no adaptation ever existed |
 
 ## 3. Leads not yet obtained
 

@@ -11,6 +11,20 @@ screen capture stay outside the repository. No Duxbury executable, table, font, 
 original chart is redistributed here. The JSON contains this investigation's synthetic inputs,
 observed outputs and selected measurements, not a copy of the translator's implementation.
 
+## Contents
+
+- [Start here: context for the next agent](#start-here-context-for-the-next-agent)
+- [Assessment](#assessment)
+- [Identity and static evidence](#identity-and-static-evidence)
+- [Experiment design and evidence quality](#experiment-design-and-evidence-quality)
+- [Translation findings](#translation-findings)
+- [Interoperability findings](#interoperability-findings)
+- [Application reliability findings](#application-reliability-findings)
+- [Proposals and recommended order](#proposals-and-recommended-order)
+- [Reproduction guide](#reproduction-guide)
+- [Remaining questions](#remaining-questions)
+- [Validation and retention](#validation-and-retention)
+
 ## Start here: context for the next agent
 
 Read current [`../AGENTS.md`](../AGENTS.md), [`product.md`](product.md),

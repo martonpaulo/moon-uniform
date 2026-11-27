@@ -1,0 +1,83 @@
+{
+ "magicValues": {
+  "folders": [],
+  "exclude": [
+   "scripts/dry_check.py",
+   "scripts/issue_links.py",
+   "scripts/live_build_check.py",
+   "scripts/sleep_guard.py",
+   "scripts/text_check.py",
+   "scripts/skd/**"
+  ],
+  "counts": {
+   "docs/research/moon-review-evidence.py": {
+    "number": 8
+   },
+   "site/static/site.js": {
+    "number": 2
+   },
+   "site/static/try.js": {
+    "number": 1
+   },
+   "sources/build_dotty.py": {
+    "number": 35
+   },
+   "sources/build_moon.py": {
+    "number": 343
+   },
+   "sources/gen_fea.py": {
+    "number": 5,
+    "repeated": 12
+   },
+   "tools/banner.py": {
+    "number": 8,
+    "repeated": 1,
+    "url": 1
+   },
+   "tools/boustrophedon.py": {
+    "number": 5,
+    "repeated": 2,
+    "url": 1
+   },
+   "tools/make_favicon.py": {
+    "url": 1
+   },
+   "tools/materials.py": {
+    "number": 4
+   },
+   "tools/proof.py": {
+    "number": 6,
+    "repeated": 2,
+    "url": 1
+   },
+   "tools/site_assets.py": {
+    "number": 2,
+    "url": 4
+   },
+   "tools/specimen.py": {
+    "number": 14,
+    "repeated": 1,
+    "url": 1
+   }
+  }
+ },
+ "duplicates": {
+  "depth": 1,
+  "exclude": [
+   "scripts/skd/**",
+   "fonts/**"
+  ],
+  "counts": {
+   "sources": 5,
+   "tests": 1
+  }
+ },
+ "documents": {
+  "files": [
+   "*.md",
+   "docs/**/*.md"
+  ],
+  "exclude": [],
+  "repeated": {}
+ }
+}

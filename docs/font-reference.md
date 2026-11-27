@@ -7,6 +7,22 @@ Grade 2 contractions are performed by the font itself through OpenType features.
 
 Licensed under the SIL Open Font License 1.1 (see `LICENSE`).
 
+## Contents
+
+- [Files](#files)
+- [Binary checks, and the warnings that stay](#binary-checks-and-the-warnings-that-stay)
+- [Design grid](#design-grid)
+- [Keyboard map (compatible with the RNIB MOON font)](#keyboard-map-compatible-with-the-rnib-moon-font)
+- [Features](#features)
+- [Other scripts (Everson N4128 p. 3 and the 1877 "Specimens" sheet)](#other-scripts-everson-n4128-p-3-and-the-1877-specimens-sheet)
+- [Character coverage](#character-coverage)
+- [Proposed Unicode layer](#proposed-unicode-layer)
+- [Dot-matrix variant and braille transport](#dot-matrix-variant-and-braille-transport)
+- [Line breaking (verified in Chrome)](#line-breaking-verified-in-chrome)
+- [Hinting](#hinting)
+- [What this font is not](#what-this-font-is-not)
+- [Known limitations](#known-limitations)
+
 ## Files
 
 | File | Purpose |
@@ -132,7 +148,7 @@ Composite glyphs occupy whole multiples of the cell. All outlines are overlap-fr
 | `ss02` | StaffsMaths digits ("System 3"): one glyph per digit, marker dot top left | alternate |
 
 There is a fourth historical numeral system the font does **not** draw: the Arabic figures used
-between 1880 and 1937 (catalogue §3d, issue #23).
+between 1880 and 1937 (catalogue §3d, issue [#23](https://github.com/martonpaulo/moon-uniform/issues/23)).
 
 | `ss03` | H as a plain ring (fakoo, 1927 key, old poster), also in digit 8 | alternate |
 | `ss04` | Quotation marks as two high dots (Everson 1BEEA, conjectured) | alternate |
@@ -149,7 +165,7 @@ freehand onto a plate" (McCall and Stone, 1992). Letters constrained by that squ
 different from printed Moon, which is why the set exists. The *exact outlines* are reconstructions
 from secondary diagrams and descriptions: whether A/V/K/X really use one orthogonal side plus a
 diagonal, how far C and D close, and the arc-plus-leg treatment of B/J/F/G/U/W are unverified until
-the Possum handbook is read (#6). `tests/regression.py` freezes the current sequence so it cannot
+the Possum handbook is read ([#6](https://github.com/martonpaulo/moon-uniform/issues/6)). `tests/regression.py` freezes the current sequence so it cannot
 drift by accident; that is a guard, not evidence.
 
 Levels, from the most contracted: **Grade 2** (default) → **1927 style** (`"calt" 0`; what *The Moon Magazine* of 1927
@@ -222,7 +238,7 @@ Kept apart so they can be audited or removed. Each follows an existing Moon patt
 | × | X | print "x" for times |
 | ÷ \ | solidus (four dots) | Everson's conjectured solidus |
 | ± | plus, hyphen | |
-| ¼ ½ ¾ | #1/4, #1/2, #3/4 (numeral sign, digit, solidus, digit) | digits + solidus |
+| ¼ ½ ¾ | [#1](https://github.com/martonpaulo/moon-uniform/issues/1)/4, [#1](https://github.com/martonpaulo/moon-uniform/issues/1)/2, [#3](https://github.com/martonpaulo/moon-uniform/issues/3)/4 (numeral sign, digit, solidus, digit) | digits + solidus |
 | € ¥ ¢ ₫ ₺ | E# Y# C# D# T# | £ = L# (letter + numeral sign) |
 | © ® ™ @ | (C) (R) TM AT | spelled |
 | < | opening triangle; `>` stays THE | RNIB key convention wins |
@@ -296,7 +312,7 @@ surveyed, production on an Enabling Technologies Juliet pro-embosser driven by D
   not.
 
 None of this is a measurement of Moon Uniform Dotty. It is what to ask when a device is finally
-available (issue #10), and it names the six characters to look at first.
+available (issue [#10](https://github.com/martonpaulo/moon-uniform/issues/10)), and it names the six characters to look at first.
 
 ## Line breaking (verified in Chrome)
 

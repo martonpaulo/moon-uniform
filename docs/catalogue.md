@@ -16,6 +16,25 @@ three are never merged, because that difference is what makes the catalogue usab
 
 ---
 
+## Contents
+
+- [0. Names and variants of the system](#0-names-and-variants-of-the-system)
+- [1. The sources this catalogue rests on](#1-the-sources-this-catalogue-rests-on)
+- [2. Letters A–Z (Grade 1)](#2-letters-az-grade-1)
+- [3. Digits: four systems, three of them dated](#3-digits-four-systems-three-of-them-dated)
+- [4. Punctuation and signs](#4-punctuation-and-signs)
+- [5. Grade 2: logograms, suffixes, word abbreviations](#5-grade-2-logograms-suffixes-word-abbreviations)
+- [6. The RNIB MOON font (1998)](#6-the-rnib-moon-font-1998)
+- [7. The Unicode proposal and its status](#7-the-unicode-proposal-and-its-status)
+- [8. Extensions for other languages (1877 specimens; N4128R pp. 2–3)](#8-extensions-for-other-languages-1877-specimens-n4128r-pp-23)
+- [9. Tools, implementations and fonts found on the web](#9-tools-implementations-and-fonts-found-on-the-web)
+- [10. Books, articles and documents](#10-books-articles-and-documents)
+- [11. Source-to-source comparison: what differs](#11-source-to-source-comparison-what-differs)
+- [12. Figures](#12-figures)
+- [13. Rendering in Unicode: what is possible](#13-rendering-in-unicode-what-is-possible)
+- [14. Decisions for the uniform font (2026‑09‑04)](#14-decisions-for-the-uniform-font-20260904)
+- [15. The "Moon Uniform" font — state](#15-the-moon-uniform-font--state)
+
 ## 0. Names and variants of the system
 
 | Name | Context |
@@ -222,7 +241,7 @@ Between 1880 and 1937 Moon numerals were **Arabic figures**, drawn as embossed l
 open-topped 4, a 7 without a crossbar, a plain circle for 0. The 1962 plate shows all ten. Most of
 the surviving Moon corpus in the Perkins (1910) and Library of Congress (1941) lists was printed in
 that window, so a page reproduced from those books cannot be set with the numerals it actually used.
-The font does not draw them; whether it should is an open decision (issue #23).
+The font does not draw them; whether it should is an open decision (issue [#23](https://github.com/martonpaulo/moon-uniform/issues/23)).
 
 ---
 
@@ -487,7 +506,7 @@ Italian (11), French (10), Dutch (9); the smallest are single titles in Portugue
 Judeo-Spanish, Japanese, Latin, Luganda, Punjabi, Yoruba, Norse, Shanghai and Batta Mandailing.
 Rutherfurd's Appendix D (1898) is the same list from the publisher's side and agrees with it,
 including the three Armenian titles (Psalms 34 and 86; John chap. 3; Primer) and the single
-Portuguese one (John chap. 3) that issues #4 and #5 are trying to reach. Two further scripts appear
+Portuguese one (John chap. 3) that issues [#4](https://github.com/martonpaulo/moon-uniform/issues/4) and [#5](https://github.com/martonpaulo/moon-uniform/issues/5) are trying to reach. Two further scripts appear
 there that the 1877 plate does not cover: **Armeno-Turkish** (Matthew in 2 volumes, and Matthew
 5–7) and **Azerbijan-Turkish** (4 titles).
 

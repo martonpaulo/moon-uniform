@@ -10,6 +10,9 @@ updates:
       day: monday
       time: "06:17"
       timezone: UTC
+    cooldown:
+      default-days: 3
+    open-pull-requests-limit: 5
     commit-message:
       prefix: 'chore'
     labels:
@@ -25,9 +28,19 @@ updates:
       day: monday
       time: "06:17"
       timezone: UTC
+    cooldown:
+      default-days: 3
+      semver-major-days: 30
+      semver-minor-days: 3
+      semver-patch-days: 3
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "*"
+        update-types: [version-update:semver-major]
     groups:
       build-chain:
         patterns: ['*']
+        update-types: [minor, patch]
     commit-message:
       prefix: 'chore'
     labels:
