@@ -1,5 +1,5 @@
 {% extends "_base.html" %}
-{% import "partials/macros.html" as ui %}
+{% import "partials/macros.html" as ui with context %}
 {% set PAGE = 'shortforms' %}
 {% set rail = namespace(n = 0) %}
 
@@ -138,7 +138,7 @@
   <p class="note stack-top">The two-letter pairs behave the other way round: <em>th</em>,
     <em>ch</em> and <em>wh</em> are signs wherever they appear, inside a word as well as at its
     edges. That is why they survive at Grade 1, when everything else has been switched off. You can
-    watch all four levels change on the <a href="try.html">try it</a> page.</p>
+    watch all four levels change on the <a href="{{ page_href('try.html') }}">try it</a> page.</p>
 
 {% endcall %}
 

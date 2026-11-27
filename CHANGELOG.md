@@ -5,6 +5,10 @@
 Fixes for every finding of the independent audit of 0.7, a repository reorganised along the
 conventions of open font projects, and documentation that cites its sources instead of storing them.
 
+### Changed
+- Each site page is served at a folder address (`/try/`, `/alphabet/`) and the old `/<name>.html`
+  addresses answer with a redirect page, so no address on the site shows a file extension (#46).
+
 ### Fixed
 - English contractions no longer reach other languages or scripts: the lexical features are
   registered under `latn/ENG` alone, so Polish, Czech, Turkish, Vietnamese, Greek and Arabic keep

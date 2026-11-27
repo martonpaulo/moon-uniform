@@ -28,7 +28,7 @@ import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
-from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from jinja2 import Environment, FileSystemLoader, StrictUndefined, pass_context
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import get_lexer_by_name
@@ -431,13 +431,31 @@ KEYWORDS = [
 def page_url(file):
     """The canonical address of a page. The front page is the site root, not /index.html: two
     addresses for one page is the oldest way to split a page's own ranking in half."""
-    return md.SITE_URL if file == 'index.html' else md.SITE_URL + file
+    return md.SITE_URL + page_folder(file)
 
 
-def page_href(file):
-    """What a link inside the site points at. The front page is the directory, so an internal link
-    and the canonical address agree; linking to index.html instead names the same page twice."""
-    return './' if file == 'index.html' else file
+def page_folder(file):
+    """The folder a page is served from: try.html is served at try/, the front page at the root.
+    One rule, so the canonical address, the links, the sitemap and the output path cannot differ."""
+    return '' if file == 'index.html' else file[:-len('.html')] + '/'
+
+
+def built_path(file):
+    """Where a page is written under the output directory."""
+    return os.path.join(page_folder(file), 'index.html')
+
+
+def root_of(file):
+    """The path from a page back to the site root, for relative links to shared files."""
+    return '' if file == 'index.html' else '../'
+
+
+@pass_context
+def page_href(context, file):
+    """What a link inside the site points at: the folder address, relative to the page asking, so
+    the site also works opened from disk. The front page is the directory, so an internal link and
+    the canonical address agree; linking to index.html instead names the same page twice."""
+    return (context.get('TO_ROOT', '') + page_folder(file)) or './'
 
 
 # ---------------------------------------------------------------------- photographs
@@ -471,13 +489,14 @@ PHOTOS = {
 }
 
 
-def photo(key):
+@pass_context
+def photo(context, key):
     """One stored photograph, with the credit its licence asks for. Raises on an unknown key so a
     typo in a template fails the build rather than shipping a broken image."""
     if key not in PHOTOS:
         raise SystemExit(f'photo({key!r}): no such photograph; have {sorted(PHOTOS)}')
     item = dict(PHOTOS[key])
-    item['src'] = asset(item['file'])
+    item['src'] = asset(context, item['file'])
     return item
 
 
@@ -533,8 +552,9 @@ def doc(path, text):
     return repo_link(DOC_BASE + path if path else md.REPOSITORY, text)
 
 
-def asset(path):
-    """A static file, addressed by what is in it.
+@pass_context
+def asset(context, path):
+    """A static file, relative to the page asking, addressed by what is in it.
 
     Without this the browser keeps whatever copy of the stylesheet it already has, and a fix that
     is deployed is a fix the reader does not see. The name changes when the bytes change, so a
@@ -542,7 +562,7 @@ def asset(path):
     """
     with open(os.path.join(ROOT, 'site', path), 'rb') as f:
         digest = hashlib.sha256(f.read()).hexdigest()[:8]
-    return Markup(f'{html.escape(path)}?v={digest}')
+    return Markup(f'{html.escape(context.get("TO_ROOT", "") + path)}?v={digest}')
 
 
 # The arrow every link that leaves the site carries, and no link within it does. One icon and one
@@ -785,17 +805,42 @@ def copy_assets(template_dir, out_dir):
     print(f'copied {source} -> {target}')
 
 
+# The old address of every page. GitHub Pages cannot send a 301, so each old /<name>.html answers
+# with a small page that sends the reader on and tells search engines where the page lives now.
+def redirect_page(file):
+    target = page_url(file)
+    return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+            '<title>Moved</title>\n'
+            f'<link rel="canonical" href="{html.escape(target)}">\n'
+            '<meta name="robots" content="noindex">\n'
+            f'<meta http-equiv="refresh" content="0; url={html.escape(page_folder(file))}">\n'
+            '</head>\n<body>\n'
+            f'<p>This page moved to <a href="{html.escape(page_folder(file))}">'
+            f'{html.escape(target)}</a>.</p>\n</body>\n</html>\n')
+
+
 def render_pages(env, template_dir, out_dir):
-    """Renders every page template. A name starting with _ is a shell, and partials/ is not a page."""
+    """Renders every page template into its folder, and one redirect page per old address. A name
+    starting with _ is a shell, partials/ is not a page, and 404.html stays where GitHub Pages
+    looks for it."""
     written = 0
     for name in sorted(os.listdir(template_dir)):
         if not name.endswith('.html') or name.startswith('_'):
             continue
-        page = open_external(env.get_template(name).render())
-        with open(os.path.join(out_dir, name), 'w', encoding='utf-8') as f:
+        if name == '404.html':
+            target, root = name, ''
+        else:
+            target, root = built_path(name), root_of(name)
+        page = open_external(env.get_template(name).render(TO_ROOT=root))
+        os.makedirs(os.path.dirname(os.path.join(out_dir, target)), exist_ok=True)
+        with open(os.path.join(out_dir, target), 'w', encoding='utf-8') as f:
             f.write(page)
         written += 1
-        print(f'wrote {os.path.join(out_dir, name)}')
+        print(f'wrote {os.path.join(out_dir, target)}')
+    for page in PAGES:
+        if page['file'] != 'index.html':
+            with open(os.path.join(out_dir, page['file']), 'w', encoding='utf-8') as f:
+                f.write(redirect_page(page['file']))
     if not written:
         raise SystemExit(f'no page templates found in {template_dir}')
 

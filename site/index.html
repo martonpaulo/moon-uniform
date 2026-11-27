@@ -1,5 +1,5 @@
 {% extends "_base.html" %}
-{% import "partials/macros.html" as ui %}
+{% import "partials/macros.html" as ui with context %}
 {% set PAGE = 'home' %}
 {% set rail = namespace(n = 0) %}
 
@@ -62,7 +62,7 @@
     <div class="hoverable">
       <h3>Sources</h3>
       <p>Every sign in the font points to a document that shows it. Where no document exists, the
-        font says the sign is a guess. <a href="research.html">How we know</a>.</p>
+        font says the sign is a guess. <a href="{{ page_href('research.html') }}">How we know</a>.</p>
     </div>
     <div class="hoverable">
       <h3>Free to use</h3>
@@ -85,8 +85,8 @@
 
   <div class="prose stack-top">
     <p>{{ meta.DOTTY_FAMILY }} turns the same shapes into a 5 × 5 pattern of dots, which is how a
-      braille machine prints Moon. The <a href="alphabet.html">alphabet page</a> has the whole
-      repertoire, and the <a href="try.html">type tester</a> sets your own words in it.</p>
+      braille machine prints Moon. The <a href="{{ page_href('alphabet.html') }}">alphabet page</a> has the whole
+      repertoire, and the <a href="{{ page_href('try.html') }}">type tester</a> sets your own words in it.</p>
   </div>
 
 {% endcall %}
@@ -99,22 +99,22 @@
 
   <div class="cards stack-top">
     <div class="hoverable">
-      <h3><a href="try.html">Try it</a></h3>
+      <h3><a href="{{ page_href('try.html') }}">Try it</a></h3>
       <p>Type a sentence and watch it become Moon. Change how much it shortens, and see what
         your own browser makes of it.</p>
     </div>
     <div class="hoverable">
-      <h3><a href="alphabet.html">The alphabet</a></h3>
+      <h3><a href="{{ page_href('alphabet.html') }}">The alphabet</a></h3>
       <p>Every sign the font draws: letters, numbers, punctuation, the short forms, the weights,
         and the other languages Moon was carried into.</p>
     </div>
     <div class="hoverable">
-      <h3><a href="history.html">What is Moon type?</a></h3>
+      <h3><a href="{{ page_href('history.html') }}">What is Moon type?</a></h3>
       <p>Who William Moon was, why the letters look like that, how the books were printed, and
         who reads Moon now.</p>
     </div>
     <div class="hoverable">
-      <h3><a href="research.html">Research</a></h3>
+      <h3><a href="{{ page_href('research.html') }}">Research</a></h3>
       <p>How this project knows what it knows, which signs are still guesses, and the documents
         we are still looking for.</p>
     </div>
@@ -145,7 +145,7 @@
 
   <p class="note">Browsers do not all apply these rules in the same way, and some do not tell the
     font what language the text is in. If a platform matters to you, test it there. The
-    <a href="browser-check.html">browser check</a> does exactly that, and it is the reason the
+    <a href="{{ page_href('browser-check.html') }}">browser check</a> does exactly that, and it is the reason the
     specimens on this site are drawings rather than live text.</p>
 
 {% endcall %}

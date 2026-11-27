@@ -1,5 +1,5 @@
 {% extends "_base.html" %}
-{% import "partials/macros.html" as ui %}
+{% import "partials/macros.html" as ui with context %}
 {% set PAGE = 'alphabet' %}
 {% set rail = namespace(n = 0) %}
 
@@ -65,7 +65,7 @@
   <div class="chars stack-top">{{ grid("0123456789.,;:'!?-()", features=PLAIN) }}</div>
 
   <p class="note stack-top">Moon has had three numbering systems. The
-    <a href="history.html#changes">history page</a> shows what changed and when.</p>
+    <a href="{{ page_href('history.html') }}#changes">history page</a> shows what changed and when.</p>
 
 {% endcall %}
 
@@ -102,7 +102,7 @@
     <p>In the nineteenth century, Moon was adapted for many languages. Greek, Cyrillic, Armenian
       and Arabic are in this font. The English short forms are not: they stay in English, which
       is where they were written down. Any sign without a source is marked as a guess on the
-      <a href="research.html">research page</a>.</p>
+      <a href="{{ page_href('research.html') }}">research page</a>.</p>
   </div>
 
   <table class="tbl stack-top">

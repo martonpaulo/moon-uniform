@@ -1,5 +1,5 @@
 {% extends "_base.html" %}
-{% import "partials/macros.html" as ui %}
+{% import "partials/macros.html" as ui with context %}
 {% set PAGE = 'history' %}
 {% set rail = namespace(n = 0) %}
 
@@ -14,7 +14,7 @@
     <p>This page is a short introduction. It is written in plain English, because the people this
       writing system was made for should not need a specialist to explain it to them. If you want
       the sources behind every claim, they are on the
-      <a href="research.html">research page</a>.</p>
+      <a href="{{ page_href('research.html') }}">research page</a>.</p>
   </div>
 
 {% endcall %}
@@ -54,7 +54,7 @@
   <div class="prose stack-top">
     <p>Nine of the twenty-six letters are Roman letters left alone — C, I, J, L, O, U, V and a few
       more. Somebody who has read print before already knows those. The
-      <a href="alphabet.html">alphabet page</a> shows all eight shapes and all twenty-six letters.</p>
+      <a href="{{ page_href('alphabet.html') }}">alphabet page</a> shows all eight shapes and all twenty-six letters.</p>
   </div>
 
 {% endcall %}

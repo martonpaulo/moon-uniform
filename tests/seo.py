@@ -96,9 +96,9 @@ def check_table(fail):
 def check_built(fail):
     """The rendered HTML, the sitemap and robots.txt, when a build is there to read."""
     for page in site.PAGES:
-        path = os.path.join(BUILD, page['file'])
+        path = os.path.join(BUILD, site.built_path(page['file']))
         if not os.path.exists(path):
-            fail(f'{page["file"]} is in PAGES and was not built')
+            fail(f'{page["file"]} is in PAGES and was not built at {site.built_path(page["file"])}')
             continue
         with open(path, encoding='utf-8') as f:
             head = f.read().split('</head>', 1)[0]
@@ -134,6 +134,8 @@ def check_built(fail):
             fail(f'404.html: title is "{title.group(1) if title else ""}", '
                  f'expected "{NOT_FOUND_TITLE}"')
 
+    check_addresses(fail)
+
     sitemap_path = os.path.join(BUILD, 'sitemap.xml')
     if not os.path.exists(sitemap_path):
         fail('no sitemap.xml')
@@ -154,6 +156,57 @@ def check_built(fail):
             robots = f.read()
         if f'Sitemap: {md.SITE_URL}sitemap.xml' not in robots:
             fail('robots.txt does not point at the sitemap')
+
+
+def check_addresses(fail):
+    """Every page lives at a folder address. The old .html address survives only as a redirect page,
+    and nothing else on the site, a sitemap entry included, names an address that ends in .html."""
+    link = re.compile(r'(?:href|src)="([^"#?]*)')
+    for page in site.PAGES:
+        file = page['file']
+        old = os.path.join(BUILD, file)
+        if file == 'index.html':
+            continue
+        if not os.path.exists(old):
+            fail(f'{file} has no redirect page')
+        else:
+            with open(old, encoding='utf-8') as f:
+                text = f.read()
+            for label, needle in (('a meta refresh to the folder', 'http-equiv="refresh"'),
+                                  ('noindex', 'noindex'),
+                                  (f'a canonical on {site.page_url(file)}',
+                                   f'<link rel="canonical" href="{site.page_url(file)}">')):
+                if needle not in text:
+                    fail(f'the redirect page {file} lacks {label}')
+
+    redirects = {page['file'] for page in site.PAGES}
+    for root, _dirs, files in os.walk(BUILD):
+        for name in sorted(files):
+            if not name.endswith('.html'):
+                continue
+            path = os.path.join(root, name)
+            shown = os.path.relpath(path, BUILD)
+            if shown in redirects or shown == '404.html':
+                continue
+            with open(path, encoding='utf-8') as f:
+                text = f.read()
+            for target in link.findall(text):
+                if target.startswith(('http:', 'https:', 'mailto:', '//')) or not target:
+                    continue
+                if target.endswith('.html'):
+                    fail(f'{shown}: links to {target}, an address that ends in .html')
+                resolved = os.path.normpath(os.path.join(root, target))
+                if not resolved.startswith(BUILD):
+                    fail(f'{shown}: {target} leaves the site')
+                elif not os.path.exists(resolved):
+                    fail(f'{shown}: {target} does not resolve from {os.path.dirname(shown) or "/"}')
+            for url in re.findall(r'(?:canonical" href|og:url" content)="([^"]+)"', text):
+                if url.endswith('.html'):
+                    fail(f'{shown}: {url} ends in .html')
+    if os.path.exists(os.path.join(BUILD, 'sitemap.xml')):
+        with open(os.path.join(BUILD, 'sitemap.xml'), encoding='utf-8') as f:
+            if '.html' in f.read():
+                fail('the sitemap lists an address that ends in .html')
 
 
 def main():

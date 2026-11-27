@@ -1,12 +1,12 @@
 {% extends "_base.html" %}
-{% import "partials/macros.html" as ui %}
+{% import "partials/macros.html" as ui with context %}
 {% set PAGE = 'try' %}
 {% set rail = namespace(n = 0) %}
 
 {% block head %}
 {# This page sets live text in the webfont, so it is worth fetching before the stylesheet
    asks for it. Every other page draws its specimens as outlines and never loads it. #}
-<link rel="preload" href="fonts/webfonts/MoonUniform-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ TO_ROOT }}fonts/webfonts/MoonUniform-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ asset('static/try.css') }}">
 {% endblock %}
 {% block script %}<script src="{{ asset('static/try.js') }}"></script>{% endblock %}
@@ -57,7 +57,7 @@
   <p class="note stack-top">This box uses the real webfont, so it shows what your browser does
     with the rules. Everything else on this site is drawn from the font when the pages are built,
     so it looks the same in every browser. To see the full list of rules in your own browser,
-    open the <a href="browser-check.html">browser check</a>.</p>
+    open the <a href="{{ page_href('browser-check.html') }}">browser check</a>.</p>
 
 {% endcall %}
 
@@ -92,7 +92,7 @@
   </table>
 
   <p class="note stack-top">Every word, ending and abbreviation that becomes one sign is listed on
-    the <a href="short-forms.html">short forms</a> page.</p>
+    the <a href="{{ page_href('short-forms.html') }}">short forms</a> page.</p>
 
 {% endcall %}
 

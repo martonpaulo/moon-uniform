@@ -90,9 +90,10 @@ def check_built(fail):
     """The pages carry the state this environment decides, and nothing on the site asks at runtime."""
     repository_anchor = re.compile(r'<a [^>]*href="' + re.escape(md.REPOSITORY))
     held = linked = 0
-    for name in sorted(os.listdir(BUILD)):
-        if not name.endswith('.html'):
-            continue
+    pages = sorted(os.path.relpath(os.path.join(root, name), BUILD)
+                   for root, _dirs, files in os.walk(BUILD) for name in files
+                   if name.endswith('.html'))
+    for name in pages:
         with open(os.path.join(BUILD, name), encoding='utf-8') as f:
             page = f.read()
         held += page.count('class="held"')
