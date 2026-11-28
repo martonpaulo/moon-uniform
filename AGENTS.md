@@ -9,15 +9,18 @@
 - Icon: `site/favicon.svg`
 - Benefit-first description: Set and study Moon tactile text — an open font family that applies the
   historical contraction rules and cites the source of every sign.
-- Repository: `martonpaulo/moon-uniform` (private until publication is authorised)
+- Repository: `martonpaulo/moon-uniform`, public by the owner's decision of 2026-11-25
+  ([#8](https://github.com/martonpaulo/moon-uniform/issues/8)): the sources, the catalogue and the
+  issue tracker match the public Pages site. Until the visibility change on GitHub is made, the
+  repository is still private, and that change is the only step left.
 - Public identifiers: font family `Moon Uniform`; PostScript names `MoonUniform-Light`,
   `MoonUniform-Regular`, `MoonUniform-Bold`, `MoonUniformDotty-Regular`
 - Landing page: `https://moonuniform.martonpaulo.com/`, live since 2026-09-06. The specimen
   site lives in `site/`, is assembled by `make site` and is deployed by `.github/workflows/deploy.yml`.
-  The repository is private and the site is public: that is what GitHub Pages does on a private
-  repository on a paid plan, and it is a decision, not an accident — see issue [#8](https://github.com/martonpaulo/moon-uniform/issues/8).
-- Secret scanning and push protection: not available on this repository (private, on a plan that does
-  not include them). The pre-publication check in the publishing conventions is the only gate.
+  The site is public, and the repository matches it once its visibility is public ([#8](https://github.com/martonpaulo/moon-uniform/issues/8)).
+- Secret scanning and push protection: not available while the repository is private (on a plan that
+  does not include them); GitHub offers them at no cost on a public repository, to be checked after the visibility change. The
+  pre-publication check in the publishing conventions stays the gate either way.
 - License: `OFL-1.1` for the fonts and the build sources, reserved font name "Moon Uniform", in
   `OFL.txt` with `LICENSE` pointing at it; `CC-BY-4.0` for the documentation and the research
   catalogue, in `documentation-license-CC-BY-4.0.txt`. Authorship in `AUTHORS.txt` and
