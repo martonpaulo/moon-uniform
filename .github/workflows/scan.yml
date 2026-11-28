@@ -19,18 +19,16 @@ concurrency:
 
 jobs:
   vulnerabilities:
-    runs-on: [self-hosted, ci-runner]  # skill-deck#1008: the Hetzner runner, no Actions minutes
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Check the runner's disk and memory
-        run: ci-runner-health
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: pip-audit
         run: |
-          # A venv, since the self-hosted runner's system Python refuses a pip install (PEP 668).
+          # A venv, so the audit tool stays out of the runner's system Python.
           python3 -m venv "$RUNNER_TEMP/pip-audit"
           "$RUNNER_TEMP/pip-audit/bin/pip" install --quiet pip-audit==2.9.0
           "$RUNNER_TEMP/pip-audit/bin/python" -m pip_audit --strict -r requirements.txt

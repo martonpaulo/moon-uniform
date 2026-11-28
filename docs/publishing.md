@@ -34,13 +34,11 @@ A pre-release may still be published, if it says plainly that it is one.
 
 The fonts are public artefacts; the repository is a separate decision, and it has its own blocker.
 
-- **The Git history carries material that must not be redistributed.** Third-party charts, the
-  Unicode proposal and the RNIB font were removed from the working tree, and files removed from a
-  tree remain in its history. Publishing the repository means either a history rewrite
-  (`git filter-repo`) or a fresh history. [`sources.md`](sources.md) records this.
-- **The pre-publication check is the only gate.** Secret scanning and push protection are not
-  available on this repository's plan, which `AGENTS.md` records; the manual check in the publishing
-  conventions is what stands in for them.
+- **The Git history was rewritten before publication** to drop third-party charts, the Unicode
+  proposal and the RNIB font that were once in the tree. [`sources.md`](sources.md) records this.
+- **Secret scanning and push protection are on** for the public repository, and the manual
+  pre-publication check in the publishing conventions stays as well.
+- **Workflows run on GitHub-hosted runners only**, since a public repository runs pull-request code.
 - **The contact address must be the project's own**, `info@martonpaulo.com`, everywhere including
   commit authorship. `tests/metadata.py` proves the tree; the history has to be checked separately.
 - **The specimen site learns the new visibility on its next deploy.** Whether its repository links

@@ -11,16 +11,15 @@
   historical contraction rules and cites the source of every sign.
 - Repository: `martonpaulo/moon-uniform`, public by the owner's decision of 2026-11-25
   ([#8](https://github.com/martonpaulo/moon-uniform/issues/8)): the sources, the catalogue and the
-  issue tracker match the public Pages site. Until the visibility change on GitHub is made, the
-  repository is still private, and that change is the only step left.
+  issue tracker match the public Pages site. Every workflow runs on GitHub-hosted runners, never a
+  self-hosted one, because a public repository runs pull-request code.
 - Public identifiers: font family `Moon Uniform`; PostScript names `MoonUniform-Light`,
   `MoonUniform-Regular`, `MoonUniform-Bold`, `MoonUniformDotty-Regular`
 - Landing page: `https://moonuniform.martonpaulo.com/`, live since 2026-09-06. The specimen
   site lives in `site/`, is assembled by `make site` and is deployed by `.github/workflows/deploy.yml`.
   The site is public, and the repository matches it once its visibility is public ([#8](https://github.com/martonpaulo/moon-uniform/issues/8)).
-- Secret scanning and push protection: not available while the repository is private (on a plan that
-  does not include them); GitHub offers them at no cost on a public repository, to be checked after the visibility change. The
-  pre-publication check in the publishing conventions stays the gate either way.
+- Secret scanning and push protection: enabled on the public repository, at no cost. The
+  pre-publication check in the publishing conventions stays the gate as well.
 - License: `OFL-1.1` for the fonts and the build sources, reserved font name "Moon Uniform", in
   `OFL.txt` with `LICENSE` pointing at it; `CC-BY-4.0` for the documentation and the research
   catalogue, in `documentation-license-CC-BY-4.0.txt`. Authorship in `AUTHORS.txt` and
@@ -88,9 +87,8 @@ Before editing under a path, read the file its row names. A module with rules of
 
 ## Skills
 
-This repository owns no skills of its own. Every task follows normal skill triggering, and no
-project skill claims a job here that a general one would otherwise do. Record a skill in this
-section if one is ever added, naming what it owns and what it defers to.
+This repository owns no skills of its own; every task follows normal skill triggering. Record one
+here if it is ever added, naming what it owns and defers.
 
 ## Agent skill paths
 
@@ -100,8 +98,7 @@ section if one is ever added, naming what it owns and what it defers to.
 - Handoffs: `.scratch/handoffs/`
 - Prototypes: `.scratch/prototypes/`
 
-Do not create empty artifact directories. A path becomes material only when its owning workflow
-writes a real artifact.
+Create no empty artifact directories.
 
 ## Instruction hierarchy and sources of truth
 

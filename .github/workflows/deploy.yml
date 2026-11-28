@@ -39,19 +39,11 @@ jobs:
       (github.event.workflow_run.name == 'Release' ||
       (github.event.workflow_run.event == 'push' &&
       github.event.workflow_run.head_branch == 'main')))
-    runs-on: [self-hosted, ci-runner]  # skill-deck#1008: the Hetzner runner, no Actions minutes
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       pages: read
     steps:
-      - name: Check the runner's disk and memory
-        run: ci-runner-health
-      # An earlier run's sparse read-back checkout (#51) left this workspace a blobless clone with
-      # only scripts/ checked out, and the full checkout below cannot restore the rest. Drop that
-      # repository once; the checkout makes a new one. A workspace with no .git or a full clone stays.
-      - name: Clear a blobless clone left in the workspace
-        run: |
-          if [ "$(git config --local --get remote.origin.promisor || true)" = true ]; then rm -rf .git; fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # The commit Validate passed; after a release, main as it stands.
@@ -96,17 +88,15 @@ jobs:
 
   deploy:
     needs: build
-    runs-on: [self-hosted, ci-runner]  # skill-deck#1008: the Hetzner runner, no Actions minutes
+    runs-on: ubuntu-latest
     permissions:
-      contents: read  # the read-back checkout below reads this private repository
+      contents: read  # the read-back checkout below
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Check the runner's disk and memory
-        run: ci-runner-health
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 

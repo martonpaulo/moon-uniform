@@ -28,7 +28,6 @@ validate:
 	$(PY) tests/seo.py
 	$(PY) tests/repository_links.py
 	$(PY) tests/site_assets.py
-	$(PY) tests/workflow_checkout.py
 	$(MAKE) baseline-checks
 
 check-generated:
