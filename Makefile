@@ -129,3 +129,4 @@ baseline-checks:
 	python3 scripts/issue_links.py . --repo martonpaulo/moon-uniform
 	python3 scripts/dry_check.py
 	python3 scripts/sleep_guard.py .
+	python3 scripts/shortcut_check.py .
