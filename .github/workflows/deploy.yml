@@ -113,4 +113,4 @@ jobs:
 
       # A green upload is not what the site serves: read the commit back, with a query no cache has seen.
       - name: Read the live site back
-        run: python3 scripts/live_build_check.py https://moon.martonpaulo.com/build.txt "${{ github.event.workflow_run.name == 'Validate' && github.event.workflow_run.head_sha || github.sha }}" --timeout 300
+        run: python3 scripts/live_build_check.py https://moonuniform.martonpaulo.com/build.txt "${{ github.event.workflow_run.name == 'Validate' && github.event.workflow_run.head_sha || github.sha }}" --timeout 300
