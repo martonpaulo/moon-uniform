@@ -58,8 +58,8 @@
   untested on any engine. The specimen site is built so this matters as little as possible — every
   fixed specimen is drawn to SVG at build time — and the browser check measures what a given browser
   actually does, so a reader on an untested engine finds out rather than being told.
-- Skills baseline revision: `cb0247845389b2e48b8204832c4d59fd0c1fe07c`
-- Skills baseline applied: `2026-09-06`
+- Skills baseline revision: `630988bd2dc5cbb23d9d94670556e2782c38d085`
+- Skills baseline applied: `2026-11-28`
 - Skills baseline divergence `font-convention-root-files`: `OFL.txt`, `FONTLOG.txt`, `AUTHORS.txt`,
   `CONTRIBUTORS.txt` and `CITATION.cff` stay at the root with their conventional capitalised names,
   because font and citation tooling looks for them there. The project layout counts these as fixed
@@ -67,6 +67,9 @@
 - Skills baseline divergence `committed-font-binaries`: `fonts/` is build output and is committed
   deliberately, so a reader needs no toolchain and `make validate` can prove the sources still
   produce the same fonts (skill-deck#286).
+- Skills baseline divergence `documentation-standard` at `630988bd2dc5cbb23d9d94670556e2782c38d085`: no `docs/rules/`; the rules stay in this file and `docs/`, as in Workbench (owner, 2026-11-28, [#37](https://github.com/martonpaulo/moon-uniform/issues/37)).
+- Skills baseline divergence `generated-check` at `630988bd2dc5cbb23d9d94670556e2782c38d085`: `make validate` already regenerates the
+  committed output, the fonts compared table by table, since their bytes differ by machine ([#37](https://github.com/martonpaulo/moon-uniform/issues/37)).
 
 Treat these values as stable project decisions. Change an established identifier, license,
 visibility, branch policy, versioning model, landing-page contract, agent-automation decision, or
