@@ -35,6 +35,7 @@
 - Branch policy: work on `main`.
 - Commit policy: commit at the end of every task, one commit per concern.
 - Push policy: push at the end of every task, to `main`, once a remote exists. A cloud session pushes `main` too, only for a `runs: cloud` issue whose gates all ran there (owner, 2026-11-27). Cloud setup command: `bash scripts/cloud-setup.sh`.
+- Cloud hand-off: on (owner, 2026-11-28): a cloud session also delivers the `[cloud]` Tasks of a split issue, on `cloud/<issue>` when it cannot push `main`.
 - Product versioning: SemVer, currently `0.x`. The canonical source is `version` in
   [`metadata.json`](metadata.json), which also holds every other fact the project states about
   itself — family names, copyright, contact, the specimen page's information table.
