@@ -46,6 +46,10 @@ jobs:
     steps:
       - name: Check the runner's disk and memory
         run: ci-runner-health
+      # An earlier run's sparse read-back checkout (#51) left the workspace sparse; clear it once so
+      # the full checkout below restores every file. A new workspace has no .git yet.
+      - name: Clear a sparse checkout left in the workspace
+        run: if [ -d .git ]; then git sparse-checkout disable; fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # The commit Validate passed; after a release, main as it stands.
@@ -109,9 +113,13 @@ jobs:
         with:
           ref: ${{ github.event.workflow_run.name == 'Validate' && github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
+          # Its own folder, never the workspace root: a sparse checkout there leaves
+          # core.sparseCheckout in the runner's reused workspace, and the next run's full checkout
+          # then restores one file, so setup-python finds no requirements.txt (#51).
+          path: readback
           sparse-checkout: scripts/live_build_check.py
           sparse-checkout-cone-mode: false
 
       # A green upload is not what the site serves: read the commit back, with a query no cache has seen.
       - name: Read the live site back
-        run: python3 scripts/live_build_check.py https://moonuniform.martonpaulo.com/build.txt "${{ github.event.workflow_run.name == 'Validate' && github.event.workflow_run.head_sha || github.sha }}" --timeout 300
+        run: python3 readback/scripts/live_build_check.py https://moonuniform.martonpaulo.com/build.txt "${{ github.event.workflow_run.name == 'Validate' && github.event.workflow_run.head_sha || github.sha }}" --timeout 300
