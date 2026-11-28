@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """A sparse checkout never lands in the workspace root of the self-hosted runner (#51).
 
-The runner reuses one workspace between runs. `actions/checkout` with `sparse-checkout` leaves
-`core.sparseCheckout` in that workspace's .git/config, and the next run's full checkout restores one
-file only, so `setup-python` finds no requirements.txt. A sparse checkout therefore needs its own
+The runner reuses one workspace between runs. `actions/checkout` with `sparse-checkout` turns that
+workspace into a blobless clone holding the sparse files only, and the next run's full checkout
+cannot restore the rest, so `setup-python` finds no requirements.txt. A sparse checkout therefore needs its own
 `path:`; this fails when a workflow step has `sparse-checkout:` and no `path:`.
 
 Usage: workflow_checkout.py   -> exit 1 on the first workflow step that breaks it

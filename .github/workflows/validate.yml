@@ -19,10 +19,12 @@ jobs:
     steps:
       - name: Check the runner's disk and memory
         run: ci-runner-health
-      # An earlier run's sparse read-back checkout (#51) left the workspace sparse; clear it once so
-      # the full checkout below restores every file. A new workspace has no .git yet.
-      - name: Clear a sparse checkout left in the workspace
-        run: if [ -d .git ]; then git sparse-checkout disable; fi
+      # An earlier run's sparse read-back checkout (#51) left this workspace a blobless clone with
+      # only scripts/ checked out, and the full checkout below cannot restore the rest. Drop that
+      # repository once; the checkout makes a new one. A workspace with no .git or a full clone stays.
+      - name: Clear a blobless clone left in the workspace
+        run: |
+          if [ "$(git config --local --get remote.origin.promisor || true)" = true ]; then rm -rf .git; fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
