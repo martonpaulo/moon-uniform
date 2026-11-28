@@ -92,6 +92,7 @@ jobs:
     needs: build
     runs-on: [self-hosted, ci-runner]  # skill-deck#1008: the Hetzner runner, no Actions minutes
     permissions:
+      contents: read  # the read-back checkout below reads this private repository
       pages: write
       id-token: write
     environment:
