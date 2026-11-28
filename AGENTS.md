@@ -58,7 +58,7 @@
   untested on any engine. The specimen site is built so this matters as little as possible — every
   fixed specimen is drawn to SVG at build time — and the browser check measures what a given browser
   actually does, so a reader on an untested engine finds out rather than being told.
-- Skills baseline revision: `630988bd2dc5cbb23d9d94670556e2782c38d085`
+- Skills baseline revision: `373089ad7f51fb9872cc11a16852e75b831ebdf4`
 - Skills baseline applied: `2026-11-28`
 - Skills baseline divergence `font-convention-root-files`: `OFL.txt`, `FONTLOG.txt`, `AUTHORS.txt`,
   `CONTRIBUTORS.txt` and `CITATION.cff` stay at the root with their conventional capitalised names,
