@@ -13,6 +13,10 @@ conventions of open font projects, and documentation that cites its sources inst
   addresses answer with a redirect page, so no address on the site shows a file extension ([#46](https://github.com/martonpaulo/moon-uniform/issues/46)).
 
 ### Fixed
+- Selecting live Moon text never cuts a sign in half. Browsers split a short form's width evenly
+  between its letters and ignore the font's caret table, so the site moves each selection edge to
+  the nearest cell boundary; `make selection` checks it in Chromium, and `tests/layout.py` checks
+  that every contraction glyph carries its carets ([#50](https://github.com/martonpaulo/moon-uniform/issues/50)).
 - English contractions no longer reach other languages or scripts: the lexical features are
   registered under `latn/ENG` alone, so Polish, Czech, Turkish, Vietnamese, Greek and Arabic keep
   their characters (F01).

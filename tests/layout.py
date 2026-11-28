@@ -67,6 +67,47 @@ for size in ('12', '16', '20'):
           f'{size} mm is missing sections: {sorted(expected_sections - found)}')
     check(overflow == 0, f'{size} mm draws {overflow} rows outside the A4 page')
 
+# --- #50: ligature carets on every contraction ------------------------------------------------
+# Every glyph a ligature rule produces carries a caret at each cell boundary inside it, so an
+# application that reads GDEF puts the cursor between cells, never inside a stroke. The list is
+# read from each built font's GSUB, not written here. A one-cell sign that is also a plain letter
+# (the word signs: B for "but") has no inner boundary and one glyph for words of different
+# lengths, so it carries none and is selected whole (site/static/site.js).
+import gen_fea
+
+
+def ligature_outputs(face):
+    outputs = set()
+    for lookup in face['GSUB'].table.LookupList.Lookup:
+        for subtable in lookup.SubTable:
+            if subtable.LookupType == 7:
+                subtable = subtable.ExtSubTable
+            if subtable.LookupType == 4:
+                outputs |= {lig.LigGlyph for ligs in subtable.ligatures.values() for lig in ligs}
+    return outputs
+
+
+for path in sorted(glob.glob(os.path.join(ROOT, 'fonts', 'otf', '*.otf')) +
+                   glob.glob(os.path.join(ROOT, 'fonts', 'ttf', '*.ttf'))):
+    face = TTFont(path)
+    name = os.path.basename(path)
+    cell = face['head'].unitsPerEm
+    caret_list = face['GDEF'].table.LigCaretList
+    carets = {glyph: [c.Coordinate for c in lig.CaretValue]
+              for glyph, lig in zip(caret_list.Coverage.glyphs, caret_list.LigGlyph)}
+    letters = set(face.getBestCmap().values())
+    for glyph in sorted(ligature_outputs(face)):
+        cells = face['hmtx'][glyph][0] // cell
+        if glyph in gen_fea.ONE_CELL_LIGATURES:
+            count = gen_fea.ONE_CELL_LIGATURES[glyph]
+            expected = [round(i * cell / count) for i in range(1, count)]
+        elif cells > 1 or glyph not in letters:
+            expected = [i * cell for i in range(1, cells)]
+        else:
+            continue
+        check(carets.get(glyph) == expected,
+              f'{name}: {glyph} needs carets {expected}, has {carets.get(glyph)}')
+
 print(f'{"FAIL" if failures else "PASS"}: layout contracts ({len(failures)} failures)')
 for message in failures:
     print('  -', message)

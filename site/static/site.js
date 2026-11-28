@@ -98,6 +98,75 @@
   });
   window.addEventListener('scroll', hideTip, { passive: true });
 
+  /* A selection in live Moon text covers whole signs (#50). A short form is one glyph standing for
+     several letters, and browsers ignore the font's ligature carets: Chromium measured on
+     2026-11-28 splits the glyph's width evenly between its letters, so a selection that ends inside
+     a word cut "about" at 0.4 of a cell. Every glyph is a whole number of 1000-unit cells and the
+     font's carets sit on the cell boundaries (sources/gen_fea.py, GDEF), so an edge that falls off
+     the cell grid is inside a glyph: it moves outward, letter by letter, until it is back on it. */
+  var CELL_TOLERANCE = 0.02;   // a fraction of one cell: sub-pixel rounding, not a glyph inside
+
+  function liveOf(node) {
+    var element = node && (node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement);
+    return element && element.closest('.live');
+  }
+
+  function caretRect(node, offset) {
+    var range = document.createRange();
+    range.setStart(node, offset);
+    range.setEnd(node, offset);
+    return range.getBoundingClientRect();
+  }
+
+  /* Where the line holding this caret starts: the matching fragment of an inline sample, or the
+     content edge of a block one. */
+  function lineStart(live, caret) {
+    var style = getComputedStyle(live);
+    if (style.display === 'inline') {
+      var rects = [].slice.call(live.getClientRects());
+      var middle = caret.top + caret.height / 2;
+      var line = rects.filter(function (r) { return middle >= r.top && middle <= r.bottom; })[0];
+      return (line || rects[0]).left;
+    }
+    return live.getBoundingClientRect().left + live.clientLeft + parseFloat(style.paddingLeft);
+  }
+
+  function onGrid(live, node, offset) {
+    if (offset <= 0 || offset >= node.length) { return true; }
+    var cell = parseFloat(getComputedStyle(live).fontSize);   // one advance is the whole em
+    var caret = caretRect(node, offset);
+    var cells = (caret.left - lineStart(live, caret)) / cell;
+    return Math.abs(cells - Math.round(cells)) <= CELL_TOLERANCE;
+  }
+
+  function fontLoaded(live) {
+    var style = getComputedStyle(live);
+    return !document.fonts || document.fonts.check(style.fontWeight + ' ' + style.fontSize + ' "Moon Uniform"');
+  }
+
+  /* Text in another face (the webfont not loaded) has no cell grid, so it is left alone. */
+  function snap(node, offset, step) {
+    var live = liveOf(node);
+    if (!live || node.nodeType !== Node.TEXT_NODE || !fontLoaded(live)) { return offset; }
+    while (!onGrid(live, node, offset)) { offset += step; }
+    return offset;
+  }
+
+  document.addEventListener('selectionchange', function () {
+    var selection = document.getSelection();
+    if (!selection || selection.rangeCount !== 1 || selection.isCollapsed) { return; }
+    var range = selection.getRangeAt(0);
+    var start = snap(range.startContainer, range.startOffset, -1);
+    var end = snap(range.endContainer, range.endOffset, 1);
+    if (start === range.startOffset && end === range.endOffset) { return; }
+    var backward = selection.anchorNode === range.endContainer && selection.anchorOffset === range.endOffset;
+    if (backward) {
+      selection.setBaseAndExtent(range.endContainer, end, range.startContainer, start);
+    } else {
+      selection.setBaseAndExtent(range.startContainer, start, range.endContainer, end);
+    }
+  });
+
   /* Whether the repository is public and whether there is a release to download are decided when
      the site is built (sources/metadata.py, REPOSITORY_PUBLIC), and the pages arrive with the final
      links already written. Nothing here asks the code host. */

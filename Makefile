@@ -1,7 +1,7 @@
 # Moon Uniform build: features -> fonts -> dotty variant -> tests -> proofs
 PY ?= $(shell test -x .venv/bin/python && echo .venv/bin/python || echo python3)
 
-.PHONY: all validate check-generated font-checks build features fonts dotty test proof coverage specimen boustrophedon banner social-card wanted site clean
+.PHONY: all validate check-generated font-checks build features fonts dotty test proof coverage specimen boustrophedon banner social-card wanted site selection clean
 
 all: build test
 
@@ -110,6 +110,12 @@ site: boustrophedon
 	cp fonts/webfonts/*.woff2 build/site/fonts/webfonts/
 	cp fonts/otf/*.otf build/site/fonts/otf/
 	@echo "site assembled in build/site"
+
+# A selection in the live tester never ends inside a Moon sign (#50). It drives a real browser, so
+# it needs Node and Playwright with Chromium (WebKit too when Playwright has it), which the CI
+# runner does not carry; it runs beside make validate rather than inside it.
+selection: site
+	node tests/selection.js build/site
 
 clean:
 	rm -rf sources/__pycache__ tests/__pycache__ tools/__pycache__ build/site
