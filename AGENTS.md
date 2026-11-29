@@ -50,11 +50,9 @@
 - Commit subject: a commit made for an issue ends with `(#<issue number>)`.
 - Delete branches after merge: enabled
 - Release, signing, and secret-storage policy: GitHub Releases carrying the OTF, TTF and WOFF2 files,
-  unsigned (fonts need no code signature). No secrets are stored. Google Fonts submission is backlog,
-  not policy. Publication requires explicit authorisation, and what publishing a typeface requires —
-  the licence obligations, the binary checks, the release contents, and the two Google Fonts
-  requirements that conflict with decisions recorded here — is in
-  [`docs/publishing.md`](docs/publishing.md).
+  unsigned (fonts need no code signature). No secrets are stored. The family will go to Google Fonts,
+  giving up the reserved font name (owner, 2026-11-29, [#7](https://github.com/martonpaulo/moon-uniform/issues/7); work in [#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
+  Publication requires explicit authorisation; what publishing a typeface requires is in [`docs/publishing.md`](docs/publishing.md).
 - Browser engine families: **Chromium (Blink/HarfBuzz) and WebKit (CoreText)** are acceptance
   targets and are verified; **Gecko is not a target** and is untested. Windows and DirectWrite are
   untested on any engine. The specimen site is built so this matters as little as possible — every
