@@ -207,6 +207,12 @@ Additional letters: A/E/U/W with stroke, turned Q (`moonAstroke` … `moonQturne
 ### locl and accents
 - Swedish (`lang="sv"`): ä → `:A` (abbreviation sign used as a diacritic, Everson p. 2); å → A with stroke.
 - German and default: ä ö ü ß → AE OE UE SS (fakoo convention). Other Latin accents fall back to the base letter.
+- Esperanto (`lang="eo"`, OpenType `NTO`), an **extension**: ĉ → CH; ĝ ĵ ŝ ŭ → the base letter with a
+  dot in its open side; ĥ → H with a dot on its right (catalogue §8c). The letters are in the cmap,
+  so they hold in every language; the tag only keeps English contractions off Esperanto text. The
+  stylistic sets do not reach these five glyphs. The H-system spellings (gh, hh, jh, sh) are not
+  ligated: they also occur across word parts, as in *flughaveno* (flug + haveno), where a ligature
+  would be wrong.
 
 ## Character coverage
 

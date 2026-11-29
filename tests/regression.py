@@ -63,6 +63,9 @@ CASES = [
     # --- other languages: no English contractions, digraphs kept
     ("and the thing", "de", G2, "moonA moonN moonD space moonThe moonE space moonThe moonI moonN moonG"),
     ("ärt över", "sv", G2, "a_colon moonR moonT space oe moonV moonE moonR"),
+    # Esperanto (#21): the six letters keep their own signs, and no English contraction applies
+    ("ĉu ŝi ĝi ĥoro ĵus aŭ", "eo", G2, "moonCH moonU space moonScircumflex moonI space moonGcircumflex moonI space moonHcircumflex moonO moonR moonO space moonJcircumflex moonU moonS space moonA moonUbreve"),
+    ("ĈU Ŝ and the knowing", "eo", G2, "moonCH moonU space moonScircumflex space moonA moonN moonD space moonThe moonE space moonK moonN moonO moonW moonI moonN moonG"),
     # --- other scripts
     ("ΛΟΓΟΣ", "el", G2, "moonL moonH moonG moonH moonS"),
     ("НАШЪ", "ru", G2, "moonThe moonA moonWH moonP"),

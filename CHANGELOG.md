@@ -37,6 +37,9 @@ conventions of open font projects, and documentation that cites its sources inst
 - Stylistic sets reach the letters inside composites, not only isolated ones (F10).
 
 ### Added
+- Esperanto ĉ ĝ ĥ ĵ ŝ ŭ have their own signs instead of falling back to the base letter: ĉ is CH, the
+  others carry a dot, after CH and WH. They are a labelled extension, since no Moon adaptation for
+  Esperanto was found, and `lang="eo"` keeps English contractions off Esperanto text ([#21](https://github.com/martonpaulo/moon-uniform/issues/21)).
 - `ss07` draws the Arabic figures Moon used from 1880 to 1937 (*The Moon System*, 1962, p. 8), so a
   page from a book of that period can be set with its own numerals. The shapes are reconstructed
   from the photographed plate, and the numeral sign stays before each run because the 0 is the

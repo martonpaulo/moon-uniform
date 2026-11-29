@@ -12,7 +12,7 @@ DIGITS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'
 LATIN_LANGUAGES = ['ENG', 'DEU', 'FRA', 'NLD', 'DAN', 'SVE', 'PTG', 'ESP', 'ITA', 'PLK', 'CSY',
                    'TRK', 'IND', 'VIT', 'ROM', 'CAT', 'GAL', 'AFK', 'SKY', 'SLV', 'HRV', 'HUN',
                    'FIN', 'NOR', 'ISL', 'ETI', 'LSB', 'LTH', 'WEL', 'IRI', 'BRE', 'EUQ', 'LAT',
-                   'ESU', 'SWK', 'MLY', 'TGL']   # OpenType tags; Vietnamese is VIT above, not VIE
+                   'ESU', 'SWK', 'MLY', 'TGL', 'NTO']   # OpenType tags; Vietnamese is VIT, not VIE; Esperanto is NTO
 NON_LATIN_SCRIPTS = ['grek', 'cyrl', 'armn', 'arab']
 # Languages that keep only the digraph letters (everything except English).
 NON_ENGLISH_LATIN = [lang for lang in LATIN_LANGUAGES if lang != 'ENG']

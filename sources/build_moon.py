@@ -282,6 +282,35 @@ def _(s): s.poly([(400, 280), (X0, 560), (X1, 560)])
 def _(s): s.arc((540, YM), 300, 180, 360); s.seg((240, YM), (120, YM))
 @glyph('moonWstroke')      # W with stroke: Cyrillic Щ
 def _(s): s.arc((460, YM), 300, 0, 180); s.seg((760, YM), (880, YM))
+# Esperanto (extension, owner decision D5 A, issue #21): no Moon adaptation for Esperanto is
+# attested (docs/sources.md), so the five letters without a sign follow the rule of CH and WH, the
+# base letter with a dot in its open side. ĉ is CH itself (COMPOSITE_CMAP). H has no open side, so
+# its ring moves left and the dot sits on the right, where the C of CH is open; a dot inside the
+# unfilled half would nearly touch the ring. The S dot sits low right, because the dotted S of the
+# mathematics set (moonS.dot) already carries one top left.
+ESPERANTO = {   # glyph -> (characters, base glyph, dot centre)
+    'moonGcircumflex': ('Ĝĝ', 'moonG', (XM, 150)),
+    'moonJcircumflex': ('Ĵĵ', 'moonJ', (XM, 550)),
+    'moonScircumflex': ('Ŝŝ', 'moonS', (680, 160)),
+    'moonUbreve': ('Ŭŭ', 'moonU', (XM, 550)),
+}
+H_CIRCUMFLEX_CENTRE = (400, YM)
+H_CIRCUMFLEX_DOT = (800, YM)
+H_RADIUS = 190
+H_FILLED_HALF = (90, 270)     # degrees: the left half of H is filled
+
+
+def _dotted_letter(base, centre):
+    def draw(s):
+        G[base][0](s); s.dot(centre)
+    return draw
+
+
+for _name, (_chars, _base, _centre) in ESPERANTO.items():
+    glyph(_name, _chars)(_dotted_letter(_base, _centre))
+@glyph('moonHcircumflex', 'Ĥĥ')
+def _(s):
+    s.ring(H_CIRCUMFLEX_CENTRE, H_RADIUS); s.disc(H_CIRCUMFLEX_CENTRE, H_RADIUS, *H_FILLED_HALF); s.dot(H_CIRCUMFLEX_DOT)
 @glyph('moonH.ring')       # ss03: H as a plain ring (fakoo, 1927 key, old poster)
 def _(s): s.ring((XM, YM), 190)
 
@@ -471,7 +500,7 @@ COMPOSITE_CMAP = {'0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four'
                   'æ': 'ae', 'Æ': 'ae', 'œ': 'oe', 'Œ': 'oe', 'ø': 'oe', 'Ø': 'oe', 'ð': 'moonThe', 'Ð': 'moonThe',
                   'þ': 'moonThe', 'Þ': 'moonThe', 'ł': 'moonL', 'Ł': 'moonL', 'đ': 'moonD', 'Đ': 'moonD',
                   'ħ': 'moonH', 'Ħ': 'moonH', 'ŋ': 'ng', 'Ŋ': 'ng', 'ı': 'moonI', 'İ': 'moonI', 'ſ': 'moonS',
-                  'ĸ': 'moonK', 'ĳ': 'ij', 'Ĳ': 'ij', 'ŧ': 'moonT', 'Ŧ': 'moonT',
+                  'ĸ': 'moonK', 'ĉ': 'moonCH', 'Ĉ': 'moonCH', 'ĳ': 'ij', 'Ĳ': 'ij', 'ŧ': 'moonT', 'Ŧ': 'moonT',
                   # typographic punctuation -> the Moon signs
                   '‐': 'moonHyphen', '‑': 'moonHyphen', '‒': 'moonHyphen', '–': 'moonHyphen', '—': 'moonHyphen',
                   '―': 'moonHyphen', '‘': 'moonApostrophe', '’': 'moonApostrophe', '‚': 'moonApostrophe',

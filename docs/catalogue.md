@@ -384,6 +384,7 @@ profile would belong to an edition rather than to the script. The font does not 
 | Turned Q | rotated ∠ | tone mark in the Ningbo transcription | U+1BECB | — |
 | Ú (U with stroke) | ∪ with a tick | Cyrillic Ч | U+1BECC | — |
 | Ẃ (W with stroke) | ∩ with a tick | Cyrillic Щ | U+1BECD | — |
+| Ĝ Ĥ Ĵ Ŝ Ŭ (**extension**, not attested) | G, J, S, U with a dot in the open side; H with a dot on its right | Esperanto (§8c) | — | — |
 | Dotted letters A E G K L M N P S & (conjectured) | letter + dot | A = addition, E = equals, S = subtraction | U+1BEF0–1BEF9 | — |
 
 ### 5f. Duxbury rules (RNIB "Moon Transcribers Instruction Manual", April 1996)
@@ -557,6 +558,24 @@ The font does not implement this adaptation. Campbell redrew the letters, so it 
 alphabet that shares a name, and one photographed page is not a chart.
 
 ---
+
+### 8c. Esperanto — no adaptation located; an extension
+
+No Moon edition or alphabet for Esperanto has been located. The complete history of the blind
+Esperanto movement names Moon nowhere, and the online searches of 2026-11-29 found Esperanto only in
+braille (*Esperanta Ligilo*, embossed since 1904); the record is in [`sources.md`](sources.md) §2c.
+The font therefore draws the six letters as a labelled **extension** (owner decision D5 A, issue
+[#21](https://github.com/martonpaulo/moon-uniform/issues/21)), following the one rule Moon already has
+for an extra sound, the dot inside the letter's open side that turns C into CH and W into WH:
+
+| Letter | Sign | Glyph |
+|---|---|---|
+| Ĉ ĉ | CH itself, the same sound | `moonCH` |
+| Ĝ ĝ | G with a dot under its arch | `moonGcircumflex` |
+| Ĥ ĥ | H with a dot on its right; H has no open side, and a dot in its unfilled half nearly touches the ring | `moonHcircumflex` |
+| Ĵ ĵ | J with a dot in its bowl | `moonJcircumflex` |
+| Ŝ ŝ | S with a dot low right; top left is taken by the dotted S of the mathematics set | `moonScircumflex` |
+| Ŭ ŭ | U with a dot in its bowl | `moonUbreve` |
 
 ## 9. Tools, implementations and fonts found on the web
 
