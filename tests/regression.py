@@ -78,6 +78,9 @@ CASES = [
     ("8 hats", "en", {"ss03": True}, "eight.num.ring space moonH.ring moonA moonT moonS"),
     ("19", "en", {"ss01": True}, "one.old nine.old"),
     ("19", "en", {"ss02": True}, "one.sm nine.sm"),
+    # ss07 keeps the numeral sign on the first digit: its 0 is the letter O and its 1 the letter I
+    ("1880 47 0.5", "en", {"ss07": True}, "one.num.fig eight.fig eight.fig zero.fig space four.num.fig seven.fig space zero.num.fig moonDecimal five.fig"),
+    ("1234567890", "en", {"ss07": True}, "one.num.fig two.fig three.fig four.fig five.fig six.fig seven.fig eight.fig nine.fig zero.fig"),
     ("\"q\"", "en", {"ss04": True}, "moonQuotation moonQ moonQuotation"),
 ]
 

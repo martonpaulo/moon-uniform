@@ -147,13 +147,18 @@ Composite glyphs occupy whole multiples of the cell. All outlines are overlap-fr
 | `ss01` | "Star" numerals, adopted 1847 (Everson's "System 1"): 0 = O, 1 = I, 2–9 = diagonal strokes with a tick; no numeral sign. Checked shape by shape against the plate in *The Moon System*, 1962 | alternate |
 | `ss02` | StaffsMaths digits ("System 3"): one glyph per digit, marker dot top left | alternate |
 
-There is a fourth historical numeral system the font does **not** draw: the Arabic figures used
-between 1880 and 1937 (catalogue §3d, issue [#23](https://github.com/martonpaulo/moon-uniform/issues/23)).
-
 | `ss03` | H as a plain ring (fakoo, 1927 key, old poster), also in digit 8 | alternate |
 | `ss04` | Quotation marks as two high dots (Everson 1BEEA, conjectured) | alternate |
 | `ss05` | Moonwriter forms: letters as traced in the Possum Moonwriter writing square (A/V/K/X with one straight side, C/D as three-quarter circles, arcs with straight legs). Two layers of certainty — see below | alternate |
 | `ss06` | H as a solid dot, the form of the 1877 "Specimens" sheet (historical use only: at this size a solid dot is hard to tell from the comma) | alternate |
+| `ss07` | Arabic figures, used 1880–1937 (*The Moon System*, 1962, p. 8): embossed line forms with an open-topped 4, a 7 without a crossbar and a plain circle for 0. Reconstructed from the photographed plate, not traced. The numeral sign is kept on the first digit of a run — see below | alternate |
+
+**`ss07` keeps the numeral sign, and that is the font's choice, not the source's.** Its 0 is a plain
+circle, the same shape as the letter O and as `ss01`'s 0, and its 1 is a stem, the same shape as the
+letter I. Without a mark, `10` and `IO` would read alike. The font therefore keeps the 1937 numeral
+sign before the first digit of each run, as the default digits do. The 1962 source does not say
+whether books of 1880–1937 used a numeral sign with these figures; text that reproduces a page of
+that period exactly should check the page.
 
 Each stylistic set reaches the letters **inside** composites too, not only isolated ones: under `ss05`
 the A in `about` is a Moonwriter A, and under `ss06` the H inside digit 8 is the 1877 H.

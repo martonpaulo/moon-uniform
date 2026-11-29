@@ -185,7 +185,7 @@ dates the changes, and its names are used here:
 | System | Adopted | Form | Where in this document |
 |---|---|---|---|
 | "Star" numerals | **1847** | Hooked signs: 1 a line, 0 a circle, 2–9 ticked diagonals | §3b |
-| Arabic figures | **1880** | Embossed line forms of the print digits | §3d — **not drawn by this font** |
+| Arabic figures | **1880** | Embossed line forms of the print digits | §3d — `ss07` |
 | Numeral sign + A–J | **1937** | An inverted TH character before the first ten letters | §3a |
 | StaffsMaths | modern | One glyph per digit | §3c |
 
@@ -236,12 +236,16 @@ The 2003 *Dotted Moon* project records that "the production of maths symbols (fo
 Maths' conventions)" was wanted in schools and that Duxbury's software could not produce them, which
 is why this set is a real convention rather than a curiosity.
 
-### 3d. Arabic figures, adopted 1880 — recorded, not drawn
+### 3d. Arabic figures, adopted 1880 (`ss07`)
 Between 1880 and 1937 Moon numerals were **Arabic figures**, drawn as embossed line forms: an
 open-topped 4, a 7 without a crossbar, a plain circle for 0. The 1962 plate shows all ten. Most of
 the surviving Moon corpus in the Perkins (1910) and Library of Congress (1941) lists was printed in
 that window, so a page reproduced from those books cannot be set with the numerals it actually used.
-The font does not draw them; whether it should is an open decision (issue [#23](https://github.com/martonpaulo/moon-uniform/issues/23)).
+The font draws them as `ss07` (issue [#23](https://github.com/martonpaulo/moon-uniform/issues/23)). The shapes are
+**reconstructed** from the 1962 description and the photographed plate, not traced from a measured
+chart: the repository holds no image of the plate. The 0 is the same circle as the letter O, so the
+font keeps the numeral sign before the first digit of a run; the source does not say whether books
+of the period did ([`font-reference.md`](font-reference.md#features)).
 
 ---
 

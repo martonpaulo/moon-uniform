@@ -37,6 +37,10 @@ conventions of open font projects, and documentation that cites its sources inst
 - Stylistic sets reach the letters inside composites, not only isolated ones (F10).
 
 ### Added
+- `ss07` draws the Arabic figures Moon used from 1880 to 1937 (*The Moon System*, 1962, p. 8), so a
+  page from a book of that period can be set with its own numerals. The shapes are reconstructed
+  from the photographed plate, and the numeral sign stays before each run because the 0 is the
+  letter O ([#23](https://github.com/martonpaulo/moon-uniform/issues/23)).
 - `knowledge` composes as K + hyphen + LEDGE, the attested form, as a sourced table entry (F11).
 - `tests/layout.py` and `tests/dot_matrix.py`: contracts for page layout and for distinctness in
   every reduced output.

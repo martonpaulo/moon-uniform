@@ -768,6 +768,7 @@ CASES = [
     ('ss03 H as a ring', 'have 8 hats', 'en', 'ss03'),
     ('ss04 quotes as high dots', 'he said "hello"', 'en', 'ss04'),
     ('ss06 H as the 1877 dot', 'HEAVEN heather', 'en', 'ss06'),
+    ('ss07 Arabic figures, 1880-1937', '1234567890', 'en', 'ss07'),
 ]
 
 # Derived from LEVELS: the features a sample was drawn with, to the class that asks the browser for

@@ -32,6 +32,7 @@ CASES = [
     # phase 2 -------------------------------------------------------------
     ("1234567890 and 0.5", "en", {"ss01": True}, "ss01 old-style digits (System 1): 0=O 1=I, 2-9 diagonals with a tick, no numeral sign"),
     ("1234567890", "en", {"ss02": True}, "ss02 StaffsMaths (System 3): one glyph per digit, marker dot top left"),
+    ("1234567890", "en", {"ss07": True}, "ss07 Arabic figures (1880-1937): embossed line forms, numeral sign kept"),
     ("have 8 hats", "en", {"ss03": True}, "ss03 H as a ring (also in digit 8)"),
     ("FADER VÅR, SOM ÄRT I HIMLOM", "sv", {}, "Swedish (Everson): Å = A with stroke, Ä = :A via locl"),
     ("Ärger über Straße", "de", {}, "German (fakoo): ä ö ü ß = AE OE UE SS"),

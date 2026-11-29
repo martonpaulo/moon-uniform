@@ -56,7 +56,7 @@ def main(out_path):
     A("#   clig : the 1927 suffix signs -ing -ment -tion -ness                     -> '1927 style' (Moon Magazine)")
     A("#   calt : abbreviations, RNIB suffixes -ound -ence -ful -ity, word signs, word sign + suffix -> Grade 2 (default)")
     A("#   ss01 : old-style digits   ss02 : StaffsMaths digits   ss03 : H as a ring   ss04 : quotes as two high dots")
-    A("#   ss05 : Moonwriter forms    ss06 : H as a solid dot (1877)")
+    A("#   ss05 : Moonwriter forms    ss06 : H as a solid dot (1877)   ss07 : Arabic figures (1880-1937)")
     A("# calt off = 1927 style; calt and clig off = Grade 1; liga too = Grade 1/2 (everything spelled out).")
     A("")
     for ls in ['DFLT dflt', 'latn dflt'] + [f'latn {lang}' for lang in LATIN_LANGUAGES] + \
@@ -219,18 +219,16 @@ def main(out_path):
     A("} calt;")
     # ---------------- stylistic sets (historical alternates)
     A("")
-    A("lookup SS01_OLD {")
-    for d in DIGITS:
-        A(f"    sub {d} by {d}.old;")
-        A(f"    sub {d}.num by {d}.old;")
-    A("} SS01_OLD;")
-    A("")
-    A("lookup SS02_STAFFS {")
-    for d in DIGITS:
-        A(f"    sub {d} by {d}.sm;")
-        A(f"    sub {d}.num by {d}.sm;")
-    A("} SS02_STAFFS;")
-    A("")
+    # Digit systems: (lookup, bare digit suffix, suffix after the numeral sign). ss01 and ss02 drop
+    # the numeral sign; ss07 keeps it, because its 0 and 1 are the letters O and I.
+    for lookup, bare, signed in [('SS01_OLD', '.old', '.old'), ('SS02_STAFFS', '.sm', '.sm'),
+                                 ('SS07_FIGURES', '.fig', '.num.fig')]:
+        A(f"lookup {lookup} {{")
+        for d in DIGITS:
+            A(f"    sub {d} by {d}{bare};")
+            A(f"    sub {d}.num by {d}{signed};")
+        A(f"}} {lookup};")
+        A("")
     A("lookup SS03_HRING {")
     A("    sub moonH by moonH.ring;")
     A("    sub eight by eight.ring;")
@@ -261,6 +259,7 @@ def main(out_path):
     A('feature ss06 {\n    featureNames { name "H as a solid dot (1877 Specimens sheet)"; };\n    lookup SS06_H1877;\n} ss06;')
     A('feature ss01 {\n    featureNames { name "Old-style digits: 0 = O, 1 = I, 2-9 diagonal strokes with a tick (1877-1927)"; };\n    lookup SS01_OLD;\n} ss01;')
     A('feature ss02 {\n    featureNames { name "StaffsMaths digits (one glyph per digit)"; };\n    lookup SS02_STAFFS;\n} ss02;')
+    A('feature ss07 {\n    featureNames { name "Arabic figures, 1880-1937 (The Moon System, 1962)"; };\n    lookup SS07_FIGURES;\n} ss07;')
     A('feature ss03 {\n    featureNames { name "H as a plain ring (fakoo, 1927)"; };\n    lookup SS03_HRING;\n} ss03;')
     A('feature ss04 {\n    featureNames { name "Quotation marks as two high dots (Everson, conjectured)"; };\n    lookup SS04_QUOTES;\n} ss04;')
     # GDEF caret positions. A shortened word is one glyph covering several Moon cells, so a text

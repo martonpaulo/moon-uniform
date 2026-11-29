@@ -68,7 +68,7 @@
    "fonts/**"
   ],
   "counts": {
-   "sources": 5,
+   "sources": 4,
    "tests": 1
   }
  },

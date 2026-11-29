@@ -327,6 +327,39 @@ def _(s): s.poly([(340, 640), (850, 640), (340, Y0), (850, Y0), (340, 640)]); s.
 @glyph('nine.sm')
 def _(s): s.poly([(850, Y0), (850, 640), (340, 640), (340, 360), (850, 360)]); s.dot(DOTPOS)
 
+# ss07: Arabic figures, used 1880-1937 (The Moon System, Regency Press, 1962, p. 8; the plate is
+# Figure 4.22 of Fulas 2021). Simplified embossed line forms, not a Latin font's print digits: the 4
+# is open-topped, the 7 has no crossbar, the 0 is a plain circle (composed of moonO, as the 1 is of
+# moonI; see COMPOSITES). Reconstructed from the description and the photographed plate, not traced
+# from a measured chart: the repository holds no image of the plate.
+# Each figure is a list of Shape calls: (method, *arguments, optional keyword dict).
+FIGURES_1880 = {
+    'two': [('arc', (500, 520), 180, -40, 160, {'cap0': False}),      # top bowl, diagonal, base bar
+            ('poly', [(638, 404), (250, Y0), (750, Y0)]), ('joint', (638, 404))],
+    'three': [('arc', (500, 530), 170, -90, 150, {'cap0': False}),    # two bowls open to the left
+              ('arc', (500, 180), 180, -150, 90, {'cap1': False}), ('joint', (500, 360))],
+    'four': [('poly', [(280, Y1), (280, 250), (760, 250)]),            # open top: the arm stops short
+             ('seg', (620, Y1), (620, Y0))],
+    'five': [('poly', [(730, Y1), (320, Y1), (310, 380)]),             # top bar, short stem, lower bowl
+             ('arc', (480, 235), 225, -145, 140, {'cap1': False}), ('joint', (310, 380))],
+    'six': [('ring', (500, 220), 220), ('arc', (720, 220), 440, 95, 180)],     # curve into a lower loop
+    'seven': [('poly', [(250, Y1), (750, Y1), (400, Y0)])],                    # no crossbar
+    'eight': [('ring', (500, 535), 165), ('ring', (500, 185), 185)],           # lower loop larger
+    'nine': [('ring', (500, 480), 220), ('arc', (280, 480), 440, -85, 0)],     # the 6 turned half a turn
+}
+
+
+def _figure(calls):
+    def draw(s):
+        for method, *args in calls:
+            kwargs = args.pop() if isinstance(args[-1], dict) else {}
+            getattr(s, method)(*args, **kwargs)
+    return draw
+
+
+for _digit, _calls in FIGURES_1880.items():
+    glyph(f'{_digit}.fig')(_figure(_calls))
+
 # ss05: Moonwriter forms (fakoo Img04): letters traced in the writing square of the Possum Moonwriter,
 # so angles become "diagonal + one straight side" and C/D become three-quarter circles.
 @glyph('moonA.mw')
@@ -384,6 +417,12 @@ COMPOSITES = {
     'quotedbl.close': ['moonParenRight'],
     'zero.old': ['moonO'], 'one.old': ['moonI'],   # System 1: 0 = O, 1 = I
     'eight.ring': ['moonH.ring'], 'eight.num.ring': ['moonNumSign', 'moonH.ring'],   # ss03
+    # ss07: the 1880-1937 Arabic figures. 0 is the letter O and 1 the letter I, so the run keeps the
+    # numeral sign before its first digit; the 1962 source does not say whether books of that period
+    # used one, so this is the font's addition (docs/font-reference.md, ss07).
+    'zero.fig': ['moonO'], 'one.fig': ['moonI'],
+    **{f'{d}.num.fig': ['moonNumSign', {'zero': 'moonO', 'one': 'moonI'}.get(d, f'{d}.fig')]
+       for d in ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']},
     'ae': ['moonA', 'moonE'], 'oe': ['moonO', 'moonE'], 'ue': ['moonU', 'moonE'], 'ss': ['moonS', 'moonS'],  # umlauts (fakoo)
     'a_colon': ['moonColon', 'moonA'],             # Swedish: :A = ä (Everson)
     # pence: P + numeral sign + digit (RNIB sheet); produced by the PENCE lookup for '5p', '50p'

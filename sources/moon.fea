@@ -6,7 +6,7 @@
 #   clig : the 1927 suffix signs -ing -ment -tion -ness                     -> '1927 style' (Moon Magazine)
 #   calt : abbreviations, RNIB suffixes -ound -ence -ful -ity, word signs, word sign + suffix -> Grade 2 (default)
 #   ss01 : old-style digits   ss02 : StaffsMaths digits   ss03 : H as a ring   ss04 : quotes as two high dots
-#   ss05 : Moonwriter forms    ss06 : H as a solid dot (1877)
+#   ss05 : Moonwriter forms    ss06 : H as a solid dot (1877)   ss07 : Arabic figures (1880-1937)
 # calt off = 1927 style; calt and clig off = Grade 1; liga too = Grade 1/2 (everything spelled out).
 
 languagesystem DFLT dflt;
@@ -630,6 +630,29 @@ lookup SS02_STAFFS {
     sub nine.num by nine.sm;
 } SS02_STAFFS;
 
+lookup SS07_FIGURES {
+    sub zero by zero.fig;
+    sub zero.num by zero.num.fig;
+    sub one by one.fig;
+    sub one.num by one.num.fig;
+    sub two by two.fig;
+    sub two.num by two.num.fig;
+    sub three by three.fig;
+    sub three.num by three.num.fig;
+    sub four by four.fig;
+    sub four.num by four.num.fig;
+    sub five by five.fig;
+    sub five.num by five.num.fig;
+    sub six by six.fig;
+    sub six.num by six.num.fig;
+    sub seven by seven.fig;
+    sub seven.num by seven.num.fig;
+    sub eight by eight.fig;
+    sub eight.num by eight.num.fig;
+    sub nine by nine.fig;
+    sub nine.num by nine.num.fig;
+} SS07_FIGURES;
+
 lookup SS03_HRING {
     sub moonH by moonH.ring;
     sub eight by eight.ring;
@@ -741,6 +764,10 @@ feature ss02 {
     featureNames { name "StaffsMaths digits (one glyph per digit)"; };
     lookup SS02_STAFFS;
 } ss02;
+feature ss07 {
+    featureNames { name "Arabic figures, 1880-1937 (The Moon System, 1962)"; };
+    lookup SS07_FIGURES;
+} ss07;
 feature ss03 {
     featureNames { name "H as a plain ring (fakoo, 1927)"; };
     lookup SS03_HRING;
@@ -779,6 +806,7 @@ table GDEF {
     LigatureCaretByPos dong 1000;
     LigatureCaretByPos dong.mw 1000;
     LigatureCaretByPos eight.num 1000;
+    LigatureCaretByPos eight.num.fig 1000;
     LigatureCaretByPos eight.num.h1877 1000;
     LigatureCaretByPos eight.num.mw 1000;
     LigatureCaretByPos eight.num.ring 1000;
@@ -788,8 +816,10 @@ table GDEF {
     LigatureCaretByPos euro 1000;
     LigatureCaretByPos every.hy 1000;
     LigatureCaretByPos five.num 1000;
+    LigatureCaretByPos five.num.fig 1000;
     LigatureCaretByPos five.pence 1000 2000;
     LigatureCaretByPos four.num 1000;
+    LigatureCaretByPos four.num.fig 1000;
     LigatureCaretByPos four.num.mw 1000;
     LigatureCaretByPos four.pence 1000 2000;
     LigatureCaretByPos four.pence.mw 1000 2000;
@@ -820,10 +850,12 @@ table GDEF {
     LigatureCaretByPos ng 1000;
     LigatureCaretByPos ng.mw 1000;
     LigatureCaretByPos nine.num 1000;
+    LigatureCaretByPos nine.num.fig 1000;
     LigatureCaretByPos nine.pence 1000 2000;
     LigatureCaretByPos not.hy 1000;
     LigatureCaretByPos oe 1000;
     LigatureCaretByPos one.num 1000;
+    LigatureCaretByPos one.num.fig 1000;
     LigatureCaretByPos one.num.mw 1000;
     LigatureCaretByPos one.pence 1000 2000;
     LigatureCaretByPos one.pence.mw 1000 2000;
@@ -839,6 +871,7 @@ table GDEF {
     LigatureCaretByPos said 1000;
     LigatureCaretByPos said.mw 1000;
     LigatureCaretByPos seven.num 1000;
+    LigatureCaretByPos seven.num.fig 1000;
     LigatureCaretByPos seven.num.mw 1000;
     LigatureCaretByPos seven.pence 1000 2000;
     LigatureCaretByPos seven.pence.mw 1000 2000;
@@ -846,6 +879,7 @@ table GDEF {
     LigatureCaretByPos should.h1877 1000 2000;
     LigatureCaretByPos should.mw 1000 2000;
     LigatureCaretByPos six.num 1000;
+    LigatureCaretByPos six.num.fig 1000;
     LigatureCaretByPos six.num.mw 1000;
     LigatureCaretByPos six.pence 1000 2000;
     LigatureCaretByPos six.pence.mw 1000 2000;
@@ -864,6 +898,7 @@ table GDEF {
     LigatureCaretByPos suf_tion 1000;
     LigatureCaretByPos that.hy 1000;
     LigatureCaretByPos three.num 1000;
+    LigatureCaretByPos three.num.fig 1000;
     LigatureCaretByPos three.num.mw 1000;
     LigatureCaretByPos three.pence 1000 2000;
     LigatureCaretByPos three.pence.mw 1000 2000;
@@ -871,6 +906,7 @@ table GDEF {
     LigatureCaretByPos threequarters.mw 1000 2000 3000;
     LigatureCaretByPos trademark 1000;
     LigatureCaretByPos two.num 1000;
+    LigatureCaretByPos two.num.fig 1000;
     LigatureCaretByPos two.num.mw 1000;
     LigatureCaretByPos two.pence 1000 2000;
     LigatureCaretByPos two.pence.mw 1000 2000;
@@ -887,6 +923,7 @@ table GDEF {
     LigatureCaretByPos you.hy 1000;
     LigatureCaretByPos your 1000;
     LigatureCaretByPos zero.num 1000;
+    LigatureCaretByPos zero.num.fig 1000;
     LigatureCaretByPos zero.num.mw 1000;
     LigatureCaretByPos zero.pence 1000 2000;
     LigatureCaretByPos zero.pence.mw 1000 2000;
