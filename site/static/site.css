@@ -1487,6 +1487,10 @@ a[href^="http"]::after {
   vertical-align: baseline;
   opacity: 0.8;
   background: currentColor;
+  /* Forced colours would repaint the background as Canvas, hiding the arrow; keeping
+     the parent's forced colour paints it in the link's own system colour (#53). */
+  forced-color-adjust: none;  /* a browser without preserve-parent-color keeps this */
+  forced-color-adjust: preserve-parent-color;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.6 8.4 8.4 3.6M4.8 3.6h3.6v3.6'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 

@@ -68,6 +68,11 @@ def main():
     css = open(os.path.join(ROOT, 'site', 'static', 'site.css'), encoding='utf-8').read()
     if 'a[href^="http"]::after' not in css:
         problems.append('site.css: no a[href^="http"]::after external-link rule')
+    # Forced colours repaint the arrow's currentColor background as Canvas, and `none` paints it
+    # in the author's colour; only preserve-parent-color keeps the link's forced colour (#53).
+    arrow = re.search(r'a\[href\^="http"\]::after\s*\{([^}]*)\}', re.sub(r'/\*.*?\*/', '', css, flags=re.S))
+    if not arrow or not re.search(r'forced-color-adjust:\s*preserve-parent-color', arrow.group(1)):
+        problems.append('site.css: the external-link arrow lacks forced-color-adjust: preserve-parent-color')
     if not re.search(r'\.bar \{[^}]*z-index: var\(--z-header\)', css):
         problems.append('site.css: .bar does not stack with var(--z-header)')
     if re.search(r'z-index:\s*\d', css):
