@@ -1,7 +1,7 @@
 # The build chain. Floors are the versions the suite is known to pass with; the two checkers are
 # pinned to a minor, because their verdict is part of the build and a checker that changes its own
 # interface changes what the build means.
-fonttools>=4.64.0
+fonttools>=4.69.1
 skia-pathops>=0.9.2
 uharfbuzz>=0.56.1
 brotli>=1.2.0
