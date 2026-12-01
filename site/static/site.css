@@ -1151,6 +1151,15 @@ h3 {
   padding-top: var(--space-8);
 }
 
+/* On a phone a sample wraps its long lines instead of cutting them at the edge of a box that
+   scrolls without saying so (#64). A wrapped line still copies as one line. */
+@media (max-width: 40rem) {
+  .code pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
 .code::before {
   content: attr(data-language);
   position: absolute;
