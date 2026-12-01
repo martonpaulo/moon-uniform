@@ -29,7 +29,7 @@
 .hero .sub {
   margin: 0 0 var(--space-6);
   font-size: var(--text-lg);
-  line-height: var(--leading-relaxed);
+  line-height: var(--leading-prose);
 }
 
 /* The masthead's specimen is the word MOON in the bold weight: the font set large enough to be

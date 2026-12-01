@@ -87,6 +87,7 @@
   --leading-snug:    1.2;
   --leading-relaxed: 1.4;
   --leading-body:    1.6;
+  --leading-prose:   1.5;    /* every 22 px paragraph, lead or not, so two of them never differ (#70) */
 
   --tracking-display: -0.03em;
   --tracking-body:    -0.01em;
@@ -247,6 +248,7 @@ body {
 @media (min-width: 48rem) {
   body {
     font-size: var(--text-lg);
+    line-height: var(--leading-prose);
   }
 }
 
@@ -722,7 +724,7 @@ h2 {
    sentence of the page uses, so a lead paragraph is one thing everywhere. */
 .flow > h2 + p {
   font-size: var(--text-lg);
-  line-height: var(--leading-relaxed);
+  line-height: var(--leading-prose);
 }
 
 h3 {
