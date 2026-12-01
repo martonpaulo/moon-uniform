@@ -85,3 +85,9 @@ result. The workaround works and is slow, and its errors are invisible to a sigh
   available to the project, so tactile claims stay out of the product until that changes.
 - **Everything ships as a font plus scripts.** No service, no account, no runtime dependency beyond
   the font file itself.
+
+## Limits the owner set
+
+| Limit | Set by | Recorded with |
+| :--- | :--- | :--- |
+| The specimen site has one light colour scheme: no dark palette and no appearance control. The page takes its colours from the material, warm stock and black type, and a dark page would no longer show what the printed sheet looks like. | Owner, 2026-12-01, on proposal 6 of the 2026-12-01 UI and UX audit | [#61](https://github.com/martonpaulo/moon-uniform/issues/61) |

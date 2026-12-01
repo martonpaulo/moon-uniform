@@ -1226,6 +1226,14 @@ h3 {
   opacity: 1;
 }
 
+/* A touch screen has no hover to reveal the button, so it shows at rest there (#61). The sample's
+   top padding already keeps the first line clear of it. */
+@media (hover: none) {
+  .code .copy {
+    opacity: 1;
+  }
+}
+
 .code .copy[data-copied] {
   opacity: 1;
   background: var(--accent);
