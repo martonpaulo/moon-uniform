@@ -93,6 +93,13 @@
   overflow-x: auto;
 }
 
+/* A row that scrolls sideways fades its last 2 rem, so the cut reads as more to the right; the fade
+   goes once it is scrolled to the end (#77). browser-check.js sets data-more. */
+.rows[data-more] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--space-8)), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - var(--space-8)), transparent);
+}
+
 .rows > div {
   display: grid;
   grid-template-columns: var(--space-16) minmax(0, 1fr);

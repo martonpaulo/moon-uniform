@@ -88,6 +88,25 @@
     document.getElementById('agent').textContent = navigator.userAgent;
   }
 
+  // A row that scrolls sideways is marked while more of it lies to the right, so the stylesheet can
+  // fade its edge; at the end of its scroll, or with nothing to scroll, the mark goes (#77).
+  function markMore(box) {
+    var more = box.scrollWidth - box.clientWidth - box.scrollLeft > 1;
+    if (more) { box.setAttribute('data-more', ''); } else { box.removeAttribute('data-more'); }
+  }
+
+  function watchRows() {
+    var boxes = document.querySelectorAll('.rows');
+    Array.prototype.forEach.call(boxes, function (box) {
+      markMore(box);
+      box.addEventListener('scroll', function () { markMore(box); }, { passive: true });
+    });
+    window.addEventListener('resize', function () {
+      Array.prototype.forEach.call(boxes, markMore);
+    });
+  }
+
+  watchRows();
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(run); }
   else { window.addEventListener('load', run); }
 })();
