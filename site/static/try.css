@@ -53,9 +53,7 @@
   padding: var(--space-3) var(--space-4);
   border-top: var(--hairline) solid var(--rule);
   background: var(--paper);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
+  font-size: var(--text-sm);
   color: var(--ink-soft);
 }
 

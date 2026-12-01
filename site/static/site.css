@@ -93,6 +93,7 @@
   --tracking-eyebrow:  0.12em;
 
   --weight-body:    400;
+  --weight-medium:  500;
   --weight-strong:  600;
   --weight-display: 700;
 
@@ -930,10 +931,8 @@ h3 {
   border-radius: var(--radius-pill);
   background: var(--accent);
   color: var(--on-accent);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: var(--weight-display);
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -1217,8 +1216,6 @@ h3 {
   font: inherit;
   font-size: var(--text-xs);
   font-weight: var(--weight-display);
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
   opacity: 0;
   /* Fast, and the one control on the site that does not take --touch-target. It appears because a
      pointer is already over the code sample, and it is 25px tall — over the 24px WCAG 2.2 asks
@@ -1334,13 +1331,14 @@ figcaption {
 
 /* Every link, at every width. A menu folded behind a button is one more thing to find for a
    reader who cannot see it, and six short links wrap onto a second row perfectly well. */
+/* Sentence case at a readable size, in the ink, so the navigation reads as words, not fine print;
+   tracked capitals are kept for the rail labels and table heads alone (#73). */
 .bar nav {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-6);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
 }
 
 /* Narrow: the mark and the menu button share the first row, and the links — when the button opens
@@ -1436,7 +1434,7 @@ figcaption {
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-target);
-  color: var(--ink-soft);
+  color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
 }
