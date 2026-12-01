@@ -11,6 +11,12 @@
   padding: var(--section-y) 0 var(--section-y-tight);
 }
 
+/* The masthead's first item is the specimen, which has no text baseline to share, so its rail
+   label meets its top instead, as every section's label meets its heading's top (#75). */
+.hero .grid {
+  align-items: start;
+}
+
 /* Only what the masthead does differently: the title is set solid here, because it is the
    specimen rather than a heading over prose. Everything else comes from the h1 rule in site.css. */
 .hero h1 {
