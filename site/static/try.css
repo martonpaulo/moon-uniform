@@ -11,13 +11,32 @@
    ring drawn outside it: the surface cuts three sides off and leaves a straight stub crossing a
    rounded corner. The same ring, drawn within the element, is whole. The ring itself is defined
    once, in site.css; only its offset changes here. */
-.rig textarea:focus-visible,
 .seg label:has(input:focus-visible) {
   outline-offset: calc(var(--focus-width) * -1);
 }
 
+/* What you type and what it becomes are one card with one border, so the text box's focus ring
+   belongs to the card. Drawn on the square text box, the ring crossed the card's rounded corner and
+   the corner looked broken (#84). An outline follows its own element's border-radius in Blink,
+   WebKit and Gecko, so the ring takes the card's corner with no second shape. Where :has() is not
+   supported, the text box keeps its own ring, inset as before. */
 .rig {
   overflow: hidden;
+}
+
+.rig textarea:focus-visible {
+  outline-offset: calc(var(--focus-width) * -1);
+}
+
+@supports selector(:has(*)) {
+  .rig textarea:focus-visible {
+    outline: none;
+  }
+
+  .rig:has(textarea:focus-visible) {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: 2px;
+  }
 }
 
 /* A fixed height, and no drag handle. The box is for a sentence or two; left resizable it grew to
