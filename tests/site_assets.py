@@ -7,6 +7,10 @@
 - No template in site/ commits a version: tools/site_assets.py's asset() writes it at build time.
 - The external-link arrow is the one CSS rule, not an SVG in each link; the bar stacks with the
   --z-header token; the hover rules sit in one pointer-only Interaction section.
+- The home page's findings of the 2026-12-01 audit stay fixed: the copy button shows on a touch
+  screen (#61), the History page has one name (#63), a code sample wraps on a phone (#64), each
+  destination is linked once and the footer links out only (#65), and a list in the column keeps
+  its rules on the column's edges (#66).
 
 Usage: site_assets.py [built-site-dir]    (default build/site; run after `make site`)
 """
@@ -86,11 +90,36 @@ def main():
         if '::-webkit-scrollbar-thumb:hover' not in rule and '.code:hover .copy' not in rule:
             problems.append(f'site.css: a hover outside the Interaction section: {rule.strip()}')
 
+    check_home(site, css, problems)
+
     for problem in problems:
         print(problem)
     if problems:
         sys.exit(f'site_assets: {len(problems)} problems')
     print(f'site_assets: {checked} local addresses versioned; frame rules present')
+
+
+def check_home(site, css, problems):
+    """The home page's fixes of the 2026-12-01 audit (#61, #63, #64, #65, #66)."""
+    bare = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    if not re.search(r'@media \(hover: none\) \{\s*\.code \.copy \{\s*opacity: 1;', bare):
+        problems.append('site.css: the copy button stays hidden on a touch screen (#61)')
+    if not re.search(r'\.code pre \{[^}]*white-space: pre-wrap', bare):
+        problems.append('site.css: a code sample does not wrap on a phone (#64)')
+    if re.search(r'\.(claims|spec|steps)[^{]*\{[^}]*margin-inline: calc\(var\(--row-bleed\) \* -1\)', bare):
+        problems.append('site.css: a list in the column is widened past it (#66)')
+    home = open(os.path.join(site, 'index.html'), encoding='utf-8').read()
+    history = open(os.path.join(site, 'history', 'index.html'), encoding='utf-8').read()
+    name = 'History of Moon type'
+    if not re.search(r'<h1>' + name + '</h1>', history) or f'>{name}</a></h3>' not in home:
+        problems.append(f'history.html and its home card are not both named «{name}» (#63)')
+    footer = re.search(r'<footer>(.*?)</footer>', home, flags=re.S)
+    for address in re.findall(r'href="([^"]*)"', footer.group(1) if footer else ''):
+        if not re.match(r'^(https?:|mailto:)', address):
+            problems.append(f'index.html: the footer links {address}, a page of this site (#65)')
+    spec = re.search(r'<dl class="spec">(.*?)</dl>', home, flags=re.S)
+    if spec and re.search(r'href="mailto:|href="https://github\.com/[^/"]+/[^/"]+"', spec.group(1)):
+        problems.append('index.html: the specification links the repository or the address (#65)')
 
 
 if __name__ == '__main__':
