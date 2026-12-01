@@ -21,12 +21,19 @@
       text in another language keeps all its letters.</p>
   </div>
 
+  {# The starting text is written into the output too, so the card still shows Moon with
+     JavaScript off (#82). #}
+  {% set START = 'the thing that counts is heather. commenting knowing likeness and 1927' %}
   <div class="panel rig stack-top">
-    <label class="sr-only" for="input">Text to set in Moon</label>
-    <textarea id="input" spellcheck="false">the thing that counts is heather. commenting knowing likeness and 1927</textarea>
+    <div class="rig__field">
+      <label class="rig__label" for="input">Type English here</label>
+      <span class="rig__hint" id="input-hint">Replace the sample sentence with your own words.</span>
+      <textarea id="input" spellcheck="false" aria-describedby="input-hint"
+        placeholder="Type a word or a sentence in English">{{ START }}</textarea>
+    </div>
 
     <p class="warn" id="warning" role="status"></p>
-    <div class="stage"><div id="output" class="live" lang="en"></div></div>
+    <div class="stage"><div id="output" class="live" lang="en" style="font-size: {{ SIZE_DEFAULT }}px">{{ START }}</div></div>
     <div class="controls">
       <span class="seg" role="radiogroup" aria-label="How much to shorten" style="--levels: {{ LEVELS | length }}">
         {% for name, features, css in LEVELS %}

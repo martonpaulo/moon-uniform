@@ -42,19 +42,48 @@
 /* A fixed height, and no drag handle. The box is for a sentence or two; left resizable it grew to
    whatever it was last dragged to and pushed the Moon it produces off the screen, which is the one
    thing this panel has to keep in view. Longer text scrolls inside it. */
+/* The top of the card is the place to type, and says so: a visible label, a line saying the
+   sample can be replaced, the text cursor over the whole band, and the sheet's own paper under the
+   text, a shade lighter than the stage below it (#82). */
+.rig__field {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4) 0;
+  border-bottom: var(--hairline) solid var(--rule);
+  background: var(--paper);
+  cursor: text;
+}
+
+.rig__label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-strong);
+  color: var(--ink);
+}
+
+.rig__hint {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
 .rig textarea {
   display: block;
   width: 100%;
-  height: calc(var(--space-16) + var(--space-12));   /* about three lines */
+  height: calc(var(--space-16) + var(--space-8));   /* about two and a half lines */
   resize: none;
   overflow-y: auto;
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-2) 0 var(--space-3);
   border: 0;
-  border-bottom: var(--hairline) solid var(--rule);
-  background: var(--paper);
+  background: transparent;
   color: var(--ink);
+  caret-color: var(--focus);
+  cursor: text;
   font: inherit;
   font-size: var(--text-md);
+}
+
+.rig textarea::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
 }
 
 /* The controls sit under the result, not between what you type and what it becomes: those two
