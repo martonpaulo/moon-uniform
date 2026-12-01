@@ -180,6 +180,7 @@
   --sign-md: 2rem;
   --sign-lg: 2.5rem;
   --sign-xl: 3rem;
+  --sign-2xl: 3.5rem;    /* the weight rows: large enough that 70 and 130 units read apart (#69) */
 
   /* Stacking. Every z-index on the site is one of these, in this order, so two
      layers never fight over a number chosen on the spot. */
@@ -794,6 +795,7 @@ h3 {
 .mn--md { --sign: var(--sign-md); }
 .mn--lg { --sign: var(--sign-lg); }
 .mn--xl { --sign: var(--sign-xl); }
+.mn--2xl { --sign: var(--sign-2xl); }
 
 /* Where a specimen must not shrink — a comparison, a waterfall step — it keeps
    its size and the box around it scrolls instead. */
@@ -1045,6 +1047,13 @@ h3 {
 
 .tbl .s .mn {
   height: auto;
+}
+
+/* Signs in a table, and the short forms beside their words, are set at the 32 px step, where a
+   contraction's strokes are seen, not guessed at (#69). */
+.tbl .mn,
+.pair dd .mn {
+  --sign: var(--sign-md);
 }
 
 

@@ -658,7 +658,7 @@ WATERFALL_ROWS = [(label, 'mn--fixed', '--sign: ' + token, text, 'Regular')
                   for label, token, text in WATERFALL]
 # The CSS weight class of each style is the third value in the builder's own WEIGHTS table, so the
 # page cannot label a specimen with a weight the font was not built at.
-WEIGHT_ROWS = [(f'{style} \u00b7 {css_weight}', 'mn--lg', '', 'reading by hand', style)
+WEIGHT_ROWS = [(f'{style} \u00b7 {css_weight}', 'mn--2xl', '', 'reading by hand', style)
                for style, (_stroke, _dot, css_weight) in bm.WEIGHTS.items()]
 
 WANTED = materials.wanted()   # docs/materials.md owns the list; tools/materials.py reads it
