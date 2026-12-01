@@ -12,6 +12,9 @@ conventions of open font projects, and documentation that cites its sources inst
   Perkins and Houghton Library, each page has one name wherever it is linked, and no dash is used
   as punctuation. `tests/site_copy.py` checks the built pages for both in `make validate`
   ([#83](https://github.com/martonpaulo/moon-uniform/issues/83)).
+- The Try it text box has a visible label, a line saying the sample can be replaced, a placeholder
+  and the text cursor, and the Moon output shows the sample with JavaScript off
+  ([#82](https://github.com/martonpaulo/moon-uniform/issues/82)).
 - Site paragraphs, prose lists, notes and the home lead stop at one reading measure, the token
   `--width-prose` of 34 em, while tables, specimens, code and the lists built as rows keep the
   column; `scripts/text_width_check.py` allows that token alone, a recorded divergence from the
@@ -28,6 +31,8 @@ conventions of open font projects, and documentation that cites its sources inst
   addresses answer with a redirect page, so no address on the site shows a file extension ([#46](https://github.com/martonpaulo/moon-uniform/issues/46)).
 
 ### Fixed
+- The Try it focus ring follows the card's rounded corner instead of crossing it
+  ([#84](https://github.com/martonpaulo/moon-uniform/issues/84)).
 - Selecting live Moon text never cuts a sign in half. Browsers split a short form's width evenly
   between its letters and ignore the font's caret table, so the site moves each selection edge to
   the nearest cell boundary; `make selection` checks it in Chromium, and `tests/layout.py` checks
