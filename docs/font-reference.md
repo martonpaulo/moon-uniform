@@ -173,6 +173,17 @@ diagonal, how far C and D close, and the arc-plus-leg treatment of B/J/F/G/U/W a
 the Possum handbook is read ([#6](https://github.com/martonpaulo/moon-uniform/issues/6)). `tests/regression.py` freezes the current sequence so it cannot
 drift by accident; that is a guard, not evidence.
 
+**What the machine's pad shows (direct evidence, 2026-12-01).** APH's video of the surviving machine
+(accession 1992.359; [YouTube `Vz7FKBDCEQI`](https://www.youtube.com/watch?v=Vz7FKBDCEQI), 1:36–1:50)
+shows the master pad: a square recess, about 4 inches across, holding one grooved circle and two
+grooved diagonals that cross at its centre, with small dimples placed on and around the circle. The
+director calls them dots the writer memorised and moved the finger ring between. The patent
+(US 4,559,706) says the grooves guide "vertical, horizontal or diagonal strokes, or arcuate curves".
+The parts the reconstruction uses are therefore all on the pad: one circle for the arcs, the
+diagonals, and the square's sides for any orthogonal stroke. That last point is an inference: the
+video shows no orthogonal groove. Neither source shows a single letter traced, so this confirms the
+geometry `ss05` draws from and no individual outline.
+
 Levels, from the most contracted: **Grade 2** (default) → **1927 style** (`"calt" 0`; what *The Moon Magazine* of 1927
 actually used: digraphs, THE, AND and four suffix signs, no word signs) → **Grade 1** (`"calt" 0, "clig" 0`) →
 **Grade ½** (`"calt" 0, "clig" 0, "liga" 0`, everything spelled out). The 1927 page is reproduced with zero
