@@ -205,8 +205,11 @@ def spec():
         ('Funding', md.FUNDING),
         ('Credits', ', '.join(md.CREDITS)),
     ]
+    # The repository and the address are links once, in the footer; here they are plain text (#65).
+    plain = {'Repository', 'Contact'}
     return Markup(''.join(
-        f'<div class="hoverable"><dt>{html.escape(label)}</dt><dd>{linkify(str(value))}</dd></div>'
+        f'<div class="hoverable"><dt>{html.escape(label)}</dt>'
+        f'<dd>{html.escape(str(value)) if label in plain else linkify(str(value))}</dd></div>'
         for label, value in rows if str(value).strip()))
 
 
