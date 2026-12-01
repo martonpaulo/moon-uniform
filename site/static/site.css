@@ -180,6 +180,7 @@
   --sign-md: 2rem;
   --sign-lg: 2.5rem;
   --sign-xl: 3rem;
+  --sign-hero: 10rem;    /* the masthead word on a wide screen (#68) */
   --sign-2xl: 3.5rem;    /* the weight rows: large enough that 70 and 130 units read apart (#69) */
 
   /* Stacking. Every z-index on the site is one of these, in this order, so two

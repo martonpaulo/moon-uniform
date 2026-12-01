@@ -32,17 +32,14 @@
   line-height: var(--leading-relaxed);
 }
 
-/* The alphabet runs edge to edge on a wide screen. Twenty-six cells across a
-   phone would be a few pixels each, so a narrow screen gets one word instead,
-   and the alphabet has a section of its own further down. */
+/* The masthead's specimen is the word MOON in the bold weight: the font set large enough to be
+   the first thing seen, the way a type specimen opens. A phone gives it the column's width; a wider
+   screen sets it at a 10 rem sign, from the text column's left edge, where the strip of twenty-six
+   letters it replaces was too fine to read as black (#68). The alphabet has its own page. */
 .hero .strip {
-  display: none;
+  display: block;
   width: 100%;
   margin: 0 0 var(--space-8);
-}
-
-.hero .strip--narrow {
-  display: block;
 }
 
 .hero .strip .mn {
@@ -53,8 +50,10 @@
 }
 
 @media (min-width: 48rem) {
-  .hero .strip--narrow { display: none; }
-  .hero .strip--wide   { display: block; }
+  .hero .strip .mn {
+    width: auto;
+    height: var(--sign-hero);
+  }
 }
 
 .hero .actions {
