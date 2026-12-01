@@ -71,8 +71,11 @@ def check_files():
     # The OFL's notice and name ID 0 have to be the same string, or the font claims one copyright
     # holder and the licence beside it claims another. It is the one line of OFL.txt this project
     # writes; everything below it is the licence text, unchanged.
-    check(read('OFL.txt').startswith(md.COPYRIGHT + ','),
-          f'OFL.txt: does not open with {md.COPYRIGHT!r}')
+    ofl_notice = read('OFL.txt').split('This Font Software is licensed', 1)[0]
+    check(ofl_notice.strip() == md.COPYRIGHT + '.',
+          f'OFL.txt: does not open with {md.COPYRIGHT!r} alone')
+    # Google Fonts admits no Reserved Font Name, and the owner gave it up for that channel (#54).
+    check('Reserved Font Name' not in ofl_notice, 'OFL.txt: the notice reserves a font name')
     # The FONTLOG's author record carries the same address the fonts do, in its W: field.
     check(f'W: {md.VENDOR_URL}' in read('FONTLOG.txt'),
           f'FONTLOG.txt: the author record does not carry {md.VENDOR_URL}')

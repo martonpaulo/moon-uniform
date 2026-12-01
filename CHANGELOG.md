@@ -6,6 +6,9 @@ Fixes for every finding of the independent audit of 0.7, a repository reorganise
 conventions of open font projects, and documentation that cites its sources instead of storing them.
 
 ### Changed
+- The fonts reserve no font name any more: `OFL.txt` drops "Moon Uniform" as a Reserved Font Name,
+  because Google Fonts accepts none and the family is to be submitted there. A modified copy may now
+  carry the name ([#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
 - The site footer has a Report a bug link to the bug form, prefilled with the title prefix and the
   font version; the form's field ids are the shared ones, so `application` is now `system` ([#60](https://github.com/martonpaulo/moon-uniform/issues/60)).
 - Site text fills its column: the reading caps in `ch` are gone, the page column is `--column`

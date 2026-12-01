@@ -20,7 +20,8 @@
   The site is public, and the repository matches it once its visibility is public ([#8](https://github.com/martonpaulo/moon-uniform/issues/8)).
 - Secret scanning and push protection: enabled on the public repository, at no cost. The
   pre-publication check in the publishing conventions stays the gate as well.
-- License: `OFL-1.1` for the fonts and the build sources, reserved font name "Moon Uniform", in
+- License: `OFL-1.1` for the fonts and the build sources, with no reserved font name (given up
+  for Google Fonts, owner, 2026-11-29, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)), in
   `OFL.txt` with `LICENSE` pointing at it; `CC-BY-4.0` for the documentation and the research
   catalogue, in `documentation-license-CC-BY-4.0.txt`. Authorship in `AUTHORS.txt` and
   `CONTRIBUTORS.txt`. Third-party reference material keeps its own status, recorded in
@@ -51,7 +52,7 @@
 - Delete branches after merge: enabled
 - Release, signing, and secret-storage policy: GitHub Releases carrying the OTF, TTF and WOFF2 files,
   unsigned (fonts need no code signature). No secrets are stored. The family will go to Google Fonts,
-  giving up the reserved font name (owner, 2026-11-29, [#7](https://github.com/martonpaulo/moon-uniform/issues/7); work in [#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
+  which is why it reserves no font name (owner, 2026-11-29, [#7](https://github.com/martonpaulo/moon-uniform/issues/7); work in [#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
   Publication requires explicit authorisation; what publishing a typeface requires is in [`docs/publishing.md`](docs/publishing.md).
 - Browser engine families: **Chromium (Blink/HarfBuzz) and WebKit (CoreText)** are acceptance
   targets and are verified; **Gecko is not a target** and is untested. Windows and DirectWrite are

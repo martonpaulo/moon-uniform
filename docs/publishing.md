@@ -48,7 +48,8 @@ The fonts are public artefacts; the repository is a separate decision, and it ha
 
 ## 3. The licence obligations are met
 
-The fonts are under the **SIL Open Font License 1.1**, with the reserved font name "Moon Uniform".
+The fonts are under the **SIL Open Font License 1.1**, with no reserved font name: Google Fonts
+admits none, and the owner chose that channel ([#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
 That choice carries obligations on whoever redistributes them, and this project is the first such
 person.
 
@@ -56,7 +57,7 @@ person.
 |---|---|
 | The licence travels with the fonts | `OFL.txt` is copied into every release archive by `.github/workflows/release.yml` |
 | The fonts are never sold on their own | A release publishes them free; the licence forbids selling the font by itself |
-| A modified version must be renamed | The reserved font name is what makes that binding, and it is declared in the font's `name` table |
+| A modified version is marked as modified | With no reserved font name, a modified copy may keep the name; `FONTLOG.txt` asks it to record its changes |
 | Authorship is recorded | `AUTHORS.txt`, `CONTRIBUTORS.txt`, and the copyright line in every binary |
 | Changes are logged | `FONTLOG.txt`, in SIL's own format, alongside `CHANGELOG.md` |
 
@@ -109,10 +110,10 @@ them conflict with decisions this project has already made, which is the reason 
 **The two conflicts, stated plainly:**
 
 1. **No Reserved Font Name is permitted.** Google Fonts requires that "the Open Font License should
-   not have any Reserved Font Names". Moon Uniform reserves its name, and that reservation is
-   recorded in `AGENTS.md` as a project decision. Submitting would mean giving it up, and the
-   reservation is what stops a modified font being distributed as this one. That is the decision,
-   and it is a real trade, not a formality.
+   not have any Reserved Font Names". Settled: the owner gave the reservation up for Google Fonts
+   (D7 B in [#7](https://github.com/martonpaulo/moon-uniform/issues/7), 2026-11-29), accepting that
+   a modified copy may now carry the name; `OFL.txt` reserves none since
+   [#54](https://github.com/martonpaulo/moon-uniform/issues/54).
 2. **The Latin glyph set requirement.** Google Fonts expects at least the "GF Latin Core" set. Moon
    Uniform maps those code points, but it draws **Moon** for them, not Latin letterforms. Whether a
    font that answers `A` with a Moon A satisfies a Latin-coverage requirement is a question for
@@ -130,8 +131,9 @@ The rest is ordinary work this project is already close to:
   runs today and has never been run here;
 - a Contributor Licence Agreement signed by every copyright holder.
 
-None of that is started, and none of it should be until the two conflicts above have an answer. The
-open Google Fonts issue tracks the decision.
+The owner decided to submit (D7 B in [#7](https://github.com/martonpaulo/moon-uniform/issues/7)),
+so the first conflict is settled and the second is a question the request asks.
+[#54](https://github.com/martonpaulo/moon-uniform/issues/54) tracks the remaining work.
 
 ## 8. Things that are explicitly not required
 

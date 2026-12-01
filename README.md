@@ -223,7 +223,7 @@ a copy, or work at one of these institutions, [get in touch](mailto:info@martonp
 
 ## License and attribution
 
-[SIL Open Font License 1.1](OFL.txt) © 2026 Marton Paulo, with the reserved font name "Moon Uniform".
+[SIL Open Font License 1.1](OFL.txt) © 2026 Marton Paulo.
 
 The documentation and the research catalogue are under [CC BY 4.0](documentation-license-CC-BY-4.0.txt).
 
