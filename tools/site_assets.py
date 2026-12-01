@@ -263,9 +263,9 @@ PAGES = [
         'file': 'index.html',
         'nav': 'Home',
         'title': f'{md.FAMILY} · Free font for Moon type, the tactile alphabet',
-        'description': 'Moon Uniform sets Moon type — the raised alphabet blind people read by '
-                       'touch — from plain English. Three weights, a dotted variant, a source for '
-                       'every sign.',
+        'description': 'Moon Uniform sets Moon type, the raised alphabet blind people read by '
+                       'touch, from plain English. Three weights, a dotted variant, and a source '
+                       'for every sign.',
         'priority': '1.0',
     },
     {
@@ -274,8 +274,8 @@ PAGES = [
         'nav': 'Try it',
         'title': f'Try Moon type · {md.FAMILY}',
         'description': 'Type any English text and read it in Moon type. Change how much it is '
-                       'shortened, change the size and the weight, and see what your browser makes '
-                       'of the rules.',
+                       'shortened, the size and the weight, and see what your browser does with '
+                       'the rules.',
         'priority': '0.9',
     },
     {
@@ -284,8 +284,8 @@ PAGES = [
         'nav': 'Alphabet',
         'title': f'The Moon alphabet · {md.FAMILY}',
         'description': 'The complete Moon alphabet: 26 letters built from eight base shapes turned '
-                       'around, with the numbers, the punctuation and the scripts Moon was carried '
-                       'into.',
+                       'around, with the numbers, the punctuation and the scripts Moon was adapted '
+                       'for.',
         'priority': '0.9',
     },
     {
@@ -293,8 +293,8 @@ PAGES = [
         'file': 'short-forms.html',
         'nav': 'Short forms',
         'title': f'Moon type short forms · {md.FAMILY}',
-        'description': 'Every contraction in Moon type: two logograms, 23 one-letter word signs, 12 '
-                       'abbreviations and 8 ending signs, each shown in Moon with its rule.',
+        'description': 'Every short form in Moon type: two logograms, 23 one-letter word signs, 12 '
+                       'abbreviations and 8 endings, each shown in Moon with its rule.',
         'priority': '0.9',
     },
     {
@@ -322,8 +322,8 @@ PAGES = [
         'file': 'browser-check.html',
         'nav': 'Browser check',
         'title': f'Moon type browser check · {md.FAMILY}',
-        'description': 'Does your browser apply the Moon type short-form rules? Each case is set '
-                       'twice — by your browser, and drawn from the font — and compared rule by '
+        'description': 'Does your browser apply the rules for Moon type short forms? Each case is '
+                       'set twice, by your browser and drawn from the font, and compared rule by '
                        'rule.',
         'priority': '0.5',
     },
@@ -482,7 +482,7 @@ PHOTOS = {
         'alt': 'The title page of a book, reading "Light for the Blind: a history of the origin '
                "and success of Moon's system of reading (embossed in various languages) for the "
                'blind, by William Moon, LL.D., F.R.G.S. London: Longmans & Co., 1873."',
-        'caption': "<em>Light for the Blind</em>, 1873 — Moon's own account of the alphabet, and "
+        'caption': "<em>Light for the Blind</em>, 1873: Moon's own account of the alphabet, and "
                    'the book this project quotes most often.',
         'holder': 'Wellcome Collection',
         'holder_url': 'https://wellcomecollection.org/works/kvqj6gvn',
@@ -521,7 +521,7 @@ DOC_BASE = f'{md.REPOSITORY.rstrip("/")}/blob/main/'
 # What a refused pointer says. Written once: the same sentence explains the held links and
 # the download button, because it is the same reason in both places.
 TIP_PRIVATE = 'The repository is still private, so this page cannot be opened yet.'
-TIP_UNRELEASED = 'No public release yet. The fonts are published once a Moon reader has tested them on paper.'
+TIP_UNRELEASED = 'No release is published yet. Version 1.0 waits for a Moon reader to test the fonts on paper.'
 
 
 def src(key, text):
@@ -763,7 +763,7 @@ SHORTFORM_COUNTS = {
 # Every rule the browser check compares: a title, the text, its language, and the features to set.
 CASES = [
     ('Grade 2, the default', 'the thing that counts is heather', 'en', ''),
-    ('1927 style', 'the thing that counts round', 'en', 'calt=0'),
+    ('1927 books', 'the thing that counts round', 'en', 'calt=0'),
     ('Grade 1', 'the thing that counts', 'en', 'calt=0,clig=0'),
     ('Full spelling', 'the thing that counts', 'en', PLAIN),
     # These four came from sources/tables.py, so the check exercises the repertoire the font

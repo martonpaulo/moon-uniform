@@ -6,6 +6,12 @@ Fixes for every finding of the independent audit of 0.7, a repository reorganise
 conventions of open font projects, and documentation that cites its sources instead of storing them.
 
 ### Changed
+- Every page of the site was reread against the repository: the pre-release sentence says what is
+  true now (the built fonts are in `fonts/`, version 1.0 waits for a test on paper), the licence
+  card drops the reserved-name clause, the wanted list records the 2026-12-01 replies from RNIB,
+  Perkins and Houghton Library, each page has one name wherever it is linked, and no dash is used
+  as punctuation. `tests/site_copy.py` checks the built pages for both in `make validate`
+  ([#83](https://github.com/martonpaulo/moon-uniform/issues/83)).
 - Site paragraphs, prose lists, notes and the home lead stop at one reading measure, the token
   `--width-prose` of 34 em, while tables, specimens, code and the lists built as rows keep the
   column; `scripts/text_width_check.py` allows that token alone, a recorded divergence from the

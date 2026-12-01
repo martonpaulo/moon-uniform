@@ -9,11 +9,10 @@
 
   <div class="flow">
     <h1>The research behind every Moon sign</h1>
-    <p>Moon type has no living standards body and its official manual is not public. Every rule in
-      this font therefore comes from a document that somebody can go and check. This page says
-      which documents, what they settle, and where the font is guessing.</p>
-    <p>If you only read one thing here, read the next section. It is the rule the whole project
-      rests on.</p>
+    <p>Moon type has no standards body today, and its official manual is not public. So every
+      rule in this font comes from a document that anyone can check. This page says which
+      documents, what they settle, and where the font is guessing.</p>
+    <p>The next section is the rule the whole project rests on.</p>
   </div>
 
 {% endcall %}
@@ -31,8 +30,8 @@
   ]) }}
 
   <p class="note stack-top">The distinction is kept in the
-    {{ doc('docs/catalogue.md', 'catalogue') }} sign by sign. It exists so that a guess can never
-    quietly become a fact — which is the way a research record decays.</p>
+    {{ doc('docs/catalogue.md', 'catalogue') }} sign by sign. It keeps a guess from turning into
+    a fact without anyone noticing.</p>
 
 {% endcall %}
 
@@ -40,13 +39,14 @@
 
   <div class="flow">
     <h2>A real page, reproduced exactly</h2>
-    <p>Rules taken from a chart can be read wrongly. So the font is tested against a page of real
-      Moon: page 42 of <em>The Moon Magazine</em> of May 1927,
+    <p>A rule taken from a chart can be read wrongly. So the font is tested against a page of
+      real Moon: page 42 of <em>The Moon Magazine</em> of May 1927,
       {{ src('proposal', 'photographed and transcribed by Michael Everson') }}.</p>
     <p>The font sets the same text and the result is compared with the transcription, word by word.
-      All {{ HISTORICAL_WORDS }} words have to come out identical, every time the font is built. That test has changed
-      the font more than once: it is how this project found that the 1927 magazine used a level of
-      shortening between Grade 1 and Grade 2, which is now one of the switches.</p>
+      All {{ HISTORICAL_WORDS }} words have to come out the same every time the font is built.
+      That test has changed the font more than once. It showed that the 1927 magazine used a
+      level of shortening between Grade 1 and Grade 2, and that level is now one of the
+      switches.</p>
   </div>
 
   {{ ui.cards([
@@ -61,24 +61,25 @@
 
   <div class="flow">
     <h2>What the rules come from</h2>
-    <p>These are the documents that settle the most. They are cited here, not copied: several are
-      still in copyright, and the ones that are not belong to the libraries that scanned them.</p>
+    <p>These are the documents that settle the most. They are cited here, not copied. Several
+      are still in copyright, and the scans of the others belong to the libraries that made
+      them.</p>
     <ul>
-      <li>{{ src('light', "Moon's own <em>Light for the Blind</em>, 1873 and 1877" | safe) }} — the
+      <li>{{ src('light', "Moon's own <em>Light for the Blind</em>, 1873 and 1877" | safe) }}: the
         alphabet, and specimens in eleven languages.</li>
-      <li>{{ src('rnib', 'The RNIB alphabet sheet') }} — the modern letters, numbers, punctuation,
+      <li>{{ src('rnib', 'The RNIB alphabet sheet') }}: the modern letters, numbers, punctuation,
         and the list of short forms this font applies.</li>
-      <li>{{ src('proposal', "Everson's 2011 proposal to encode Moon in Unicode") }} — a repertoire,
+      <li>{{ src('proposal', "Everson's 2011 proposal to encode Moon in Unicode") }}: a repertoire,
         the historical figures reproduced in it, and the 1927 page used as the test.</li>
-      <li>{{ src('rutherfurd', 'Rutherfurd, 1898') }} — the biography, and the publisher's own list
+      <li>{{ src('rutherfurd', 'Rutherfurd, 1898') }}: the biography, and the publisher's own list
         of everything printed in Moon.</li>
-      <li>{{ src('rnib2008', 'RNIB, 2008') }} and {{ src('rnib2009', '2009') }} — who reads Moon
+      <li>{{ src('rnib2008', 'RNIB, 2008') }} and {{ src('rnib2009', '2009') }}: who reads Moon
         now, how large it is set, and what its problems are.</li>
-      <li>{{ src('dotted', 'The Dotted Moon project, 2003') }} — what happens when Moon is made of
+      <li>{{ src('dotted', 'The Dotted Moon project, 2003') }}: what happens when Moon is made of
         dots instead of lines, tested with twelve readers.</li>
     </ul>
-    <p>The full record — every source, when it was read, what it established and its rights — is in
-      {{ doc('docs/sources.md', 'the sources file') }}, and what is still being looked for is in
+    <p>The full record is in {{ doc('docs/sources.md', 'the sources file') }}: every source, when
+      it was read, what it showed, and its rights. What is still wanted is in
       {{ doc('docs/materials.md', 'the material tracker') }}.</p>
   </div>
 
@@ -88,15 +89,16 @@
 
   <div class="flow">
     <h2>Documents we would like to read</h2>
-    <p>Each of these exists. None of them has been read by this project. If you hold a copy, or work
-      somewhere that does, please <a href="mailto:{{ meta.EMAIL }}">write</a>.</p>
+    <p>Each of these exists, and none of them has been read in full by this project. Requests
+      are out for the first and the fourth. If you hold a copy, or work somewhere that does,
+      please <a href="mailto:{{ meta.EMAIL }}">write</a>.</p>
   </div>
 
   {{ ui.wanted_list(WANTED) }}
 
-  <p class="note stack-top">Four filled circles means the whole project is waiting on it; three
-    means it would settle a lot. The full queue, what has already been read, and which searches came
-    back empty are in {{ doc('docs/materials.md', 'the material tracker') }}.</p>
+  <p class="note stack-top">Four filled circles means the whole project is waiting on it. Three
+    means it would settle a lot. The full queue, what has been read, and which searches found
+    nothing are in {{ doc('docs/materials.md', 'the material tracker') }}.</p>
 
 {% endcall %}
 
@@ -106,17 +108,18 @@
     <h2>What this project does not claim</h2>
   </div>
 
-  {% set c_touch %}There has been no test with a Moon reader and no test on a machine that presses
-    paper. The sizes follow published advice, not measurement.{% endset %}
+  {% set c_touch %}There has been no test with a Moon reader and no test on an embossing
+    machine. The sizes follow published advice, not measurement.{% endset %}
   {% set c_unicode %}The font uses the Latin alphabet, and also the code points of a 2011 proposal
     that was never approved. The {{ src('roadmap', 'roadmap') }} has since moved the space it would
     occupy.{% endset %}
   {% set c_guess %}Where no document could be found, the
     {{ doc('docs/catalogue.md', 'catalogue') }} and the
     {{ doc('docs/font-reference.md', 'font manual') }} say so, sign by sign.{% endset %}
-  {% set c_manual %}What is here comes from the documents that are public, and from the printed page
-    the rules are tested against. Parts of the manual survive inside other people’s software; that
-    is not the same as having read it.{% endset %}
+  {% set c_manual %}What is here comes from public documents and from the printed page the rules
+    are tested against. Parts of the manual survive inside other people’s software, but that is
+    not the same as reading it. RNIB cannot supply a copy at present, and the Perkins library
+    does not hold one. The search goes on.{% endset %}
   {% set c_certified %}A font sees letters, not meanings. For a document that has to be right, use
     dedicated transcription software and keep the source text.{% endset %}
 

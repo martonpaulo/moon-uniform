@@ -15,8 +15,8 @@
 
       <h1>Moon Uniform</h1>
       <p class="sub">A free typeface for <strong>Moon type</strong>, the raised alphabet that
-        blind people read with a fingertip. You type English; the font sets it in Moon, with the
-        short forms that Moon books have always used.</p>
+        blind people read with a fingertip. You type English, and the font sets it in Moon with the
+        short forms of the RNIB Grade 2 tables.</p>
 
       <div class="actions">
         {% if DOWNLOAD_URL %}
@@ -26,8 +26,8 @@
              why there is nothing to download (#62). #}
           <a class="cta" href="{{ page_href('try.html') }}">Try it</a>
           <span class="badge">Pre-release</span>
-          <p>This is still a pre-release. The fonts will be published here once a Moon reader has
-            tested them on paper.</p>
+          <p>Version {{ meta.VERSION }} is a pre-release, and no release is published yet. Version
+            1.0 waits for a Moon reader to test the fonts on paper.</p>
         {% endif %}
       </div>
 
@@ -46,8 +46,8 @@
   <div class="flow">
     <h2>Moon type: a raised alphabet for people who lose their sight later in life</h2>
     <p>{{ src('light', 'William Moon published it in 1845') }}. He had gone blind himself, and he
-      found braille hard to learn. So he built an alphabet out of straight lines and curves, large enough and simple
-      enough to follow with one finger. Nine of its letters are Roman letters kept as they are.
+      found the raised alphabets of his day hard to read. So he built an alphabet out of straight lines and curves, large enough and simple
+      enough to follow with one finger. By Moon's own count, eight of its letters are Roman letters kept as they are.
       The rest are new shapes, and many are the same shape turned around.</p>
     <p>People still read it today, mostly people who lost their sight as adults. Moon books are
       printed by pressing the shapes into thick paper. There is no ink on the page: the letter is
@@ -63,12 +63,13 @@
     <div class="hoverable">
       <h3>Sources</h3>
       <p>Every sign in the font points to a document that shows it. Where no document exists, the
-        font says the sign is a guess. <a href="{{ page_href('research.html') }}">How we know</a>.</p>
+        catalogue marks the sign as a guess. The <a href="{{ page_href('research.html') }}">Research</a>
+        page has the details.</p>
     </div>
     <div class="hoverable">
       <h3>Free to use</h3>
-      <p>Open licence. You can use it, study it, change it and pass it on, under a different
-        name if you change it.</p>
+      <p>The fonts are under the SIL Open Font License. You can use them, study them, change
+        them and share them.</p>
     </div>
   </div>
 
@@ -86,8 +87,8 @@
 
   <div class="flow stack-top">
     <p>{{ meta.DOTTY_FAMILY }} turns the same shapes into a 5 × 5 pattern of dots, which is how a
-      braille machine prints Moon. The <a href="{{ page_href('alphabet.html') }}">alphabet page</a> has the whole
-      repertoire, and the <a href="{{ page_href('try.html') }}">type tester</a> sets your own words in it.</p>
+      braille machine prints Moon. The <a href="{{ page_href('alphabet.html') }}">Alphabet</a> page has every sign, and
+      the <a href="{{ page_href('try.html') }}">Try it</a> page sets your own words in it.</p>
   </div>
 
 {% endcall %}
@@ -95,19 +96,19 @@
 {% call ui.section(rail, 'Where to go', 'pages') %}
 
   <div class="flow">
-    <h2>Four ways into this</h2>
+    <h2>The other pages</h2>
   </div>
 
   <div class="cards stack-top">
     <div class="hoverable">
       <h3><a href="{{ page_href('try.html') }}">Try it</a></h3>
-      <p>Type a sentence and watch it become Moon. Change how much it shortens, and see what
-        your own browser makes of it.</p>
+      <p>Type a sentence and read it in Moon. Change how much it is shortened, and see what
+        your browser does with the rules.</p>
     </div>
     <div class="hoverable">
-      <h3><a href="{{ page_href('alphabet.html') }}">The alphabet</a></h3>
-      <p>Every sign the font draws: letters, numbers, punctuation, the short forms, the weights,
-        and the other languages Moon was carried into.</p>
+      <h3><a href="{{ page_href('alphabet.html') }}">Alphabet</a></h3>
+      <p>The letters, the eight base shapes, numbers and punctuation, the weights, and the
+        other scripts Moon was adapted for.</p>
     </div>
     <div class="hoverable">
       <h3><a href="{{ page_href('history.html') }}">History of Moon type</a></h3>
@@ -116,8 +117,8 @@
     </div>
     <div class="hoverable">
       <h3><a href="{{ page_href('research.html') }}">Research</a></h3>
-      <p>How this project knows what it knows, which signs are still guesses, and the documents
-        we are still looking for.</p>
+      <p>The documents behind each sign, the 1927 page the rules are tested on, which signs are
+        guesses, and the documents still wanted.</p>
     </div>
   </div>
 
@@ -130,14 +131,14 @@
     {% if DOWNLOAD_URL %}
     <p>Each release has OTF for desktop programs, hinted TTF for screens, and WOFF2 for the web.</p>
     {% else %}
-    <p>There is no public download yet. The shapes and the rules are settled, but nobody has read
-      the font by touch, and that test comes first. When a release is published, the files will
-      be OTF for desktop programs, hinted TTF for screens, and WOFF2 for the web.</p>
-    <p>Until then you can build the fonts yourself from the
-      repository, linked at the foot of this page, with <code>make build</code>.</p>
+    <p>No release is published yet. The shapes and the rules are settled, but nobody has read
+      the font by touch. Version 1.0 waits for that test.</p>
+    <p>The built fonts are already in the repository, linked at the foot of this page, in the
+      <code>fonts</code> folder: OTF for desktop programs, hinted TTF for screens, and WOFF2 for
+      the web. You can also build them yourself with <code>make build</code>.</p>
     {% endif %}
-    <p>However you get it, mark your text as English. That is the language the short forms are
-      set for; unmarked text keeps every letter.</p>
+    <p>However you get it, mark your text as English. The short forms are set for English
+      only, and unmarked text keeps every letter.</p>
   </div>
 
   <div class="stack-top">{{ code(CSS_SAMPLE, 'css') }}</div>
@@ -145,9 +146,9 @@
   {{ code('<p class="moon" lang="en">' ~ meta.SAMPLE_TEXT ~ '</p>', 'html') }}
 
   <p class="note">Browsers do not all apply these rules in the same way, and some do not tell the
-    font what language the text is in. If a platform matters to you, test it there. The
-    <a href="{{ page_href('browser-check.html') }}">browser check</a> does exactly that, and it is the reason the
-    specimens on this site are drawings rather than live text.</p>
+    font what language the text is in. If a platform matters to you, test it there with the
+    <a href="{{ page_href('browser-check.html') }}">Browser check</a>. This is also why the
+    specimens on this site are drawings, not live text.</p>
 
 {% endcall %}
 
