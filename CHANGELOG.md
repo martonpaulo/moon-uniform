@@ -6,6 +6,8 @@ Fixes for every finding of the independent audit of 0.7, a repository reorganise
 conventions of open font projects, and documentation that cites its sources instead of storing them.
 
 ### Changed
+- The site footer has a Report a bug link to the bug form, prefilled with the title prefix and the
+  font version; the form's field ids are the shared ones, so `application` is now `system` ([#60](https://github.com/martonpaulo/moon-uniform/issues/60)).
 - Site text fills its column: the reading caps in `ch` are gone, the page column is `--column`
   in rem, `.prose` is renamed `.flow`, and every page reserves the scrollbar's space so short and
   long pages share one left edge. `scripts/text_width_check.py site` runs in `make validate`.

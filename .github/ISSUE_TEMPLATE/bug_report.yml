@@ -34,7 +34,7 @@ body:
       required: true
 
   - type: input
-    id: application
+    id: system
     attributes:
       label: Application and operating system
       description: Where the text was set — the application and its version, and the OS.

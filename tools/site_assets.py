@@ -23,7 +23,7 @@ Templates get these functions and values:
 
 Usage: site_assets.py <template-dir> <output-dir>
 """
-import os, re, shutil, sys, html, hashlib, json, datetime
+import os, re, shutil, sys, html, hashlib, json, datetime, urllib.parse
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -552,6 +552,21 @@ def doc(path, text):
     return repo_link(DOC_BASE + path if path else md.REPOSITORY, text)
 
 
+# The report shortcut (#60): the bug form, prefilled with what the build knows, as bench-setup's
+# references/project-layout.md › The report shortcut defines. The field ids are the shared form's,
+# in .github/ISSUE_TEMPLATE/bug_report.yml. The reader's system is left for them to fill in, since
+# the build cannot know it and the page asks nothing of the browser.
+REPORT_BUG_URL = (f'{md.REPOSITORY.rstrip("/")}/issues/new?'
+                  + urllib.parse.urlencode({'template': 'bug_report.yml',
+                                            'title': f'{md.FAMILY}: ', 'version': md.VERSION},
+                                           quote_via=urllib.parse.quote))
+
+
+def report_bug(text):
+    """Points a phrase at the prefilled bug form."""
+    return repo_link(REPORT_BUG_URL, text)
+
+
 # A relative font address inside a stylesheet, such as url("../fonts/webfonts/X.woff2").
 CSS_FONT_URL = re.compile(r'url\("\.\./(fonts/[^"?#]+)"\)')
 
@@ -878,7 +893,7 @@ def main():
     env = Environment(loader=FileSystemLoader(template_dir), undefined=StrictUndefined,
                       autoescape=True, trim_blocks=False)
     env.globals.update(moon=moon, cells=cells, grid=grid, spec=spec, figure=figure, code=code,
-                       src=src, doc=doc, asset=asset, photo=photo, meta=md, font_facts=font_facts(),
+                       src=src, doc=doc, report_bug=report_bug, asset=asset, photo=photo, meta=md, font_facts=font_facts(),
                        PAGES=PAGES, PAGE_BY_ID=PAGE_BY_ID, page_url=page_url,
                        page_href=page_href, json_ld=json_ld,
                        TIP_UNRELEASED=TIP_UNRELEASED,

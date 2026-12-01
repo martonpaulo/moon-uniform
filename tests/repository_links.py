@@ -86,10 +86,30 @@ def check_script(fail):
             fail(f'site/static/site.js still mentions {word}; the repository state is a build decision')
 
 
+# The report shortcut (#60): the prefilled bug form, every value a field id of the shared form.
+REPORT_PROBE = "import sys; sys.path.insert(0, 'tools'); import site_assets as s; print(s.REPORT_BUG_URL)"
+BUG_FORM = os.path.join(ROOT, '.github', 'ISSUE_TEMPLATE', 'bug_report.yml')
+
+
+def check_report_link(fail):
+    out = subprocess.run([sys.executable, '-c', REPORT_PROBE], cwd=ROOT,
+                         capture_output=True, text=True, check=True)
+    url = out.stdout.strip().splitlines()[-1]
+    expected = (f'{md.REPOSITORY.rstrip("/")}/issues/new?template=bug_report.yml'
+                f'&title=Moon%20Uniform%3A%20&version={md.VERSION}')
+    if url != expected:
+        fail(f'the report link is {url}, expected {expected}')
+    with open(BUG_FORM, encoding='utf-8') as f:
+        ids = set(re.findall(r'^\s+id: (\S+)$', f.read(), re.MULTILINE))
+    for field in ('what-happened', 'expected', 'steps', 'version', 'system'):
+        if field not in ids:
+            fail(f'.github/ISSUE_TEMPLATE/bug_report.yml lacks the shared field id {field}')
+
+
 def check_built(fail):
     """The pages carry the state this environment decides, and nothing on the site asks at runtime."""
     repository_anchor = re.compile(r'<a [^>]*href="' + re.escape(md.REPOSITORY))
-    held = linked = 0
+    held = linked = reports = 0
     pages = sorted(os.path.relpath(os.path.join(root, name), BUILD)
                    for root, _dirs, files in os.walk(BUILD) for name in files
                    if name.endswith('.html'))
@@ -98,12 +118,15 @@ def check_built(fail):
             page = f.read()
         held += page.count('class="held"')
         linked += len(repository_anchor.findall(page))
+        reports += 'issues/new?template=bug_report.yml' in page
         if 'data-repo=' in page:
             fail(f'{name} still carries data-repo, which only the removed runtime check read')
     if md.REPOSITORY_PUBLIC and held:
         fail(f'the repository is public and the built site holds back {held} links')
     if not md.REPOSITORY_PUBLIC and linked:
         fail(f'the repository is private and the built site links into it {linked} times')
+    if not reports:
+        fail('no built page links the prefilled bug form')
     if not held and not linked:
         fail('the built site has no address into the repository at all')
 
@@ -121,6 +144,7 @@ def main():
 
     check_states(fail)
     check_script(fail)
+    check_report_link(fail)
     built = os.path.isdir(BUILD)
     if built:
         check_built(fail)
