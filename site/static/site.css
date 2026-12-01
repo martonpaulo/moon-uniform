@@ -993,14 +993,16 @@ h3 {
 /* A table. Specimens inside one shrink to fit rather than pushing a scrollbar
    under the row.
 
-   A table row is a ROW, and it takes its room the same way: the cells carry the
-   padding, and the table is pulled out by the same amount, so the first column
-   starts on the column's edge and the highlight runs past it on both sides. */
+   A table keeps its rules on the column's edges, like the lists of rows (#66, #78): its outer
+   cells drop their outer padding, so the first column starts on the text edge, and the highlight
+   alone runs past the edges, drawn as a shadow either side of the row. */
 .tbl {
-  width: calc(100% + var(--row-bleed) * 2);
-  margin-inline: calc(var(--row-bleed) * -1);
+  width: 100%;
   border-collapse: collapse;
 }
+
+.tbl :is(th, td):first-child { padding-left: 0; }
+.tbl :is(th, td):last-child  { padding-right: 0; }
 
 .tbl th,
 .tbl td {
@@ -1911,7 +1913,8 @@ a[href^="http"]::after {
 
   .claims > .hoverable:hover,
   .spec > .hoverable:hover,
-  .steps > .hoverable:hover {
+  .steps > .hoverable:hover,
+  .tbl tbody tr:hover {
     box-shadow: calc(var(--row-bleed) * -1) 0 0 var(--paper-sunk), var(--row-bleed) 0 0 var(--paper-sunk);
   }
 
