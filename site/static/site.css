@@ -160,9 +160,9 @@
   --gutter:   clamp(var(--space-4), 4vw, var(--space-16));
   --gap:      clamp(var(--space-6), 3.5vw, var(--space-12));
 
-  /* A row's own horizontal room, and how far a list of rows is widened past the column. They are
-     equal, which is what puts the text back on the column's edge while the rows and their rules
-     run wider than it. Only a list in the column is widened; see the ROW rule. */
+  /* A row's own horizontal room, and how far a list's highlight runs past the column. A list in the
+     column keeps its rules on the column's edges and draws the highlight past them (#66); see the
+     ROW rule. */
   --row-pad:   var(--space-3);
   --row-bleed: var(--space-3);
 
@@ -855,31 +855,32 @@ h3 {
    Edge to edge is only right if the row has an edge to spare. Without the
    padding below, the highlight stops at the first letter and sits against it.
 
-   The room is taken back from the column by widening the LIST, not each row.
-   A row that widened itself came out wider than the list holding it, so the
-   rule under every row was longer than the rule the list draws above them, and
-   two rules of different lengths in one stack is a broken edge. Widened once at
-   the list, everything in it lines up by construction: the list's own rules,
-   the rows' rules and the highlights are all the same width, and the padding
-   inside each row puts the text back on the column's edge.
+   A list in the column is not widened: its own rules and its rows' rules stay
+   on the column's edges, where the cards and code samples above and below it
+   end (#66). Its rows drop the padding, so their text sits on that edge, and
+   the highlight alone runs past it, as a shadow either side of the row.
 
    A list that sits inside a box — the cards, the character grid — is not in the
-   column and does not widen. Its rows keep the padding alone, and their inset is
+   column. Its rows keep the padding, and their inset is
    a value of --row-pad rather than a padding declared next to this one, so there
    is one way to change it. */
 .hoverable,
 .tbl tbody tr {
-  transition: background var(--duration) var(--ease-out);
+  transition: background var(--duration) var(--ease-out), box-shadow var(--duration) var(--ease-out);
 }
 
 .hoverable {
   padding-inline: var(--row-pad);
 }
 
-.claims,
-.spec,
-.steps {
-  margin-inline: calc(var(--row-bleed) * -1);
+/* A list of rows in the column keeps its rules on the column's edges, like the cards and code
+   samples above and below it, and its rows put their text on that edge too; only the highlight
+   runs past it, drawn as a shadow either side of the row (#66). A shadow, not a pseudo-element:
+   a weight row scrolls sideways and would clip one. */
+.claims > .hoverable,
+.spec > .hoverable,
+.steps > .hoverable {
+  padding-inline: 0;
 }
 
 /* SURFACE -----------------------------------------------------------------
@@ -1060,8 +1061,7 @@ h3 {
 }
 
 
-/* A definition list read as a specification sheet. margin-block, not margin: the inline
-   margin is the list's widening, set by the ROW rule above. */
+/* A definition list read as a specification sheet. */
 .spec {
   margin-block: 0;
 }
@@ -1605,7 +1605,6 @@ a[href^="http"]::after {
    The closing list
    --------------------------------------------------------------------------- */
 
-/* margin-block, not margin: the inline margin is the list's widening, set by the ROW rule. */
 .claims {
   margin-block: 0;
   padding: 0;
@@ -1914,6 +1913,12 @@ a[href^="http"]::after {
   .hoverable:hover,
   .tbl tbody tr:hover {
     background: var(--paper-sunk);
+  }
+
+  .claims > .hoverable:hover,
+  .spec > .hoverable:hover,
+  .steps > .hoverable:hover {
+    box-shadow: calc(var(--row-bleed) * -1) 0 0 var(--paper-sunk), var(--row-bleed) 0 0 var(--paper-sunk);
   }
 
   .cta:hover {
