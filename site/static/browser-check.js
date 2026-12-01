@@ -107,6 +107,14 @@
   }
 
   watchRows();
+  // Measured again once the webfont is in: the «Yours» row is set in it, so its width before then
+  // is the fallback font's (#79).
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.rows'), markMore);
+    });
+  }
+
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(run); }
   else { window.addEventListener('load', run); }
 })();

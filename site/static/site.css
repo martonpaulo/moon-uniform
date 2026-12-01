@@ -1438,7 +1438,7 @@ figcaption {
   transform: rotate(-45deg);
 }
 
-/* The link's text is 12px, which would leave a 19px target. This used to take the 24px WCAG 2.2
+/* The link's text is --text-sm (14px, #73), which would leave a 21px target. This used to take the 24px WCAG 2.2
    asks for; it now takes --touch-target, the larger figure, for the reason written beside that
    token. The room is vertical only, so the gap still separates them and nothing moves sideways —
    but the bar itself grows from 48px to 60px, which is the visible price of the decision. */
