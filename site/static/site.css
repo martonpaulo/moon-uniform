@@ -1689,8 +1689,11 @@ a[href^="http"]::after {
   color: var(--ink-soft);
 }
 
+/* The label reads inline, in bold small capitals, ahead of the holder's name (#71). */
 .wanted__key {
   font-weight: var(--weight-display);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.04em;
 }
 
 @media (min-width: 48rem) {
@@ -1700,14 +1703,17 @@ a[href^="http"]::after {
     gap: var(--space-1) var(--space-6);
   }
 
-  .wanted__marks,
-  .wanted__holder {
+  /* The narrow column holds only the marks and the weight; where a document may be held sits
+     under its description in the main column, so a long note never runs down the narrow one (#71). */
+  .wanted__marks {
     grid-column: 1;
+    grid-row: 1 / span 3;
     margin: 0;
   }
 
   .wanted__name,
-  .wanted__settles {
+  .wanted__settles,
+  .wanted__holder {
     grid-column: 2;
   }
 
