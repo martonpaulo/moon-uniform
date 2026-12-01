@@ -1091,6 +1091,14 @@ h3 {
   overflow: hidden;
 }
 
+/* Where the column is wide enough, the alphabet runs in two even rows, A to M and N to Z, as alphabet
+   charts are printed, and the twenty numbers and signs in two rows of ten, so no grid ends on a
+   half-empty row (#72). */
+@media (min-width: 60rem) {
+  .chars--alphabet { grid-template-columns: repeat(13, minmax(0, 1fr)); }
+  .chars--numbers  { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+}
+
 /* A cell answers to the pointer, but it is not a control: there is nothing here to click, so the
    feedback is the surface changing, never the sign moving. A transform on the sign would also put
    it on its own compositing layer, and the browser would then scale a bitmap of it — which is what
