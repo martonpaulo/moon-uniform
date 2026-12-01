@@ -8,7 +8,7 @@
 - The external-link arrow is the one CSS rule, not an SVG in each link; the bar stacks with the
   --z-header token; the hover rules sit in one pointer-only Interaction section.
 - The home page's findings of the 2026-12-01 audit stay fixed: the copy button shows on a touch
-  screen (#61), the History page has one name (#63), a code sample wraps on a phone (#64), each
+  screen (#61), the hero's action is a link that works (#62), the History page has one name (#63), a code sample wraps on a phone (#64), each
   destination is linked once and the footer links out only (#65), and a list in the column keeps
   its rules on the column's edges (#66).
 
@@ -100,7 +100,7 @@ def main():
 
 
 def check_home(site, css, problems):
-    """The home page's fixes of the 2026-12-01 audit (#61, #63, #64, #65, #66)."""
+    """The home page's fixes of the 2026-12-01 audit (#61 to #66)."""
     bare = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
     if not re.search(r'@media \(hover: none\) \{\s*\.code \.copy \{\s*opacity: 1;', bare):
         problems.append('site.css: the copy button stays hidden on a touch screen (#61)')
@@ -113,6 +113,11 @@ def check_home(site, css, problems):
     name = 'History of Moon type'
     if not re.search(r'<h1>' + name + '</h1>', history) or f'>{name}</a></h3>' not in home:
         problems.append(f'history.html and its home card are not both named «{name}» (#63)')
+    # With no release the hero's one action is the type tester, never a disabled control (#62).
+    if 'aria-disabled="true"' in home:
+        problems.append('index.html: a disabled control; with no release the hero links the type tester (#62)')
+    if not re.search(r'class="cta" href="(?:[^"]*/)?(?:try/|https?://[^"]+)"', home):
+        problems.append('index.html: the hero has no primary link (#62)')
     footer = re.search(r'<footer>(.*?)</footer>', home, flags=re.S)
     for address in re.findall(r'href="([^"]*)"', footer.group(1) if footer else ''):
         if not re.match(r'^(https?:|mailto:)', address):

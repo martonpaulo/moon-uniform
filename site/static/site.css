@@ -944,20 +944,6 @@ h3 {
   box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
-/* Nothing to press yet. An outline on the sheet still reads as a button waiting to be used, so this
-   one says otherwise in three ways at once: it is set into the paper rather than raised off it, its
-   edge is broken, and the pointer refuses. The label keeps --ink-soft, 6.9:1 on the sunk paper, so
-   "not available" is never spelled as "hard to read". */
-.cta[aria-disabled="true"] {
-  background: var(--paper-sunk);
-  border-style: dashed;
-  border-color: var(--rule-strong);
-  color: var(--ink-soft);
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-}
-
 /* An address into the repository, which is not public yet. It is not a link and must not look like
    one — no accent, no pointer — but it is not ordinary text either, so it keeps a link's broken
    underline to say that something belongs here and is not available. The build writes real links
@@ -1928,15 +1914,6 @@ a[href^="http"]::after {
     text-decoration: none;
     transform: translateY(-1px);
     box-shadow: 0 12px 28px color-mix(in srgb, var(--accent) 34%, transparent);
-  }
-
-  /* Nothing to press yet, so nothing lifts: the disabled look from .cta stays. */
-  .cta[aria-disabled="true"]:hover {
-    background: var(--paper-sunk);
-    border-color: var(--rule-strong);
-    color: var(--ink-soft);
-    transform: none;
-    box-shadow: none;
   }
 
   .ch:hover .ch__key {
