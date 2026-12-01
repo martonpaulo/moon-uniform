@@ -6,6 +6,10 @@ Fixes for every finding of the independent audit of 0.7, a repository reorganise
 conventions of open font projects, and documentation that cites its sources instead of storing them.
 
 ### Changed
+- Site paragraphs, prose lists, notes and the home lead stop at one reading measure, the token
+  `--width-prose` of 34 em, while tables, specimens, code and the lists built as rows keep the
+  column; `scripts/text_width_check.py` allows that token alone, a recorded divergence from the
+  rule that text fills its column ([#70](https://github.com/martonpaulo/moon-uniform/issues/70)).
 - The fonts reserve no font name any more: `OFL.txt` drops "Moon Uniform" as a Reserved Font Name,
   because Google Fonts accepts none and the family is to be submitted there. A modified copy may now
   carry the name ([#54](https://github.com/martonpaulo/moon-uniform/issues/54)).

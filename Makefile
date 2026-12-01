@@ -69,6 +69,7 @@ test:
 	$(PY) tests/dot_matrix.py
 	$(PY) tests/metadata.py
 	$(PY) tests/wanted.py
+	$(PY) tests/measure.py
 	$(PY) tests/seo.py
 	$(PY) tests/repository_links.py
 

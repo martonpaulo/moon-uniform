@@ -69,6 +69,7 @@
   deliberately, so a reader needs no toolchain and `make validate` can prove the sources still
   produce the same fonts (skill-deck#286).
 - Skills baseline divergence `documentation-standard` at `630988bd2dc5cbb23d9d94670556e2782c38d085`: no `docs/rules/`; the rules stay in this file and `docs/`, as in Workbench (owner, 2026-11-28, [#37](https://github.com/martonpaulo/moon-uniform/issues/37)).
+- Skills baseline divergence `text-width` at `8adc0713a17d8cacad417c60f5b87d78c743eced`: `scripts/text_width_check.py` also allows the one reading measure `var(--width-prose)` on running text (owner decision D13 A, 2026-12-01, [#70](https://github.com/martonpaulo/moon-uniform/issues/70)).
 - Skills baseline divergence `generated-check` at `630988bd2dc5cbb23d9d94670556e2782c38d085`: `make validate` already regenerates the
   committed output, the fonts compared table by table, since their bytes differ by machine ([#37](https://github.com/martonpaulo/moon-uniform/issues/37)).
 
