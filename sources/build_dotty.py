@@ -244,6 +244,12 @@ if __name__ == '__main__':
     glyphs = dotty_glyphs()
     otf = build_dotty(fea, glyphs)
     build_dotty(fea, glyphs, ttf=True)
+    # The webfont, from the CFF font as for the main family: the home page sets its Dotty row as
+    # live text (#86).
+    from fontTools.ttLib import TTFont
+    webfont = bm.font_path(fmt='woff2', family=FAMILY)
+    w = TTFont(otf, recalcTimestamp=False); w.flavor = 'woff2'; w.save(webfont)
+    print('wrote', webfont)
     # Dotty's UFO source, read back from the CFF font just compiled (#85)
     ufo.write_ufo(os.path.join(HERE, PSNAME + '.ufo'), otf, open(fea, encoding='utf-8').read())
     print('wrote', PSNAME + '.ufo')
