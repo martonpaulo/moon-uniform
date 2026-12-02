@@ -581,7 +581,8 @@ def json_ld(page):
             'creator': author,
             'license': md.LICENSE_URL,
             'copyrightYear': md.COPYRIGHT_YEAR,
-            'copyrightHolder': author,
+            # the holder the fonts and OFL.txt name (#54); AUTHORS.txt lists who they are
+            'copyrightHolder': {'@type': 'Organization', 'name': md.COPYRIGHT_HOLDER, 'url': md.REPOSITORY},
             'inLanguage': 'en',
             'isAccessibleForFree': True,
             'version': md.VERSION,

@@ -232,7 +232,7 @@ a copy, or work at one of these institutions, [get in touch](mailto:info@martonp
 
 ## License and attribution
 
-[SIL Open Font License 1.1](OFL.txt) © 2026 Marton Paulo.
+[SIL Open Font License 1.1](OFL.txt). Copyright 2026 The Moon Uniform Project Authors (https://github.com/martonpaulo/moon-uniform).
 
 The documentation and the research catalogue are under [CC BY 4.0](documentation-license-CC-BY-4.0.txt).
 

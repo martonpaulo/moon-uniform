@@ -82,6 +82,7 @@ def check_files():
     check(ofl_notice.strip() == md.COPYRIGHT,
           f'OFL.txt: does not open with {md.COPYRIGHT!r} alone')
     # Google Fonts admits no Reserved Font Name, and the owner gave it up for that channel (#54).
+    check(md.COPYRIGHT in read('README.md'), 'README.md: does not state the copyright line')
     check('Reserved Font Name' not in ofl_notice, 'OFL.txt: the notice reserves a font name')
     # The FONTLOG's author record carries the same address the fonts do, in its W: field.
     check(f'W: {md.VENDOR_URL}' in read('FONTLOG.txt'),
