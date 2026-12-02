@@ -235,3 +235,33 @@ body.is-raised .stage .mn {
   }
 
 }
+
+/* The alternates (#95): one checkbox per stylistic set, under the controls, in the panel's small
+   type. The sets flow into as many columns as the panel holds. */
+.rig .alternates {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 0 var(--space-6);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-top: var(--hairline) solid var(--rule);
+  background: var(--paper);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.rig .alternates legend {
+  float: left;
+  grid-column: 1 / -1;
+  padding: 0;
+  font-weight: var(--weight-strong);
+  color: var(--ink);
+}
+
+.rig .alternates label {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  gap: var(--space-2);
+}

@@ -14,6 +14,9 @@
   var warning = document.getElementById('warning');
   if (!input || !output) { return; }
   var radios = [].slice.call(document.querySelectorAll('input[name="level"], input[name="weight"]'));
+  var alternates = [].slice.call(document.querySelectorAll('input[name="alternate"]'));
+  // Each level's class to the features it sets, written by the build from the same table (#95).
+  var levels = JSON.parse(output.getAttribute('data-levels') || '{}');
 
   function chosen(name) {
     var value = '';
@@ -29,14 +32,25 @@
       (level ? ' ' + level : '');
     output.textContent = input.value;
     if (size) { output.style.fontSize = size.value + 'px'; }
+    // A stylistic set turned on is written with the level's own features, since an inline value
+    // replaces the class's; with none on, the class sets the level alone.
+    var sets = alternates.filter(function (box) { return box.checked; })
+      .map(function (box) { return '"' + box.value + '" 1'; });
+    output.style.fontFeatureSettings = sets.length
+      ? [levels[level]].concat(sets).filter(Boolean).join(', ') : '';
     var w = weight ? weight.value : chosen('weight');
-    if (w) { output.style.fontWeight = w; }
+    // Dotty is a family of its own with one style, not a weight of Moon Uniform.
+    var option = weight ? weight.options[weight.selectedIndex] : null;
+    var family = option ? option.getAttribute('data-family') : null;
+    output.style.fontFamily = family ? '"' + family + '"' : '';
+    if (family) { output.style.fontWeight = '400'; } else if (w) { output.style.fontWeight = w; }
   }
 
   input.addEventListener('input', render);
   if (size) { size.addEventListener('change', render); }
   if (weight) { weight.addEventListener('change', render); }
   radios.forEach(function (radio) { radio.addEventListener('change', render); });
+  alternates.forEach(function (box) { box.addEventListener('change', render); });
   if (raised) {
     raised.addEventListener('change', function () {
       body.classList.toggle('is-raised', raised.checked);
