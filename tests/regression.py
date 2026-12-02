@@ -134,6 +134,10 @@ if not (cmap.get(0x2C6) == cmap.get(0x2C7) == cmap.get(0x640) == 'accentMark' an
 proposed = [cp for cp in cmap if 0x1BEA0 <= cp <= 0x1BEFF]
 if proposed:
     fails += 1; print(f'FAIL cmap: maps {len(proposed)} code points of U+1BEA0..U+1BEFF')
+# The glyphs only that block reached left the font with it (#54): the catalogue records the signs.
+dropped = [g for g in font.getGlyphOrder() if g.endswith('.dot') or g == 'moonQturned']
+if dropped:
+    fails += 1; print('FAIL glyphs: still drawn without a code point:', dropped)
 # A code point Unicode calls a letter draws ink (fontbakery empty_letters).
 inked = {}
 for cp, name in cmap.items():

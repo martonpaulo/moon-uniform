@@ -59,7 +59,6 @@
       <string>accentMark</string>
       <string>moonAstroke</string>
       <string>moonEstroke</string>
-      <string>moonQturned</string>
       <string>moonUstroke</string>
       <string>moonWstroke</string>
       <string>moonGcircumflex</string>
@@ -410,16 +409,6 @@
       <string>moonH.init.h1877</string>
       <string>moonH.medi.h1877</string>
       <string>moonH.fina.h1877</string>
-      <string>moonA.dot</string>
-      <string>moonE.dot</string>
-      <string>moonG.dot</string>
-      <string>moonK.dot</string>
-      <string>moonL.dot</string>
-      <string>moonM.dot</string>
-      <string>moonN.dot</string>
-      <string>moonP.dot</string>
-      <string>moonS.dot</string>
-      <string>moonAnd.dot</string>
     </array>
   </dict>
 </plist>

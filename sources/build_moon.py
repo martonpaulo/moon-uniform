@@ -48,7 +48,7 @@ STROKE = 95
 H = STROKE / 2
 DOT_R = 66                 # dot radius
 Y_LOW, Y_HIGH = 66, 634    # centres of the low / high dots
-DOTPOS = (170, 680)        # position of the "dotted letter" / StaffsMaths marker dot
+DOTPOS = (170, 680)        # position of the StaffsMaths marker dot
 
 
 def arc_cubics(c, r, a0, a1):
@@ -291,8 +291,6 @@ def _(s): s.seg((350, Y_HIGH), (650, Y_HIGH))
 def _(s): s.poly([(130, Y0), (460, Y1), (790, Y0)]); s.seg((790, Y0), (900, Y0))
 @glyph('moonEstroke')      # E with stroke: Greek Η
 def _(s): s.poly([(X0, Y0), (X0, 640), (X1, 640)]); s.seg((X1, 640), (X1, 770))
-@glyph('moonQturned')      # turned Q: tone mark (Ningbo), Armenian ու
-def _(s): s.poly([(400, 280), (X0, 560), (X1, 560)])
 @glyph('moonUstroke')      # U with stroke: Cyrillic Ч
 def _(s): s.arc((540, YM), 300, 180, 360); s.seg((240, YM), (120, YM))
 @glyph('moonWstroke')      # W with stroke: Cyrillic Щ
@@ -302,7 +300,7 @@ def _(s): s.arc((460, YM), 300, 0, 180); s.seg((760, YM), (880, YM))
 # base letter with a dot in its open side. ĉ is CH itself (COMPOSITE_CMAP). H has no open side, so
 # its ring moves left and the dot sits on the right, where the C of CH is open; a dot inside the
 # unfilled half would nearly touch the ring. The S dot sits low right, because the dotted S of the
-# mathematics set (moonS.dot) already carries one top left.
+# mathematics set of the catalogue carries one top left.
 ESPERANTO = {   # glyph -> (characters, base glyph, dot centre)
     'moonGcircumflex': ('Ĝĝ', 'moonG', (XM, 150)),
     'moonJcircumflex': ('Ĵĵ', 'moonJ', (XM, 550)),
@@ -511,9 +509,6 @@ def add_ss_variants(names):
 
 add_ss_variants(list(COMPOSITES))
 
-# Dotted letters for mathematics (Everson 1BEF0-1BEF9, conjectured): letter + marker dot
-DOTTED = {'moonA.dot': 'moonA', 'moonE.dot': 'moonE', 'moonG.dot': 'moonG', 'moonK.dot': 'moonK', 'moonL.dot': 'moonL',
-          'moonM.dot': 'moonM', 'moonN.dot': 'moonN', 'moonP.dot': 'moonP', 'moonS.dot': 'moonS', 'moonAnd.dot': 'moonAnd'}
 
 COMPOSITE_CMAP = {'0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six',
                   '7': 'seven', '8': 'eight', '9': 'nine', '£': 'sterling', '"': 'quotedbl',
@@ -636,9 +631,6 @@ def all_paths(stroke=STROKE, dot_r=DOT_R):
             s.ox = i * ADV
             G[part][0](s)
         out.append((name, s.build(), ADV * len(parts)))
-    for name, base in DOTTED.items():
-        s = Shape(stroke=stroke, dot_r=dot_r); G[base][0](s); s.dot(DOTPOS)
-        out.append((name, s.build(), ADV))
     return out
 
 
@@ -686,7 +678,7 @@ def build(out_path, fea_path=None, ttf=False, style='Regular'):
     """Compiles one static instance. ttf=False -> CFF outlines (cubic); ttf=True -> glyf (quadratic, via cu2qu)."""
     stroke, dot_r, weight_class = WEIGHTS[style]
     psname = ps_name(style)
-    order = ['.notdef', 'space'] + list(G.keys()) + list(COMPOSITES.keys()) + list(DOTTED.keys())
+    order = ['.notdef', 'space'] + list(G.keys()) + list(COMPOSITES.keys())
     fb = FontBuilder(UPM, isTTF=ttf)
     fb.setupGlyphOrder(order)
     fb.setupCharacterMap(build_cmap())

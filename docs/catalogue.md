@@ -849,11 +849,11 @@ what was verified.
 
 ### 15.1 What the font contains
 
-Three static weights and a dot-matrix variant, 414 glyphs, 1344 code points. The font holds the 26
+Three static weights and a dot-matrix variant, 403 glyphs, 1344 code points. The font holds the 26
 letters, the two logograms, the digraph letters, three numeral systems and the letters with stroke.
 Its punctuation is that of the RNIB sheet plus Everson's conjectured signs. It also has the guide
-brackets and the dotted letters for mathematics, though no code point reaches the dotted letters
-since Everson's proposed block left the cmap ([#54](https://github.com/martonpaulo/moon-uniform/issues/54)). Grade 2 contraction, the 1927 level, Grade 1 and fully spelled text are feature
+brackets. The dotted letters for mathematics and the turned Q are recorded here but not drawn: their
+only code points were Everson's proposed block, which left the font ([#54](https://github.com/martonpaulo/moon-uniform/issues/54)). Grade 2 contraction, the 1927 level, Grade 1 and fully spelled text are feature
 switches. Greek, Cyrillic, Armenian and Arabic are mapped by the shape rule of §8, with what is
 attested separated from what is conjectured. The code points cover Google Fonts' Latin Core set.
 Moon has no sign for its 13 spacing accents: 11 set an empty cell, and ˆ and ˇ, which Unicode calls

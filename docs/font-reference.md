@@ -69,8 +69,8 @@ grades and features. Windows (DirectWrite) is not tested.
 
 ## Binary checks, and the warnings that stay
 
-`fontbakery check-universal` reports no failures on any binary. Six checks warn on every build, and
-because `opentype/monospace` warns twice there are seven rows below. They are decisions, not
+`fontbakery check-universal` reports no failures on any binary. Five checks warn on every build, and
+because `opentype/monospace` warns twice there are six rows below. They are decisions, not
 oversights, and each one is here so that a future reader does not have to decide whether it
 matters.
 
@@ -89,7 +89,6 @@ names the TTFs.
 | `contour_count` | The check compares against contour counts typical of Latin letters. Moon letters are single strokes, arcs and dots, so they do not match. |
 | `math_signs_width` | Several mathematical signs are composites, so they occupy more than one cell and cannot share a width with the single-cell ones. |
 | `alt_caron` | Concerns the comma-shaped caron of ď ť ľ. Moon has no diacritics: those characters fall back to the base letter, so there is no caron to shape. |
-| `unreachable_glyphs` | The dotted letters for mathematics and the turned Q had no code point but Everson's proposed block, which the owner dropped ([#54](https://github.com/martonpaulo/moon-uniform/issues/54)). They are still drawn. Whether they stay, or get a feature or a code point, is open. |
 
 Three warnings were removed rather than explained.
 
@@ -239,7 +238,7 @@ conjectured by shape.
 | Armenian | 12 attested letters (ՀԱՅՐ ՄԵՐ ՈՐ ԵՐԿԻՆ ԵՍ) + Օ | Everson leaves the other 26 blank |
 | Arabic | 28 letters + أ إ آ ة ى | غ and ي share the Q glyph in the original; Arabic text is RTL by bidi, historical Moon is LTR |
 
-Additional letters: A/E/U/W with stroke, turned Q (`moonAstroke` … `moonQturned`).
+Additional letters: A/E/U/W with stroke (`moonAstroke` … `moonWstroke`).
 
 Moon signs never join, so an Arabic letter has one shape in every position. The `init`, `medi` and
 `fina` features still give each Arabic letter the font maps an initial, medial and final glyph
@@ -435,7 +434,7 @@ small (see `../docs/figures/hinting-comparison.png`). The OTFs are unhinted, as 
 
 - Word-boundary rules need a glyph before/after. At the start or end of a text run, the missing context is treated as a boundary (the desired behaviour).
 - Boustrophedon itself (alternating line direction) cannot be done by a font. The guide brackets are provided as glyphs for typesetting it by hand.
-- The font no longer maps Everson's proposed block, U+1BEA0 to U+1BEFF, which Unicode never assigned (owner, 2026-12-02, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)). The dotted letters for mathematics and the turned Q had no other code point, so the font still draws them, but no code point or feature reaches them.
+- The font no longer maps Everson's proposed block, U+1BEA0 to U+1BEFF, which Unicode never assigned (owner, 2026-12-02, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)). The dotted letters for mathematics and the turned Q had no other code point, so they left the font too. The catalogue still records both signs.
 - Armenian covers only the 12 attested letters. Arabic inherits the غ/ي duplication of Everson's table.
 - Google Fonts' Latin Core set has 13 spacing accents, and Moon has no sign for them. Eleven (`` ` `` ´ ¨ ¯ ¸ ˜ ˘ ˙ ˚ ˛ ˝) set an empty cell, so a reader feels a gap where print shows an accent. ˆ and ˇ set a short high bar, which is not a Moon sign.
 - The complete RNIB Grade 2 (1996 transcribers' manual) has exceptions that no font reproduces. For official transcription, use dedicated software (Duxbury).

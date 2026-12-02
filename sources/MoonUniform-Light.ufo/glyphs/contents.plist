@@ -172,8 +172,6 @@
     <string>little.glif</string>
     <key>moonA</key>
     <string>moonA_.glif</string>
-    <key>moonA.dot</key>
-    <string>moonA_.dot.glif</string>
     <key>moonA.fina</key>
     <string>moonA_.fina.glif</string>
     <key>moonA.fina.mw</key>
@@ -190,8 +188,6 @@
     <string>moonA_.mw.glif</string>
     <key>moonAnd</key>
     <string>moonA_nd.glif</string>
-    <key>moonAnd.dot</key>
-    <string>moonA_nd.dot.glif</string>
     <key>moonAnd.fina</key>
     <string>moonA_nd.fina.glif</string>
     <key>moonAnd.init</key>
@@ -260,8 +256,6 @@
     <string>moonD_ecimal.glif</string>
     <key>moonE</key>
     <string>moonE_.glif</string>
-    <key>moonE.dot</key>
-    <string>moonE_.dot.glif</string>
     <key>moonE.fina</key>
     <string>moonE_.fina.glif</string>
     <key>moonE.init</key>
@@ -296,8 +290,6 @@
     <string>moonF_ullS_top.glif</string>
     <key>moonG</key>
     <string>moonG_.glif</string>
-    <key>moonG.dot</key>
-    <string>moonG_.dot.glif</string>
     <key>moonG.fina</key>
     <string>moonG_.fina.glif</string>
     <key>moonG.fina.mw</key>
@@ -378,8 +370,6 @@
     <string>moonJ_circumflex.glif</string>
     <key>moonK</key>
     <string>moonK_.glif</string>
-    <key>moonK.dot</key>
-    <string>moonK_.dot.glif</string>
     <key>moonK.fina</key>
     <string>moonK_.fina.glif</string>
     <key>moonK.fina.mw</key>
@@ -396,8 +386,6 @@
     <string>moonK_.mw.glif</string>
     <key>moonL</key>
     <string>moonL_.glif</string>
-    <key>moonL.dot</key>
-    <string>moonL_.dot.glif</string>
     <key>moonL.fina</key>
     <string>moonL_.fina.glif</string>
     <key>moonL.init</key>
@@ -406,8 +394,6 @@
     <string>moonL_.medi.glif</string>
     <key>moonM</key>
     <string>moonM_.glif</string>
-    <key>moonM.dot</key>
-    <string>moonM_.dot.glif</string>
     <key>moonM.fina</key>
     <string>moonM_.fina.glif</string>
     <key>moonM.init</key>
@@ -418,8 +404,6 @@
     <string>moonM_iddleD_ot.glif</string>
     <key>moonN</key>
     <string>moonN_.glif</string>
-    <key>moonN.dot</key>
-    <string>moonN_.dot.glif</string>
     <key>moonN.fina</key>
     <string>moonN_.fina.glif</string>
     <key>moonN.init</key>
@@ -438,8 +422,6 @@
     <string>moonO_.medi.glif</string>
     <key>moonP</key>
     <string>moonP_.glif</string>
-    <key>moonP.dot</key>
-    <string>moonP_.dot.glif</string>
     <key>moonP.fina</key>
     <string>moonP_.fina.glif</string>
     <key>moonP.init</key>
@@ -460,8 +442,6 @@
     <string>moonQ_.init.glif</string>
     <key>moonQ.medi</key>
     <string>moonQ_.medi.glif</string>
-    <key>moonQturned</key>
-    <string>moonQ_turned.glif</string>
     <key>moonQuestion</key>
     <string>moonQ_uestion.glif</string>
     <key>moonQuotation</key>
@@ -476,8 +456,6 @@
     <string>moonR_.medi.glif</string>
     <key>moonS</key>
     <string>moonS_.glif</string>
-    <key>moonS.dot</key>
-    <string>moonS_.dot.glif</string>
     <key>moonS.fina</key>
     <string>moonS_.fina.glif</string>
     <key>moonS.init</key>
