@@ -213,11 +213,14 @@ a copy, or work at one of these institutions, [get in touch](mailto:info@martonp
   the base letter, which is a lossy decision rather than full support.
 - **Not validated by touch.** Stroke weights and cell sizes are typographic decisions. No Moon
   reader has tested them on paper, and no such test is planned. Braille norms are not Moon norms.
+- **Not validated in relief.** No embossed print, swell-paper sheet or other raised output of the
+  fonts, the dot-matrix variant or the specimen sheets has been made and checked.
+- **Not validated on Windows.** The fonts have been checked on macOS only. No Windows application,
+  browser or DirectWrite rendering has been tested.
 - **Moon is not in Unicode.** The 2011 proposal was never approved, so exchanging text relies on
   Latin plus this font. The proposed code points are mapped for compatibility, not as an encoding to
   store text in.
-- **Rendering varies by browser.** Chrome (HarfBuzz) and Safari (CoreText) are verified; Windows and
-  DirectWrite are not. The specimen site avoids the question by drawing every fixed specimen at
+- **Rendering varies by browser.** Chrome (HarfBuzz) and Safari (CoreText) are verified on macOS. The specimen site avoids the question by drawing every fixed specimen at
   build time, and its browser-check page measures what a given browser actually does.
 
 <br />

@@ -83,7 +83,8 @@ result. The workaround works and is slow, and its errors are invisible to a sigh
   consulted, not shipped; the licences are recorded per file.
 - **No tactile testing capability in-house.** No embosser, swell-paper printer or Moon reader is
   available to the project, so tactile claims stay out of the product. No release, version or page
-  waits for a tactile test.
+  waits for a tactile test. No embossed or swell-paper output has been made and checked.
+- **Checked on macOS only.** Windows, DirectWrite and its applications are not validated.
 - **Everything ships as a font plus scripts.** No service, no account, no runtime dependency beyond
   the font file itself.
 

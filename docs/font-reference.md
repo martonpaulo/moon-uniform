@@ -393,4 +393,6 @@ small (see `../docs/figures/hinting-comparison.png`). The OTFs are unhinted, as 
 - Armenian covers only the 12 attested letters; Arabic inherits the غ/ي duplication of Everson's table.
 - The complete RNIB Grade 2 (1996 transcribers' manual) has exceptions that no font reproduces; for official transcription use dedicated software (Duxbury).
 - The RNIB manual provides a capital-letter indicator for exceptional cases (Duxbury `[caplv3]`); its shape is not in any source we have, so the font has no capital sign.
+- Not validated in relief: no embossed or swell-paper output of the fonts or the dot-matrix variant has been made and checked, and no Moon reader has tested them by touch.
+- Not validated on Windows: the fonts have been checked on macOS only; DirectWrite rendering is untested.
 - A semicolon sign is not attested anywhere (RNIB sheet, 1927 key, Everson, Duxbury); only fakoo defines it, as the comma sign, which is what the font does.

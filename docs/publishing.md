@@ -221,8 +221,10 @@ are written:
    We will make these changes if the answer to points 1 and 2 is yes. The other findings, each with
    its reason, are listed in docs/publishing.md.
 
-Two facts you should know: the glyph shapes and rules come from cited historical sources, but no
-Moon reader has tested the fonts by touch, and no such test is planned. AI coding tools were used:
+Three facts you should know. The glyph shapes and rules come from cited historical sources, but no
+Moon reader has tested the fonts by touch, no embossed or swell-paper print of them has been made and
+checked, and no such test is planned. The fonts have been checked on macOS only (Chrome, Safari and
+Firefox); Windows and DirectWrite are not validated. AI coding tools were used:
 most of the build scripts, tests and documentation were written with an AI coding assistant, under
 the author's direction and review.
 
@@ -242,6 +244,10 @@ the author's direction and review.
 - [x] I will maintain the repository and participate in the onboarding process
 
 The one copyright holder, Marton Paulo, will sign the Contributor License Agreement.
+
+**Image:**
+
+[one image of the family, attached when the issue is opened]
 ```
 
 ## 8. Things that are explicitly not required
