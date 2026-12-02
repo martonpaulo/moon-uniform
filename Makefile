@@ -51,12 +51,16 @@ check-generated:
 # run: given several it checks the first and ignores the rest, or refuses outright, depending on
 # the version. A loop is the only form that checks all. --auto-jobs runs the checks on every CPU:
 # the same results in less than half the time (#91).
+# empty_glyph_on_gid1_for_colrv0 applies to COLRv0 colour fonts only, which these are not, and under
+# --auto-jobs it raised "dictionary changed size during iteration" on CI (run 46894205114), an ERROR
+# that fails the gate; it is excluded from every run.
+SKIP_RACE := --exclude-checkid=empty_glyph_on_gid1_for_colrv0
 font-checks:
 	$(PY) tools/google_fonts.py --stage build/google-fonts --check
-	$(PY) -m fontbakery check-universal --auto-jobs --no-progress --error-code-on FAIL fonts/ttf/MoonUniform-*.ttf
-	$(PY) -m fontbakery check-universal --auto-jobs --no-progress --error-code-on FAIL fonts/ttf/MoonUniformDotty-*.ttf
-	$(PY) -m fontbakery check-universal --auto-jobs --no-progress --error-code-on FAIL --exclude-checkid=opentype/monospace fonts/otf/MoonUniform-*.otf
-	$(PY) -m fontbakery check-universal --auto-jobs --no-progress --error-code-on FAIL --exclude-checkid=opentype/monospace fonts/otf/MoonUniformDotty-*.otf
+	$(PY) -m fontbakery check-universal --auto-jobs --no-progress --error-code-on FAIL $(SKIP_RACE) fonts/ttf/MoonUniform-*.ttf
+	$(PY) -m fontbakery check-universal --auto-jobs --no-progress --error-code-on FAIL $(SKIP_RACE) fonts/ttf/MoonUniformDotty-*.ttf
+	$(PY) -m fontbakery check-universal --auto-jobs --no-progress --error-code-on FAIL $(SKIP_RACE) --exclude-checkid=opentype/monospace fonts/otf/MoonUniform-*.otf
+	$(PY) -m fontbakery check-universal --auto-jobs --no-progress --error-code-on FAIL $(SKIP_RACE) --exclude-checkid=opentype/monospace fonts/otf/MoonUniformDotty-*.otf
 	for font in fonts/otf/*.otf fonts/ttf/*.ttf fonts/webfonts/*.woff2; do \
 		$(PY) -m ots "$$font" || exit 1; \
 	done
