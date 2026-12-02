@@ -406,7 +406,7 @@ implementation.
 
 **The table's age does not make it wrong.** The forward-table header contains `150609` and its
 copyright ends in 2015; the CAB timestamp is 2015-06-09. The package itself identifies as 15.1 SR1.
-This is evidence that older Moon data is included in a newer application, not proof of abandonment,
+This is evidence that older Moon data is shipped in a newer application, not proof of abandonment,
 unchanged behaviour over every intervening release, or a defect. We did not compare older packages.
 
 **A reverse-side filename does not establish reverse translation.** The byte identity with
