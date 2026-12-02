@@ -196,7 +196,7 @@ a copy, or work at one of these institutions, [get in touch](mailto:info@martonp
 | ●●○○ | Possum Moon-Writer User's Handbook (draft, with tactile graphics) | The Dot Experience, the museum of the American Printing House for the Blind (APH), accession 1992.359. A Perkins Archive photograph shows the machine. Asked 2026-11-30 for images; no reply. Search closed 2026-12-02: the ss05 forms stay a reconstruction from the master pad's geometry, and a reply with images reopens its issue | Whether the ss05 letterforms and their stroke order are right |
 | ●●○○ | Campbell, The Gospel of Matthew Adapted for Blind Readers on the Island of Formosa, 1888 | University of Glasgow Special Collections; one page is reproduced in Chiu 2023 | The complete Revised Moon alphabet and its seven tone marks |
 
-●●●● foundational · ●●●○ very high · ●●○○ high. The full queue, what has already been read, and which searches came back empty are in [`docs/materials.md`](docs/materials.md).
+●●●● foundational, ●●●○ very high, ●●○○ high. The full queue, what has already been read, and which searches came back empty are in [`docs/materials.md`](docs/materials.md).
 
 <!-- wanted:end -->
 

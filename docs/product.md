@@ -70,7 +70,7 @@ result. The workaround works and is slow, and its errors are invisible to a sigh
 - A transcriber can set a page without editing glyph by glyph, and a second person can check the
   result against the catalogue.
 - Distinctions survive every output path: no two different signs collapse into one shape in any
-  variant the project ships.
+  variant the project releases.
 
 ## Constraints
 
@@ -80,12 +80,12 @@ result. The workaround works and is slow, and its errors are invisible to a sigh
 - **The normative Grade 2 reference is offline.** The RNIB transcribers' manual of 1996 is not
   publicly available; rules come from the RNIB chart, Everson's proposal and historical pages.
 - **Reference material is not all redistributable.** The RNIB font and the source charts are
-  consulted, not shipped; the licences are recorded per file.
+  consulted, not redistributed; the licences are recorded per file.
 - **No tactile testing capability in-house.** No embosser, swell-paper printer or Moon reader is
   available to the project, so tactile claims stay out of the product. No release, version or page
   waits for a tactile test. No embossed or swell-paper output has been made and checked.
 - **Checked on macOS only.** Windows, DirectWrite and its applications are not validated.
-- **Everything ships as a font plus scripts.** No service, no account, no runtime dependency beyond
+- **Everything is released as a font plus scripts.** No service, no account, no runtime dependency beyond
   the font file itself.
 
 ## Limits the owner set

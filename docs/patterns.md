@@ -66,7 +66,7 @@ the existing one does not fit. Deviating is allowed; deviating silently produces
   or the tables and rebuild. CI fails when a fresh build differs from what is committed.
 - A repertoire change is complete only when `make test` passes on the OTF, the TTF and the Dotty
   variant, and the 1927 comparison still reports zero mismatches.
-- Do not let two distinct signs collapse into one shape in any shipped variant. A dot-matrix or
+- Do not let two distinct signs collapse into one shape in any released variant. A dot-matrix or
   reduced output that loses a distinction is experimental until the distinction is restored, and it
   says so where a reader can see it.
 - Keep conjecture visible. A mapping without a source is labelled in the catalogue and in

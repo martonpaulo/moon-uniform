@@ -1054,8 +1054,8 @@ COMPARE_TEXT = 'the thing'
 SPECIMEN_CARDS = [
     ('Letter by letter', COMPARE_TEXT, PLAIN),
     ('Grade 2 short forms', COMPARE_TEXT, ''),
-    ('ss01 · star numerals', '1847', 'ss01'),
-    ('ss05 · Moonwriter forms', 'ACDKVX', 'ss05'),
+    ('ss01: star numerals', '1847', 'ss01'),
+    ('ss05: Moonwriter forms', 'ACDKVX', 'ss05'),
 ]
 
 

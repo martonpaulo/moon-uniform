@@ -2087,7 +2087,7 @@ a[href^="http"]::after {
 /* One phrase, not two column headings: the list flows into several columns, so a label positioned
    over the first one would be describing only that column. */
 .pairs__head span::before {
-  content: " · ";
+  content: ", ";
 }
 
 /* The word takes a share of the column and the sign starts straight after it. Pushed apart to the

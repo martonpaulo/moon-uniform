@@ -154,7 +154,7 @@
       {% for name, adopted, features, what in NUMERAL_SYSTEMS %}
       <tr>
         <th scope="row" class="numsys">{{ name }}
-          <span class="numsys__note">{{ adopted }}{% if features %} · <code>{{ features }}</code>{% endif %}. {{ what }}.</span></th>
+          <span class="numsys__note">{{ adopted }}{% if features %} (<code>{{ features }}</code>){% endif %}. {{ what }}.</span></th>
         <td class="s">{{ moon(NUMERAL_TEXT, features=features) }}</td>
       </tr>
       {% endfor %}

@@ -98,7 +98,7 @@ def readme_block(rows=None):
     for row in rows:
         out.append(f'| {row["marks"]} | {row["material"]} | {row["holder"]} | {row["settles"]} |')
     out += ['',
-            '●●●● foundational · ●●●○ very high · ●●○○ high. The full queue, what has already been '
+            '●●●● foundational, ●●●○ very high, ●●○○ high. The full queue, what has already been '
             'read, and which searches came back empty are in [`docs/materials.md`](docs/materials.md).',
             '',
             END]

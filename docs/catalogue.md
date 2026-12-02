@@ -409,7 +409,7 @@ Windows. Both are recorded; neither is adopted.
 **Which package was inspected.** DBT 15.1 SR1 for Windows and for Mac carry byte-identical Moon
 data: forward table `enmocp.btb`, 19,471 bytes, header `ENMOCP 3;4 150609`; reverse-side
 `enmocb.btb`, 23,630 bytes, byte-for-byte identical to the generic English braille table
-`engbpc.btb`, which is consistent with the documented absence of Moon-to-print. The two shipped
+`engbpc.btb`, which is consistent with the documented absence of Moon-to-print. The two bundled
 templates differ in exactly one line: `[g2u][caplv3]` against `[g2u][caplv1]`. Full fingerprints and
 method: [`duxbury-inspection.md`](duxbury-inspection.md) and
 [`duxbury-mac-inspection.md`](duxbury-mac-inspection.md).
