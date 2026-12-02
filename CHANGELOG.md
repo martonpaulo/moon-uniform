@@ -6,12 +6,13 @@ Changes that meet the Google Fonts requirements
 ([#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
 
 ### Added
-- Google Fonts' Latin Core set, except ˆ (U+02C6) and ˇ (U+02C7). The dotless ȷ (U+0237) draws
-  the Moon J. The spacing accents U+0060, U+00A8, U+00AF, U+00B4, U+00B8 and U+02D8 to U+02DD have
-  no Moon sign, so each sets an empty cell of the standard advance. 1406 code points.
+- Google Fonts' Latin Core set. The dotless ȷ (U+0237) draws the Moon J. The spacing accents
+  U+0060, U+00A8, U+00AF, U+00B4, U+00B8 and U+02D8 to U+02DD have no Moon sign, so each sets an
+  empty cell of the standard advance. ˆ (U+02C6) and ˇ (U+02C7), which Unicode calls letters, set one
+  short high bar, a minimal mark that is not a Moon sign. 1408 code points.
 - Arabic initial, medial and final forms through `init`, `medi` and `fina`, each drawn exactly as
   the isolated sign, since Moon signs never join. The Grade 1 digraphs no longer form across two
-  Arabic letters. 413 glyphs.
+  Arabic letters.
 
 ### Changed
 - The copyright line is `Copyright 2026 The Moon Uniform Project Authors

@@ -118,8 +118,11 @@ for cp in LEGACY_ACCENTS:
     pen = RecordingPen(); glyphset[name].draw(pen)
     if pen.value:
         fails += 1; print(f'FAIL cmap: U+{cp:04X} must be an empty cell, but {name} has ink')
-# A code point Unicode calls a letter draws ink (fontbakery empty_letters), so the accents ˆ ˇ,
-# which Unicode calls modifier letters, are not mapped to the empty cell (#54).
+# The accents ˆ ˇ, which Unicode calls modifier letters, share one small mark of one cell (#54).
+if not (cmap.get(0x2C6) == cmap.get(0x2C7) == 'accentMark' and hmtx['accentMark'][0] == 1000):
+    fails += 1; print('FAIL cmap: U+02C6 and U+02C7 must share the one-cell accentMark, got',
+                      cmap.get(0x2C6), cmap.get(0x2C7))
+# A code point Unicode calls a letter draws ink (fontbakery empty_letters).
 inked = {}
 for cp, name in cmap.items():
     if not unicodedata.category(chr(cp)).startswith('L'):

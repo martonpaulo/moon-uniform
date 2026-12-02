@@ -120,7 +120,7 @@ them conflict with decisions this project has already made, which is the reason 
    Uniform maps those code points, but it draws **Moon** for them, not Latin letterforms. The owner
    decided to ask for the symbol classification instead, as an exception in the request (owner,
    2026-12-02, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)). The font maps every
-   code point of the set except ˆ (U+02C6) and ˇ (U+02C7), which wait for the owner's decision.
+   code point of the set. ˆ (U+02C6) and ˇ (U+02C7) draw a minimal mark that is not a Moon sign.
 
 The rest is ordinary work this project is already close to:
 
@@ -193,7 +193,6 @@ only list. Each row says why the check cannot pass today, and what would close i
 
 | Check | Kind | Why it is excluded |
 |---|---|---|
-| `googlefonts/glyph_coverage` | owner decision | GF Latin Core asks for the spacing accents ˆ (U+02C6) and ˇ (U+02C7). Moon has no sign for them, and Unicode calls them letters, so an empty cell fails `empty_letters`. What they draw waits for the owner. The other 11 spacing accents set an empty cell. |
 | `googlefonts/glyphsets/shape_languages` | owner decision | The Arabic positional forms exist since [#54](https://github.com/martonpaulo/moon-uniform/issues/54), each drawn as its isolated sign. The check still asks for letters the font does not map: the tatweel (U+0640), which Unicode calls a letter, so an empty cell fails `empty_letters`, the Urdu ٹ ڈ ڑ, and the African Latin letters ɛ Ɛ ɔ Ɔ ɲ Ɲ ɓ Ɓ ɗ Ɗ ƙ Ƙ ƴ Ƴ ʼ of Bambara, Dyula, Fanti, Fulah, Hausa and Akuapem Twi. No Moon source gives them a sign. |
 | `googlefonts/description/min_length` | fontbakery defect | fontbakery 1.1.0 measures the label of its METADATA.pb type, not the file, so it fails for every family. `tests/google_fonts.py` checks the 200-byte floor on the real file. |
 | `googlefonts/metadata/includes_production_subsets` | network | Reads `fonts.google.com`, which the cloud network refuses; the gate must give the same answer on every machine. Run the profile without the exclusions on a network that reaches it before sending the request. |

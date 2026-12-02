@@ -278,6 +278,11 @@ def _(s): s.dot((330, 600)); s.dot((670, 600)); s.dot((600, 150))
 def _(s): s.dot((250, Y_LOW)); s.dot((XM, Y_LOW)); s.dot((750, Y_LOW))
 @glyph('nothing')                           # zero-width empty glyph: diacritics and format characters not written in Moon
 def _(s): pass
+# ˆ and ˇ have no Moon sign, and Unicode calls them letters, which must not be blank (fontbakery
+# empty_letters). The owner chose one small neutral stroke for both (2026-12-02, #54): the short
+# bar of the hyphen, moved to the height of the high dot, so the two cannot be confused.
+@glyph('accentMark', 'ˆˇ')
+def _(s): s.seg((350, Y_HIGH), (650, Y_HIGH))
 
 # Letters with stroke (Everson 1BEC9-1BECD) --------------------------------------
 @glyph('moonAstroke')      # A with stroke: Swedish aa/å, Cyrillic Й, Armenian Կ
@@ -555,8 +560,7 @@ NOTHING = [0xAD, 0x5E, 0x7E, 0x200B, 0x200C, 0x200D, 0x200E, 0x200F, 0x2060, 0xF
            0x653, 0x654, 0x655, 0x1FBD, 0x1FBF, 0x1FC0, 0x1FC1, 0x1FCD, 0x1FCE, 0x1FCF, 0x1FDD, 0x1FDE, 0x1FDF, 0x1FED, 0x1FEE, 0x1FEF, 0x1FFD, 0x1FFE] + \
           list(range(0x64B, 0x653)) + [0x670] + list(range(0x300, 0x370))
 SPACES = list(range(0x2000, 0x200B)) + [0x202F, 0x205F, 0x3000]
-# ˆ U+02C6 and ˇ U+02C7 stay out of the cmap: Unicode calls them letters, and a letter must draw
-# ink (fontbakery empty_letters). What they draw waits for the owner (#54).
+# ˆ U+02C6 and ˇ U+02C7 are letters to Unicode, so they draw the 'accentMark' glyph instead.
 LEGACY_ACCENTS = [0x60, 0xA8, 0xAF, 0xB4, 0xB8, 0x2D8, 0x2D9, 0x2DA, 0x2DB, 0x2DC, 0x2DD]
 
 # Arabic positional forms (#54). Moon writes each Arabic letter as one sign that never joins (§8 of

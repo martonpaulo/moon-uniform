@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="accentMark" format="2">
+  <advance width="1000"/>
+  <unicode hex="02C6"/>
+  <unicode hex="02C7"/>
+  <outline>
+    <contour>
+      <point x="350" y="699" type="line" smooth="yes"/>
+      <point x="314" y="699"/>
+      <point x="285" y="670"/>
+      <point x="285" y="634" type="curve" smooth="yes"/>
+      <point x="285" y="598"/>
+      <point x="314" y="569"/>
+      <point x="350" y="569" type="curve" smooth="yes"/>
+      <point x="650" y="569" type="line" smooth="yes"/>
+      <point x="686" y="569"/>
+      <point x="715" y="598"/>
+      <point x="715" y="634" type="curve" smooth="yes"/>
+      <point x="715" y="670"/>
+      <point x="686" y="699"/>
+      <point x="650" y="699" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>
