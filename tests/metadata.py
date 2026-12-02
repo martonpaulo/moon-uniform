@@ -72,7 +72,10 @@ def check_files():
     # holder and the licence beside it claims another. It is the one line of OFL.txt this project
     # writes; everything below it is the licence text, unchanged.
     ofl_notice = read('OFL.txt').split('This Font Software is licensed', 1)[0]
-    check(ofl_notice.strip() == md.COPYRIGHT + '.',
+    # Google Fonts' form (googlefonts/font_copyright): the project authors and the repository (#54).
+    check(md.COPYRIGHT == f'Copyright {md.COPYRIGHT_YEAR} The {md.FAMILY} Project Authors ({md.REPOSITORY})',
+          f'metadata.json: the copyright line {md.COPYRIGHT!r} is not in the Google Fonts form')
+    check(ofl_notice.strip() == md.COPYRIGHT,
           f'OFL.txt: does not open with {md.COPYRIGHT!r} alone')
     # Google Fonts admits no Reserved Font Name, and the owner gave it up for that channel (#54).
     check('Reserved Font Name' not in ofl_notice, 'OFL.txt: the notice reserves a font name')

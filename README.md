@@ -207,8 +207,8 @@ a copy, or work at one of these institutions, [get in touch](mailto:info@martonp
 ## Limitations
 
 - **First release.** Version 1.0 is the first public release, on the repository's Releases page:
-  the shapes and the rules are settled and built from cited sources. The next step is a question to
-  Google Fonts. The copyright line and two name entries change only after its answer.
+  the shapes and the rules are settled and built from cited sources. The next step is a request to
+  Google Fonts.
 - **Not a certified transcription.** The complete RNIB Grade 2 has exceptions no font can express.
   For official transcription, use dedicated software. What this font does is documented, tested and
   bounded. What it does not do is listed in the font manual.

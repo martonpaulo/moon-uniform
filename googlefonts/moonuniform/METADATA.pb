@@ -10,7 +10,7 @@ fonts {
   filename: "MoonUniform-Light.ttf"
   post_script_name: "MoonUniform-Light"
   full_name: "Moon Uniform Light"
-  copyright: "Copyright 2026 Marton Paulo (https://martonpaulo.com)"
+  copyright: "Copyright 2026 The Moon Uniform Project Authors (https://github.com/martonpaulo/moon-uniform)"
 }
 fonts {
   name: "Moon Uniform"
@@ -19,7 +19,7 @@ fonts {
   filename: "MoonUniform-Regular.ttf"
   post_script_name: "MoonUniform-Regular"
   full_name: "Moon Uniform Regular"
-  copyright: "Copyright 2026 Marton Paulo (https://martonpaulo.com)"
+  copyright: "Copyright 2026 The Moon Uniform Project Authors (https://github.com/martonpaulo/moon-uniform)"
 }
 fonts {
   name: "Moon Uniform"
@@ -28,7 +28,7 @@ fonts {
   filename: "MoonUniform-Bold.ttf"
   post_script_name: "MoonUniform-Bold"
   full_name: "Moon Uniform Bold"
-  copyright: "Copyright 2026 Marton Paulo (https://martonpaulo.com)"
+  copyright: "Copyright 2026 The Moon Uniform Project Authors (https://github.com/martonpaulo/moon-uniform)"
 }
 subsets: "arabic"
 subsets: "armenian"

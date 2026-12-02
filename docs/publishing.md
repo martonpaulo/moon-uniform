@@ -192,9 +192,6 @@ only list. Each row says why the check cannot pass today, and what would close i
 
 | Check | Kind | Why it is excluded |
 |---|---|---|
-| `googlefonts/font_copyright` | owner decision | Google Fonts wants `Copyright 2026 The Moon Uniform Project Authors (https://github.com/martonpaulo/moon-uniform)`. The font says `Copyright 2026 Marton Paulo (https://martonpaulo.com)`. Changing it changes every binary, `OFL.txt` and `metadata.json`. |
-| `googlefonts/license/OFL_copyright` | owner decision | The first line of `OFL.txt`; the same copyright line as the row above. |
-| `googlefonts/metadata/consistent_repo_urls` | owner decision | The copyright line names `martonpaulo.com`, not the repository; it passes when the copyright line changes. |
 | `googlefonts/font_names` | owner decision | Google Fonts wants no typographic family and subfamily names (name IDs 16 and 17) in Regular and Bold, the two styles that style linking already names. Removing them changes the binaries. |
 | `googlefonts/glyph_coverage` | Moon design | GF Latin Core asks for spacing accents such as U+0060, U+00A8 and U+02C7, which have no Moon sign. The request asks for the symbol classification instead. |
 | `googlefonts/glyphsets/shape_languages` | Moon design | Moon's Arabic adaptation maps each Arabic letter to one Moon sign by the shape rule of the catalogue's §8, so the Arabic positional forms the check shapes do not exist, and the tatweel (U+0640) has no Moon sign. |

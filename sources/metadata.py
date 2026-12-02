@@ -38,6 +38,8 @@ CREDITS = tuple(DATA['credits'])
 FUNDING = DATA['funding']
 
 COPYRIGHT_YEAR = DATA['copyrightYear']
+# Google Fonts' form: the authors listed in AUTHORS.txt, and the repository (#54).
+COPYRIGHT_HOLDER = DATA['copyrightHolder']
 LICENSE_ID = DATA['license']
 LICENSE_NAME = DATA['licenseName']
 LICENSE_URL = DATA['licenseUrl']
@@ -54,7 +56,7 @@ GOOGLE_FONTS_DATE_ADDED = DATA['googleFontsDateAdded']
 DESCRIPTION = DATA['description']
 DOTTY_DESCRIPTION = DATA['dottyDescription']
 
-COPYRIGHT = f'Copyright {COPYRIGHT_YEAR} {AUTHOR} ({VENDOR_URL})'
+COPYRIGHT = f'Copyright {COPYRIGHT_YEAR} {COPYRIGHT_HOLDER} ({REPOSITORY})'
 
 # A font carries its build time in head.created and head.modified, which would make every build
 # differ from the last and turn CI's "the committed fonts still match the sources" check into noise.

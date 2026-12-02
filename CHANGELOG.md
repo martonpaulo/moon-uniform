@@ -10,6 +10,11 @@ Changes that meet the Google Fonts requirements
   accents (U+0060, U+00A8, U+00AF, U+00B4, U+00B8, U+02C6, U+02C7, U+02D8 to U+02DD) have no Moon
   sign, so each sets an empty cell of the standard advance. 1408 code points.
 
+### Changed
+- The copyright line is `Copyright 2026 The Moon Uniform Project Authors
+  (https://github.com/martonpaulo/moon-uniform)`, the form Google Fonts asks for, in every font,
+  `metadata.json`, `METADATA.pb` and the first line of `OFL.txt`. `AUTHORS.txt` lists the authors.
+
 ## 1.0 — 2026-12-02
 
 The first public release.
