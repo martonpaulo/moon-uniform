@@ -149,16 +149,12 @@
      every page sat against the left of its own box with a band of empty stock down the right.
      Derived rather than chosen, so changing the column or the rail moves the page with it.
 
-     Layout blocks fill the column: tables, specimens, code and the lists built as rows. Running
-     text, paragraphs and prose lists, takes one reading measure, --width-prose, so a 22 px line
-     holds about 70 characters instead of 90 (owner decision of 2026-12-01, #70, replacing the
-     rule of #48 that text fills the column). The measure is in em, so a smaller note keeps the
-     same number of characters a line. The column is in rem, not ch, because a ch is the width of
-     a zero in whichever font the element using it is set in. 58rem is what 68ch gave the page
-     box in the body font. */
+     Everything fills the column, running text included, so the page has one width (rule 17 of
+     the interface standard; owner, 2026-12-02, #87). The column is in rem, not ch, because a ch is
+     the width of a zero in whichever font the element using it is set in. 58rem is what 68ch gave
+     the page box in the body font. */
   --page-max: calc(var(--rail) + var(--gap) + var(--column));
   --column:   58rem;
-  --width-prose: 34em;
   --rail:     clamp(6rem, 11vw, 12rem);
   --rail-term: 12rem;       /* the term column of a definition list */
   --cell-min: 3.5rem;       /* the smallest a character cell may become */
@@ -690,16 +686,6 @@ footer {
 .flow p:last-child {
   margin-bottom: 0;
 }
-
-/* Running text stops at the reading measure; the column stays the width of layout blocks (#70). */
-.flow p,
-.flow ul,
-.flow ol,
-.note,
-.sub {
-  max-width: var(--width-prose);
-}
-
 
 /* ---------------------------------------------------------------------------
    Type

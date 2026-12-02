@@ -27,10 +27,9 @@ conventions of open font projects, and documentation that cites its sources inst
 - The Try it text box has a visible label, a line saying the sample can be replaced, a placeholder
   and the text cursor, and the Moon output shows the sample with JavaScript off
   ([#82](https://github.com/martonpaulo/moon-uniform/issues/82)).
-- Site paragraphs, prose lists, notes and the home lead stop at one reading measure, the token
-  `--width-prose` of 34 em, while tables, specimens, code and the lists built as rows keep the
-  column; `scripts/text_width_check.py` allows that token alone, a recorded divergence from the
-  rule that text fills its column ([#70](https://github.com/martonpaulo/moon-uniform/issues/70)).
+- Site running text fills the page's one column width again, so the home page shows one right edge,
+  and the copied width and repetition checks match the baseline; the reading measure of [#70](https://github.com/martonpaulo/moon-uniform/issues/70) is gone
+  ([#87](https://github.com/martonpaulo/moon-uniform/issues/87)).
 - The fonts reserve no font name any more: `OFL.txt` drops "Moon Uniform" as a Reserved Font Name,
   because Google Fonts accepts none and the family is to be submitted there. A modified copy may now
   carry the name ([#54](https://github.com/martonpaulo/moon-uniform/issues/54)).

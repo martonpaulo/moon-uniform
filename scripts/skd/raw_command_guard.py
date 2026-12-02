@@ -21,8 +21,9 @@ that folder's common directory must be this checkout's. In Python code that star
 string literal that is or begins with `gh` is judged with the literals after it. A `gh api` write to an issue or its
 comments (a method other than GET, or a field) is refused with the script that owns the step. On a match it writes the
 owning script and its usage line to stderr and exits 2, the status Claude Code documents as a
-block. Anything else passes, an unreadable payload or another tool
-included: the guard keeps agents on the scripts, it is not a security boundary.
+block. An unreadable map, GitHub tool list or payload also exits 2 with one stderr line (#2325), so a
+broken guard never passes silently. Anything else passes, another tool included: the guard keeps
+agents on the scripts, it is not a security boundary.
 
 A `gh` help request (`-h` or `--help` before any `--`, and not the value of the option before it)
 only prints help, so it passes.
@@ -1372,24 +1373,26 @@ def main(argv: list[str]) -> int:
         rows = load_map()
     except (OSError, ValueError) as error:
         unreadable(__file__, MAP, error)
-        return 0 if action == "check" else 1
+        return 2 if action == "check" else 1  # a guard that cannot judge blocks, never passes (#2325)
     background = False
     if action == "scan" and len(argv) == 3:
         command, cwd = argv[2], os.getcwd()
     elif action == "check" and len(argv) == 2:
         try:
             payload = json.loads(sys.stdin.read() or "{}")
-        except ValueError:
-            return 0
+        except ValueError as error:
+            unreadable(__file__, "the hook payload", error)
+            return 2
         if not isinstance(payload, dict):
-            return 0
+            unreadable(__file__, "the hook payload", "not a JSON object")
+            return 2
         tool_name = payload.get("tool_name", "Bash")
         if isinstance(tool_name, str) and tool_name.startswith("mcp__"):
             try:
                 row = github_write(tool_name, load_github_tools())
             except (OSError, ValueError) as error:
                 unreadable(__file__, GITHUB_TOOLS, error)
-                return 0
+                return 2
             if row is None:
                 return 0
             return refuse(mcp_refusal(tool_name, row))
