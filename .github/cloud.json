@@ -1,4 +1,4 @@
 {
-  "packages": [],
+  "packages": ["librsvg2-bin"],
   "mac_paths": []
 }
