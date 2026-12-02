@@ -117,9 +117,9 @@ them conflict with decisions this project has already made, which is the reason 
    a modified copy may now carry the name; `OFL.txt` reserves none since
    [#54](https://github.com/martonpaulo/moon-uniform/issues/54).
 2. **The Latin glyph set requirement.** Google Fonts expects at least the "GF Latin Core" set. Moon
-   Uniform maps those code points, but it draws **Moon** for them, not Latin letterforms. Whether a
-   font that answers `A` with a Moon A satisfies a Latin-coverage requirement is a question for
-   Google Fonts, and it should be asked before any work is done, not after.
+   Uniform maps those code points, but it draws **Moon** for them, not Latin letterforms. The owner
+   decided to ask for the symbol classification instead, as an exception in the request (owner,
+   2026-12-02, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
 
 The rest is ordinary work this project is already close to:
 
@@ -137,7 +137,7 @@ The rest is ordinary work this project is already close to:
 - a Contributor Licence Agreement signed by every copyright holder.
 
 The owner decided to submit (D7 B in [#7](https://github.com/martonpaulo/moon-uniform/issues/7)),
-so the first conflict is settled and the second is a question the request asks.
+so the first conflict is settled and the second is an exception the request asks for.
 [#54](https://github.com/martonpaulo/moon-uniform/issues/54) tracks the remaining work.
 
 ### The Google Fonts files
@@ -195,14 +195,13 @@ only list. Each row says why the check cannot pass today, and what would close i
 | `googlefonts/font_copyright` | owner decision | Google Fonts wants `Copyright 2026 The Moon Uniform Project Authors (https://github.com/martonpaulo/moon-uniform)`. The font says `Copyright 2026 Marton Paulo (https://martonpaulo.com)`. Changing it changes every binary, `OFL.txt` and `metadata.json`. |
 | `googlefonts/license/OFL_copyright` | owner decision | The first line of `OFL.txt`; the same copyright line as the row above. |
 | `googlefonts/metadata/consistent_repo_urls` | owner decision | The copyright line names `martonpaulo.com`, not the repository; it passes when the copyright line changes. |
-| `googlefonts/name/version_format` | owner decision | Google Fonts wants version 1.000 or higher. The fonts stay `0.x` until Google Fonts answers the request below (owner decision D14 A, 2026-12-02). |
 | `googlefonts/font_names` | owner decision | Google Fonts wants no typographic family and subfamily names (name IDs 16 and 17) in Regular and Bold, the two styles that style linking already names. Removing them changes the binaries. |
-| `googlefonts/glyph_coverage` | Moon design | GF Latin Core asks for spacing accents such as U+0060, U+00A8 and U+02C7, which have no Moon sign. Whether a Moon font must cover Latin at all is the question the request asks. |
+| `googlefonts/glyph_coverage` | Moon design | GF Latin Core asks for spacing accents such as U+0060, U+00A8 and U+02C7, which have no Moon sign. The request asks for the symbol classification instead. |
 | `googlefonts/glyphsets/shape_languages` | Moon design | Moon's Arabic adaptation maps each Arabic letter to one Moon sign by the shape rule of the catalogue's §8, so the Arabic positional forms the check shapes do not exist, and the tatweel (U+0640) has no Moon sign. |
 | `googlefonts/description/min_length` | fontbakery defect | fontbakery 1.1.0 measures the label of its METADATA.pb type, not the file, so it fails for every family. `tests/google_fonts.py` checks the 200-byte floor on the real file. |
 | `googlefonts/metadata/includes_production_subsets` | network | Reads `fonts.google.com`, which the cloud network refuses; the gate must give the same answer on every machine. Run the profile without the exclusions on a network that reaches it before sending the request. |
 | `googlefonts/axes_match` | network | As the row above. |
-| `googlefonts/vertical_metrics` | network | As the row above. |
+| `googlefonts/vertical_metrics` | network | As the row above. On an open network (2026-12-02) it fails: the `hhea` ascender, descender and line gap add up to 1000 units, the one Moon cell, and the check asks for at least 1200. Changing them changes the binaries. |
 | `googlefonts/vertical_metrics_regressions` | network | As the row above. |
 | `googlefonts/cjk_vertical_metrics` | network | As the row above. |
 | `googlefonts/cjk_vertical_metrics_regressions` | network | As the row above. |
@@ -210,84 +209,96 @@ only list. Each row says why the check cannot pass today, and what would close i
 
 ### The request, ready to send
 
-The owner decided to send it first, as a question, and to change the binaries only after the answer
-(decision D14 A, 2026-12-02, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)). The
-channel is the **Add Font** issue template of
-[`google/fonts`](https://github.com/google/fonts/issues/new?template=1_add-font.md): the repository's
-[`CONTRIBUTING.md`](https://github.com/google/fonts/blob/main/CONTRIBUTING.md) asks for a new issue
-with a link to the source repository, and says "In special circumstances, you can request an
-exception to these requirements on your issue". The issue is public. Sending it is the owner's
-step; before sending:
+The owner chose a full **Add Font** submission with a "Requested exceptions" section below the
+template (owner, 2026-12-02, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)). A study
+of earlier `google/fonts` issues showed why. The intake bot reads only the issue body, and an issue
+that asks a question without the template gets "Form not completed" and stalls
+([google/fonts#11304](https://github.com/google/fonts/issues/11304)). This replaces the earlier
+question-first text of decision D14 A.
+
+The channel is the **Add Font** issue template of
+[`google/fonts`](https://github.com/google/fonts/issues/new?template=1_add-font.md). Its
+[`CONTRIBUTING.md`](https://github.com/google/fonts/blob/main/CONTRIBUTING.md) says "In special
+circumstances, you can request an exception to these requirements on your issue". The issue is
+public. Opening it is the owner's step, or an agent's on his yes. Before opening it:
 
 1. Check the family name on [namecheck.fontdata.com](https://namecheck.fontdata.com/). If the name
-   is taken, do not send.
-2. Run the profile without the network exclusions above, on a network that reaches
-   `fonts.google.com`, and add any new finding to the table.
-3. Attach one image of the family to the issue, for example a figure from `docs/figures/`.
+   is taken, do not send. If it is free, tick its box in the text.
+2. Set the title to `Add Moon Uniform`, and paste the text below as the issue body.
+3. In the Image section, attach `site/social-card.jpg` in place of the line in brackets.
 
-The text follows the template's headings, and keeps each requirement box unticked where the family
-does not meet it yet:
+The text keeps the template's headings and requirement lines word for word. A box is ticked only
+where the family meets the requirement today. The googlefonts results are from a run without
+exclusions on an open network, on 2026-12-02.
 
 ```markdown
-Title: Add Moon Uniform
-
 **Font Project Git Repo URL:**
 
 https://github.com/martonpaulo/moon-uniform
 
 **Super short description of the Font Family:**
 
-Moon Uniform (Light, Regular, Bold) sets Moon type, the tactile script William Moon published in
-1845, with its historical contraction rules as OpenType features. Specimen:
-https://moonuniform.martonpaulo.com
-
-**This is a question before onboarding.** We would like to know whether Google Fonts can carry this
-family before we change the font files for it. Three points do not meet the requirements as they
-are written:
-
-1. Latin coverage. The font maps the GF Latin Core code points, but it draws Moon signs for them,
-   not Latin letterforms: "A" shows the Moon sign for A. Spacing accents such as U+0060, U+00A8 and
-   U+02C7 have no Moon sign. Moon is not encoded in Unicode, so Latin code points are the only way
-   to type it. Can a font for this script qualify, and if so, which glyph set applies?
-2. Sources. The outlines are generated by a Python build script (sources/build_moon.py) from a
-   small set of drawing primitives, not drawn in a font editor. `make build` rebuilds every binary
-   from a clean clone and also writes one UFO per font and a designspace into sources/, and
-   `gftools builder sources/config.yaml` builds the family from those UFOs. CI proves that the
-   committed fonts and UFOs match the Python. Are UFOs generated this way accepted as the sources?
-3. Font files. fontbakery's googlefonts profile runs in our CI. It still asks for version 1.000 or
-   higher, the copyright line "Copyright 2026 The Moon Uniform Project Authors
-   (https://github.com/martonpaulo/moon-uniform)", and no name IDs 16 and 17 in Regular and Bold.
-   We will make these changes if the answer to points 1 and 2 is yes. The other findings, each with
-   its reason, are listed in docs/publishing.md.
-
-Three facts you should know. The glyph shapes and rules come from cited historical sources, but no
-Moon reader has tested the fonts by touch, no embossed or swell-paper print of them has been made and
-checked, and no such test is planned. The fonts have been checked on macOS only (Chrome and Safari;
-Firefox is untested); Windows and DirectWrite are not validated. AI coding tools were used:
-most of the build scripts, tests and documentation were written with an AI coding assistant, under
-the author's direction and review.
+Moon Uniform sets Moon type, the raised script that William Moon published in 1845 for people who read by touch. It has three weights (Light, Regular, Bold). OpenType features apply the historical contraction rules. Specimen: https://moonuniform.martonpaulo.com
 
 **Requirements:**
 
-- [x] The entire font project is available in a Github repository (repo) and licensed under the OFL
-- [x] No "plus" or "pro" or other larger version of the project exists as a retail font anywhere
-- [x] The source files are available in the repo: UFOs and a designspace in sources/, generated by the build script; see point 2
-- [x] I am the sole copyright author of the entire project, and I disclose above that AI tools were used
-- [x] There are no "Reserved Font Names" in the OFL license information
-- [x] The family name is unique according to namecheck.fontdata.com
-- [x] The name of the font family on app menus is "Moon Uniform"
-- [ ] The font supports at least the Google Fonts 'Latin Core' glyphset: see point 1
-- [ ] The repo has the Google Fonts preferred upstream repo structure: the METADATA.pb and
-      DESCRIPTION.en_us.html files are in googlefonts/moonuniform/, and sources/config.yaml builds
-      the family; for the sources, see point 2
-- [ ] I comply with the full Google Fonts contributing requirements: not yet, see points 1 to 3
-- [x] I will maintain the repository and participate in the onboarding process
+By opening this issue, I confirm the project meets the following requirements:
 
-The one copyright holder, Marton Paulo, will sign the Contributor License Agreement.
+- [x] The entire font project is available in a Github repository (repo) and licensed under the [OFL](https://openfontlicense.org/open-font-license-official-text/)
+- [x] I confirm that by 'entire font project', no "plus" or "pro" or other larger version of the project exists as a retail font anywhere
+- [x] The source files are available in the repo
+- [x] I am the sole copyright author of the entire project, or all other copyright authors have licensed their work to me under the OFL, and I commit to clearly disclosing if AI tools were used in the creation of this project.
+- [x] There are no "Reserved Font Names" in the OFL license information, or in the project documentation of any known upstream projects. If there are RFNs, they are not used in whole or in part in this family name, or, I want to discuss how Google can work with my use of them.
+- [ ] The family name is unique according to [namecheck.fontdata.com](https://namecheck.fontdata.com/)
+- [x] The name of the font family expected to appear on app menus must be very clearly communicated and definitive. It should not include any copyright holder's full names or acronyms.
+- [ ] The font supports at least the Google Fonts 'Latin Core' glyphset from [github.com/googlefonts/glyphsets](https://github.com/googlefonts/glyphsets) ([direct link](https://github.com/googlefonts/glyphsets/blob/main/data/results/txt/nice-names/GF_Latin_Core.txt))
+- [x] The repo has the [Google Fonts preferred upstream repo structure](https://googlefonts.github.io/gf-guide/upstream.html)
+- [ ] I have read, agree with, and comply with, the full [Google Fonts contributing requirements](https://googlefonts.github.io/gf-guide/index#pre-production-getting-your-fonts-ready-for-gf)
+- [x] I will maintain the repository and participate in the onboarding process (addressing, solving, and responding to issues, merging pull requests, etc)
 
 **Image:**
 
-[one image of the family, attached when the issue is opened]
+[attach site/social-card.jpg from the repository here]
+
+**Use of AI tools**
+
+An AI coding assistant (Claude Code) wrote most of the build scripts, the tests and the documentation. I directed and reviewed all of this work. No glyph is an AI image. The Python build script composes each outline from a few drawing primitives. Each sign and each rule cites its historical source in docs/catalogue.md.
+
+**Limits**
+
+- No Moon reader has tested the fonts by touch, and no such test is planned.
+- No embossed or swell-paper print of the fonts has been made and checked. So the fonts are untested in relief.
+- I checked the fonts on macOS only, in Chrome and Safari. Firefox, Windows and DirectWrite are untested.
+
+**fontbakery googlefonts results**
+
+The googlefonts profile of fontbakery 1.1.0 runs in CI on the three styles. A run without exclusions on 2026-12-02 gives 0 ERROR, 0 FATAL, 21 FAIL, 43 WARN and 407 PASS. The FAILs come from eight checks:
+
+- googlefonts/glyph_coverage: GF Latin Core includes spacing accents such as U+0060, U+00A8 and U+02C7. Moon has no sign for them. See the first requested exception.
+- googlefonts/glyphsets/shape_languages: the font maps each Arabic letter to one Moon sign. So the Arabic positional forms do not exist, and the tatweel (U+0640) has no Moon sign. This is also part of the first exception.
+- googlefonts/font_copyright, googlefonts/license/OFL_copyright and googlefonts/metadata/consistent_repo_urls: the copyright line is "Copyright 2026 Marton Paulo (https://martonpaulo.com)". I will change it to "Copyright 2026 The Moon Uniform Project Authors (https://github.com/martonpaulo/moon-uniform)".
+- googlefonts/font_names: Regular and Bold carry name IDs 16 and 17. I will remove them.
+- googlefonts/vertical_metrics: the hhea ascender, descender and line gap add up to 1000 units, the height of one Moon cell. The check asks for at least 1200. I will change them.
+- googlefonts/description/min_length: fontbakery 1.1.0 measures a label of its METADATA.pb type, not the description file. DESCRIPTION.en_us.html has 424 bytes.
+
+I will make the font changes above after your answer to the exceptions below, so the binaries change only once. Each finding and its reason is also in docs/publishing.md: https://github.com/martonpaulo/moon-uniform/blob/main/docs/publishing.md#the-googlefonts-profile-findings
+
+**Requested exceptions**
+
+1. Classification as a symbol font. Moon has no Unicode block. People type Moon on Latin code points, so "A" gives the Moon sign for A. The font draws no Latin letterforms, so it cannot serve as a Latin text font. I ask you to classify the family as SYMBOLS ("not text"), as you did for Yarndings and for Datatype (google/fonts#10232). METADATA.pb gives the category MONOSPACE today. I will change it to the classification you choose.
+2. A family name that names a script. The guide asks for no reference to a language or writing system in the family name. "Moon" is the historical name of the script, and it is the word readers use to find it. The name "Moon Type" is already in use by other fonts. So I ask to keep "Moon Uniform".
+
+**Release and sources**
+
+- Release: https://github.com/martonpaulo/moon-uniform/releases/tag/v1.0 with the OTF, TTF and WOFF2 files of each style.
+- Sources: the Python build script (sources/build_moon.py) is the true source. The build also writes one UFO per style and a designspace in sources/. Then `gftools builder sources/config.yaml` builds the family from them. CI fails when the committed UFOs or fonts differ from what the script produces.
+- Repository structure: METADATA.pb and DESCRIPTION.en_us.html are in googlefonts/moonuniform/, not in documentation/. The rest follows the upstream structure.
+- This request is for Moon Uniform only. Moon Uniform Dotty, a dot-matrix style in the same repository, is not part of it.
+- I am the one copyright holder, and I will sign the Contributor License Agreement.
+
+**Contact**
+
+Some questions may not belong in a public issue, for example the Contributor License Agreement. For those, please write to info@martonpaulo.com, or tell me which private channel to use.
 ```
 
 ## 8. Things that are explicitly not required
