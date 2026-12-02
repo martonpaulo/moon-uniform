@@ -124,14 +124,15 @@ def main(out_path):
     A("feature locl {\n    script latn;\n    language SVE;\n    lookup LOCL_SVE;\n} locl;")
     A("")
     # ---------------- init, medi, fina (Arabic)
+    isolated = ' '.join(bm.ARABIC_LETTER_GLYPHS)
     for form in bm.ARABIC_FORMS:
-        A(f"lookup ARABIC_{form.upper()} {{")
-        A(f"    # Moon signs never join: the {form} form of each Arabic letter is its isolated sign (#54)")
-        A(f"    sub [{' '.join(bm.ARABIC_LETTER_GLYPHS)}] by [{' '.join(g + '.' + form for g in bm.ARABIC_LETTER_GLYPHS)}];")
-        A(f"}} ARABIC_{form.upper()};")
-        A("")
-        A(f"feature {form} {{\n    script arab;\n    lookup ARABIC_{form.upper()};\n}} {form};")
-        A("")
+        name = f'ARABIC_{form.upper()}'
+        positional = ' '.join(f'{glyph}.{form}' for glyph in bm.ARABIC_LETTER_GLYPHS)
+        lines += [f"lookup {name} {{",
+                  f"    # Moon signs never join: the {form} form of each Arabic letter is its isolated sign (#54)",
+                  f"    sub [{isolated}] by [{positional}];",
+                  f"}} {name};", "",
+                  f"feature {form} {{\n    script arab;\n    lookup {name};\n}} {form};", ""]
     # ---------------- liga (Grade 1)
     A("lookup DIGRAPHS {")
     A("    sub moonT moonH by moonThe;")
