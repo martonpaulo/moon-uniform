@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="site/social-card.jpg" width="100%" alt="Moon Uniform: an open-source typeface for Moon type, the raised alphabet read by touch, with the word Moon and the letters A to Z set in it">
+<img src="documentation/article/alphabet.png" width="100%" alt="The 26 Moon signs of Moon Uniform, each with its Latin letter below it">
 
 # Moon Uniform
 
@@ -60,8 +60,9 @@ embossing, and type ordinary English.
 | `make proof` | Writes the feature proof sheet, shaped with HarfBuzz, to `build/` |
 | `make specimen` | Writes printable A4 tactile sheets at 8, 12, 16 and 20 mm; 8 mm is the size RNIB states Moon is produced at |
 | `make boustrophedon` | Sets the 1927 page in the historical alternating layout |
+| `make article` | Redraws the Google Fonts article's images and the request's picture in `documentation/` from the current build |
 | `make banner` | Redraws `docs/figures/banner.png`, the name over the alphabet, from the current build |
-| `make social-card` | Renders the card at the top of this README; needs Playwright and ImageMagick |
+| `make social-card` | Renders `site/social-card.jpg`, the card a shared link shows; needs Playwright and ImageMagick |
 | `make wanted` | Rewrites this README's copy of the wanted list from `docs/materials.md` |
 | `make features`, `make ufos`, `make fonts`, `make transport` | Build one stage of `make build` on its own |
 | `make clean` | Deletes `build/`, with the generated proofs, sheets and assembled site, and the Python caches |
@@ -148,6 +149,7 @@ Laid out the way font projects are, so anyone who has seen one knows where to lo
 | [`tests/`](tests/) | Regression, the 1927 comparison, layout, braille transport, metadata and coverage |
 | [`site/`](site/) | The specimen site's templates |
 | [`docs/`](docs/) | Catalogue, product definition, font manual, sources, figures |
+| [`documentation/`](documentation/) | The Google Fonts article, its images and their licence |
 | `build/` | Generated proofs, sheets and the assembled site; never committed |
 
 Unusually for a font project, the true source in `sources/` is Python rather than Glyphs or UFO files.
@@ -236,6 +238,7 @@ a copy, or work at one of these institutions, [get in touch](mailto:info@martonp
 [SIL Open Font License 1.1](OFL.txt). Copyright 2026 The Moon Uniform Project Authors (https://github.com/martonpaulo/moon-uniform).
 
 The documentation and the research catalogue are under [CC BY 4.0](documentation-license-CC-BY-4.0.txt).
+The images in `documentation/` are under [CC BY-SA 4.0](documentation/article/image-license.txt), as Google Fonts asks.
 
 Authorship is recorded in [`AUTHORS.txt`](AUTHORS.txt) and [`CONTRIBUTORS.txt`](CONTRIBUTORS.txt).
 

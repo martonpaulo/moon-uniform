@@ -6,9 +6,9 @@ findings table excluded. fontbakery excludes each check whose id merely contains
 so a short or misspelt id would silently drop more checks than the table names, or none. This test
 lists the profile's checks and requires the excluded set to be exactly the table's.
 
-It also checks the one rule the profile cannot: googlefonts/description/min_length is in the table
-because fontbakery 1.1 measures the label of its METADATA.pb type instead of the file, so the 200-byte
-floor that check states is asserted here on the real DESCRIPTION.en_us.html.
+It also checks the article Google Fonts shows as the family's About text (gf-guide, article.html):
+about 500 words, a link to the repository in the first paragraph, every image it shows mapped by
+METADATA.pb and within the guide's size limits, and the CC BY-SA 4.0 notice of the images.
 
 Usage: google_fonts.py   -> exit 1 on the first disagreement
 """
@@ -22,9 +22,47 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 
 import google_fonts  # noqa: E402
 
-# googlefonts/description/min_length: "DESCRIPTION.en_us.html must have more than 200 bytes."
-DESCRIPTION_MIN_BYTES = 200
 SOFT_HYPHEN = 0xAD
+# gf-guide, article.html: "around 500 words"; images at least 1000 px wide, at most 2048 x 1024 px
+# and 1.75 MB.
+ARTICLE_WORDS = (400, 650)
+IMAGE_MIN_WIDTH = 1000
+IMAGE_MAX = (2048, 1024)
+IMAGE_MAX_BYTES = 1.75 * 1024 * 1024
+
+
+def article_problems():
+    """What the article and its images lack, as messages."""
+    import html
+    import re
+    from PIL import Image
+    problems = []
+    folder = os.path.join(ROOT, google_fonts.ARTICLE_DIR)
+    with open(os.path.join(folder, 'ARTICLE.en_us.html'), encoding='utf-8') as handle:
+        article = handle.read()
+    words = len(html.unescape(re.sub(r'<[^>]+>', ' ', article)).split())
+    if not ARTICLE_WORDS[0] <= words <= ARTICLE_WORDS[1]:
+        problems.append(f'ARTICLE.en_us.html has {words} words, not about 500')
+    first = re.search(r'<p>(.*?)</p>', article, re.S)
+    if not first or f'href="{google_fonts.meta.REPOSITORY}"' not in first.group(1):
+        problems.append('ARTICLE.en_us.html: the first paragraph does not link the repository')
+    images = re.findall(r'<img src="([^"]+)" alt="[^"]+">', article)
+    if not 2 <= len(images) <= 3 or len(images) != article.count('<img'):
+        problems.append(f'ARTICLE.en_us.html shows {len(images)} images with alt text; 2 or 3 asked')
+    for name in images:
+        if name not in google_fonts.ARTICLE_FILES:
+            problems.append(f'ARTICLE.en_us.html shows {name}, which METADATA.pb does not map')
+            continue
+        path = os.path.join(folder, name)
+        width, height = Image.open(path).size
+        if width < IMAGE_MIN_WIDTH or width > IMAGE_MAX[0] or height > IMAGE_MAX[1]:
+            problems.append(f'{name} is {width} x {height} px')
+        if os.path.getsize(path) > IMAGE_MAX_BYTES:
+            problems.append(f'{name} is over 1.75 MB')
+    with open(os.path.join(folder, 'image-license.txt'), encoding='utf-8') as handle:
+        if 'creativecommons.org/licenses/by-sa/4.0' not in handle.read():
+            problems.append('image-license.txt does not state CC BY-SA 4.0')
+    return problems
 
 
 def profile_checks():
@@ -81,10 +119,7 @@ def main():
             if not os.path.exists(os.path.join(ROOT, path)):
                 failures.append(f'METADATA.pb: source file {path} is not in the repository')
 
-    description = os.path.join(google_fonts.OUT, 'DESCRIPTION.en_us.html')
-    size = os.path.getsize(description)
-    if size <= DESCRIPTION_MIN_BYTES:
-        failures.append(f'DESCRIPTION.en_us.html is {size} bytes; Google Fonts asks for more than {DESCRIPTION_MIN_BYTES}')
+    failures += article_problems()
 
     for message in failures:
         print('FAIL:', message)

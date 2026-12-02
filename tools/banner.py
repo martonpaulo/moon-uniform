@@ -58,6 +58,12 @@ def paths(glyphs, placed, size, x0, y0):
     return parts
 
 
+def svg_open(width, height):
+    """The opening tag of an SVG document of width x height pixels."""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+            f'viewBox="0 0 {width} {height}">')
+
+
 def render(parts, width, height, png_path):
     """Writes the SVG beside the PNG, and rasterises it at its natural size."""
     svg_path = os.path.splitext(png_path)[0] + '.svg'
@@ -90,8 +96,7 @@ def main():
     y_abc = y_name + name_size * 0.62 + abc_size * 0.80
     height = int(y_abc + abc_size * 0.35 + pad)
 
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" '
-             f'viewBox="0 0 {WIDTH} {height}">',
+    parts = [svg_open(WIDTH, height),
              f'<rect width="{WIDTH}" height="{height}" fill="{PAPER}"/>']
     parts += paths(glyphs, name_placed, name_size, (WIDTH - name_w) / 2, y_name)
     parts += paths(glyphs, abc_placed, abc_size, (WIDTH - abc_w) / 2, y_abc)

@@ -6,6 +6,10 @@ Changes that meet the Google Fonts requirements
 ([#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
 
 ### Added
+- `documentation/article/ARTICLE.en_us.html`, the family's About text for Google Fonts, about 500
+  words with three images rendered from the fonts by `tools/article_images.py` (`make article`), under
+  CC BY-SA 4.0. It replaces `DESCRIPTION.en_us.html`. The alphabet image is the README's picture
+  too, and `documentation/request-image.png` is the request's.
 - Google Fonts' Latin Core set. The dotless ȷ (U+0237) draws the Moon J. The spacing accents
   U+0060, U+00A8, U+00AF, U+00B4, U+00B8 and U+02D8 to U+02DD have no Moon sign, so each sets an
   empty cell of the standard advance. ˆ (U+02C6) and ˇ (U+02C7), which Unicode calls letters, set one

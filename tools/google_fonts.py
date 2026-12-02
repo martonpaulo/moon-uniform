@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-"""Writes the two files a Google Fonts submission carries, from metadata.json and the built TTFs (#54).
+"""Writes the METADATA.pb a Google Fonts submission carries, from metadata.json and the built TTFs (#54).
 
-    google_fonts.py              write googlefonts/moonuniform/METADATA.pb and DESCRIPTION.en_us.html
-    google_fonts.py --stage DIR  also copy them, the TTFs and OFL.txt into DIR, laid out as a family
-                                 folder of google/fonts (ofl/moonuniform/), for fontbakery's
-                                 googlefonts profile, which reads METADATA.pb beside the fonts
+    google_fonts.py              write googlefonts/moonuniform/METADATA.pb
+    google_fonts.py --stage DIR  also copy it, the TTFs, OFL.txt and the article into DIR, laid out
+                                 as a family folder of google/fonts (ofl/moonuniform/), for
+                                 fontbakery's googlefonts profile, which reads METADATA.pb beside
+                                 the fonts
     google_fonts.py --stage DIR --check
                                  then run that profile on the staged family, failing on a FAIL,
                                  with each check of docs/publishing.md's findings table excluded
 
-Both files are generated, never edited: `make validate` rebuilds them and fails when the committed
-copy differs, so they cannot drift from metadata.json. Every value comes from metadata.json through
+The family's About text is documentation/article/ARTICLE.en_us.html with its images, written by
+hand; METADATA.pb maps them into the family's article/ folder, as gf-guide's metadata page shows.
+
+METADATA.pb is generated, never edited: `make validate` rebuilds it and fails when the committed
+copy differs, so it cannot drift from metadata.json. Every value comes from metadata.json through
 sources/metadata.py, except each style's weight, which is read from the binary's OS/2 table so the
 file states what the font says.
 
@@ -19,7 +23,6 @@ the field order their own tooling writes. `date_added` is the date the request w
 metadata.json; Google Fonts sets its own when the family is added.
 """
 import argparse
-import html
 import os
 import re
 import shutil
@@ -36,6 +39,11 @@ import metadata as meta  # noqa: E402
 FOLDER = meta.FAMILY.replace(' ', '').lower()
 OUT = os.path.join(ROOT, 'googlefonts', FOLDER)
 TTF = os.path.join(ROOT, 'fonts', 'ttf')
+# The article and its images (gf-guide, article.html): in documentation/article/ upstream, in the
+# family's article/ folder on Google Fonts. The licence file stays upstream, as the guide asks.
+ARTICLE_DIR = 'documentation/article'
+ARTICLE_DEST = 'article'
+ARTICLE_FILES = ('ARTICLE.en_us.html', 'alphabet.png', 'weights.png', 'short-forms.png')
 # Google Fonts' licence folder for OFL families, and the licence id METADATA.pb uses for them.
 LICENSE = {'OFL-1.1': 'OFL'}
 # A monospaced font, whatever script it draws.
@@ -100,6 +108,8 @@ def metadata_pb():
         *[f'  files {{\n    source_file: {quoted("fonts/ttf/" + name)}\n    dest_file: {quoted(name)}\n  }}'
           for name in files],
         '  files {\n    source_file: "OFL.txt"\n    dest_file: "OFL.txt"\n  }',
+        *[f'  files {{\n    source_file: {quoted(ARTICLE_DIR + "/" + name)}\n'
+          f'    dest_file: {quoted(ARTICLE_DEST + "/" + name)}\n  }}' for name in ARTICLE_FILES],
         '  branch: "main"',
         f'  config_yaml: {quoted(CONFIG_YAML)}',
         '}',
@@ -108,12 +118,6 @@ def metadata_pb():
         *[f'classifications: {quoted(value)}' for value in CLASSIFICATIONS],
     ]
     return '\n'.join(lines) + '\n'
-
-
-def description_html():
-    repository = meta.REPOSITORY.removeprefix('https://')
-    return (f'<p>{html.escape(meta.DESCRIPTION, quote=False)}</p>\n'
-            f'<p>To contribute, see <a href="{html.escape(meta.REPOSITORY)}">{html.escape(repository)}</a>.</p>\n')
 
 
 def excluded_checks():
@@ -142,7 +146,8 @@ def check(stage):
     # fontbakery excludes every check whose id contains the value; tests/google_fonts.py proves these
     # ids exclude exactly the checks the table names.
     command += [f'--exclude-checkid={checkid}' for checkid in excluded_checks()]
-    command += sorted(os.path.join(stage, name) for name in os.listdir(stage))
+    command += sorted(os.path.join(stage, name) for name in os.listdir(stage)
+                      if os.path.isfile(os.path.join(stage, name)))
     return subprocess.run(command).returncode
 
 
@@ -160,14 +165,14 @@ def main():
         parser.error('--check needs --stage')
     os.makedirs(OUT, exist_ok=True)
     write(os.path.join(OUT, 'METADATA.pb'), metadata_pb())
-    write(os.path.join(OUT, 'DESCRIPTION.en_us.html'), description_html())
-    print(f'google-fonts: {os.path.relpath(OUT, ROOT)}/METADATA.pb, DESCRIPTION.en_us.html')
+    print(f'google-fonts: {os.path.relpath(OUT, ROOT)}/METADATA.pb')
     if args.stage:
         stage = os.path.join(args.stage, FOLDER)
         shutil.rmtree(stage, ignore_errors=True)
-        os.makedirs(stage)
-        for name in ('METADATA.pb', 'DESCRIPTION.en_us.html'):
-            shutil.copy(os.path.join(OUT, name), stage)
+        os.makedirs(os.path.join(stage, ARTICLE_DEST))
+        shutil.copy(os.path.join(OUT, 'METADATA.pb'), stage)
+        for name in ARTICLE_FILES:
+            shutil.copy(os.path.join(ROOT, ARTICLE_DIR, name), os.path.join(stage, ARTICLE_DEST))
         for style in meta.STYLES:
             shutil.copy(os.path.join(TTF, f'{meta.psname(style)}.ttf'), stage)
         shutil.copy(os.path.join(ROOT, 'OFL.txt'), stage)

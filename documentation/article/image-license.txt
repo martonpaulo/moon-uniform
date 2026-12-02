@@ -1,0 +1,9 @@
+The images in this folder (alphabet.png, weights.png, short-forms.png) and
+documentation/request-image.png are Copyright 2026 The Moon Uniform Project
+Authors (https://github.com/martonpaulo/moon-uniform).
+
+They are licensed under the Creative Commons Attribution-ShareAlike 4.0
+International License (CC BY-SA 4.0):
+https://creativecommons.org/licenses/by-sa/4.0/
+
+tools/article_images.py renders them from the Moon Uniform fonts in fonts/.

@@ -143,9 +143,15 @@ So the first conflict is settled, and the second is an exception the request ask
 
 ### The Google Fonts files
 
-`googlefonts/moonuniform/` holds `METADATA.pb` and `DESCRIPTION.en_us.html`, the two files a family
-folder of `google/fonts` carries. `tools/google_fonts.py` writes both from `metadata.json` and the
-built TTFs. `METADATA.pb` gives the category `MONOSPACE` and the classifications `MONOSPACE` and
+`googlefonts/moonuniform/` holds `METADATA.pb`, which `tools/google_fonts.py` writes from
+`metadata.json` and the built TTFs. The family's About text is
+`documentation/article/ARTICLE.en_us.html`, about 500 words with three images, where the
+[upstream structure](https://googlefonts.github.io/gf-guide/upstream.html) puts it. It replaces
+`DESCRIPTION.en_us.html` (owner, 2026-12-02, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
+`tools/article_images.py` renders the images from the fonts, and
+`documentation/article/image-license.txt` puts them under CC BY-SA 4.0, as Google Fonts asks.
+`METADATA.pb` maps the article and the images into the family's `article/` folder.
+`documentation/request-image.png`, in the same style, is the picture for the request. `METADATA.pb` gives the category `MONOSPACE` and the classifications `MONOSPACE` and
 `SYMBOLS`, since the font draws signs, not Latin text (owner, 2026-12-02,
 [#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
 `make validate` writes them again and fails when the committed copy differs.
@@ -188,7 +194,7 @@ only list. Each row says why the check cannot pass today, and what would close i
 
 | Check | Kind | Why it is excluded |
 |---|---|---|
-| `googlefonts/description/min_length` | fontbakery defect | fontbakery 1.1.0 measures the label of its METADATA.pb type, not the file, so it fails for every family. `tests/google_fonts.py` checks the 200-byte floor on the real file. |
+| `googlefonts/description/min_length` | fontbakery defect | fontbakery 1.1.0 measures the label of its METADATA.pb type, not a file, so it fails for every family, even one with no `DESCRIPTION.en_us.html`. The article replaces that file, and `tests/google_fonts.py` checks its length, link and images. |
 | `googlefonts/metadata/includes_production_subsets` | network | Reads `fonts.google.com`, which the cloud network refuses; the gate must give the same answer on every machine. Run the profile without the exclusions on a network that reaches it before sending the request. |
 | `googlefonts/axes_match` | network | As the row above. |
 | `googlefonts/vertical_metrics` | network | As the row above. On an open network (2026-12-02) it passes: the line is 1230 units since [#54](https://github.com/martonpaulo/moon-uniform/issues/54), and the check asks for at least 1200. |

@@ -22,9 +22,9 @@
   pre-publication check in the publishing conventions stays the gate as well.
 - License: `OFL-1.1` for the fonts and the build sources, in `OFL.txt` with `LICENSE` pointing at
   it. It reserves no font name, given up for Google Fonts (owner, 2026-11-29, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
-  `CC-BY-4.0` for the documentation and the research catalogue, in
-  `documentation-license-CC-BY-4.0.txt`. Authorship in `AUTHORS.txt` and
-  `CONTRIBUTORS.txt`. Third-party reference material keeps its own status, recorded in
+  `CC-BY-4.0` for the documentation and the research catalogue, in `documentation-license-CC-BY-4.0.txt`,
+  and `CC-BY-SA-4.0` for the article images, in `documentation/article/image-license.txt` ([#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
+  Authorship in `AUTHORS.txt` and `CONTRIBUTORS.txt`. Third-party reference material keeps its own status, recorded in
   [`docs/sources.md`](docs/sources.md), and is never redistributed by default.
 - Copyright: 2026 Marton Paulo
 - Contact address: `info@martonpaulo.com`. It is the only address this repository may carry — in

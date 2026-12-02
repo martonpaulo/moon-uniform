@@ -58,6 +58,22 @@ source {
     source_file: "OFL.txt"
     dest_file: "OFL.txt"
   }
+  files {
+    source_file: "documentation/article/ARTICLE.en_us.html"
+    dest_file: "article/ARTICLE.en_us.html"
+  }
+  files {
+    source_file: "documentation/article/alphabet.png"
+    dest_file: "article/alphabet.png"
+  }
+  files {
+    source_file: "documentation/article/weights.png"
+    dest_file: "article/weights.png"
+  }
+  files {
+    source_file: "documentation/article/short-forms.png"
+    dest_file: "article/short-forms.png"
+  }
   branch: "main"
   config_yaml: "sources/config.yaml"
 }

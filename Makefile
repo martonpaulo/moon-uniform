@@ -4,7 +4,7 @@ PY ?= $(shell test -x .venv/bin/python && echo .venv/bin/python || echo python3)
 # requirements-gftools.txt; its folder goes first on PATH, since gftools calls fontmake by name.
 GFTOOLS_ENV ?= .venv-gftools
 
-.PHONY: all validate check-generated font-checks google-fonts build features ufos fonts transport test proof coverage specimen boustrophedon banner social-card wanted site selection specimens try-page clean
+.PHONY: all validate check-generated font-checks google-fonts build features ufos fonts transport test proof coverage specimen boustrophedon banner article social-card wanted site selection specimens try-page clean
 
 all: build test
 
@@ -73,11 +73,16 @@ font-checks:
 		$(PY) -m ots "$$font" || exit 1; \
 	done
 
-# METADATA.pb and DESCRIPTION.en_us.html for the Google Fonts request, from metadata.json and the
-# TTFs (#54). font-checks stages them with the TTFs and runs the googlefonts profile, excluding the
-# findings docs/publishing.md records with their reasons.
+# METADATA.pb for the Google Fonts request, from metadata.json and the TTFs (#54). font-checks
+# stages it with the TTFs and the article and runs the googlefonts profile, excluding the findings
+# docs/publishing.md records with their reasons.
 google-fonts:
 	$(PY) tools/google_fonts.py
+
+# The article's images and the request's picture, drawn from fonts/ (#54); committed, like the
+# banner, because rsvg-convert's output differs between machines.
+article:
+	$(PY) tools/article_images.py
 
 # 'build' is the one-command build every font repository is expected to have. Python writes the
 # UFO and designspace sources under sources/ (#85), and gftools builds fonts/ from them: the files in
