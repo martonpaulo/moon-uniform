@@ -373,7 +373,7 @@ def spec():
         ('Languages', ', '.join(md.LANGUAGES)),
         ('OpenType features', ', '.join(md.FEATURES)),
         ('Grid', f'A {UPM}-unit cell around a {bm.X1 - bm.X0}-unit body, every sign a whole '
-                 f'number of cells wide; strokes of {strokes} units'),
+                 f'number of cells wide, with strokes of {strokes} units'),
         # docs/font-reference.md: the size RNIB states Moon is produced at
         ('Reading size', 'An 8 mm cell, the size RNIB states Moon is produced at'),
         ('Licence', md.LICENSE_NAME),
@@ -476,7 +476,7 @@ PAGES = [
         'file': 'history.html',
         'nav': 'History',
         'title': f'History of Moon type | {md.FAMILY}',
-        'description': 'Moon type explained in plain English: who William Moon was, why the letters '
+        'description': 'Moon type in plain English. Who William Moon was, why the letters '
                        'look as they do, how the books were printed and read, and who reads Moon '
                        'today.',
         'priority': '0.9',
@@ -486,7 +486,7 @@ PAGES = [
         'file': 'research.html',
         'nav': 'Research',
         'title': f'Moon type research | {md.FAMILY}',
-        'description': 'How this project knows what it knows about Moon type: the document behind '
+        'description': 'What this project knows about Moon type, and how. It shows the document behind '
                        'each sign, the 1927 page the rules are tested on, and which signs are '
                        'guesses.',
         'priority': '0.8',
@@ -842,7 +842,7 @@ WATERFALL_ROWS = [(label, 'mn--fixed', '--sign: ' + token, text, 'Regular')
                   for label, token, text in WATERFALL]
 # The CSS weight class of each style is the third value in the builder's own WEIGHTS table, so the
 # page cannot label a specimen with a weight the font was not built at.
-WEIGHT_ROWS = [(f'{style} \u00b7 {css_weight}', 'mn--2xl', '', 'reading by hand', style)
+WEIGHT_ROWS = [(f'{style}, weight {css_weight}', 'mn--2xl', '', 'reading by hand', style)
                for style, (_stroke, _dot, css_weight) in bm.WEIGHTS.items()]
 
 WANTED = materials.wanted()   # docs/materials.md owns the list; tools/materials.py reads it
@@ -1024,10 +1024,10 @@ STYLISTIC_SETS = [
     ('ss04', 'Quotation marks as two high dots', 'he said "hello"',
      'Everson\'s proposed sign, a guess that no printed page confirms'),
     ('ss05', 'Moonwriter letter forms', 'ACDKVX',
-     'Rebuilt from descriptions of the Moonwriter writing square; the outlines are not yet checked '
+     'Rebuilt from descriptions of the Moonwriter writing square. The outlines are not yet checked '
      'against the machine\'s handbook'),
     ('ss06', 'H as a solid dot, from the 1877 sheet', 'HEAVEN',
-     'The 1877 Specimens sheet; historical use only, since a solid dot is hard to tell from the comma'),
+     'From the 1877 Specimens sheet. For historical use only: a solid dot is hard to tell from the comma'),
     ('ss07', 'Arabic figures, used 1880–1937', '1847',
      'Rebuilt from the photographed plate in The Moon System, 1962, page 8'),
 ]
@@ -1103,7 +1103,7 @@ LIMITS = [
      'raised print has been made, and they have been checked on macOS only.'),
     ('Moon is not in Unicode.', 'The 2011 proposal was never approved, so text is exchanged as '
      'Latin letters set in this font.'),
-    ('Character coverage is not language support.', 'Vietnamese tone marks, for example, fall '
+    ('Code point coverage is not language support.', 'Vietnamese tone marks, for example, fall '
      'back to the base letter.'),
     ('No capital sign.', 'RNIB provides one for exceptional cases, but its shape is in no source '
      'this project has.'),

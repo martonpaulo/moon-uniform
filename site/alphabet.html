@@ -47,9 +47,8 @@
     </tbody>
   </table>
 
-  <p class="note stack-top">O and H are the same shape at two sizes, which is why a chart can look
-    as though H were a ring, a half-filled circle or a solid dot: it is a small circle drawn with a
-    thick line. The font uses the half-filled form, and offers the other two as alternates.</p>
+  <p class="note stack-top">O and H are the same shape at two sizes. H is a small circle drawn with a thick line.
+    So a chart can make H look like a ring, a half-filled circle or a solid dot. The font uses the half-filled form, and offers the other two as alternates.</p>
 
 {% endcall %}
 
@@ -75,7 +74,7 @@
   <div class="flow">
     <h2>What each key gives</h2>
     <p>The font keeps the keys of the RNIB MOON font, so text typed for that font sets the same
-      signs here. The letters and the punctuation are where you expect them; a few keys that print
+      signs here. The letters and the punctuation are where you expect them. A few keys that print
       rarely carry a Moon sign instead. The list is the keyboard map in the
       {{ doc('docs/font-reference.md#keyboard-map-compatible-with-the-rnib-moon-font', 'font reference') }}.</p>
   </div>
@@ -101,12 +100,12 @@
 
 {% endcall %}
 
-{% call ui.section(rail, 'Every character', 'characters') %}
+{% call ui.section(rail, 'Every code point', 'characters') %}
 
   <div class="flow">
-    <h2>{{ font_facts.codepoints }} characters, beyond A to Z</h2>
+    <h2>{{ font_facts.codepoints }} code points, beyond A to Z</h2>
     <p>Print has signs that no Moon book used. The font gives each of them a sign built from one
-      Moon already has: × is the X, € is E with the number sign, as £ is L with it. These are
+      that Moon already has. For example, × is the X, and € is E with the number sign, as £ is L with it. These are
       the font's own choices, and the
       {{ doc('docs/font-reference.md#extensions-not-attested-in-any-moon-source-chosen-for-full-print-coverage', 'font reference') }}
       names the pattern each one follows.</p>
@@ -117,7 +116,7 @@
   {% for name, lang, letters, attested in SCRIPTS %}
   <h3 class="stack-top">{{ name }}</h3>
   <p class="note">{{ attested }} of these {{ letters | length }} signs are printed in Everson's
-    chart; the others are this font's guesses, each the sign of a letter of similar shape.</p>
+    chart. The others are this font's guesses, each the sign of a letter of similar shape.</p>
   <div class="chars stack-top" lang="{{ lang }}">{{ grid(letters, lang=lang) }}</div>
   {% endfor %}
 
@@ -127,7 +126,7 @@
 
   <div class="flow">
     <h2>Set to be read with a finger, not an eye</h2>
-    <p>RNIB gives the size of a Moon character as about 8 × 8 mm, against 4 × 6 mm for a braille
+    <p>RNIB gives the size of a Moon sign as about 8 × 8 mm, against 4 × 6 mm for a braille
       cell. The sizes below are for the screen, so you can see the shapes. The printable sheets
       start at the 8 mm that RNIB gives.</p>
   </div>
@@ -205,7 +204,7 @@
     </tbody>
   </table>
 
-  <p class="note stack-top">Having a character is not the same as supporting a language. Accents
+  <p class="note stack-top">A sign for each letter of a language is not the same as support for that language. Accents
     that Moon does not write fall back to the base letter, so Vietnamese loses its tones. Arabic
     runs right to left in a browser, as print does, while historical Moon reads left to
     right.</p>

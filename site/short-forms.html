@@ -10,18 +10,18 @@
   <div class="flow">
     <h1>Every short form in Moon type</h1>
     <p>Moon type shortens the most common words and endings. It is the same idea as braille
-      Grade 2, for the same reason: a raised page is large, a finger reads it slowly, and every
+      Grade 2, for the same reason. A raised page is large and a finger reads it slowly, so every
       cell saved is time saved for the reader.</p>
     <p>This is the whole list. It comes from the
       {{ doc('sources/tables.py', 'table the font is built from') }}, so the page cannot say one
       thing while the font does another. Where a form is
-      {{ src('rnib', 'on the RNIB sheet') }} it is here; where no document shows a form, it is not
+      {{ src('rnib', 'on the RNIB sheet') }} it is here. Where no document shows a form, it is not
       in the font at all.</p>
   </div>
 
-  <p class="note stack-top">In an application, each level is OpenType feature tags turned off:
+  <p class="note stack-top">In an application, each level is a set of OpenType feature tags turned off.
     {% for name, tags in LEVEL_TAGS -%}
-    {{ name }} {% if tags %}turns off {% for tag in tags %}<code>{{ tag }}</code>{{ ', ' if not loop.last }}{% endfor %}{% else %}is the default{% endif %}{{ '; ' if not loop.last else '.' }}
+    {{ name }} {% if tags %}turns off {% for tag in tags %}<code>{{ tag }}</code>{{ ', ' if not loop.last }}{% endfor %}{% else %}is the default{% endif %}.
     {% endfor -%}
     The CSS is in <a href="{{ page_href('index.html') }}#web">Use on the web</a>.</p>
 
@@ -39,7 +39,7 @@
   <div class="flow">
     <h2>Two words with a sign of their own</h2>
     <p>These are not letters standing in for words. They are signs that exist only to be these two
-      words, and they are the oldest short forms in Moon: both are on Moon's own alphabet sheet.</p>
+      words. They are the oldest short forms in Moon: both are on Moon's own alphabet sheet.</p>
   </div>
 
   <div class="stack-top">
@@ -108,7 +108,7 @@
 
   <div class="flow">
     <h2>A word sign carrying an ending</h2>
-    <p>When a word starts with a word-sign word and ends with one of the endings, both apply, joined
+    <p>A word can start with a word-sign word and end with one of the endings. Then both apply, joined
       by a hyphen: <em>knowing</em> is the K sign, a hyphen, then the <em>-ing</em> sign.</p>
   </div>
 
@@ -133,7 +133,7 @@
   <div class="flow">
     <h2>Short forms are whole words, not letter patterns</h2>
     <p>A word sign or an abbreviation only stands for a word when the word stands alone. Each pair
-      below starts with the same letters. The first is one sign, because it is the whole word; the
+      below starts with the same letters. The first is one sign, because it is the whole word. The
       second is spelled out, because those letters are only the beginning of a longer one.</p>
   </div>
 
@@ -141,8 +141,8 @@
     {{ ui.signs(BOUNDARY_ROWS, 'Word', 'Moon') }}
   </div>
 
-  <p class="note stack-top">The two-letter pairs behave the other way round: <em>th</em>,
-    <em>ch</em> and <em>wh</em> are signs wherever they appear, inside a word as well as at its
+  <p class="note stack-top">The two-letter pairs behave the other way round. <em>th</em>,
+    <em>ch</em> and <em>wh</em> are signs wherever they appear: inside a word and at its
     edges. That is why they survive at Grade 1, when everything else has been switched off. You can
     see all four levels change on the <a href="{{ page_href('try.html') }}">Try it</a> page.</p>
 
