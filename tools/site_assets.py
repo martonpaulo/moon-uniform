@@ -1065,6 +1065,8 @@ CASES = [
     ('ss02 StaffsMaths digits', '1234567890', 'en', 'ss02'),
     ('ss03 H as a ring', 'have 8 hats', 'en', 'ss03'),
     ('ss04 quotes as high dots', 'he said "hello"', 'en', 'ss04'),
+    # Moonwriter forms reach the letters inside a short form too: the A of "about" (#98).
+    ('ss05 Moonwriter forms', 'ACDKVX about', 'en', 'ss05'),
     ('ss06 H as the 1877 dot', 'HEAVEN heather', 'en', 'ss06'),
     ('ss07 Arabic figures, 1880-1937', '1234567890', 'en', 'ss07'),
 ]
@@ -1072,6 +1074,11 @@ CASES = [
 # Derived from LEVELS: the features a sample was drawn with, to the class that asks the browser for
 # the same thing in the live webfont.
 LIVE_CLASSES = {features: css for _, features, css in LEVELS if features}
+
+
+# The levels as the feature tags an application turns off, for the Short forms page (#98).
+LEVEL_TAGS = [(name, [tag for tag, on in parse_features(features).items() if not on])
+              for name, features, _css in LEVELS]
 
 
 def live_class(features):
@@ -1206,6 +1213,7 @@ def main():
     env.filters['live_class'] = live_class
     env.filters['switch_options'] = switch_options
     env.globals['WEIGHT_OPTIONS'] = WEIGHT_OPTIONS
+    env.globals['LEVEL_TAGS'] = LEVEL_TAGS   # the Short forms page's feature tags (#98)
 
     os.makedirs(out_dir, exist_ok=True)
     OUTPUT['dir'] = out_dir

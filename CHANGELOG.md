@@ -6,6 +6,10 @@ Fixes for every finding of the independent audit of 0.7, a repository reorganise
 conventions of open font projects, and documentation that cites its sources instead of storing them.
 
 ### Changed
+- The Short forms page names the feature tags each level turns off and links the web section, and
+  the Browser check gains an `ss05` case and says where the font has been checked: Chrome and
+  Safari on macOS, not Firefox, not Windows
+  ([#98](https://github.com/martonpaulo/moon-uniform/issues/98)).
 - The home page is ordered by who reads it: the name and one sentence, the font set large with a
   field to type your own English and switches for the weight and the short forms; then the
   downloads, each row saying what its format is for; the alphabet, the weights with Dotty, and
