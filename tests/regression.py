@@ -6,8 +6,9 @@ import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, 'sources'))
+from build_moon import font_path  # noqa: E402
 from shaping import open_font, shape  # noqa: E402
-FONT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'fonts', 'otf', 'MoonUniform-Regular.otf')
+FONT = sys.argv[1] if len(sys.argv) > 1 else font_path()
 
 G2, S1927, G1, G05 = {}, {"calt": False}, {"calt": False, "clig": False}, {"calt": False, "clig": False, "liga": False}
 

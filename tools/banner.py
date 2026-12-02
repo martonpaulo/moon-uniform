@@ -21,10 +21,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, 'sources'))
 import metadata  # noqa: E402
-from build_moon import UPM  # noqa: E402
+from build_moon import UPM, font_path  # noqa: E402
 from shaping import open_font, shape as shape_glyphs  # noqa: E402
 
-FONT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'fonts', 'otf', 'MoonUniform-Bold.otf')
+FONT = sys.argv[1] if len(sys.argv) > 1 else font_path('Bold')
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'docs', 'figures', 'banner.png')
 
 INK = '#1C5A49'        # the project's green, the same one the README badges use

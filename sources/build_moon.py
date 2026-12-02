@@ -28,6 +28,13 @@ from tables import (ABBREVS, SUFFIXES, WORDSIGNS, COMPOUNDABLE, L as LETTER,
 
 from metadata import VERSION, FAMILY, BUILD_EPOCH, psname as ps_name, name_table   # the project's own metadata
 PSNAME = ps_name('Regular')
+
+
+def font_path(style='Regular', fmt='otf', family=FAMILY):
+    """Where the build writes one binary: fonts/<otf|ttf|webfonts>/<PostScript name>.<fmt>."""
+    folder = 'webfonts' if fmt == 'woff2' else fmt
+    return os.path.join(FONTS_DIR, folder, f'{ps_name(style, family)}.{fmt}')
+
 # static weights: style -> (stroke width, dot radius, usWeightClass)
 WEIGHTS = {'Light': (70, 50, 300), 'Regular': (95, 66, 400), 'Bold': (130, 85, 700)}
 
@@ -626,7 +633,7 @@ def notdef_path():
 def build(out_path, fea_path=None, ttf=False, style='Regular'):
     """Compiles one static instance. ttf=False -> CFF outlines (cubic); ttf=True -> glyf (quadratic, via cu2qu)."""
     stroke, dot_r, weight_class = WEIGHTS[style]
-    psname = f'MoonUniform-{style}'
+    psname = ps_name(style)
     order = ['.notdef', 'space'] + list(G.keys()) + list(COMPOSITES.keys()) + list(DOTTED.keys())
     fb = FontBuilder(UPM, isTTF=ttf)
     fb.setupGlyphOrder(order)
@@ -732,10 +739,9 @@ if __name__ == '__main__':
     for style in styles:
         for folder in ('otf', 'ttf', 'webfonts'):
             os.makedirs(os.path.join(FONTS_DIR, folder), exist_ok=True)
-        name = f'MoonUniform-{style}'
-        otf = os.path.join(FONTS_DIR, 'otf', name + '.otf')
+        otf = font_path(style)
         build(otf, fea, ttf=False, style=style)
-        build(os.path.join(FONTS_DIR, 'ttf', name + '.ttf'), fea, ttf=True, style=style)
-        webfont = os.path.join(FONTS_DIR, 'webfonts', name + '.woff2')
+        build(font_path(style, 'ttf'), fea, ttf=True, style=style)
+        webfont = font_path(style, 'woff2')
         w = TTFont(otf, recalcTimestamp=False); w.flavor = 'woff2'; w.save(webfont)
         print('wrote', webfont)

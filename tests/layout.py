@@ -18,7 +18,7 @@ from fontTools.ttLib import TTFont
 import boustrophedon as bou
 import specimen as spec
 
-FONT = os.path.join(ROOT, 'fonts', 'otf', 'MoonUniform-Regular.otf')
+FONT = bou.bm.font_path()
 failures = []
 
 

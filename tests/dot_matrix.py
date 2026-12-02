@@ -63,7 +63,7 @@ def allowed(group):
 
 
 # --- F03: the 5x5 Dotty font must not merge distinct signs ------------------------------------
-font = TTFont(os.path.join(ROOT, 'fonts', 'otf', 'MoonUniformDotty-Regular.otf'))
+font = TTFont(bm.font_path(family=bd.FAMILY))
 glyphs = font.getGlyphSet()
 drawings = collections.defaultdict(list)
 for name in font.getGlyphOrder():

@@ -13,6 +13,8 @@ from fontTools.ttLib import TTFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(ROOT, 'sources'))
+from build_moon import font_path  # noqa: E402
 URL = 'https://fontvs.com/data/languages.msgpack'
 CACHE = os.path.join(HERE, '.languages.json')
 TARGET = ['ar', 'cs', 'de', 'el', 'en', 'es', 'fr', 'id', 'it', 'nl', 'pl', 'pt', 'ru', 'tr', 'vi-Latn']
@@ -37,7 +39,7 @@ def load():
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
-    font = args[0] if args else os.path.join(ROOT, 'fonts', 'otf', 'MoonUniform-Regular.otf')
+    font = args[0] if args else font_path()
     cmap = TTFont(font).getBestCmap()
     data = load()
     langs = data.keys() if '--all' in sys.argv else TARGET

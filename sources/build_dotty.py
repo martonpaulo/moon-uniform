@@ -26,7 +26,6 @@ import build_moon as bm
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-FONTS_DIR = os.path.join(ROOT, 'fonts')
 DOCS = os.path.join(ROOT, 'docs')
 from fontTools.misc.timeTools import timestampSinceEpoch
 from metadata import DOTTY_FAMILY as FAMILY, DOTTY_DESCRIPTION, BUILD_EPOCH, name_table, psname as ps_name
@@ -135,8 +134,8 @@ def build_dotty(fea_path=None):
     if fea_path and os.path.exists(fea_path):
         from fontTools.feaLib.builder import addOpenTypeFeatures
         addOpenTypeFeatures(fb.font, fea_path)
-    os.makedirs(os.path.join(FONTS_DIR, 'otf'), exist_ok=True)
-    out = os.path.join(FONTS_DIR, 'otf', f'{PSNAME}.otf')
+    out = bm.font_path(family=FAMILY)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
     fb.save(out); print('wrote', out)
     return out
 
@@ -200,7 +199,7 @@ def text_to_braille(text, font_path=None, lang='en', features=None, strict=True)
     False, in which case it becomes the braille error cell U+28FF and the caller can count them.
     """
     from shaping import open_font, shape
-    font, hbfont = open_font(font_path or os.path.join(FONTS_DIR, 'otf', 'MoonUniform-Bold.otf'))
+    font, hbfont = open_font(font_path or bm.font_path('Bold'))
     codes = {name: braille for name, _, braille in transport_table()}
     out = []
     for index, line in enumerate(text.split('\n')):

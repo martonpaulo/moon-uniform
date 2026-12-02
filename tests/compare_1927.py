@@ -6,10 +6,11 @@ import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sources'))
 from tables import SUFFIXES
 from shaping import open_font, shape
+from build_moon import font_path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-FONT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'fonts', 'otf', 'MoonUniform-Regular.otf')
+FONT = sys.argv[1] if len(sys.argv) > 1 else font_path()
 FEATURES = {"calt": False}
 
 SYMBOL = {'moonThe': 'Þ', 'moonAnd': '&', 'moonCH': 'CH', 'moonWH': 'WH', 'moonComma': ',', 'moonFullStop': '.',

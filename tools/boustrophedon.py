@@ -76,7 +76,7 @@ def wrap(cells, width):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('textfile', nargs='?')
-    ap.add_argument('--font', default=os.path.join(ROOT, 'fonts', 'otf', 'MoonUniform-Regular.otf'))
+    ap.add_argument('--font', default=bm.font_path())
     ap.add_argument('--cells', type=int, default=30, help='cells per line')
     ap.add_argument('--ltr', action='store_true', help='every line left to right (modern RNIB layout)')
     ap.add_argument('--features', default='', help="e.g. calt=0 for the 1927 level")

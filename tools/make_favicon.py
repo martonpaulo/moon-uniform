@@ -27,9 +27,11 @@ from fontTools.ttLib import TTFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(ROOT, 'sources'))
+from build_moon import font_path  # noqa: E402
 
 GLYPH = 'moonM'
-SOURCE = os.path.join(ROOT, 'fonts', 'otf', 'MoonUniform-Bold.otf')
+SOURCE = font_path('Bold')
 CANVAS = 100          # the viewBox, square
 MARGIN = 20           # inside the tile, in the same units
 WEIGHT = 7            # added to the stroke, in the same units

@@ -50,7 +50,7 @@ _fonts = {}
 def load(weight):
     """One TTFont and one HarfBuzz font per weight, kept for the whole run."""
     if weight not in _fonts:
-        _fonts[weight] = open_font(os.path.join(ROOT, 'fonts', 'otf', f'MoonUniform-{weight}.otf'))
+        _fonts[weight] = open_font(bm.font_path(weight))
     return _fonts[weight]
 
 

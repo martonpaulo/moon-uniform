@@ -14,6 +14,7 @@ from fontTools.pens.svgPathPen import SVGPathPen
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, 'sources'))
+from build_moon import font_path  # noqa: E402
 from shaping import open_font, shape  # noqa: E402
 MM = 72 / 25.4                      # PostScript points per millimetre
 A4 = (210 * MM, 297 * MM)
@@ -37,7 +38,7 @@ ROWS = [
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--font', default=os.path.join(ROOT, 'fonts', 'otf', 'MoonUniform-Bold.otf'))
+    ap.add_argument('--font', default=font_path('Bold'))
     ap.add_argument('--sizes', default='8,12,16,20', help='cell sizes in mm')
     ap.add_argument('--out', default=os.path.join(ROOT, 'build', 'specimen.svg'))
     a = ap.parse_args()
