@@ -849,7 +849,7 @@ what was verified.
 
 ### 15.1 What the font contains
 
-Three static weights, 403 glyphs, 1343 code points. The font holds the 26
+Three static weights, 403 glyphs, 1345 code points. The font holds the 26
 letters, the two logograms, the digraph letters, three numeral systems and the letters with stroke.
 Its punctuation is that of the RNIB sheet plus Everson's conjectured signs. It also has the guide
 brackets. The dotted letters for mathematics and the turned Q are recorded here but not drawn: their

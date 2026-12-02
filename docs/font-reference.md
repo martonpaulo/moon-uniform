@@ -296,7 +296,7 @@ Five different treatments, and the difference is deliberate.
 
 | Treatment | Applies to | Why |
 | :--- | :--- | :--- |
-| Zero-width `nothing` glyph | Harakat, combining marks, Greek breathings and accents, format controls, `^` and `~`. The soft hyphen U+00AD is not in the cmap at all, as Google Fonts asks, so applications handle it themselves | Invisible or purely combining in print too, so consuming them loses nothing |
+| Zero-width `nothing` glyph | Harakat, combining marks, Greek breathings and accents, format controls, the line and paragraph separators, `^` and `~`. The soft hyphen U+00AD is not in the cmap at all, as Google Fonts asks, so applications handle it themselves | Invisible or purely combining in print too, so consuming them loses nothing |
 | Empty cell, the space glyph | The legacy spacing accents `` ` `` ´ ¨ ¯ ¸ ˜ ˘ ˙ ˚ ˛ ˝ | Google Fonts' Latin Core set asks for them, and Moon has no sign for them. Applications use them as ordinary punctuation, so each keeps one cell of the standard advance instead of vanishing (fontbakery `legacy_accents`), as an accented letter falls back to its base letter (owner, 2026-12-02, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)) |
 | Small mark, `accentMark` | The spacing accents ˆ (U+02C6) and ˇ (U+02C7), and the Arabic tatweel ـ (U+0640) | No Moon sign. A minimal mark, so the letter is not blank: Unicode calls these three letters, and a letter must draw ink (fontbakery `empty_letters`). Both draw one short bar at the height of the high dot, the hyphen's bar moved up. The tatweel lengthens a joining line, which Moon does not have, and still lets its neighbours take their joined forms (owner, 2026-12-02, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)) |
 

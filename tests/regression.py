@@ -108,6 +108,9 @@ fails = 0
 hmtx = font['hmtx']
 if hmtx['nothing'][0] != 0:
     fails += 1; print("FAIL metrics: 'nothing' must have zero advance, got", hmtx['nothing'][0])
+# the line and paragraph separators draw nothing (googlefonts/separator_glyphs, #54)
+if any(font.getBestCmap().get(cp) != 'nothing' for cp in (0x2028, 0x2029)):
+    fails += 1; print('FAIL cmap: U+2028 and U+2029 must map to nothing')
 bad_adv = [g for g in font.getGlyphOrder() if g != 'nothing' and hmtx[g][0] % 1000]
 if bad_adv:
     fails += 1; print('FAIL metrics: advance not a whole number of cells:', bad_adv[:10])

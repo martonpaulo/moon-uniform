@@ -721,7 +721,9 @@ COMPOSITE_CMAP = {'0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four'
 # no Moon sign, and applications use them as ordinary punctuation, so each takes the empty cell of
 # the space glyph rather than vanish (owner, 2026-12-02, #54), as an accented letter falls back to
 # its base letter.
-NOTHING = [0x5E, 0x7E, 0x200B, 0x200C, 0x200D, 0x200E, 0x200F, 0x2060, 0xFEFF,
+# The line and paragraph separators U+2028 and U+2029 break a line in an application and draw
+# nothing, so they take 'nothing' too (fontspector googlefonts/separator_glyphs, #54).
+NOTHING = [0x5E, 0x7E, 0x200B, 0x200C, 0x200D, 0x200E, 0x200F, 0x2028, 0x2029, 0x2060, 0xFEFF,
            0x653, 0x654, 0x655, 0x1FBD, 0x1FBF, 0x1FC0, 0x1FC1, 0x1FCD, 0x1FCE, 0x1FCF, 0x1FDD, 0x1FDE, 0x1FDF, 0x1FED, 0x1FEE, 0x1FEF, 0x1FFD, 0x1FFE] + \
           list(range(0x64B, 0x653)) + [0x670] + list(range(0x300, 0x370))
 SPACES = list(range(0x2000, 0x200B)) + [0x202F, 0x205F, 0x3000]
