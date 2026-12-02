@@ -2,7 +2,6 @@
 <glyph name="nothing" format="2">
   <unicode hex="005E"/>
   <unicode hex="007E"/>
-  <unicode hex="00AD"/>
   <unicode hex="0300"/>
   <unicode hex="0301"/>
   <unicode hex="0302"/>

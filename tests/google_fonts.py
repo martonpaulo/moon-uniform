@@ -24,6 +24,7 @@ import google_fonts  # noqa: E402
 
 # googlefonts/description/min_length: "DESCRIPTION.en_us.html must have more than 200 bytes."
 DESCRIPTION_MIN_BYTES = 200
+SOFT_HYPHEN = 0xAD
 
 
 def profile_checks():
@@ -53,6 +54,18 @@ def main():
     if [l for l in pb if l.startswith('classifications: ')] != ['classifications: "MONOSPACE"',
                                                                  'classifications: "SYMBOLS"']:
         failures.append('METADATA.pb: the classifications are not MONOSPACE and SYMBOLS')
+
+    # The subsets of the one font (#54): one per script, the menu, and the extended subsets.
+    subsets = [l.split('"')[1] for l in pb if l.startswith('subsets: ')]
+    expected = sorted(['menu', 'latin', 'latin-ext', 'vietnamese', 'greek', 'greek-ext', 'cyrillic',
+                       'cyrillic-ext', 'armenian', 'arabic'])
+    if subsets != expected:
+        failures.append(f'METADATA.pb: subsets {subsets}, expected {expected}')
+    # Google Fonts asks that the soft hyphen stay out of the cmap (fontbakery soft_hyphen, #54).
+    for style in google_fonts.meta.STYLES:
+        path = os.path.join(google_fonts.TTF, f'{google_fonts.meta.psname(style)}.ttf')
+        if SOFT_HYPHEN in google_fonts.TTFont(path).getBestCmap():
+            failures.append(f'{os.path.basename(path)}: maps the soft hyphen U+00AD')
 
     # One truth (#54): Google Fonts builds with the recipe that builds fonts/, and takes from fonts/
     # the files it lists, so what it receives is what the repository holds.

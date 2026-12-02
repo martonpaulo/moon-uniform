@@ -14,9 +14,11 @@ Changes that meet the Google Fonts requirements
 - Arabic initial, medial and final forms through `init`, `medi` and `fina`, each drawn exactly as
   the isolated sign, since Moon signs never join. The digraph signs form as before.
 - Base-letter fallbacks: ɛ Ɛ → E, ɔ Ɔ → O, ɲ Ɲ → N, ɓ Ɓ → B, ɗ Ɗ → D, ƙ Ƙ → K, ƴ Ƴ → Y, ʼ → the
-  apostrophe sign, and the Urdu ٹ ڈ ڑ → the signs of ت د ر with their positional forms. 1344 code points.
+  apostrophe sign, and the Urdu ٹ ڈ ڑ → the signs of ت د ر with their positional forms.
 
 ### Removed
+- The soft hyphen (U+00AD) is no longer in the cmap, as Google Fonts asks, so applications handle
+  it themselves. 1343 code points.
 - Moon Uniform Dotty, the 5×5 dot-matrix family, by the owner's decision: its fonts, UFO source,
   builder, tests and site specimens are gone. The 3×3 braille transport stays, now built by
   `sources/braille_transport.py`.
@@ -25,6 +27,8 @@ Changes that meet the Google Fonts requirements
   font with it. The catalogue still records both signs.
 
 ### Changed
+- `METADATA.pb` declares the subsets `latin-ext`, `vietnamese`, `greek-ext` and `cyrillic-ext` as well,
+  since the one font covers them. The code points no subset holds stay in the downloaded file.
 - `gftools builder sources/config.yaml` builds every file in `fonts/` from the UFO sources, which the
   Python still writes. The repository now holds the files Google Fonts builds and receives, with no
   second build. `METADATA.pb` names the recipe as `config_yaml`. gftools is pinned in

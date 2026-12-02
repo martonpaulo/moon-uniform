@@ -556,12 +556,15 @@ COMPOSITE_CMAP = {'0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four'
                   'Ў': 'moonS', 'ў': 'moonS', 'Ј': 'moonJ', 'ј': 'moonJ', 'Ѣ': 'moonL', 'ѣ': 'moonL',
                   'Ѳ': 'moonF', 'ѳ': 'moonF', 'Ѵ': 'moonI', 'ѵ': 'moonI'}
 # Characters that are simply not written in Moon: zero-width 'nothing'. Combining marks, format
-# controls, the soft hyphen and the ASCII circumflex and tilde, which no Moon source gives a sign to.
+# controls and the ASCII circumflex and tilde, which no Moon source gives a sign to. The soft hyphen
+# U+00AD is not mapped at all: a font that maps it is asked to draw it, and Google Fonts asks that
+# it stay out of the cmap so applications handle it themselves (fontbakery soft_hyphen; owner,
+# 2026-12-02, #54).
 # The legacy spacing accents ` ´ ¨ ¯ ¸ ˜ ˘ ˙ ˚ ˛ ˝ of GF Latin Core are not among them: they have
 # no Moon sign, and applications use them as ordinary punctuation, so each takes the empty cell of
 # the space glyph rather than vanish (owner, 2026-12-02, #54), as an accented letter falls back to
 # its base letter.
-NOTHING = [0xAD, 0x5E, 0x7E, 0x200B, 0x200C, 0x200D, 0x200E, 0x200F, 0x2060, 0xFEFF,
+NOTHING = [0x5E, 0x7E, 0x200B, 0x200C, 0x200D, 0x200E, 0x200F, 0x2060, 0xFEFF,
            0x653, 0x654, 0x655, 0x1FBD, 0x1FBF, 0x1FC0, 0x1FC1, 0x1FCD, 0x1FCE, 0x1FCF, 0x1FDD, 0x1FDE, 0x1FDF, 0x1FED, 0x1FEE, 0x1FEF, 0x1FFD, 0x1FFE] + \
           list(range(0x64B, 0x653)) + [0x670] + list(range(0x300, 0x370))
 SPACES = list(range(0x2000, 0x200B)) + [0x202F, 0x205F, 0x3000]

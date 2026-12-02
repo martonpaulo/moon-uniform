@@ -33,9 +33,13 @@ fonts {
 subsets: "arabic"
 subsets: "armenian"
 subsets: "cyrillic"
+subsets: "cyrillic-ext"
 subsets: "greek"
+subsets: "greek-ext"
 subsets: "latin"
+subsets: "latin-ext"
 subsets: "menu"
+subsets: "vietnamese"
 source {
   repository_url: "https://github.com/martonpaulo/moon-uniform"
   files {

@@ -45,6 +45,11 @@ CATEGORY = 'MONOSPACE'
 CLASSIFICATIONS = ('MONOSPACE', 'SYMBOLS')
 # Every Google Fonts family carries "menu", the subset that draws the family's own name in a menu.
 MENU_SUBSET = 'menu'
+# The extended subsets the font's code points also reach, beside one per script of metadata.json.
+# One truth (owner, 2026-12-02, #54): the font Google Fonts receives is the font the repository
+# holds, so its subsets name what that font covers instead of a trimmed build. What no subset holds
+# (combining marks, some spaces, dashes and bracket pieces) stays in the downloaded file.
+EXTENDED_SUBSETS = ('latin-ext', 'vietnamese', 'greek-ext', 'cyrillic-ext')
 # The gftools recipe that builds fonts/ (#54). Google Fonts' packager runs it on the repository and
 # then copies each source.files entry, so the font files it takes are the ones the repository holds.
 CONFIG_YAML = 'sources/config.yaml'
@@ -79,7 +84,7 @@ def font_entry(style):
 def metadata_pb():
     if meta.LICENSE_ID not in LICENSE:
         raise SystemExit(f'google_fonts: no Google Fonts licence id for {meta.LICENSE_ID}')
-    subsets = sorted([MENU_SUBSET] + [script.lower() for script in meta.SCRIPTS])
+    subsets = sorted([MENU_SUBSET, *EXTENDED_SUBSETS] + [script.lower() for script in meta.SCRIPTS])
     files = [f'{meta.psname(style)}.ttf' for style in meta.STYLES]
     lines = [
         f'name: {quoted(meta.FAMILY)}',
