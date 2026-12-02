@@ -209,8 +209,8 @@ only list. Each row says why the check cannot pass today, and what would close i
 
 ### The request, ready to send
 
-The owner chose a full **Add Font** submission with a "Requested exceptions" section below the
-template (owner, 2026-12-02, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)). A study
+The owner chose a full **Add Font** submission with a "Requested exception" section below the
+template, for the family name (owner, 2026-12-02, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)). A study
 of earlier `google/fonts` issues showed why. The intake bot reads only the issue body, and an issue
 that asks a question without the template gets "Form not completed" and stalls
 ([google/fonts#11304](https://github.com/google/fonts/issues/11304)). This replaces the earlier
