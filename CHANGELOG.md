@@ -6,6 +6,11 @@ Fixes for every finding of the independent audit of 0.7, a repository reorganise
 conventions of open font projects, and documentation that cites its sources instead of storing them.
 
 ### Changed
+- The Alphabet page shows the keyboard map with the sign each key gives, every print sign the
+  font adds and every Greek, Cyrillic, Armenian and Arabic letter, the seven stylistic sets set
+  without and with each set beside its source, Dotty among the weights, an Arabic sample with what
+  coverage does not mean, and links to the printable A4 sheets, which the site build now publishes
+  ([#94](https://github.com/martonpaulo/moon-uniform/issues/94)).
 - The home page is ordered by who reads it: the name and one sentence, the font set large with a
   field to type your own English and switches for the weight and the short forms; then the
   downloads, each row saying what its format is for; the alphabet, the weights with Dotty, and

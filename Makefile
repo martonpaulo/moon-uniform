@@ -15,6 +15,7 @@ all: build test
 # site_copy.py checks the built pages' copy: no dash as punctuation, one name per page (#83);
 # specimen_text.py checks that each specimen's live text sets the glyphs of its drawing (#81);
 # drawings.py that the two drawings that cannot be text are pictures with every size (#81).
+# site_content.py that the pages show what docs/font-reference.md documents, and link every sheet (#94).
 COMMITTED_FONTS := build/committed-fonts
 
 validate:
@@ -28,13 +29,14 @@ validate:
 	rm -rf $(COMMITTED_FONTS)
 	$(MAKE) test
 	$(MAKE) font-checks
-	$(MAKE) proof specimen site
+	$(MAKE) proof site
 	$(PY) tests/seo.py
 	$(PY) tests/repository_links.py
 	$(PY) tests/site_assets.py
 	$(PY) tests/site_copy.py
 	$(PY) tests/specimen_text.py
 	$(PY) tests/drawings.py
+	$(PY) tests/site_content.py
 	$(MAKE) baseline-checks
 
 # The UFO and designspace sources are written by make build (#85). A glyph added since the last
@@ -138,7 +140,7 @@ boustrophedon:
 
 # The published site. site/ holds the pages; the fonts and the figure are copied in, so the
 # assembled tree is what is served and what is previewed locally (open build/site/index.html).
-site: boustrophedon
+site: boustrophedon specimen
 	rm -rf build/site
 	mkdir -p build/site/fonts/webfonts build/site/fonts/otf
 	cp site/favicon.svg site/favicon.ico site/apple-touch-icon.png site/social-card.jpg site/CNAME build/site/

@@ -70,16 +70,79 @@
 
 {% endcall %}
 
+{% call ui.section(rail, 'Keyboard', 'keys') %}
+
+  <div class="flow">
+    <h2>What each key gives</h2>
+    <p>The font keeps the keys of the RNIB MOON font, so text typed for that font sets the same
+      signs here. The letters and the punctuation are where you expect them; a few keys that print
+      rarely carry a Moon sign instead. The list is the keyboard map in the
+      {{ doc('docs/font-reference.md#keyboard-map-compatible-with-the-rnib-moon-font', 'font reference') }}.</p>
+  </div>
+
+  <table class="tbl tbl--keys stack-top">
+    <thead>
+      <tr>
+        <th scope="col" class="fit">Key</th>
+        <th scope="col">Gives</th>
+        <th scope="col" class="fit">In Moon</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for keys, text, what, features in KEY_MAP %}
+      <tr>
+        <th scope="row" class="k"><kbd>{{ keys }}</kbd></th>
+        <td>{{ what }}</td>
+        <td class="fit">{{ moon(text, features=features) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+{% endcall %}
+
+{% call ui.section(rail, 'Every character', 'characters') %}
+
+  <div class="flow">
+    <h2>{{ font_facts.codepoints }} characters, beyond A to Z</h2>
+    <p>Print has signs that no Moon book used. The font gives each of them a sign built from one
+      Moon already has: × is the X, € is E with the number sign, as £ is L with it. These are
+      the font's own choices, and the
+      {{ doc('docs/font-reference.md#extensions-not-attested-in-any-moon-source-chosen-for-full-print-coverage', 'font reference') }}
+      names the pattern each one follows.</p>
+  </div>
+
+  <div class="chars stack-top">{{ grid(EXTENSIONS) }}</div>
+
+  {% for name, lang, letters, attested in SCRIPTS %}
+  <h3 class="stack-top">{{ name }}</h3>
+  <p class="note">{{ attested }} of these {{ letters | length }} signs are printed in Everson's
+    chart; the others are this font's guesses, each the sign of a letter of similar shape.</p>
+  <div class="chars stack-top" lang="{{ lang }}">{{ grid(letters, lang=lang) }}</div>
+  {% endfor %}
+
+{% endcall %}
+
 {% call ui.section(rail, 'Reading size', 'size') %}
 
   <div class="flow">
     <h2>Set to be read with a finger, not an eye</h2>
     <p>RNIB gives the size of a Moon character as about 8 × 8 mm, against 4 × 6 mm for a braille
-      cell. The sizes below are for the screen, so you can see the shapes. The
-      {{ doc('tools/specimen.py', 'printable sheets') }} start at the 8 mm that RNIB gives.</p>
+      cell. The sizes below are for the screen, so you can see the shapes. The printable sheets
+      start at the 8 mm that RNIB gives.</p>
   </div>
 
   {{ ui.steps(WATERFALL_ROWS) }}
+
+  <h3 class="stack-top">Printable sheets</h3>
+  <p class="note">A4 sheets in PDF, set in Bold, with a 50 mm ruler to check that the printer did
+    not scale the page. Print them at 100 %.</p>
+  <ul class="sheets stack-top">
+    {% for size, pages in sheets() %}
+    <li><span class="sheets__size">{{ size }} mm cell</span>
+      {% for page, href in pages %}<a href="{{ href }}">page {{ page }}</a>{{ ', ' if not loop.last }}{% endfor %}</li>
+    {% endfor %}
+  </ul>
 
 {% endcall %}
 
@@ -92,7 +155,31 @@
       same shapes into a 5 × 5 pattern of dots, for braille machines and pin displays.</p>
   </div>
 
-  {{ ui.steps(WEIGHT_ROWS, stacked=True) }}
+  {{ ui.steps(WEIGHT_ROWS + [DOTTY_ROW], stacked=True) }}
+
+{% endcall %}
+
+{% call ui.section(rail, 'Alternates', 'alternates') %}
+
+  <div class="flow">
+    <h2>Seven stylistic sets, each from a source</h2>
+    <p>Moon changed over its history, and the sources do not always agree. Where they differ, the
+      font draws the common form and keeps the others as stylistic sets, which an application
+      turns on by name. Each row sets the same text without the set and with it.</p>
+  </div>
+
+  <ol class="alts stack-top">
+    {% for tag, what, sample, source in STYLISTIC_SETS %}
+    <li class="hoverable" id="{{ tag }}">
+      <p class="alts__name"><code>{{ tag }}</code> {{ what }}</p>
+      <p class="alts__source">{{ source }}.</p>
+      <div class="alts__pair">
+        <div><span class="px">Default</span>{{ moon(sample) }}</div>
+        <div><span class="px">With {{ tag }}</span>{{ moon(sample, features=tag) }}</div>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
 
 {% endcall %}
 
@@ -101,7 +188,8 @@
   <div class="flow">
     <h2>Moon was carried into other scripts</h2>
     <p>In the nineteenth century, Moon was adapted for many languages. Greek, Cyrillic, Armenian
-      and Arabic are in this font. The English short forms apply to English text only. The
+      and Arabic are in this font. The English short forms apply to English text only, so mark
+      the language of other text. The
       <a href="{{ page_href('research.html') }}">Research</a> page says which signs are
       guesses.</p>
   </div>
@@ -116,6 +204,11 @@
       {% endfor %}
     </tbody>
   </table>
+
+  <p class="note stack-top">Having a character is not the same as supporting a language. Accents
+    that Moon does not write fall back to the base letter, so Vietnamese loses its tones. Arabic
+    runs right to left in a browser, as print does, while historical Moon reads left to
+    right.</p>
 
 {% endcall %}
 

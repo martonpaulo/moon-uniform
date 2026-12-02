@@ -1416,8 +1416,77 @@ pre {
   overflow-x: auto;
 }
 
-code {
+code,
+kbd {
   font-family: var(--font-mono);
+}
+
+/* The Alphabet page's keyboard map (#94): a key label may wrap, so the sign keeps its size on a
+   phone. */
+.tbl--keys .k {
+  min-width: 7ch;
+  white-space: normal;
+}
+
+/* The Alphabet page's alternates (#94): each set is its name, its source, and the same text without
+   and with the set, side by side where they fit and one above the other where they do not. */
+.alts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--hairline) solid var(--rule);
+}
+
+.alts > li {
+  padding-block: var(--space-3);
+  border-bottom: var(--hairline) solid var(--rule);
+}
+
+.alts__name {
+  margin: 0;
+  font-weight: var(--weight-strong);
+}
+
+.alts__source {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.alts__pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.alts__pair > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.alts .mn {
+  --sign: var(--sign-md);
+  width: min(100%, calc(var(--w, 4) * var(--sign)));
+}
+
+/* The printable sheets, one line per cell size (#94). */
+.sheets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sheets li + li {
+  margin-top: var(--space-2);
+}
+
+.sheets__size {
+  display: inline-block;
+  min-width: 8em;
+  font-weight: var(--weight-strong);
 }
 
 /* A figure drawn by this project's own tools, on the page's own colours. */

@@ -880,6 +880,49 @@ SAMPLES = [
     ('ru', 'ОТЧЕ НАШЪ'),
     ('hy', 'ՀԱՅՐ ՄԵՐ'),
     ('de', 'Ärger über Straße'),
+    # The 1877 Specimens sheet's Arabic, as tools/proof.py sets it. The browser runs Arabic right to
+    # left, as HarfBuzz does for the drawing; Moon's own books ran left to right (#94).
+    ('ar', 'ابانا الذي في السموات'),
+]
+
+# The keyboard map of docs/font-reference.md, which keeps the RNIB MOON font's keys: (the keys, what
+# to set, what they give, the features). The letters are set plain, so a lone letter is not read as
+# its word sign. tests/site_content.py checks that the keys are the document's (#94).
+KEY_MAP = [
+    ('A to Z, a to z', 'a', 'The letters; small and capital letters give the same sign', PLAIN),
+    ('0 to 9', '1', 'The digits; the number sign is added before the first digit', ''),
+    ('£', '£', 'L and the number sign', ''),
+    ('#', '#', 'The number sign on its own', ''),
+    ('>', '>', 'The sign for the word “the”', ''),
+    ('&', '&', 'The sign for the word “and”', ''),
+    ('%', '%', 'CH', ''),
+    ('$', '$', 'WH', ''),
+    (':', ':', 'The abbreviation sign, which is also the colon', ''),
+    (', ;', ',', 'The comma, one low dot', ''),
+    ('.', '.', 'The full stop, two low dots; between digits, the decimal point', ''),
+    ("'", "'", 'The apostrophe, one high dot', ''),
+    ('! ?', '!?', 'The exclamation and question marks', ''),
+    ('-', '-', 'The hyphen, a short bar on the baseline', ''),
+    ('( ) "', '()', 'Brackets and quotation marks, two triangles of three dots', ''),
+    ('+', '+', 'Plus, five dots in a cross', ''),
+    ('_', '_', 'The verse divider', ''),
+    ('/', '/', 'The solidus, four dots on a diagonal; a guess', ''),
+    ('=', '=', 'Equals, three dots; a guess', ''),
+    ('·', '·', 'The middle dot', ''),
+    ('⎛ ⎝ ⎞ ⎠', '⎛⎝⎞⎠', 'Guide brackets, which mark where a line turns back', ''),
+]
+
+# The print signs docs/font-reference.md lists under Extensions: no Moon source has them, so each
+# follows a pattern Moon already has. tests/site_content.py checks the list against that table.
+EXTENSIONS = '−×÷\\±¼½¾€¥¢₫₺©®™@<|¶…§°*'
+
+# The other scripts of the font, from sources/tables.py: (name, language, letters, how many of them
+# Everson's chart prints as attested). The rest follow his shape rule and are guesses.
+SCRIPTS = [
+    ('Greek', 'el', ''.join(tb.GREEK), len(tb.GREEK_ATTESTED)),
+    ('Cyrillic', 'ru', ''.join(tb.CYRILLIC), len(tb.CYRILLIC_ATTESTED)),
+    ('Armenian', 'hy', ''.join(tb.ARMENIAN), len(tb.ARMENIAN_ATTESTED)),
+    ('Arabic', 'ar', ''.join(tb.ARABIC), len(tb.ARABIC_ATTESTED)),
 ]
 
 # The sizes the type tester offers. A short list of steps rather than a slider: a slider asks the
@@ -911,15 +954,25 @@ def feature_css(features):
     return ', '.join(f'"{tag}" {int(on)}' for tag, on in parse_features(features).items())
 
 
-# The stylistic sets, in the words docs/font-reference.md uses for them.
+# The stylistic sets, in the words docs/font-reference.md uses for them: (tag, what it does, a text
+# that shows it, and the source of the shapes, from the same document's Features table and
+# catalogue.md section 3). The Alphabet page sets each sample with and without the set (#94).
 STYLISTIC_SETS = [
-    ('ss01', 'Star numerals, adopted in 1847'),
-    ('ss02', 'StaffsMaths digits'),
-    ('ss03', 'H as a plain ring'),
-    ('ss04', 'Quotation marks as two high dots'),
-    ('ss05', 'Moonwriter letter forms'),
-    ('ss06', 'H as a solid dot, from the 1877 sheet'),
-    ('ss07', 'Arabic figures, used 1880–1937'),
+    ('ss01', 'Star numerals, adopted in 1847', '1847',
+     'Checked shape by shape against the plate in The Moon System, 1962 (Everson\'s System 1)'),
+    ('ss02', 'StaffsMaths digits', '1847',
+     'StaffsMaths, a modern system for learners (Everson\'s System 3)'),
+    ('ss03', 'H as a plain ring', 'have 8 hats',
+     'The 1927 key, fakoo and an old poster draw H as a ring'),
+    ('ss04', 'Quotation marks as two high dots', 'he said "hello"',
+     'Everson\'s proposed sign, a guess that no printed page confirms'),
+    ('ss05', 'Moonwriter letter forms', 'ACDKVX',
+     'Rebuilt from descriptions of the Moonwriter writing square; the outlines are not yet checked '
+     'against the machine\'s handbook'),
+    ('ss06', 'H as a solid dot, from the 1877 sheet', 'HEAVEN',
+     'The 1877 Specimens sheet; historical use only, since a solid dot is hard to tell from the comma'),
+    ('ss07', 'Arabic figures, used 1880–1937', '1847',
+     'Rebuilt from the photographed plate in The Moon System, 1962, page 8'),
 ]
 
 # The web section's feature table: what to write, and what it does. The levels come from LEVELS, so
@@ -928,7 +981,7 @@ FEATURE_ROWS = (
     [('lang="en"', 'Turns on the Grade 2 short forms. Text in another language, or with no '
                    'language, keeps every letter.')]
     + [(feature_css(features), f'Sets the {name} level') for name, features, _css in LEVELS if features]
-    + [(f'"{tag}" 1', what) for tag, what in STYLISTIC_SETS])
+    + [(f'"{tag}" 1', what) for tag, what, _sample, _source in STYLISTIC_SETS])
 
 # The front page's tester offers the two ends of LEVELS: the default, and every letter (#86). The
 # Try it page has all four.
@@ -953,6 +1006,37 @@ def widest(cards):
     """The most cells any of these cards sets. Two cards in a row share one sign size, the largest
     at which the wider still fits its card, so the short forms' saving is seen at one scale (#86)."""
     return max(cells(text, features=features) for _label, text, features in cards)
+
+# The printable A4 sheets tools/specimen.py draws into build/ (make specimen), in the Bold weight
+# with a ruler for the print scale, published beside the pages (#94).
+SHEETS = 'sheets'
+SHEET_NAME = re.compile(r'specimen-(\d+(?:\.\d+)?)mm-p(\d+)\.pdf$')
+
+
+@pass_context
+def sheets(context):
+    """[(cell size in mm, [(page, address)])], each PDF copied into the built site and versioned."""
+    source = os.path.join(ROOT, 'build')
+    found = {}
+    for name in sorted(os.listdir(source)) if os.path.isdir(source) else []:
+        match = SHEET_NAME.match(name)
+        if match:
+            found.setdefault(float(match[1]), []).append((int(match[2]), name))
+    if not found:
+        raise SystemExit('sheets: no build/specimen-*.pdf; run make specimen first')
+    target = os.path.join(OUTPUT['dir'], SHEETS)
+    os.makedirs(target, exist_ok=True)
+    listed = []
+    for size in sorted(found):
+        pages = []
+        for page, name in sorted(found[size]):
+            shutil.copyfile(os.path.join(source, name), os.path.join(target, name))
+            with open(os.path.join(target, name), 'rb') as f:
+                digest = hashlib.sha256(f.read()).hexdigest()[:8]
+            pages.append((page, f'{context.get("TO_ROOT", "")}{SHEETS}/{name}?v={digest}'))
+        listed.append((f'{size:g}', pages))
+    return listed
+
 
 # What the font does not do, from the README's Limitations, which stays the full list.
 LIMITS = [
@@ -1195,7 +1279,9 @@ def main():
                        BASE_SIGNS=BASE_SIGNS, WANTED=WANTED, HISTORICAL_WORDS=HISTORICAL_WORDS,
                        CSS_SAMPLE=CSS_SAMPLE, HTML_SAMPLE=HTML_SAMPLE, FEATURE_ROWS=FEATURE_ROWS,
                        HOME_LEVELS=HOME_LEVELS, DOTTY_ROW=DOTTY_ROW, SPECIMEN_CARDS=SPECIMEN_CARDS,
-                       LIMITS=LIMITS, font_set=font_set, NAV=NAV, widest=widest,
+                       LIMITS=LIMITS, font_set=font_set, sheets=sheets, KEY_MAP=KEY_MAP,
+                       EXTENSIONS=EXTENSIONS, SCRIPTS=SCRIPTS, STYLISTIC_SETS=STYLISTIC_SETS,
+                       DOTTY=DOTTY, NAV=NAV, widest=widest,
                        PAGE='', DOWNLOAD_URL=DOWNLOAD_URL,
                        SIZES=SIZES, SIZE_DEFAULT=SIZE_DEFAULT,
                        LOGOGRAM_ROWS=LOGOGRAM_ROWS, WORDSIGN_ROWS=WORDSIGN_ROWS,
