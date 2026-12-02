@@ -18,7 +18,7 @@ Two independent things live here, and they answer to different criteria:
 Usage: build_dotty.py               build the Dotty font into ../fonts/ and write the transport table
        build_dotty.py --text "..."  print the 3x3 braille transport of a text
 """
-import math, os, sys
+import os, sys
 import pathops
 from fontTools.fontBuilder import FontBuilder
 import build_moon as bm
@@ -124,14 +124,15 @@ def build_dotty(fea_path=None, glyphs=None, ttf=False):
                              'version': bm.VERSION}, outlines, {})
     bm.set_left_bearings(fb.font, metrics)
     fb.setupHorizontalMetrics(metrics)
-    fb.setupHorizontalHeader(ascent=800, descent=-200)
+    # Dotty's own ink extent, widened to the line Google Fonts asks for, as in build_moon.py
+    ink = [drawn.bounds for drawn, _ in glyphs.values() if drawn.bounds]
+    ascender, descender = bm.vertical_metrics(max(b[3] for b in ink), min(b[1] for b in ink))
+    fb.setupHorizontalHeader(ascent=ascender, descent=descender, lineGap=0)
     # Windows records only; Macintosh records are obsolete.
     fb.setupNameTable(mac=False, nameStrings=dict(
         name_table('Regular', FAMILY, DOTTY_DESCRIPTION), familyName=FAMILY, styleName='Regular'))
-    ink = [drawn.bounds for drawn, _ in glyphs.values() if drawn.bounds]
-    fb.setupOS2(sTypoAscender=800, sTypoDescender=-200, sTypoLineGap=0,
-                usWinAscent=max(900, int(math.ceil(max(b[3] for b in ink)))),
-                usWinDescent=max(200, int(math.ceil(-min(b[1] for b in ink)))),
+    fb.setupOS2(sTypoAscender=ascender, sTypoDescender=descender, sTypoLineGap=0,
+                usWinAscent=ascender, usWinDescent=-descender,
                 sxHeight=350, sCapHeight=700, fsType=0, fsSelection=0x40 | 0x80, version=4,
                 usWeightClass=400, ulCodePageRange1=(1 << 0) | (1 << 2) | (1 << 3) | (1 << 6),
                 panose=dict(bFamilyType=2, bSerifStyle=11, bWeight=6, bProportion=9, bContrast=1,

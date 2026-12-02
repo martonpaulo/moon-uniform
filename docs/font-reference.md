@@ -114,6 +114,14 @@ Regular 95 / 66, Bold 130 / 85 (Bold is the one to emboss).
 T bar on the mid line (350), low dots at y 66, high dots at y 634, hyphen on the baseline.
 Composite glyphs occupy whole multiples of the cell. All outlines are overlap-free (skia-pathops union).
 
+Vertical metrics: the `hhea`, OS/2 typo and OS/2 win values are one set, with no line gap. The
+ascender is 965 and the descender −265, the ink extent of the Bold weight, so the line is 1230 units
+and every weight shares it. Dotty's own ink is shorter, so its 914 and −214 are widened evenly to 950
+and −250. Until [#54](https://github.com/martonpaulo/moon-uniform/issues/54) the line was 800 and −200,
+one cell of 1000 units, with taller win values. Google Fonts asks for a line of at least 1.2 UPM
+(fontbakery `googlefonts/vertical_metrics`). No outline or advance changed, but the default line
+height in an application grew from 1000 to 1230 units. `tests/layout.py` checks the contract.
+
 ## Keyboard map (compatible with the RNIB MOON font)
 
 | Key | Glyph |

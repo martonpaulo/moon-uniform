@@ -16,6 +16,9 @@ Changes that meet the Google Fonts requirements
   `metadata.json`, `METADATA.pb` and the first line of `OFL.txt`. `AUTHORS.txt` lists the authors.
 - Regular and Bold no longer carry the typographic family and subfamily names (name IDs 16 and
   17), which repeated IDs 1 and 2, as Google Fonts' naming rules ask. Light keeps them.
+- The vertical metrics are one set in `hhea`, OS/2 typo and OS/2 win: ascender 965, descender −265,
+  no line gap, a line of 1230 units where it was 1000 (Dotty 950 and −250). Google Fonts asks for at
+  least 1.2 UPM. No outline or advance changed, but the default line height grows.
 
 ## 1.0 — 2026-12-02
 

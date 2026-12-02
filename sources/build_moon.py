@@ -625,6 +625,20 @@ def family_ink_extent():
     return _family_extent
 
 
+# googlefonts/vertical_metrics asks hhea ascender + |descender| + lineGap to be at least 1.2 UPM,
+# with no line gap (#54).
+LINE_MIN = 1.2 * UPM
+
+
+def vertical_metrics(ink_top, ink_bottom):
+    """(ascender, descender) for hhea, OS/2 typo and OS/2 win alike: the ink extent, widened
+    evenly to a line of at least LINE_MIN. One set of values, so every application spaces lines the
+    same, and the win values still contain every drawn pixel."""
+    ascender, descender = int(math.ceil(ink_top)), int(math.ceil(-ink_bottom))
+    short = max(0, int(math.ceil(LINE_MIN)) - ascender - descender)
+    return ascender + short - short // 2, -(descender + short // 2)
+
+
 def notdef_path():
     """The .notdef box. Every variant draws it, because a blank .notdef hides missing characters."""
     p = pathops.Path(); pen = p.getPen()
@@ -662,7 +676,12 @@ def build(out_path, fea_path=None, ttf=False, style='Regular'):
                              'version': VERSION}, outlines, {})
     set_left_bearings(fb.font, metrics)
     fb.setupHorizontalMetrics(metrics)
-    fb.setupHorizontalHeader(ascent=800, descent=-200)
+    # usWin* must contain every drawn pixel, or clipping follows on Windows. The guide brackets of
+    # the boustrophedon marks reach beyond the 700-unit body, so the values are measured rather than
+    # assumed, and measured on the whole family, not on this weight, because they must be equal
+    # across it. hhea and the typo metrics take the same values (vertical_metrics).
+    ascender, descender = vertical_metrics(*family_ink_extent())
+    fb.setupHorizontalHeader(ascent=ascender, descent=descender, lineGap=0)
     # RIBBI style linking: only Regular and Bold may sit in the family named by name ID 1, so Light
     # gets its own legacy family and the typographic names (16/17) rejoin the three weights. Regular
     # and Bold carry no 16/17, since IDs 1 and 2 already say the same (Google Fonts' naming rules,
@@ -674,13 +693,8 @@ def build(out_path, fea_path=None, ttf=False, style='Regular'):
     if not ribbi:
         names.update(typographicFamily=FAMILY, typographicSubfamily=style)
     fb.setupNameTable(names, mac=False)   # Windows records only; Macintosh records are obsolete
-    # usWin* must contain every drawn pixel, or clipping follows on Windows. The guide brackets of
-    # the boustrophedon marks reach beyond the 700-unit body, so the values are measured rather than
-    # assumed — and measured on the whole family, not on this weight, because they must be equal
-    # across it.
-    ink_top, ink_bottom = family_ink_extent()
-    fb.setupOS2(sTypoAscender=800, sTypoDescender=-200, sTypoLineGap=0,
-                usWinAscent=max(900, int(math.ceil(ink_top))), usWinDescent=max(200, int(math.ceil(-ink_bottom))),
+    fb.setupOS2(sTypoAscender=ascender, sTypoDescender=descender, sTypoLineGap=0,
+                usWinAscent=ascender, usWinDescent=-descender,
                 sxHeight=350, sCapHeight=700, fsType=0, usWeightClass=weight_class, version=4,
                 fsSelection=(0x20 if style == 'Bold' else 0x40) | 0x80,             # BOLD or REGULAR, + USE_TYPO_METRICS
                 ulCodePageRange1=(1 << 0) | (1 << 2) | (1 << 3) | (1 << 6),        # Latin 1, Cyrillic, Greek, Arabic

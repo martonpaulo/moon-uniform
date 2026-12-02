@@ -3,13 +3,13 @@
 <plist version="1.0">
   <dict>
     <key>ascender</key>
-    <integer>800</integer>
+    <integer>950</integer>
     <key>capHeight</key>
     <integer>700</integer>
     <key>copyright</key>
     <string>Copyright 2026 The Moon Uniform Project Authors (https://github.com/martonpaulo/moon-uniform)</string>
     <key>descender</key>
-    <integer>-200</integer>
+    <integer>-250</integer>
     <key>familyName</key>
     <string>Moon Uniform Dotty</string>
     <key>italicAngle</key>
@@ -17,9 +17,9 @@
     <key>openTypeHeadCreated</key>
     <string>2026/01/01 00:00:00</string>
     <key>openTypeHheaAscender</key>
-    <integer>800</integer>
+    <integer>950</integer>
     <key>openTypeHheaDescender</key>
-    <integer>-200</integer>
+    <integer>-250</integer>
     <key>openTypeHheaLineGap</key>
     <integer>0</integer>
     <key>openTypeNameDescription</key>
@@ -87,9 +87,9 @@
     <key>openTypeOS2Type</key>
     <array/>
     <key>openTypeOS2TypoAscender</key>
-    <integer>800</integer>
+    <integer>950</integer>
     <key>openTypeOS2TypoDescender</key>
-    <integer>-200</integer>
+    <integer>-250</integer>
     <key>openTypeOS2TypoLineGap</key>
     <integer>0</integer>
     <key>openTypeOS2UnicodeRanges</key>
@@ -123,9 +123,9 @@
     <key>openTypeOS2WidthClass</key>
     <integer>5</integer>
     <key>openTypeOS2WinAscent</key>
-    <integer>914</integer>
+    <integer>950</integer>
     <key>openTypeOS2WinDescent</key>
-    <integer>214</integer>
+    <integer>250</integer>
     <key>postscriptFontName</key>
     <string>MoonUniformDotty-Regular</string>
     <key>postscriptFullName</key>

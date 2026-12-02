@@ -139,6 +139,28 @@ for path in sorted(glob.glob(os.path.join(ROOT, 'fonts', 'otf', '*.otf'))):
             moved.append(glyph)
     check(not moved, f'{name}: {len(moved)} glyphs have a left side bearing other than their xMin, e.g. {moved[:3]}')
 
+# --- Vertical metrics (#54) -------------------------------------------------------------------
+# hhea, OS/2 typo and OS/2 win state one line: no line gap, at least 1.2 UPM as Google Fonts asks
+# (googlefonts/vertical_metrics), and room for every drawn pixel. The three weights share it.
+family_lines = set()
+for path in sorted(glob.glob(os.path.join(ROOT, 'fonts', 'otf', '*.otf')) +
+                   glob.glob(os.path.join(ROOT, 'fonts', 'ttf', '*.ttf'))):
+    face = TTFont(path)
+    name = os.path.basename(path)
+    hhea, os2, head = face['hhea'], face['OS/2'], face['head']
+    line = (hhea.ascent, hhea.descent)
+    check(line == (os2.sTypoAscender, os2.sTypoDescender) == (os2.usWinAscent, -os2.usWinDescent),
+          f'{name}: hhea {line}, typo {(os2.sTypoAscender, os2.sTypoDescender)} and win '
+          f'{(os2.usWinAscent, -os2.usWinDescent)} differ')
+    check(hhea.lineGap == 0 and os2.sTypoLineGap == 0, f'{name}: has a line gap')
+    check(hhea.ascent - hhea.descent >= 1.2 * head.unitsPerEm,
+          f'{name}: the line is {hhea.ascent - hhea.descent} units, under 1.2 UPM')
+    check(os2.usWinAscent >= head.yMax and os2.usWinDescent >= -head.yMin,
+          f'{name}: win metrics {os2.usWinAscent}/{os2.usWinDescent} clip the ink {head.yMax}/{head.yMin}')
+    if 'Dotty' not in name:
+        family_lines.add(line)
+check(len(family_lines) == 1, f'the weights do not share one line: {sorted(family_lines)}')
+
 print(f'{"FAIL" if failures else "PASS"}: layout contracts ({len(failures)} failures)')
 for message in failures:
     print('  -', message)
