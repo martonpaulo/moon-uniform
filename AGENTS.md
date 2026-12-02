@@ -9,7 +9,6 @@
 - Icon: `site/favicon.svg`
 - Benefit-first description: Free font for Moon type, the raised alphabet read with a fingertip.
   Type English and it sets Moon with the RNIB Grade 2 short forms, every sign traced to its source.
-  The GitHub About carries the same sentence (owner, 2026-12-02).
 - Repository: `martonpaulo/moon-uniform`, public by the owner's decision of 2026-11-25
   ([#8](https://github.com/martonpaulo/moon-uniform/issues/8)): the sources, the catalogue and the
   issue tracker match the public Pages site. Every workflow runs on GitHub-hosted runners, never a
