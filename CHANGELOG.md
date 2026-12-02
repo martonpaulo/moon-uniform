@@ -31,6 +31,8 @@ Changes that meet the Google Fonts requirements
   font with it. The catalogue still records both signs.
 
 ### Changed
+- The OS/2 vendor ID is `MART` in every weight, from `metadata.json`. The owner is registering it
+  with Microsoft.
 - Cleaner outlines, as Google Fonts' outline checks ask: every arc has an on-curve point at its
   horizontal and vertical extremes, a second round cap is not drawn where a stroke end is already
   round, and each glyph's outline loses its straight curves, slivers and collinear lines. On-curve

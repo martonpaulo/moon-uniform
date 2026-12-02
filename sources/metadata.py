@@ -45,6 +45,8 @@ LICENSE_URL = DATA['licenseUrl']
 LICENSE_DESCRIPTION = DATA['licenseDescription']
 TRADEMARK = DATA['trademark']
 
+# OS/2 achVendID, four characters; the owner is registering it with Microsoft (2026-12-02, #54).
+VENDOR_ID = DATA['vendorId']
 VENDOR_URL = DATA['vendorUrl']
 REPOSITORY = DATA['repository']
 SITE_URL = DATA['siteUrl']          # where the specimen site is published, with a trailing slash

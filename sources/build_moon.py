@@ -27,7 +27,7 @@ WORK_DIR = os.path.join(ROOT, 'build', 'ufo-source')   # the CFF fonts the UFOs 
 from tables import (ABBREVS, SUFFIXES, WORDSIGNS, COMPOUNDABLE, L as LETTER,
                     GREEK, GREEK_LOWER, CYRILLIC, ARMENIAN, ARABIC)
 
-from metadata import VERSION, FAMILY, BUILD_EPOCH, psname as ps_name, name_table   # the project's own metadata
+from metadata import VERSION, FAMILY, BUILD_EPOCH, VENDOR_ID, psname as ps_name, name_table   # the project's own metadata
 PSNAME = ps_name('Regular')
 
 
@@ -884,6 +884,7 @@ def build(out_path, fea_path=None, style='Regular'):
     fb.setupOS2(sTypoAscender=ascender, sTypoDescender=descender, sTypoLineGap=0,
                 usWinAscent=ascender, usWinDescent=-descender,
                 sxHeight=350, sCapHeight=700, fsType=0, usWeightClass=weight_class, version=4,
+                achVendID=VENDOR_ID,
                 fsSelection=(0x20 if style == 'Bold' else 0x40) | 0x80,             # BOLD or REGULAR, + USE_TYPO_METRICS
                 ulCodePageRange1=(1 << 0) | (1 << 2) | (1 << 3) | (1 << 6),        # Latin 1, Cyrillic, Greek, Arabic
                 # PANOSE Latin Pictorial (5): the font draws signs, not Latin text, and in that

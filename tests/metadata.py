@@ -36,6 +36,13 @@ def names(font):
     return {r.nameID: str(r) for r in font['name'].names if r.platformID == 3}
 
 
+def check_vendor():
+    # OS/2 achVendID in every binary is metadata.json's vendor ID (#54).
+    for path in sorted(glob.glob(os.path.join(ROOT, 'fonts', '*', '*.*'))):
+        vendor = TTFont(path)['OS/2'].achVendID
+        check(vendor == md.VENDOR_ID, f'{os.path.basename(path)}: vendor ID is {vendor!r}')
+
+
 def check_binaries():
     for path in sorted(glob.glob(os.path.join(ROOT, 'fonts', 'otf', '*.otf'))):
         font = TTFont(path)
@@ -126,6 +133,7 @@ def check_site_sources():
 
 if __name__ == '__main__':
     check_binaries()
+    check_vendor()
     check_files()
     check_site_sources()
     for message in failures:
