@@ -32,9 +32,9 @@ TITLE_MAX = 60
 DESCRIPTION_MIN, DESCRIPTION_MAX = 70, 160
 
 # The title pattern every martonpaulo.com site shares: the page first and the brand last, joined by
-# a spaced middle dot. The front page turns it round, brand first and then what the site does.
+# a spaced vertical bar. The front page turns it round, brand first and then what the site does.
 # A not-found page is "Page not found" under the same brand.
-SEPARATOR = ' · '
+SEPARATOR = ' | '
 NOT_FOUND_TITLE = f'Page not found{SEPARATOR}{md.FAMILY}'
 
 # Every page's head has to carry these, or the page is describing itself to nobody.
@@ -78,7 +78,7 @@ def check_table(fail):
             where = 'first' if page['id'] == 'home' else 'last'
             fail(f'{page["file"]}: title "{page["title"]}" must be two parts joined by '
                  f'"{SEPARATOR}", with {md.FAMILY} {where}')
-        if re.search(r' [|—–:] ', page['title']):
+        if re.search(r' [·—–:] ', page['title']):
             fail(f'{page["file"]}: title "{page["title"]}" uses a separator other than "{SEPARATOR}"')
         length = len(page['description'])
         if not DESCRIPTION_MIN <= length <= DESCRIPTION_MAX:

@@ -425,7 +425,7 @@ SOURCES = {
 # thing in the tab and another in a search result.
 #
 # The titles follow the pattern every martonpaulo.com site shares, which tests/seo.py checks: the
-# page first and the family name last, joined by " · ". The page part leads with what someone would
+# page first and the family name last, joined by " | ". The page part leads with what someone would
 # search for — "Moon type", "the Moon alphabet" — because a stranger looking for this subject does
 # not know the name yet. The front page is the exception: it is the one page where the name is the
 # thing being looked for, so the name comes first and then what the site offers. Titles stay under
@@ -436,7 +436,7 @@ PAGES = [
         'id': 'home',
         'file': 'index.html',
         'nav': 'Home',
-        'title': f'{md.FAMILY} · Free font for Moon type, the tactile alphabet',
+        'title': f'{md.FAMILY} | Free font for Moon type, the tactile alphabet',
         'description': 'Moon Uniform sets Moon type, the raised alphabet blind people read by '
                        'touch, from plain English. Three weights, a dotted variant, and a source '
                        'for every sign.',
@@ -446,7 +446,7 @@ PAGES = [
         'id': 'try',
         'file': 'try.html',
         'nav': 'Try it',
-        'title': f'Try Moon type · {md.FAMILY}',
+        'title': f'Try Moon type | {md.FAMILY}',
         'description': 'Type any English text and read it in Moon type. Change how much it is '
                        'shortened, the size and the weight, and see what your browser does with '
                        'the rules.',
@@ -456,7 +456,7 @@ PAGES = [
         'id': 'alphabet',
         'file': 'alphabet.html',
         'nav': 'Alphabet',
-        'title': f'The Moon alphabet · {md.FAMILY}',
+        'title': f'The Moon alphabet | {md.FAMILY}',
         'description': 'The complete Moon alphabet: 26 letters built from eight base shapes turned '
                        'around, with the numbers, the punctuation and the scripts Moon was adapted '
                        'for.',
@@ -466,7 +466,7 @@ PAGES = [
         'id': 'shortforms',
         'file': 'short-forms.html',
         'nav': 'Short forms',
-        'title': f'Moon type short forms · {md.FAMILY}',
+        'title': f'Moon type short forms | {md.FAMILY}',
         'description': 'Every short form in Moon type: two logograms, 23 one-letter word signs, 12 '
                        'abbreviations and 8 endings, each shown in Moon with its rule.',
         'priority': '0.9',
@@ -475,7 +475,7 @@ PAGES = [
         'id': 'history',
         'file': 'history.html',
         'nav': 'History',
-        'title': f'History of Moon type · {md.FAMILY}',
+        'title': f'History of Moon type | {md.FAMILY}',
         'description': 'Moon type explained in plain English: who William Moon was, why the letters '
                        'look as they do, how the books were printed and read, and who reads Moon '
                        'today.',
@@ -485,7 +485,7 @@ PAGES = [
         'id': 'research',
         'file': 'research.html',
         'nav': 'Research',
-        'title': f'Moon type research · {md.FAMILY}',
+        'title': f'Moon type research | {md.FAMILY}',
         'description': 'How this project knows what it knows about Moon type: the document behind '
                        'each sign, the 1927 page the rules are tested on, and which signs are '
                        'guesses.',
@@ -495,7 +495,7 @@ PAGES = [
         'id': 'check',
         'file': 'browser-check.html',
         'nav': 'Browser check',
-        'title': f'Moon type browser check · {md.FAMILY}',
+        'title': f'Moon type browser check | {md.FAMILY}',
         'description': 'Does your browser apply the rules for Moon type short forms? Each case is '
                        'set twice, by your browser and drawn from the font, and compared rule by '
                        'rule.',
