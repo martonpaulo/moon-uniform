@@ -33,7 +33,7 @@
     </div>
 
     <p class="warn" id="warning" role="status"></p>
-    <div class="stage"><div id="output" class="live" lang="en" style="font-size: {{ SIZE_DEFAULT }}px">{{ START }}</div></div>
+    <div class="stage"><div id="output" class="live" lang="en" data-levels="{{ LEVEL_FEATURES | tojson | forceescape }}" style="font-size: {{ SIZE_DEFAULT }}px">{{ START }}</div></div>
     <div class="controls">
       {{ ui.switch('level', 'How much to shorten', LEVELS | switch_options) }}
       <span class="controls__set">
@@ -46,14 +46,24 @@
         </label>
         <label>Weight
           <select id="weight">
-            <option value="300">Light</option>
-            <option value="400" selected>Regular</option>
-            <option value="700">Bold</option>
+            {% for style, css_weight, _bold in WEIGHT_OPTIONS %}
+            <option value="{{ css_weight }}"{{ ' selected' if style == 'Regular' }}>{{ style }}</option>
+            {% endfor %}
+            <option value="dotty" data-family="{{ meta.DOTTY_FAMILY }}">Dotty</option>
           </select>
         </label>
         <label><input type="checkbox" id="raised"> Raised</label>
       </span>
     </div>
+
+    {# The stylistic sets, which the Alphabet page shows one by one with their sources (#95). Any
+       of them can be on with any level: try.js writes the level's features and the sets together. #}
+    <fieldset class="alternates" id="alternates">
+      <legend>Alternates</legend>
+      {% for set in STYLISTIC_SETS %}
+      <label><input type="checkbox" name="alternate" value="{{ set[0] }}"> <code>{{ set[0] }}</code> {{ set[1] }}</label>
+      {% endfor %}
+    </fieldset>
 
   </div>
 
@@ -72,8 +82,7 @@
     <p>{{ src('rnib', 'Grade 2') }} shortens the most. <em>The Moon Magazine</em> of 1927 used
       fewer short forms. Grade 1 keeps only the two-letter pairs. Full spelling keeps every letter.
       In this font they are switches, not four different files.</p>
-    <p>Look at the last column. A raised page is large, and a finger reads it slowly, so each
-      cell saved is time saved for the reader. That is why short forms exist.</p>
+    <p>The last column counts the cells each level takes for the same sentence.</p>
   </div>
 
   <table class="tbl stack-top">

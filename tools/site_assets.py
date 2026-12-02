@@ -1074,6 +1074,11 @@ CASES = [
 LIVE_CLASSES = {features: css for _, features, css in LEVELS if features}
 
 
+# Each level's class, to the features it sets as font-feature-settings: the type tester writes a
+# level and the chosen stylistic sets as one value, since an inline value replaces the class's (#95).
+LEVEL_FEATURES = {css: feature_css(features) for _, features, css in LEVELS if features}
+
+
 def live_class(features):
     """The class that sets a live sample to the same level as the outline beside it."""
     return LIVE_CLASSES.get(features, '')
@@ -1206,6 +1211,9 @@ def main():
     env.filters['live_class'] = live_class
     env.filters['switch_options'] = switch_options
     env.globals['WEIGHT_OPTIONS'] = WEIGHT_OPTIONS
+    # the type tester's alternates and the levels it writes with them (#95)
+    env.globals['STYLISTIC_SETS'] = STYLISTIC_SETS
+    env.globals['LEVEL_FEATURES'] = LEVEL_FEATURES
 
     os.makedirs(out_dir, exist_ok=True)
     OUTPUT['dir'] = out_dir

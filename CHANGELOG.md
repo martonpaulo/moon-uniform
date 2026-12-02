@@ -6,6 +6,9 @@ Fixes for every finding of the independent audit of 0.7, a repository reorganise
 conventions of open font projects, and documentation that cites its sources instead of storing them.
 
 ### Changed
+- The Try it page turns on any of the seven stylistic sets, with any level, and offers Dotty in
+  the weight menu; the sentence it repeated from Short forms is gone. `make try-page` checks both
+  in a real browser ([#95](https://github.com/martonpaulo/moon-uniform/issues/95)).
 - The home page is ordered by who reads it: the name and one sentence, the font set large with a
   field to type your own English and switches for the weight and the short forms; then the
   downloads, each row saying what its format is for; the alphabet, the weights with Dotty, and

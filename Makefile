@@ -1,7 +1,7 @@
 # Moon Uniform build: features -> fonts -> dotty variant -> tests -> proofs
 PY ?= $(shell test -x .venv/bin/python && echo .venv/bin/python || echo python3)
 
-.PHONY: all validate check-generated font-checks google-fonts build gftools features fonts dotty test proof coverage specimen boustrophedon banner social-card wanted site selection specimens clean
+.PHONY: all validate check-generated font-checks google-fonts build gftools features fonts dotty test proof coverage specimen boustrophedon banner social-card wanted site selection specimens try-page clean
 
 all: build test
 
@@ -157,6 +157,11 @@ selection: site
 # rules (#81). A real browser again, so it runs beside make validate like selection.
 specimens: site
 	node tests/specimens.js build/site
+
+# The Try it page sets every stylistic set with every level, and Dotty (#95). A real browser, so it
+# runs beside make validate like selection.
+try-page: site
+	node tests/try_page.js build/site
 
 # build/ is disposable output: proofs, sheets, the staged Google Fonts family and the site.
 clean:
