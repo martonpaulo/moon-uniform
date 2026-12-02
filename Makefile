@@ -114,6 +114,7 @@ test:
 	$(PY) tests/braille_transport.py
 	$(PY) tests/metadata.py
 	$(PY) tests/ufo_sources.py
+	$(PY) tests/outlines.py
 	$(PY) tests/google_fonts.py
 	$(PY) tests/wanted.py
 	$(PY) tests/seo.py

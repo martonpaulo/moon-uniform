@@ -113,6 +113,11 @@ reach, and U+2026 now maps to it directly.
 Regular 95 / 66, Bold 130 / 85 (Bold is the one to emboss).
 T bar on the mid line (350), low dots at y 66, high dots at y 634, hyphen on the baseline.
 Composite glyphs occupy whole multiples of the cell. All outlines are overlap-free (skia-pathops union).
+Every arc has an on-curve point at each horizontal and vertical extreme, and the union is tidied:
+curves that are straight become lines, slivers and collinear lines go, and an on-curve point up to
+2.5 units off the baseline or the cap height moves onto it, as Google Fonts' outline checks ask
+(`tidy()` in `sources/build_moon.py`, proved by `tests/outlines.py`,
+[#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
 
 Vertical metrics: the `hhea`, OS/2 typo and OS/2 win values are one set, with no line gap. The
 ascender is 965 and the descender −265, the ink extent of the Bold weight, so the line is 1230 units

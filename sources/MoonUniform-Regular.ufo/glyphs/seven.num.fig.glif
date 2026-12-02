@@ -11,12 +11,15 @@
       <point x="1224" y="653"/>
       <point x="1250" y="653" type="curve" smooth="yes"/>
       <point x="1673" y="653" type="line"/>
-      <point x="1358" y="21" type="line" smooth="yes"/>
-      <point x="1346" y="-2"/>
-      <point x="1355" y="-31"/>
-      <point x="1379" y="-42" type="curve"/>
-      <point x="1402" y="-54"/>
-      <point x="1431" y="-45"/>
+      <point x="1358" y="21" type="line"/>
+      <point x="1354" y="15"/>
+      <point x="1353" y="7"/>
+      <point x="1353" y="0" type="curve" smooth="yes"/>
+      <point x="1353" y="-26"/>
+      <point x="1374" y="-47"/>
+      <point x="1400" y="-47" type="curve" smooth="yes"/>
+      <point x="1418" y="-47"/>
+      <point x="1434" y="-37"/>
       <point x="1442" y="-21" type="curve" smooth="yes"/>
       <point x="1792" y="678" type="line"/>
       <point x="1796" y="685"/>

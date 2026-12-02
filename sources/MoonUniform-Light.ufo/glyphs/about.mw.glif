@@ -33,13 +33,16 @@
       <point x="1185" y="350" type="curve" smooth="yes"/>
     </contour>
     <contour>
-      <point x="125" y="25" type="line" smooth="yes"/>
-      <point x="112" y="11"/>
-      <point x="112" y="-11"/>
-      <point x="125" y="-25" type="curve"/>
-      <point x="139" y="-38"/>
-      <point x="161" y="-38"/>
-      <point x="175" y="-25" type="curve" smooth="yes"/>
+      <point x="125" y="25" type="line"/>
+      <point x="119" y="18"/>
+      <point x="115" y="9"/>
+      <point x="115" y="0" type="curve" smooth="yes"/>
+      <point x="115" y="-19"/>
+      <point x="131" y="-35"/>
+      <point x="150" y="-35" type="curve" smooth="yes"/>
+      <point x="159" y="-35"/>
+      <point x="168" y="-31"/>
+      <point x="175" y="-25" type="curve"/>
       <point x="815" y="616" type="line"/>
       <point x="815" y="450" type="line" smooth="yes"/>
       <point x="815" y="431"/>

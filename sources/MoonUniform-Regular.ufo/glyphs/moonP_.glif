@@ -16,11 +16,14 @@
   <outline>
     <contour>
       <point x="435" y="388" type="line" smooth="yes"/>
-      <point x="453" y="408"/>
-      <point x="451" y="438"/>
-      <point x="432" y="455" type="curve" smooth="yes"/>
-      <point x="412" y="473"/>
-      <point x="382" y="471"/>
+      <point x="443" y="397"/>
+      <point x="448" y="408"/>
+      <point x="448" y="420" type="curve" smooth="yes"/>
+      <point x="448" y="446"/>
+      <point x="426" y="468"/>
+      <point x="400" y="468" type="curve" smooth="yes"/>
+      <point x="386" y="468"/>
+      <point x="374" y="462"/>
       <point x="365" y="452" type="curve" smooth="yes"/>
       <point x="115" y="172" type="line" smooth="yes"/>
       <point x="107" y="163"/>

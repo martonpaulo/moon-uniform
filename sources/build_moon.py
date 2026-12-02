@@ -51,13 +51,36 @@ Y_LOW, Y_HIGH = 66, 634    # centres of the low / high dots
 DOTPOS = (170, 680)        # position of the StaffsMaths marker dot
 
 
+QUARTER = math.pi / 2
+ANGLE_EPSILON = 1e-9
+MIN_PIECE = math.radians(10)
+ROUND_END_DIGITS = 6           # decimals two stroke ends must share to be the same point   # the shortest arc piece arc_breaks cuts off at an extreme
+
+
+def arc_breaks(a0, a1):
+    """The angles an arc a0->a1 (radians) is cut at: its ends, and every multiple of 90 degrees
+    between them, where the circle has a horizontal or vertical tangent. A curve needs an on-curve
+    point at each such extreme (Google Fonts' outline review, #54); the pieces stay <= 90 degrees."""
+    step = 1 if a1 >= a0 else -1
+    first = (math.floor if step > 0 else math.ceil)(a0 / QUARTER + step * ANGLE_EPSILON) + (step > 0) - (step < 0)
+    cuts = [a0]
+    k = first
+    while (k * QUARTER - a1) * step < -ANGLE_EPSILON:
+        # an extreme a few degrees from an end would leave a sliver of a curve, which fontbakery's
+        # outline_short_segments flags; the end point is then the extreme, near enough
+        if min(abs(k * QUARTER - a0), abs(k * QUARTER - a1)) > MIN_PIECE:
+            cuts.append(k * QUARTER)
+        k += step
+    cuts.append(a1)
+    return cuts
+
+
 def arc_cubics(c, r, a0, a1):
-    """Cubic segments (p1, p2, p3) approximating the arc a0->a1 (radians), in pieces of <= 90 degrees."""
+    """Cubic segments (p1, p2, p3) approximating the arc a0->a1 (radians), cut at its ends and at
+    every horizontal and vertical extreme (arc_breaks)."""
     segs = []
-    n = max(1, int(math.ceil(abs(a1 - a0) / (math.pi / 2) - 1e-9)))
-    step = (a1 - a0) / n
-    for i in range(n):
-        b0, b1 = a0 + i * step, a0 + (i + 1) * step
+    cuts = arc_breaks(a0, a1)
+    for b0, b1 in zip(cuts, cuts[1:]):
         k = 4 / 3 * math.tan((b1 - b0) / 4)
         p0 = (c[0] + r * math.cos(b0), c[1] + r * math.sin(b0))
         p3 = (c[0] + r * math.cos(b1), c[1] + r * math.sin(b1))
@@ -75,6 +98,14 @@ class Shape:
         self.ox = ox            # horizontal offset (used for composite glyphs)
         self.h = stroke / 2     # half stroke width
         self.dot_r = dot_r
+        # Stroke ends already covered by a full disc of a given half width: a round-capped segment at
+        # least that long, or a joint. A second round cap there adds nothing to the shape, but its
+        # arc lies on the first one's circle, and the union cuts the two into slivers of curve that
+        # fontbakery's outline_short_segments flags (#54), so seg() leaves that cap off.
+        self.round_ends = set()
+
+    def _end(self, p, h):
+        return (round(p[0] + self.ox, ROUND_END_DIGITS), round(p[1], ROUND_END_DIGITS), h)
 
     def _emit(self, ops):
         prim = pathops.Path(); pen = prim.getPen()
@@ -89,6 +120,9 @@ class Shape:
         dx, dy = p2[0] - p1[0], p2[1] - p1[1]
         length = math.hypot(dx, dy)
         d = (dx / length, dy / length); n = (-d[1], d[0]); an = math.atan2(n[1], n[0])
+        covered1, covered2 = self._end(p1, h) in self.round_ends, self._end(p2, h) in self.round_ends
+        round1, round2 = cap1 or covered1, cap2 or covered2
+        cap1, cap2 = cap1 and not covered1, cap2 and not covered2
         ops = [('moveTo', [(p1[0] + n[0] * h, p1[1] + n[1] * h)]),
                ('lineTo', [(p2[0] + n[0] * h, p2[1] + n[1] * h)])]
         if cap2:
@@ -101,6 +135,11 @@ class Shape:
                 ops.append(('curveTo', cp))
         ops.append(('closePath', []))
         self._emit(ops)
+        # a round end with at least a disc's radius of stroke behind it covers the whole disc
+        if length >= h:
+            for point, is_round in ((p1, round1), (p2, round2)):
+                if is_round:
+                    self.round_ends.add(self._end(point, h))
 
     def poly(self, pts):
         n = len(pts) - 1
@@ -157,12 +196,130 @@ class Shape:
 
     def joint(self, p, h=None):
         """Round disc at a joint between two butt ends."""
-        self.disc(p, self.h if h is None else h)
+        h = self.h if h is None else h
+        self.disc(p, h)
+        self.round_ends.add(self._end(p, h))
 
     def build(self):
         out = pathops.Path(self.path)
         out.simplify(fix_winding=True)
-        return out
+        return tidy(out)
+
+
+# ---------------------------------------------------------------- outline tidying
+# The union of round strokes leaves what Google Fonts' outline review flags (fontbakery and
+# fontspector outline checks, #54): curves that are straight lines, slivers of a line or a curve,
+# two lines in a row on one direction, and on-curve points a unit or two off the baseline or the cap
+# height where a stroke edge meets another. tidy() removes them. It moves no point by more than
+# SNAP units and changes no sign: tests/outlines.py holds the contract.
+FLAT = 0.5          # a curve whose handles lie this close to its chord is a line
+TINY = 1.0          # a segment this short is a sliver: its end point goes
+SHORT = 20          # a smooth curve shorter than this merges with its smooth neighbour
+SMOOTH = math.radians(2)   # tangents within this angle make a smooth joint
+COLLINEAR = math.radians(0.5)
+NEAR_COLLINEAR = math.radians(8)   # a line shorter than SHORT this close to its neighbour's direction joins it
+SNAP = 2.5          # an on-curve point this close to a guide line moves onto it
+GUIDES = (Y0, Y1)
+
+
+def _contours(path):
+    """[[(op, points)], ...] with every contour closed by an explicit segment back to its start."""
+    from fontTools.pens.recordingPen import RecordingPen
+    pen = RecordingPen()
+    path.draw(pen)
+    contours, current, start = [], [], None
+    for op, args in pen.value:
+        if op == 'moveTo':
+            current, start = [], args[0]
+        elif op in ('lineTo', 'curveTo'):
+            current.append((op, list(args)))
+        elif op in ('closePath', 'endPath'):
+            if current and current[-1][1][-1] != start:
+                current.append(('lineTo', [start]))
+            contours.append(current)
+    return contours
+
+
+def _dist(a, b):
+    return math.hypot(b[0] - a[0], b[1] - a[1])
+
+
+def _angle(a, b):
+    return math.atan2(b[1] - a[1], b[0] - a[0])
+
+
+def _turn(u, v):
+    """The absolute angle between two directions, in radians."""
+    return abs((v - u + math.pi) % (2 * math.pi) - math.pi)
+
+
+def _off_chord(point, a, b):
+    length = _dist(a, b)
+    if length == 0:
+        return _dist(point, a)
+    return abs((b[0] - a[0]) * (a[1] - point[1]) - (a[0] - point[0]) * (b[1] - a[1])) / length
+
+
+def _tidy_contour(segs):
+    changed = True
+    while changed and len(segs) > 2:
+        changed = False
+        n = len(segs)
+        for i in range(n):
+            prev_end = segs[i - 1][1][-1]
+            op, pts = segs[i]
+            end = pts[-1]
+            if op == 'curveTo' and all(_off_chord(p, prev_end, end) <= FLAT for p in pts[:2]):
+                segs[i] = ('lineTo', [end]); changed = True; break
+            if _dist(prev_end, end) < TINY:
+                # the sliver's end point goes; the previous segment now ends here instead
+                p_op, p_pts = segs[i - 1]
+                segs[i - 1] = (p_op, p_pts[:-1] + [end])
+                del segs[i]; changed = True; break
+            nxt_op, nxt_pts = segs[(i + 1) % n]
+            if op == 'lineTo' and nxt_op == 'lineTo':
+                turn = _turn(_angle(prev_end, end), _angle(end, nxt_pts[-1]))
+                shortest = min(_dist(prev_end, end), _dist(end, nxt_pts[-1]))
+                if turn < COLLINEAR or (shortest < SHORT and turn < NEAR_COLLINEAR):
+                    del segs[i]; changed = True; break
+            if op == 'curveTo' and nxt_op == 'curveTo':
+                a_len, b_len = _dist(prev_end, end), _dist(end, nxt_pts[-1])
+                smooth = _turn(_angle(pts[1], end), _angle(end, nxt_pts[0])) < SMOOTH
+                if smooth and min(a_len, b_len) < SHORT:
+                    total = a_len + b_len
+                    p1, p6 = pts[0], nxt_pts[1]
+                    h1 = (prev_end[0] + (p1[0] - prev_end[0]) * total / a_len,
+                          prev_end[1] + (p1[1] - prev_end[1]) * total / a_len)
+                    last = nxt_pts[2]
+                    h2 = (last[0] + (p6[0] - last[0]) * total / b_len, last[1] + (p6[1] - last[1]) * total / b_len)
+                    segs[i] = ('curveTo', [h1, h2, last])
+                    del segs[(i + 1) % n]; changed = True; break
+    # on-curve points just off the baseline or the cap height move onto it, with their handles
+    for i, (op, pts) in enumerate(segs):
+        x, y = pts[-1]
+        guide = next((g for g in GUIDES if 0 < abs(y - g) <= SNAP), None)
+        if guide is None:
+            continue
+        dy = guide - y
+        moved = [(px, py + dy) for px, py in pts[1:]] if op == 'curveTo' else []
+        segs[i] = (op, ([pts[0]] + moved) if op == 'curveTo' else [(x, guide)])
+        n_op, n_pts = segs[(i + 1) % len(segs)]
+        if n_op == 'curveTo':
+            segs[(i + 1) % len(segs)] = (n_op, [(n_pts[0][0], n_pts[0][1] + dy)] + n_pts[1:])
+    return segs
+
+
+def tidy(path):
+    """The path with tidy contours (see above)."""
+    out = pathops.Path()
+    pen = out.getPen()
+    for segs in _contours(path):
+        segs = _tidy_contour(segs)
+        pen.moveTo(segs[-1][1][-1])
+        for op, pts in segs:
+            getattr(pen, op)(*pts)
+        pen.closePath()
+    return out
 
 
 # ---------------------------------------------------------------- base glyphs

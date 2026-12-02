@@ -31,6 +31,11 @@ Changes that meet the Google Fonts requirements
   font with it. The catalogue still records both signs.
 
 ### Changed
+- Cleaner outlines, as Google Fonts' outline checks ask: every arc has an on-curve point at its
+  horizontal and vertical extremes, a second round cap is not drawn where a stroke end is already
+  round, and each glyph's outline loses its straight curves, slivers and collinear lines. On-curve
+  points up to 2.5 units off the baseline or the cap height move onto it (the high bar, five,
+  W with stroke and others). No sign changes shape beyond that.
 - The font description (name ID 10, from `metadata.json`) is 194 characters, within the 200 Google
   Fonts allows.
 - `METADATA.pb` declares the subsets `latin-ext`, `vietnamese`, `greek-ext` and `cyrillic-ext` as well,
