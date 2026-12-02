@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="moonL.dot" format="2">
   <advance width="1000"/>
-  <unicode hex="1BEF4"/>
   <outline>
     <contour>
       <point x="236" y="680" type="curve" smooth="yes"/>

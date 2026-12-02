@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="zero.sm" format="2">
   <advance width="1000"/>
-  <unicode hex="1BEE0"/>
   <outline>
     <contour>
       <point x="895" y="320" type="curve" smooth="yes"/>

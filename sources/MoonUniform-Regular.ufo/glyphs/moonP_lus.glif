@@ -2,7 +2,6 @@
 <glyph name="moonPlus" format="2">
   <advance width="1000"/>
   <unicode hex="002B"/>
-  <unicode hex="1BEEB"/>
   <outline>
     <contour>
       <point x="566" y="350" type="curve" smooth="yes"/>

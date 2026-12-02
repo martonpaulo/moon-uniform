@@ -222,8 +222,7 @@ a copy, or work at one of these institutions, [get in touch](mailto:info@martonp
 - **Not validated on Windows.** The fonts have been checked on macOS only. No Windows application,
   browser or DirectWrite rendering has been tested.
 - **Moon is not in Unicode.** The 2011 proposal was never approved, so exchanging text relies on
-  Latin plus this font. The proposed code points are mapped for compatibility, not as an encoding to
-  store text in.
+  Latin plus this font. The font does not map the proposal's code points, U+1BEA0 to U+1BEFF.
 - **Rendering varies by browser.** Chrome (HarfBuzz) and Safari (CoreText) are verified on macOS. The specimen site sets its specimens as live text. Wherever the browser does
   not apply the rules, it falls back to images made at build time. Its browser-check page measures
   what a given browser actually does.

@@ -122,6 +122,10 @@ for cp in LEGACY_ACCENTS:
 if not (cmap.get(0x2C6) == cmap.get(0x2C7) == 'accentMark' and hmtx['accentMark'][0] == 1000):
     fails += 1; print('FAIL cmap: U+02C6 and U+02C7 must share the one-cell accentMark, got',
                       cmap.get(0x2C6), cmap.get(0x2C7))
+# Everson's proposed block was never encoded, and the owner dropped it from the build (#54).
+proposed = [cp for cp in cmap if 0x1BEA0 <= cp <= 0x1BEFF]
+if proposed:
+    fails += 1; print(f'FAIL cmap: maps {len(proposed)} code points of U+1BEA0..U+1BEFF')
 # A code point Unicode calls a letter draws ink (fontbakery empty_letters).
 inked = {}
 for cp, name in cmap.items():

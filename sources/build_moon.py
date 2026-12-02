@@ -25,7 +25,7 @@ import ufo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS_DIR = os.path.join(ROOT, 'fonts')   # per-format subfolders: otf, ttf, webfonts
 from tables import (ABBREVS, SUFFIXES, WORDSIGNS, COMPOUNDABLE, L as LETTER,
-                    GREEK, GREEK_LOWER, CYRILLIC, ARMENIAN, ARABIC, PROPOSED)
+                    GREEK, GREEK_LOWER, CYRILLIC, ARMENIAN, ARABIC)
 
 from metadata import VERSION, FAMILY, BUILD_EPOCH, psname as ps_name, name_table   # the project's own metadata
 PSNAME = ps_name('Regular')
@@ -610,8 +610,6 @@ def build_cmap():
         cmap[ord(ch)] = g
         cmap[ord(ch.lower())] = g
     for ch, g in ARABIC.items(): cmap[ord(ch)] = g
-    # Layer 2: Everson's proposed block (not assigned by Unicode; works with this font only)
-    for cp, g in PROPOSED.items(): cmap[cp] = g
     return cmap
 
 

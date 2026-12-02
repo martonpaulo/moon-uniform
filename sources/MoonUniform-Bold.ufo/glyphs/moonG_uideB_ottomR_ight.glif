@@ -2,7 +2,6 @@
 <glyph name="moonGuideBottomRight" format="2">
   <advance width="1000"/>
   <unicode hex="23A0"/>
-  <unicode hex="1BEFF"/>
   <outline>
     <contour>
       <point x="915" y="900" type="line" smooth="yes"/>

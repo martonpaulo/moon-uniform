@@ -18,7 +18,7 @@ Everything is generated from three small files. Edit them, rebuild, and run the 
 ## Add a glyph
 
 Draw it in `sources/build_moon.py` with the primitives (`seg`, `poly`, `arc`, `ring`, `dot`, `disc`) inside the
-700×700 body (x 150–850, y 0–700). Map it with `@glyph('name', 'chars')`, or add it to `COMPOSITES` in the same file, or to `PROPOSED`
+700×700 body (x 150–850, y 0–700). Map it with `@glyph('name', 'chars')`, or add it to `COMPOSITES` in the same file, or to a table
 in `sources/tables.py`. Run `make proof` and look at `build/proof-features.png`.
 
 ## Add a language

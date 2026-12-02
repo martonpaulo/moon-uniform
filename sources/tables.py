@@ -93,26 +93,3 @@ ARABIC = {  # Everson's alif..ya order; غ and ي share the Q glyph in the origi
     'أ': 'moonI', 'إ': 'moonI', 'آ': 'moonI', 'ء': 'moonI', 'ة': 'moonH', 'ى': 'moonQ',
 }
 ARABIC_ATTESTED = set('ابتدذسفقكلمنوي')
-
-# Everson's proposed block (U+1BEA0..), used as the "layer 2" of the cmap
-PROPOSED = {
-    0x1BEA0: 'moonA', 0x1BEA1: 'moonB', 0x1BEA2: 'moonC', 0x1BEA3: 'moonD', 0x1BEA4: 'moonE', 0x1BEA5: 'moonF',
-    0x1BEA6: 'moonG', 0x1BEA7: 'moonH', 0x1BEA8: 'moonI', 0x1BEA9: 'moonJ', 0x1BEAA: 'moonK', 0x1BEAB: 'moonL',
-    0x1BEAC: 'moonM', 0x1BEAD: 'moonN', 0x1BEAE: 'moonO', 0x1BEAF: 'moonP', 0x1BEB0: 'moonQ', 0x1BEB1: 'moonR',
-    0x1BEB2: 'moonS', 0x1BEB3: 'moonT', 0x1BEB4: 'moonU', 0x1BEB5: 'moonV', 0x1BEB6: 'moonW', 0x1BEB7: 'moonX',
-    0x1BEB8: 'moonY', 0x1BEB9: 'moonZ', 0x1BEBA: 'moonAnd', 0x1BEBB: 'moonThe', 0x1BEBC: 'moonNumSign',
-    0x1BEBD: 'moonComma', 0x1BEBE: 'moonFullStop', 0x1BEBF: 'moonApostrophe', 0x1BEC0: 'moonColon',
-    0x1BEC1: 'moonParenLeft', 0x1BEC2: 'moonParenRight', 0x1BEC3: 'moonExclam', 0x1BEC4: 'moonQuestion',
-    0x1BEC5: 'moonVerse', 0x1BEC6: 'moonHyphen', 0x1BEC7: 'moonCH', 0x1BEC8: 'moonWH', 0x1BEC9: 'moonAstroke',
-    0x1BECA: 'moonEstroke', 0x1BECB: 'moonQturned', 0x1BECC: 'moonUstroke', 0x1BECD: 'moonWstroke',
-    0x1BED2: 'two.old', 0x1BED3: 'three.old', 0x1BED4: 'four.old', 0x1BED5: 'five.old', 0x1BED6: 'six.old',
-    0x1BED7: 'seven.old', 0x1BED8: 'eight.old', 0x1BED9: 'nine.old',
-    0x1BEE0: 'zero.sm', 0x1BEE1: 'one.sm', 0x1BEE2: 'two.sm', 0x1BEE3: 'three.sm', 0x1BEE4: 'four.sm',
-    0x1BEE5: 'five.sm', 0x1BEE6: 'six.sm', 0x1BEE7: 'seven.sm', 0x1BEE8: 'eight.sm', 0x1BEE9: 'nine.sm',
-    0x1BEEA: 'moonQuotation', 0x1BEEB: 'moonPlus', 0x1BEEC: 'moonMiddleDot', 0x1BEED: 'moonSolidus',
-    0x1BEEE: 'moonEquals',
-    0x1BEF0: 'moonA.dot', 0x1BEF1: 'moonE.dot', 0x1BEF2: 'moonG.dot', 0x1BEF3: 'moonK.dot', 0x1BEF4: 'moonL.dot',
-    0x1BEF5: 'moonM.dot', 0x1BEF6: 'moonN.dot', 0x1BEF7: 'moonP.dot', 0x1BEF8: 'moonS.dot', 0x1BEF9: 'moonAnd.dot',
-    0x1BEFC: 'moonGuideTopLeft', 0x1BEFD: 'moonGuideBottomLeft', 0x1BEFE: 'moonGuideTopRight',
-    0x1BEFF: 'moonGuideBottomRight',
-}

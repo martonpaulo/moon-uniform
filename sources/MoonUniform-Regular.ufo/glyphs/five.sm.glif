@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="five.sm" format="2">
   <advance width="1000"/>
-  <unicode hex="1BEE5"/>
   <outline>
     <contour>
       <point x="293" y="0" type="line" smooth="yes"/>

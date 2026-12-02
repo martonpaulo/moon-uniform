@@ -41,12 +41,10 @@ CASES = [
     ("ОТЧЕ НАШЪ СУЩІЙ НА НЕБЕСАХЪ", "ru", {}, "Russian (Everson/1877): Ч = U with stroke, Н = the, Щ = W with stroke, Ъ = P"),
     ("ՀԱՅՐ ՄԵՐ ՈՐ ԵՐԿԻՆ ԵՍ", "hy", {}, "Armenian (Everson/1877): the 12 attested letters only"),
     ("ابانا الذي في السموات", "ar", {}, "Arabic (Everson/1877): visual RTL order in the buffer; historical Moon is LTR"),
-    ("\U0001BEA0\U0001BEA1\U0001BEA2 \U0001BEBA \U0001BEBB \U0001BEBC\U0001BEA4 \U0001BED5 \U0001BEE5 \U0001BEC9\U0001BECA\U0001BECB\U0001BECC\U0001BECD", "en", {}, "layer 2: Everson's proposed code points (1BEA0..) in the cmap"),
     # phase 3 -------------------------------------------------------------
     ("he said \"hello\" and left.", "en", {"ss04": True}, "ss04: quotation marks as two high dots (Everson 1BEEA)"),
     ("a/b = c", "en", {}, "conjectured punctuation: solidus (four dots) and equals (three dots)"),
     ("⎛⎝ GOD IS LOVE ⎞⎠", "en", {}, "guide brackets (1BEFC-1BEFF) via U+239B/239D/239E/23A0"),
-    ("\U0001BEF0 \U0001BEF1 \U0001BEF2 \U0001BEF3 \U0001BEF4 \U0001BEF5 \U0001BEF6 \U0001BEF7 \U0001BEF8 \U0001BEF9", "en", {}, "dotted letters for mathematics (1BEF0-1BEF9): A E G K L M N P S &"),
 ]
 
 font, hbfont = open_font(FONT)

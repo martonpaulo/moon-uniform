@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="six.sm" format="2">
   <advance width="1000"/>
-  <unicode hex="1BEE6"/>
   <outline>
     <contour>
       <point x="435" y="640" type="line" smooth="yes"/>

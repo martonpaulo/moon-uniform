@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="moonQuotation" format="2">
   <advance width="1000"/>
-  <unicode hex="1BEEA"/>
   <outline>
     <contour>
       <point x="422" y="630" type="curve" smooth="yes"/>

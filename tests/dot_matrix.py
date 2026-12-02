@@ -88,7 +88,7 @@ if missing:
 
 # a character with no code is reported, never dropped
 try:
-    bd.text_to_braille('a\U0001BEF0b')   # a dotted mathematical letter has no transport code
+    bd.text_to_braille('2', features={'ss01': True})   # an old-style digit has no transport code
     failures.append('3x3 transport silently accepted a glyph with no code')
 except bd.Untransportable:
     pass

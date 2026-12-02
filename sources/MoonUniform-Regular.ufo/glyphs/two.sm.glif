@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="two.sm" format="2">
   <advance width="1000"/>
-  <unicode hex="1BEE2"/>
   <outline>
     <contour>
       <point x="320" y="688" type="line" smooth="yes"/>

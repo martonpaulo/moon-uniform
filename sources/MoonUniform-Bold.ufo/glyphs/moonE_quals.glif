@@ -2,7 +2,6 @@
 <glyph name="moonEquals" format="2">
   <advance width="1000"/>
   <unicode hex="003D"/>
-  <unicode hex="1BEEE"/>
   <outline>
     <contour>
       <point x="415" y="600" type="curve" smooth="yes"/>

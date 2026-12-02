@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="four.old" format="2">
   <advance width="1000"/>
-  <unicode hex="1BED4"/>
   <outline>
     <contour>
       <point x="248" y="161" type="line"/>

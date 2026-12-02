@@ -122,7 +122,6 @@
   <unicode hex="1FFA"/>
   <unicode hex="1FFB"/>
   <unicode hex="1FFC"/>
-  <unicode hex="1BEAE"/>
   <outline>
     <contour>
       <point x="915" y="350" type="curve" smooth="yes"/>

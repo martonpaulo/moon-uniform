@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="three.sm" format="2">
   <advance width="1000"/>
-  <unicode hex="1BEE3"/>
   <outline>
     <contour>
       <point x="380" y="385" type="line" smooth="yes"/>

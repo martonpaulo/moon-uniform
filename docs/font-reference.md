@@ -16,7 +16,6 @@ Licensed under the SIL Open Font License 1.1 (see `LICENSE`).
 - [Features](#features)
 - [Other scripts (Everson N4128 p. 3 and the 1877 "Specimens" sheet)](#other-scripts-everson-n4128-p-3-and-the-1877-specimens-sheet)
 - [Character coverage](#character-coverage)
-- [Proposed Unicode layer](#proposed-unicode-layer)
 - [Dot-matrix variant and braille transport](#dot-matrix-variant-and-braille-transport)
 - [Line breaking (verified in Chrome)](#line-breaking-verified-in-chrome)
 - [Hinting](#hinting)
@@ -28,7 +27,7 @@ Licensed under the SIL Open Font License 1.1 (see `LICENSE`).
 | File | Purpose |
 |---|---|
 | `metadata.json` | Every fact the project states about itself: version, names, copyright, contact, the specimen page's information table |
-| `sources/tables.py` | Data: one-letter word signs, abbreviations, suffixes, other-script mappings, Everson's proposed code points |
+| `sources/tables.py` | Data: one-letter word signs, abbreviations, suffixes, other-script mappings |
 | `sources/build_moon.py` | Draws the glyphs from primitives (line, arc, ring, dot), assembles composites, compiles OTF, TTF and WOFF2 |
 | `sources/build_dotty.py` | "Moon Uniform Dotty" (5×5 dot-matrix variant sampled from the outlines) in OTF and TTF, and the Moon-9 style 3×3 braille encoding (`--text`) |
 | `sources/ufo.py` | Writes each compiled CFF font back as a UFO, and the designspace of the three weights, for `gftools builder` |
@@ -258,7 +257,7 @@ form draws its isolated sign.
 
 ## Character coverage
 
-The font has 1408 code points, among them all of Google Fonts' Latin Core set. It covers 100 % of the fontvs.com sets for Arabic, Czech, German, Greek, English,
+The font has 1325 code points, among them all of Google Fonts' Latin Core set. It covers 100 % of the fontvs.com sets for Arabic, Czech, German, Greek, English,
 Spanish, French, Indonesian, Italian, Dutch, Polish, Portuguese, Russian, Turkish and Vietnamese
 (`tests/coverage_fontvs.py`). Hindi, Thai, Japanese, Korean and Chinese are out of scope: no Moon source covers those
 scripts. Besides the Moon signs, the font maps these:
@@ -306,14 +305,7 @@ Kept apart so they can be audited or removed. Each follows an existing Moon patt
 | § | SS | spelled |
 | ° | high dot | |
 | * | middle dot | Everson's conjectured middle dot |
-| ^ ~ ` ´ ¨ ¯ ¸ | nothing (zero width) | not written in Moon |
-
-## Proposed Unicode layer
-
-Every code point of Everson's proposed block is in the cmap: U+1BEA0–1BECD (letters, punctuation,
-extensions), 1BED2–9 (old-style digits), 1BEE0–9 (StaffsMaths), 1BEEA–1BEEE (conjectured punctuation),
-1BEF0–9 (dotted letters for mathematics: A = addition, E = equals, S = subtraction), 1BEFC–1BEFF (guide
-brackets). They are not assigned by Unicode, so they work with this font only.
+| ^ ~ | nothing (zero width) | not written in Moon |
 
 ## Dot-matrix variant and braille transport
 
@@ -433,6 +425,7 @@ small (see `../docs/figures/hinting-comparison.png`). The OTFs are unhinted, as 
 
 - Word-boundary rules need a glyph before/after. At the start or end of a text run, the missing context is treated as a boundary (the desired behaviour).
 - Boustrophedon itself (alternating line direction) cannot be done by a font. The guide brackets are provided as glyphs for typesetting it by hand.
+- The font no longer maps Everson's proposed block, U+1BEA0 to U+1BEFF, which Unicode never assigned (owner, 2026-12-02, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)). The dotted letters for mathematics and the turned Q had no other code point, so the font still draws them, but no code point or feature reaches them.
 - Armenian covers only the 12 attested letters. Arabic inherits the غ/ي duplication of Everson's table.
 - Google Fonts' Latin Core set has 13 spacing accents, and Moon has no sign for them. Eleven (`` ` `` ´ ¨ ¯ ¸ ˜ ˘ ˙ ˚ ˛ ˝) set an empty cell, so a reader feels a gap where print shows an accent. ˆ and ˇ set a short high bar, which is not a Moon sign.
 - The complete RNIB Grade 2 (1996 transcribers' manual) has exceptions that no font reproduces. For official transcription, use dedicated software (Duxbury).

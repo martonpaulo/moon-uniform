@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="moonM.dot" format="2">
   <advance width="1000"/>
-  <unicode hex="1BEF5"/>
   <outline>
     <contour>
       <point x="150" y="748" type="line" smooth="yes"/>

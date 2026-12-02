@@ -2,7 +2,6 @@
 <glyph name="moonColon" format="2">
   <advance width="1000"/>
   <unicode hex="003A"/>
-  <unicode hex="1BEC0"/>
   <outline>
     <contour>
       <point x="550" y="550" type="curve" smooth="yes"/>
