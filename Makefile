@@ -18,6 +18,7 @@ all: build test
 # site_content.py that the pages show what docs/font-reference.md documents, and link every sheet (#94).
 # history_content.py that the History page shows the numerals and languages the catalogue dates (#96).
 # research_content.py that the Research page's excerpt, transport and citation match their files (#97).
+# feature_notes.py that Short forms names the levels' tags and Browser check covers every set (#98).
 COMMITTED_FONTS := build/committed-fonts
 
 validate:
@@ -41,6 +42,7 @@ validate:
 	$(PY) tests/site_content.py
 	$(PY) tests/history_content.py
 	$(PY) tests/research_content.py
+	$(PY) tests/feature_notes.py
 	$(MAKE) baseline-checks
 
 # The UFO and designspace sources are written by make build (#85). A glyph added since the last

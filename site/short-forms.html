@@ -19,6 +19,12 @@
       in the font at all.</p>
   </div>
 
+  <p class="note stack-top">In an application, each level is OpenType feature tags turned off:
+    {% for name, tags in LEVEL_TAGS -%}
+    {{ name }} {% if tags %}turns off {% for tag in tags %}<code>{{ tag }}</code>{{ ', ' if not loop.last }}{% endfor %}{% else %}is the default{% endif %}{{ '; ' if not loop.last else '.' }}
+    {% endfor -%}
+    The CSS is in <a href="{{ page_href('index.html') }}#web">Use on the web</a>.</p>
+
   {{ ui.stats([
       (SHORTFORM_COUNTS.logograms, 'logograms', 'Whole words with a sign of their own.'),
       (SHORTFORM_COUNTS.wordsigns, 'word signs', 'One letter standing for one common word.'),
