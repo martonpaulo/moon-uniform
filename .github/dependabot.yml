@@ -3,8 +3,10 @@ version: 2
 # The workflows pin every action to a commit SHA, which is the safe way to depend on one and also
 # the way that goes stale in silence. Dependabot is what keeps a pinned SHA current.
 updates:
+  # The root covers .github/workflows; the local composite actions are listed beside it, or the
+  # setup-python pin in .github/actions/build-chain would never be bumped (#93).
   - package-ecosystem: github-actions
-    directory: /
+    directories: ['/', '/.github/actions/*']
     schedule:
       interval: weekly
       day: monday

@@ -20,7 +20,7 @@ if [[ ! -f "$engine" ]]; then
 fi
 python3 "$engine" run --root "$root" "$@"
 
-# The interpreter continuous integration uses (.github/workflows/validate.yml), else the default one.
+# The interpreter continuous integration uses (.github/actions/build-chain/action.yml), else the default one.
 python="$(command -v python3.12 || command -v python3)"
 venv="$root/.venv"
 create=("$python" -m venv "$venv")

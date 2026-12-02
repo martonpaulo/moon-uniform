@@ -1,0 +1,18 @@
+name: Build chain
+description: Set up Python with the pip cache and install the build chain every workflow uses.
+
+# Validate, Deploy and Release install the same tools through this one step, so a new tool or a
+# version change is made here once (#93). The caller checks the repository out first.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: '3.12'
+        cache: pip
+    - name: Install the build chain
+      shell: bash
+      run: |
+        command -v rsvg-convert >/dev/null || { sudo apt-get update && sudo apt-get install -y librsvg2-bin; }
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
