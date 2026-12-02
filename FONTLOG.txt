@@ -47,7 +47,9 @@ The full history is in CHANGELOG.md, which this section summarises.
 - The licence no longer reserves the font name "Moon Uniform": Google Fonts
   accepts no Reserved Font Name, and the family is to be submitted there.
 
-6 September 2026 (Marton Paulo) Moon Uniform (unreleased)
+2 December 2026 (Marton Paulo) Moon Uniform 1.0
+- First public release, with OTF, TTF and WOFF2 for Light, Regular, Bold
+  and Dotty, UFO sources and a gftools builder recipe.
 - Fixes for every finding of an independent audit: contractions confined to
   English, distinctness restored in both reduced outputs, boustrophedon
   reversal by cell, paginated specimens, metrics as a contract.

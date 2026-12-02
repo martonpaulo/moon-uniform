@@ -1,6 +1,8 @@
 # Changelog — Moon Uniform
 
-## Unreleased
+## 1.0 — 2026-12-02
+
+The first public release.
 
 Fixes for every finding of the independent audit of 0.7, a repository reorganised along the
 conventions of open font projects, and documentation that cites its sources instead of storing them.
@@ -30,14 +32,14 @@ conventions of open font projects, and documentation that cites its sources inst
   downloads, each row saying what its format is for; the alphabet, the weights with Dotty, and
   cards comparing letter by letter with Grade 2 and showing `ss01` and `ss05`; the specification
   with five limits; two sentences on Moon; and a corrected web sample with every weight, the `.moon`
-  rule and a feature table. The menu gains Download and loses Home. Moon Uniform Dotty now ships a
-  WOFF2 too, so the Dotty row is live text
+  rule and a feature table. The menu gains Download and loses Home. Moon Uniform Dotty is now
+  built as WOFF2 too, so the Dotty row is live text
   ([#86](https://github.com/martonpaulo/moon-uniform/issues/86)).
 - The repository carries UFO sources: `make build` writes one UFO per font and a designspace into
   `sources/`, read back from the compiled CFF fonts, and `gftools builder sources/config.yaml`
   (`make gftools`) builds every family from them, as Google Fonts builds. `make validate` fails when
   the committed UFOs differ from the build, and `tests/ufo_sources.py` proves each matches its OTF.
-  Moon Uniform Dotty now ships a TTF too. `docs/publishing.md` names how the gftools build differs
+  Moon Uniform Dotty is now built as TTF too. `docs/publishing.md` names how the gftools build differs
   from `fonts/` ([#85](https://github.com/martonpaulo/moon-uniform/issues/85)).
 - Every glyph's left side bearing is its outline's own xMin. The TTFs had bearings taken from the
   curve before its quadratic conversion, so TrueType rasterizers moved up to 235 glyphs per weight

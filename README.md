@@ -206,9 +206,9 @@ a copy, or work at one of these institutions, [get in touch](mailto:info@martonp
 
 ## Limitations
 
-- **Not released yet.** Version 0.7 is a pre-release: the shapes and the rules are settled and
-  built from cited sources. The next step is a question to Google Fonts; the fonts change only after
-  its answer. The built fonts are in `fonts/`, or build them yourself.
+- **First release.** Version 1.0 is the first public release, on the repository's Releases page:
+  the shapes and the rules are settled and built from cited sources. The next step is a question to
+  Google Fonts; the copyright line and two name entries change only after its answer.
 - **Not a certified transcription.** The complete RNIB Grade 2 has exceptions no font can express.
   For official transcription, use dedicated software. What this font does is documented, tested and
   bounded; what it does not do is listed in the font manual.
