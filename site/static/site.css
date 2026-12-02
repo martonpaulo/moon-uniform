@@ -2191,3 +2191,42 @@ a[href^="http"]::after {
     text-decoration: underline;
   }
 }
+
+
+/* The History page's numeral systems (#96): the name, then its date, set and form in the soft ink,
+   wrapping in the first column so the digits keep the rest. */
+.tbl .numsys {
+  width: 40%;
+  font-weight: var(--weight-strong);
+}
+
+.numsys__note {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: normal;
+  color: var(--ink-soft);
+}
+
+/* The History page's languages with the most books (#96): the language and its count of titles,
+   in as many columns as fit. */
+.langs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+  gap: 0 var(--space-6);
+  margin: 0;
+  border-top: var(--hairline) solid var(--rule);
+}
+
+.langs > div {
+  display: flex;
+  justify-content: space-between;
+  padding-block: var(--space-2);
+  border-bottom: var(--hairline) solid var(--rule);
+}
+
+.langs dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}

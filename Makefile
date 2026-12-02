@@ -16,6 +16,7 @@ all: build test
 # specimen_text.py checks that each specimen's live text sets the glyphs of its drawing (#81);
 # drawings.py that the two drawings that cannot be text are pictures with every size (#81).
 # site_content.py that the pages show what docs/font-reference.md documents, and link every sheet (#94).
+# history_content.py that the History page shows the numerals and languages the catalogue dates (#96).
 COMMITTED_FONTS := build/committed-fonts
 
 validate:
@@ -37,6 +38,7 @@ validate:
 	$(PY) tests/specimen_text.py
 	$(PY) tests/drawings.py
 	$(PY) tests/site_content.py
+	$(PY) tests/history_content.py
 	$(MAKE) baseline-checks
 
 # The UFO and designspace sources are written by make build (#85). A glyph added since the last

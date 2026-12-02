@@ -925,6 +925,24 @@ SCRIPTS = [
     ('Arabic', 'ar', ''.join(tb.ARABIC), len(tb.ARABIC_ATTESTED)),
 ]
 
+# Moon's numeral systems, with the year each was adopted, from docs/catalogue.md section 3, which
+# takes the dates from The Moon System, 1962: (name, adopted, features, what it is). The History
+# page sets the ten digits in each (#96).
+NUMERAL_SYSTEMS = [
+    ('Star numerals', '1847', 'ss01', 'Hooked signs: 1 a line, 0 a circle, 2 to 9 diagonals with a tick'),
+    ('Arabic figures', '1880', 'ss07', 'Raised line forms of the print figures'),
+    ('Number sign and A to J', '1937', '', 'The sign that says a number follows, then the letters A to J'),
+    ('StaffsMaths', 'Modern', 'ss02', 'One sign per digit, for learners, each with a dot at the top left'),
+]
+NUMERAL_TEXT = '1234567890'
+
+# The largest groups of the 191 books printed in Moon, from docs/catalogue.md section 8a (Fulas
+# 2021, which agrees with Rutherfurd 1898): (titles, languages).
+BOOK_LANGUAGES = [
+    (23, 'Arabic'), (23, 'Swedish'), (20, 'German'), (19, 'Tamil'),
+    (11, 'Welsh'), (11, 'Italian'), (10, 'French'), (9, 'Dutch'),
+]
+
 # The sizes the type tester offers. A short list of steps rather than a slider: a slider asks the
 # reader to hunt for a value they cannot name, and every size here is one worth looking at.
 SIZES = [24, 32, 48, 64, 96, 120]
@@ -1300,6 +1318,9 @@ def main():
     # the type tester's alternates and the levels it writes with them (#95)
     env.globals['STYLISTIC_SETS'] = STYLISTIC_SETS
     env.globals['LEVEL_FEATURES'] = LEVEL_FEATURES
+    # the History page's numeral systems and languages (#96)
+    env.globals.update(NUMERAL_SYSTEMS=NUMERAL_SYSTEMS, NUMERAL_TEXT=NUMERAL_TEXT,
+                       BOOK_LANGUAGES=BOOK_LANGUAGES)
 
     os.makedirs(out_dir, exist_ok=True)
     OUTPUT['dir'] = out_dir
