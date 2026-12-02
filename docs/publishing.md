@@ -192,8 +192,8 @@ only list. Each row says why the check cannot pass today, and what would close i
 
 | Check | Kind | Why it is excluded |
 |---|---|---|
-| `googlefonts/glyph_coverage` | Moon design | GF Latin Core asks for spacing accents such as U+0060, U+00A8 and U+02C7, which have no Moon sign. The request asks for the symbol classification instead. |
-| `googlefonts/glyphsets/shape_languages` | Moon design | Moon's Arabic adaptation maps each Arabic letter to one Moon sign by the shape rule of the catalogue's §8, so the Arabic positional forms the check shapes do not exist, and the tatweel (U+0640) has no Moon sign. |
+| `googlefonts/glyph_coverage` | owner decision | GF Latin Core asks for the spacing accents ˆ (U+02C6) and ˇ (U+02C7). Moon has no sign for them, and Unicode calls them letters, so an empty cell fails `empty_letters`. What they draw waits for the owner. The other 11 spacing accents set an empty cell. |
+| `googlefonts/glyphsets/shape_languages` | owner decision | The Arabic positional forms exist since [#54](https://github.com/martonpaulo/moon-uniform/issues/54), each drawn as its isolated sign. The check still asks for letters the font does not map: the tatweel (U+0640), which Unicode calls a letter, so an empty cell fails `empty_letters`, the Urdu ٹ ڈ ڑ, and the African Latin letters ɛ Ɛ ɔ Ɔ ɲ Ɲ ɓ Ɓ ɗ Ɗ ƙ Ƙ ƴ Ƴ ʼ of Bambara, Dyula, Fanti, Fulah, Hausa and Akuapem Twi. No Moon source gives them a sign. |
 | `googlefonts/description/min_length` | fontbakery defect | fontbakery 1.1.0 measures the label of its METADATA.pb type, not the file, so it fails for every family. `tests/google_fonts.py` checks the 200-byte floor on the real file. |
 | `googlefonts/metadata/includes_production_subsets` | network | Reads `fonts.google.com`, which the cloud network refuses; the gate must give the same answer on every machine. Run the profile without the exclusions on a network that reaches it before sending the request. |
 | `googlefonts/axes_match` | network | As the row above. |

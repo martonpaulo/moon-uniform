@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="moonW.fina" format="2">
+  <advance width="1000"/>
+  <outline>
+    <contour>
+      <point x="885" y="350" type="curve" smooth="yes"/>
+      <point x="885" y="563"/>
+      <point x="713" y="735"/>
+      <point x="500" y="735" type="curve" smooth="yes"/>
+      <point x="287" y="735"/>
+      <point x="115" y="563"/>
+      <point x="115" y="350" type="curve" smooth="yes"/>
+      <point x="115" y="331"/>
+      <point x="131" y="315"/>
+      <point x="150" y="315" type="curve" smooth="yes"/>
+      <point x="169" y="315"/>
+      <point x="185" y="331"/>
+      <point x="185" y="350" type="curve" smooth="yes"/>
+      <point x="185" y="524"/>
+      <point x="326" y="665"/>
+      <point x="500" y="665" type="curve" smooth="yes"/>
+      <point x="674" y="665"/>
+      <point x="815" y="524"/>
+      <point x="815" y="350" type="curve" smooth="yes"/>
+      <point x="815" y="331"/>
+      <point x="831" y="315"/>
+      <point x="850" y="315" type="curve" smooth="yes"/>
+      <point x="869" y="315"/>
+      <point x="885" y="331"/>
+    </contour>
+  </outline>
+</glyph>

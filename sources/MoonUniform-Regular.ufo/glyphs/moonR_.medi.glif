@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="moonR.medi" format="2">
+  <advance width="1000"/>
+  <outline>
+    <contour>
+      <point x="184" y="734" type="line" smooth="yes"/>
+      <point x="165" y="752"/>
+      <point x="135" y="752"/>
+      <point x="116" y="734" type="curve"/>
+      <point x="98" y="715"/>
+      <point x="98" y="685"/>
+      <point x="116" y="666" type="curve" smooth="yes"/>
+      <point x="816" y="-34" type="line" smooth="yes"/>
+      <point x="835" y="-52"/>
+      <point x="865" y="-52"/>
+      <point x="884" y="-34" type="curve"/>
+      <point x="902" y="-15"/>
+      <point x="902" y="15"/>
+      <point x="884" y="34" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

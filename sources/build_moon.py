@@ -491,10 +491,18 @@ SS_VARIANTS = {
     '.mw': {f'moon{c}': f'moon{c}.mw' for c in 'ABCDFGJKUVWX'} | {'moonH': 'moonH.ring'},
     '.h1877': {'moonH': 'moonH.dot1877'},
 }
-for _suffix, _mapping in SS_VARIANTS.items():
-    for _name, _parts in list(COMPOSITES.items()):
-        if any(part in _mapping for part in _parts):
-            COMPOSITES[_name + _suffix] = [_mapping.get(part, part) for part in _parts]
+
+
+def add_ss_variants(names):
+    """Adds the stylistic-set variant of each named composite that contains an affected letter."""
+    for suffix, mapping in SS_VARIANTS.items():
+        for name in names:
+            parts = COMPOSITES[name]
+            if any(part in mapping for part in parts):
+                COMPOSITES[name + suffix] = [mapping.get(part, part) for part in parts]
+
+
+add_ss_variants(list(COMPOSITES))
 
 # Dotted letters for mathematics (Everson 1BEF0-1BEF9, conjectured): letter + marker dot
 DOTTED = {'moonA.dot': 'moonA', 'moonE.dot': 'moonE', 'moonG.dot': 'moonG', 'moonK.dot': 'moonK', 'moonL.dot': 'moonL',
@@ -550,6 +558,18 @@ SPACES = list(range(0x2000, 0x200B)) + [0x202F, 0x205F, 0x3000]
 # ˆ U+02C6 and ˇ U+02C7 stay out of the cmap: Unicode calls them letters, and a letter must draw
 # ink (fontbakery empty_letters). What they draw waits for the owner (#54).
 LEGACY_ACCENTS = [0x60, 0xA8, 0xAF, 0xB4, 0xB8, 0x2D8, 0x2D9, 0x2DA, 0x2DB, 0x2DC, 0x2DD]
+
+# Arabic positional forms (#54). Moon writes each Arabic letter as one sign that never joins (§8 of
+# the catalogue), so the initial, medial and final forms are the isolated sign itself: one-part
+# composites, reached by the init, medi and fina features. A shaper then finds the forms an Arabic
+# font must have (googlefonts/glyphsets/shape_languages) and a reader feels no difference.
+ARABIC_FORMS = ('init', 'medi', 'fina')
+ARABIC_LETTER_GLYPHS = sorted({glyph for ch, glyph in [*ARABIC.items(), *COMPOSITE_CMAP.items()]
+                               if 0x600 <= ord(ch) <= 0x6FF and unicodedata.category(ch) == 'Lo'})
+for _glyph in ARABIC_LETTER_GLYPHS:
+    for _form in ARABIC_FORMS:
+        COMPOSITES[f'{_glyph}.{_form}'] = [_glyph]
+add_ss_variants([f'{g}.{f}' for g in ARABIC_LETTER_GLYPHS for f in ARABIC_FORMS])
 
 
 def build_cmap():
@@ -706,7 +726,7 @@ def build(out_path, fea_path=None, ttf=False, style='Regular'):
     # derived from hmtx rather than declared. It used to be the cell width, on the reasoning that
     # Windows GDI reads it as the step of a monospaced font — but this family has never been tested
     # on Windows or DirectWrite, so that was an untested benefit paid for with a certain deviation
-    # from the spec. The composites make the mean 1674, well above the 1000 a cell is; a consumer
+    # from the spec. The composites make the mean well above the 1000 a cell is; a consumer
     # that wants the step should read an advance, which is what the grid actually promises.
     fb.font['OS/2'].recalcAvgCharWidth(fb.font)
     fb.font['head'].fontRevision = float(VERSION)

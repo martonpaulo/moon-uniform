@@ -57,14 +57,14 @@ languagesystem arab dflt;
 # @LET is every glyph a Unicode letter can produce, so a word boundary is not broken by a
 # letter the cmap gained later (review F09). @CORE is the plain A-Z plus the digraph letters.
 @CORE = [moonA moonB moonC moonD moonE moonF moonG moonH moonI moonJ moonK moonL moonM moonN moonO moonP moonQ moonR moonS moonT moonU moonV moonW moonX moonY moonZ moonThe moonCH moonWH];
-@LET = [ae ij moonA moonAnd moonAstroke moonB moonC moonCH moonD moonE moonEstroke moonF moonG moonGcircumflex moonH moonHcircumflex moonI moonJ moonJcircumflex moonK moonL moonM moonN moonO moonP moonQ moonR moonS moonScircumflex moonT moonThe moonU moonUbreve moonUstroke moonV moonW moonWH moonWstroke moonX moonY moonZ ng oe ss ue];
+@LET = [ae ij moonA moonA.fina moonA.init moonA.medi moonAnd moonAnd.fina moonAnd.init moonAnd.medi moonAstroke moonB moonB.fina moonB.init moonB.medi moonC moonC.fina moonC.init moonC.medi moonCH moonD moonD.fina moonD.init moonD.medi moonE moonE.fina moonE.init moonE.medi moonEstroke moonF moonF.fina moonF.init moonF.medi moonG moonG.fina moonG.init moonG.medi moonGcircumflex moonH moonH.fina moonH.init moonH.medi moonHcircumflex moonI moonI.fina moonI.init moonI.medi moonJ moonJ.fina moonJ.init moonJ.medi moonJcircumflex moonK moonK.fina moonK.init moonK.medi moonL moonL.fina moonL.init moonL.medi moonM moonM.fina moonM.init moonM.medi moonN moonN.fina moonN.init moonN.medi moonO moonO.fina moonO.init moonO.medi moonP moonP.fina moonP.init moonP.medi moonQ moonQ.fina moonQ.init moonQ.medi moonR moonR.fina moonR.init moonR.medi moonS moonS.fina moonS.init moonS.medi moonScircumflex moonT moonT.fina moonT.init moonT.medi moonThe moonU moonU.fina moonU.init moonU.medi moonUbreve moonUstroke moonV moonV.fina moonV.init moonV.medi moonW moonW.fina moonW.init moonW.medi moonWH moonWstroke moonX moonX.fina moonX.init moonX.medi moonY moonY.fina moonY.init moonY.medi moonZ moonZ.fina moonZ.init moonZ.medi ng oe ss ue];
 @DIG = [zero one two three four five six seven eight nine];
 @DIGNUM = [zero.num one.num two.num three.num four.num five.num six.num seven.num eight.num nine.num];
 @PENCE = [zero.pence one.pence two.pence three.pence four.pence five.pence six.pence seven.pence eight.pence nine.pence];
 @SUF = [suf_ing suf_ment suf_tion suf_ness suf_ound suf_ence suf_ful suf_ity];
 @ABBR = [about after again could good necessary little letter said should would your];
 @HY = [but.hy can.hy do.hy every.hy from.hy go.hy have.hy just.hy know.hy like.hy more.hy not.hy people.hy quite.hy rather.hy some.hy that.hy very.hy was.hy it.hy you.hy which.hy child.hy];
-@LETNOS = [ae ij moonA moonAnd moonAstroke moonB moonC moonCH moonD moonE moonEstroke moonF moonG moonGcircumflex moonH moonHcircumflex moonI moonJ moonJcircumflex moonK moonL moonM moonN moonO moonP moonQ moonR moonScircumflex moonT moonThe moonU moonUbreve moonUstroke moonV moonW moonWH moonWstroke moonX moonY moonZ ng oe ss ue];
+@LETNOS = [ae ij moonA moonA.fina moonA.init moonA.medi moonAnd moonAnd.fina moonAnd.init moonAnd.medi moonAstroke moonB moonB.fina moonB.init moonB.medi moonC moonC.fina moonC.init moonC.medi moonCH moonD moonD.fina moonD.init moonD.medi moonE moonE.fina moonE.init moonE.medi moonEstroke moonF moonF.fina moonF.init moonF.medi moonG moonG.fina moonG.init moonG.medi moonGcircumflex moonH moonH.fina moonH.init moonH.medi moonHcircumflex moonI moonI.fina moonI.init moonI.medi moonJ moonJ.fina moonJ.init moonJ.medi moonJcircumflex moonK moonK.fina moonK.init moonK.medi moonL moonL.fina moonL.init moonL.medi moonM moonM.fina moonM.init moonM.medi moonN moonN.fina moonN.init moonN.medi moonO moonO.fina moonO.init moonO.medi moonP moonP.fina moonP.init moonP.medi moonQ moonQ.fina moonQ.init moonQ.medi moonR moonR.fina moonR.init moonR.medi moonS.fina moonS.init moonS.medi moonScircumflex moonT moonT.fina moonT.init moonT.medi moonThe moonU moonU.fina moonU.init moonU.medi moonUbreve moonUstroke moonV moonV.fina moonV.init moonV.medi moonW moonW.fina moonW.init moonW.medi moonWH moonWstroke moonX moonX.fina moonX.init moonX.medi moonY moonY.fina moonY.init moonY.medi moonZ moonZ.fina moonZ.init moonZ.medi ng oe ss ue];
 @WORDISH = [@LET @DIG @DIGNUM @PENCE @SUF @ABBR @HY sterling];
 
 lookup DECIMAL {
@@ -168,6 +168,36 @@ feature locl {
     language SVE;
     lookup LOCL_SVE;
 } locl;
+
+lookup ARABIC_INIT {
+    # Moon signs never join: the init form of each Arabic letter is its isolated sign (#54)
+    sub [moonA moonAnd moonB moonC moonD moonE moonF moonG moonH moonI moonJ moonK moonL moonM moonN moonO moonP moonQ moonR moonS moonT moonU moonV moonW moonX moonY moonZ] by [moonA.init moonAnd.init moonB.init moonC.init moonD.init moonE.init moonF.init moonG.init moonH.init moonI.init moonJ.init moonK.init moonL.init moonM.init moonN.init moonO.init moonP.init moonQ.init moonR.init moonS.init moonT.init moonU.init moonV.init moonW.init moonX.init moonY.init moonZ.init];
+} ARABIC_INIT;
+
+feature init {
+    script arab;
+    lookup ARABIC_INIT;
+} init;
+
+lookup ARABIC_MEDI {
+    # Moon signs never join: the medi form of each Arabic letter is its isolated sign (#54)
+    sub [moonA moonAnd moonB moonC moonD moonE moonF moonG moonH moonI moonJ moonK moonL moonM moonN moonO moonP moonQ moonR moonS moonT moonU moonV moonW moonX moonY moonZ] by [moonA.medi moonAnd.medi moonB.medi moonC.medi moonD.medi moonE.medi moonF.medi moonG.medi moonH.medi moonI.medi moonJ.medi moonK.medi moonL.medi moonM.medi moonN.medi moonO.medi moonP.medi moonQ.medi moonR.medi moonS.medi moonT.medi moonU.medi moonV.medi moonW.medi moonX.medi moonY.medi moonZ.medi];
+} ARABIC_MEDI;
+
+feature medi {
+    script arab;
+    lookup ARABIC_MEDI;
+} medi;
+
+lookup ARABIC_FINA {
+    # Moon signs never join: the fina form of each Arabic letter is its isolated sign (#54)
+    sub [moonA moonAnd moonB moonC moonD moonE moonF moonG moonH moonI moonJ moonK moonL moonM moonN moonO moonP moonQ moonR moonS moonT moonU moonV moonW moonX moonY moonZ] by [moonA.fina moonAnd.fina moonB.fina moonC.fina moonD.fina moonE.fina moonF.fina moonG.fina moonH.fina moonI.fina moonJ.fina moonK.fina moonL.fina moonM.fina moonN.fina moonO.fina moonP.fina moonQ.fina moonR.fina moonS.fina moonT.fina moonU.fina moonV.fina moonW.fina moonX.fina moonY.fina moonZ.fina];
+} ARABIC_FINA;
+
+feature fina {
+    script arab;
+    lookup ARABIC_FINA;
+} fina;
 
 lookup DIGRAPHS {
     sub moonT moonH by moonThe;
@@ -711,6 +741,45 @@ lookup SS05_MOONWRITER {
     sub it.hy by it.hy.mw;
     sub just.hy by just.hy.mw;
     sub know.hy by know.hy.mw;
+    sub moonA.fina by moonA.fina.mw;
+    sub moonA.init by moonA.init.mw;
+    sub moonA.medi by moonA.medi.mw;
+    sub moonB.fina by moonB.fina.mw;
+    sub moonB.init by moonB.init.mw;
+    sub moonB.medi by moonB.medi.mw;
+    sub moonC.fina by moonC.fina.mw;
+    sub moonC.init by moonC.init.mw;
+    sub moonC.medi by moonC.medi.mw;
+    sub moonD.fina by moonD.fina.mw;
+    sub moonD.init by moonD.init.mw;
+    sub moonD.medi by moonD.medi.mw;
+    sub moonF.fina by moonF.fina.mw;
+    sub moonF.init by moonF.init.mw;
+    sub moonF.medi by moonF.medi.mw;
+    sub moonG.fina by moonG.fina.mw;
+    sub moonG.init by moonG.init.mw;
+    sub moonG.medi by moonG.medi.mw;
+    sub moonH.fina by moonH.fina.mw;
+    sub moonH.init by moonH.init.mw;
+    sub moonH.medi by moonH.medi.mw;
+    sub moonJ.fina by moonJ.fina.mw;
+    sub moonJ.init by moonJ.init.mw;
+    sub moonJ.medi by moonJ.medi.mw;
+    sub moonK.fina by moonK.fina.mw;
+    sub moonK.init by moonK.init.mw;
+    sub moonK.medi by moonK.medi.mw;
+    sub moonU.fina by moonU.fina.mw;
+    sub moonU.init by moonU.init.mw;
+    sub moonU.medi by moonU.medi.mw;
+    sub moonV.fina by moonV.fina.mw;
+    sub moonV.init by moonV.init.mw;
+    sub moonV.medi by moonV.medi.mw;
+    sub moonW.fina by moonW.fina.mw;
+    sub moonW.init by moonW.init.mw;
+    sub moonW.medi by moonW.medi.mw;
+    sub moonX.fina by moonX.fina.mw;
+    sub moonX.init by moonX.init.mw;
+    sub moonX.medi by moonX.medi.mw;
     sub necessary by necessary.mw;
     sub ng by ng.mw;
     sub one by one.mw;
@@ -750,6 +819,9 @@ lookup SS06_H1877 {
     sub eight.num by eight.num.h1877;
     sub eight.pence by eight.pence.h1877;
     sub have.hy by have.hy.h1877;
+    sub moonH.fina by moonH.fina.h1877;
+    sub moonH.init by moonH.init.h1877;
+    sub moonH.medi by moonH.medi.h1877;
     sub should by should.h1877;
 } SS06_H1877;
 

@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="moonQ.fina" format="2">
+  <advance width="1000"/>
+  <outline>
+    <contour>
+      <point x="626" y="443" type="line" smooth="yes"/>
+      <point x="613" y="458"/>
+      <point x="591" y="459"/>
+      <point x="577" y="446" type="curve" smooth="yes"/>
+      <point x="562" y="433"/>
+      <point x="561" y="411"/>
+      <point x="574" y="397" type="curve" smooth="yes"/>
+      <point x="772" y="175" type="line"/>
+      <point x="150" y="175" type="line" smooth="yes"/>
+      <point x="131" y="175"/>
+      <point x="115" y="159"/>
+      <point x="115" y="140" type="curve" smooth="yes"/>
+      <point x="115" y="121"/>
+      <point x="131" y="105"/>
+      <point x="150" y="105" type="curve" smooth="yes"/>
+      <point x="850" y="105" type="line" smooth="yes"/>
+      <point x="869" y="105"/>
+      <point x="885" y="121"/>
+      <point x="885" y="140" type="curve" smooth="yes"/>
+      <point x="885" y="149"/>
+      <point x="882" y="157"/>
+      <point x="876" y="163" type="curve"/>
+    </contour>
+  </outline>
+</glyph>

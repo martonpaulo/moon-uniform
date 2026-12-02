@@ -848,7 +848,7 @@ what was verified.
 
 ### 15.1 What the font contains
 
-Three static weights and a dot-matrix variant, 290 glyphs, 1406 code points. The font holds the 26
+Three static weights and a dot-matrix variant, 413 glyphs, 1406 code points. The font holds the 26
 letters, the two logograms, the digraph letters, three numeral systems and the letters with stroke.
 Its punctuation is that of the RNIB sheet plus Everson's conjectured signs. It also has the guide
 brackets and the dotted letters for mathematics. Grade 2 contraction, the 1927 level, Grade 1 and fully spelled text are feature

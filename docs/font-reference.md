@@ -85,7 +85,7 @@ names the TTFs.
 | Warning | Why it stays |
 |---|---|
 | `opentype/monospace: mono-outliers` | Every advance is a whole number of cells, but a composite carries several of them, so the widths are not all equal. The check reports the composites. It cannot be silenced by unsetting the monospaced flags: fontbakery decides the font is monospaced from the ASCII advances, of which 91 of 92 are one cell, so clearing `post.isFixedPitch` and PANOSE would leave this warning in place and add a `mono-bad-panose` failure beside it. |
-| `opentype/monospace: bad-numberOfHMetrics` | `hmtx` stores full metrics up to `numberOfHMetrics` and then only left side bearings, so the recommended 3 is reachable only when every advance after the third is identical. 139 glyphs here carry an advance other than one cell, which puts the floor at 141 whatever the glyph order is. fontTools already trims what it can: the value is 256. |
+| `opentype/monospace: bad-numberOfHMetrics` | `hmtx` stores full metrics up to `numberOfHMetrics` and then only left side bearings, so the recommended 3 is reachable only when every advance after the third is identical. 150 glyphs here carry an advance other than one cell, which puts the floor at 152 whatever the glyph order is. fontTools already trims what it can: the value is 281. |
 | `soft_hyphen` | U+00AD maps to the zero-width glyph because Moon does not write it. Removing it from the cmap would make an invisible formatting character render as a missing glyph, which is worse. |
 | `contour_count` | The check compares against contour counts typical of Latin letters. Moon letters are single strokes, arcs and dots, so they do not match. |
 | `math_signs_width` | Several mathematical signs are composites, so they occupy more than one cell and cannot share a width with the single-cell ones. |
@@ -96,7 +96,7 @@ Three warnings were removed rather than explained.
 `xavgcharwidth` was the most recent.
 `xAvgCharWidth` carried the cell width, 1000, on the reasoning that Windows GDI reads it as the step
 of a monospaced font. From OS/2 version 3 the spec defines the field as the mean of every positive
-advance, which here is 1674. This family has never been tested on Windows or DirectWrite. So the old
+advance, which here is 1456. This family has never been tested on Windows or DirectWrite. So the old
 value set an untested benefit against a certain deviation. Both builders now derive it from `hmtx` with
 `OS/2.recalcAvgCharWidth`, so it cannot drift from the repertoire.
 
@@ -236,6 +236,15 @@ conjectured by shape.
 
 Additional letters: A/E/U/W with stroke, turned Q (`moonAstroke` … `moonQturned`).
 
+Moon signs never join, so an Arabic letter has one shape in every position. The `init`, `medi` and
+`fina` features still give each Arabic letter the font maps an initial, medial and final glyph
+(`moonT.init` and so on), each drawn exactly as the isolated sign. A shaper finds the positional
+forms an Arabic font is expected to have, and a reader feels no difference. As a result the Grade 1
+digraph letters no longer form across two Arabic letters (ب ه was set as the one THE sign, and now
+it stays two signs). Added for Google Fonts' `googlefonts/glyphsets/shape_languages` check
+([#54](https://github.com/martonpaulo/moon-uniform/issues/54)). `tests/regression.py` proves each
+form draws its isolated sign.
+
 ### locl and accents
 - Swedish (`lang="sv"`): ä → `:A` (abbreviation sign used as a diacritic, Everson p. 2), and å → A with stroke.
 - German and default: ä ö ü ß → AE OE UE SS (fakoo convention). Other Latin accents fall back to the base letter.
@@ -276,7 +285,7 @@ Five different treatments, and the difference is deliberate.
 | Zero-width `nothing` glyph | Harakat, combining marks, Greek breathings and accents, format controls, the soft hyphen, `^` and `~` | Invisible or purely combining in print too, so consuming them loses nothing |
 | Empty cell, the space glyph | The legacy spacing accents `` ` `` ´ ¨ ¯ ¸ ˜ ˘ ˙ ˚ ˛ ˝ | Google Fonts' Latin Core set asks for them, and Moon has no sign for them. Applications use them as ordinary punctuation, so each keeps one cell of the standard advance instead of vanishing (fontbakery `legacy_accents`), as an accented letter falls back to its base letter (owner, 2026-12-02, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)) |
 | Left out of the cmap, for now | The spacing accents ˆ (U+02C6) and ˇ (U+02C7) | Latin Core asks for them too, but Unicode calls them letters, and a letter must draw ink (fontbakery `empty_letters`), so an empty cell is not an option. What they draw waits for the owner ([#54](https://github.com/martonpaulo/moon-uniform/issues/54)) |
-| Left out of the cmap | The Arabic tatweel ـ | Unicode classes it as a letter, and a font must not claim a letter it does not draw (fontbakery `empty_letters`). `tests/coverage_fontvs.py` records it as an explicit exclusion |
+| Left out of the cmap | The Arabic tatweel ـ | Unicode classes it as a letter, and a font must not claim a letter it does not draw (fontbakery `empty_letters`). `tests/coverage_fontvs.py` records it as an explicit exclusion. Google Fonts' `shape_languages` check asks for it, so what it draws waits for the owner, as for ˆ and ˇ ([#54](https://github.com/martonpaulo/moon-uniform/issues/54)) |
 
 ### Extensions (not attested in any Moon source; chosen for full print coverage)
 

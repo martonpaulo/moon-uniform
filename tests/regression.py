@@ -57,6 +57,9 @@ CASES = [
     ("go good", "id", G2, "moonG moonO space moonG moonO moonO moonD"),
     ("λικε", "el", G2, "moonL moonI moonK moonE"),
     ("اب", "ar", G2, "moonT moonI"),
+    # Arabic positional forms (#54): each is its isolated sign, so no digraph forms across letters
+    ("بتب", "ar", G2, "moonT.fina moonS.medi moonT.init"),
+    ("به", "ar", G2, "moonH.fina moonT.init"),
     # --- F09: word boundaries follow the whole repertoire, not a hand-written letter list
     ("aboutæ æabout aboutå abouté about1 1about", "en", G2,
      "moonA moonB moonO moonU moonT ae space ae moonA moonB moonO moonU moonT space "
@@ -125,6 +128,14 @@ for cp, name in cmap.items():
         pen = RecordingPen(); glyphset[name].draw(pen); inked[name] = bool(pen.value)
     if not inked[name]:
         fails += 1; print(f'FAIL cmap: the letter U+{cp:04X} maps to the empty glyph {name}')
+# An Arabic positional form draws exactly its isolated sign (#54).
+for name in font.getGlyphOrder():
+    base, _, form = name.rpartition('.')
+    if form in ('init', 'medi', 'fina'):
+        drawn, isolated = RecordingPen(), RecordingPen()
+        glyphset[name].draw(drawn); glyphset[base].draw(isolated)
+        if drawn.value != isolated.value or hmtx[name][0] != hmtx[base][0]:
+            fails += 1; print(f'FAIL Arabic: {name} differs from {base}')
 for text, lang, feats, expected in CASES:
     got = ' '.join(name for name, _ in shape(font, hbfont, text, lang, feats))
     if got != expected:

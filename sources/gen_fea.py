@@ -22,6 +22,8 @@ def letter_like_glyphs():
     """Glyph names reachable from a Unicode letter, so word boundaries follow the real repertoire."""
     cmap = bm.build_cmap()
     names = {glyph for cp, glyph in cmap.items() if unicodedata.category(chr(cp)).startswith('L')}
+    # the Arabic positional forms stand for the same letters (#54)
+    names |= {f'{glyph}.{form}' for glyph in bm.ARABIC_LETTER_GLYPHS for form in bm.ARABIC_FORMS}
     return sorted(names)
 
 
@@ -121,6 +123,15 @@ def main(out_path):
     A("")
     A("feature locl {\n    script latn;\n    language SVE;\n    lookup LOCL_SVE;\n} locl;")
     A("")
+    # ---------------- init, medi, fina (Arabic)
+    for form in bm.ARABIC_FORMS:
+        A(f"lookup ARABIC_{form.upper()} {{")
+        A(f"    # Moon signs never join: the {form} form of each Arabic letter is its isolated sign (#54)")
+        A(f"    sub [{' '.join(bm.ARABIC_LETTER_GLYPHS)}] by [{' '.join(g + '.' + form for g in bm.ARABIC_LETTER_GLYPHS)}];")
+        A(f"}} ARABIC_{form.upper()};")
+        A("")
+        A(f"feature {form} {{\n    script arab;\n    lookup ARABIC_{form.upper()};\n}} {form};")
+        A("")
     # ---------------- liga (Grade 1)
     A("lookup DIGRAPHS {")
     A("    sub moonT moonH by moonThe;")

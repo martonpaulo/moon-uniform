@@ -172,22 +172,64 @@
     <string>moonA_.glif</string>
     <key>moonA.dot</key>
     <string>moonA_.dot.glif</string>
+    <key>moonA.fina</key>
+    <string>moonA_.fina.glif</string>
+    <key>moonA.fina.mw</key>
+    <string>moonA_.fina.mw.glif</string>
+    <key>moonA.init</key>
+    <string>moonA_.init.glif</string>
+    <key>moonA.init.mw</key>
+    <string>moonA_.init.mw.glif</string>
+    <key>moonA.medi</key>
+    <string>moonA_.medi.glif</string>
+    <key>moonA.medi.mw</key>
+    <string>moonA_.medi.mw.glif</string>
     <key>moonA.mw</key>
     <string>moonA_.mw.glif</string>
     <key>moonAnd</key>
     <string>moonA_nd.glif</string>
     <key>moonAnd.dot</key>
     <string>moonA_nd.dot.glif</string>
+    <key>moonAnd.fina</key>
+    <string>moonA_nd.fina.glif</string>
+    <key>moonAnd.init</key>
+    <string>moonA_nd.init.glif</string>
+    <key>moonAnd.medi</key>
+    <string>moonA_nd.medi.glif</string>
     <key>moonApostrophe</key>
     <string>moonA_postrophe.glif</string>
     <key>moonAstroke</key>
     <string>moonA_stroke.glif</string>
     <key>moonB</key>
     <string>moonB_.glif</string>
+    <key>moonB.fina</key>
+    <string>moonB_.fina.glif</string>
+    <key>moonB.fina.mw</key>
+    <string>moonB_.fina.mw.glif</string>
+    <key>moonB.init</key>
+    <string>moonB_.init.glif</string>
+    <key>moonB.init.mw</key>
+    <string>moonB_.init.mw.glif</string>
+    <key>moonB.medi</key>
+    <string>moonB_.medi.glif</string>
+    <key>moonB.medi.mw</key>
+    <string>moonB_.medi.mw.glif</string>
     <key>moonB.mw</key>
     <string>moonB_.mw.glif</string>
     <key>moonC</key>
     <string>moonC_.glif</string>
+    <key>moonC.fina</key>
+    <string>moonC_.fina.glif</string>
+    <key>moonC.fina.mw</key>
+    <string>moonC_.fina.mw.glif</string>
+    <key>moonC.init</key>
+    <string>moonC_.init.glif</string>
+    <key>moonC.init.mw</key>
+    <string>moonC_.init.mw.glif</string>
+    <key>moonC.medi</key>
+    <string>moonC_.medi.glif</string>
+    <key>moonC.medi.mw</key>
+    <string>moonC_.medi.mw.glif</string>
     <key>moonC.mw</key>
     <string>moonC_.mw.glif</string>
     <key>moonCH</key>
@@ -198,6 +240,18 @@
     <string>moonC_omma.glif</string>
     <key>moonD</key>
     <string>moonD_.glif</string>
+    <key>moonD.fina</key>
+    <string>moonD_.fina.glif</string>
+    <key>moonD.fina.mw</key>
+    <string>moonD_.fina.mw.glif</string>
+    <key>moonD.init</key>
+    <string>moonD_.init.glif</string>
+    <key>moonD.init.mw</key>
+    <string>moonD_.init.mw.glif</string>
+    <key>moonD.medi</key>
+    <string>moonD_.medi.glif</string>
+    <key>moonD.medi.mw</key>
+    <string>moonD_.medi.mw.glif</string>
     <key>moonD.mw</key>
     <string>moonD_.mw.glif</string>
     <key>moonDecimal</key>
@@ -206,6 +260,12 @@
     <string>moonE_.glif</string>
     <key>moonE.dot</key>
     <string>moonE_.dot.glif</string>
+    <key>moonE.fina</key>
+    <string>moonE_.fina.glif</string>
+    <key>moonE.init</key>
+    <string>moonE_.init.glif</string>
+    <key>moonE.medi</key>
+    <string>moonE_.medi.glif</string>
     <key>moonEllipsis</key>
     <string>moonE_llipsis.glif</string>
     <key>moonEquals</key>
@@ -216,6 +276,18 @@
     <string>moonE_xclam.glif</string>
     <key>moonF</key>
     <string>moonF_.glif</string>
+    <key>moonF.fina</key>
+    <string>moonF_.fina.glif</string>
+    <key>moonF.fina.mw</key>
+    <string>moonF_.fina.mw.glif</string>
+    <key>moonF.init</key>
+    <string>moonF_.init.glif</string>
+    <key>moonF.init.mw</key>
+    <string>moonF_.init.mw.glif</string>
+    <key>moonF.medi</key>
+    <string>moonF_.medi.glif</string>
+    <key>moonF.medi.mw</key>
+    <string>moonF_.medi.mw.glif</string>
     <key>moonF.mw</key>
     <string>moonF_.mw.glif</string>
     <key>moonFullStop</key>
@@ -224,6 +296,18 @@
     <string>moonG_.glif</string>
     <key>moonG.dot</key>
     <string>moonG_.dot.glif</string>
+    <key>moonG.fina</key>
+    <string>moonG_.fina.glif</string>
+    <key>moonG.fina.mw</key>
+    <string>moonG_.fina.mw.glif</string>
+    <key>moonG.init</key>
+    <string>moonG_.init.glif</string>
+    <key>moonG.init.mw</key>
+    <string>moonG_.init.mw.glif</string>
+    <key>moonG.medi</key>
+    <string>moonG_.medi.glif</string>
+    <key>moonG.medi.mw</key>
+    <string>moonG_.medi.mw.glif</string>
     <key>moonG.mw</key>
     <string>moonG_.mw.glif</string>
     <key>moonGcircumflex</key>
@@ -240,6 +324,24 @@
     <string>moonH_.glif</string>
     <key>moonH.dot1877</key>
     <string>moonH_.dot1877.glif</string>
+    <key>moonH.fina</key>
+    <string>moonH_.fina.glif</string>
+    <key>moonH.fina.h1877</key>
+    <string>moonH_.fina.h1877.glif</string>
+    <key>moonH.fina.mw</key>
+    <string>moonH_.fina.mw.glif</string>
+    <key>moonH.init</key>
+    <string>moonH_.init.glif</string>
+    <key>moonH.init.h1877</key>
+    <string>moonH_.init.h1877.glif</string>
+    <key>moonH.init.mw</key>
+    <string>moonH_.init.mw.glif</string>
+    <key>moonH.medi</key>
+    <string>moonH_.medi.glif</string>
+    <key>moonH.medi.h1877</key>
+    <string>moonH_.medi.h1877.glif</string>
+    <key>moonH.medi.mw</key>
+    <string>moonH_.medi.mw.glif</string>
     <key>moonH.ring</key>
     <string>moonH_.ring.glif</string>
     <key>moonHcircumflex</key>
@@ -248,8 +350,26 @@
     <string>moonH_yphen.glif</string>
     <key>moonI</key>
     <string>moonI_.glif</string>
+    <key>moonI.fina</key>
+    <string>moonI_.fina.glif</string>
+    <key>moonI.init</key>
+    <string>moonI_.init.glif</string>
+    <key>moonI.medi</key>
+    <string>moonI_.medi.glif</string>
     <key>moonJ</key>
     <string>moonJ_.glif</string>
+    <key>moonJ.fina</key>
+    <string>moonJ_.fina.glif</string>
+    <key>moonJ.fina.mw</key>
+    <string>moonJ_.fina.mw.glif</string>
+    <key>moonJ.init</key>
+    <string>moonJ_.init.glif</string>
+    <key>moonJ.init.mw</key>
+    <string>moonJ_.init.mw.glif</string>
+    <key>moonJ.medi</key>
+    <string>moonJ_.medi.glif</string>
+    <key>moonJ.medi.mw</key>
+    <string>moonJ_.medi.mw.glif</string>
     <key>moonJ.mw</key>
     <string>moonJ_.mw.glif</string>
     <key>moonJcircumflex</key>
@@ -258,30 +378,72 @@
     <string>moonK_.glif</string>
     <key>moonK.dot</key>
     <string>moonK_.dot.glif</string>
+    <key>moonK.fina</key>
+    <string>moonK_.fina.glif</string>
+    <key>moonK.fina.mw</key>
+    <string>moonK_.fina.mw.glif</string>
+    <key>moonK.init</key>
+    <string>moonK_.init.glif</string>
+    <key>moonK.init.mw</key>
+    <string>moonK_.init.mw.glif</string>
+    <key>moonK.medi</key>
+    <string>moonK_.medi.glif</string>
+    <key>moonK.medi.mw</key>
+    <string>moonK_.medi.mw.glif</string>
     <key>moonK.mw</key>
     <string>moonK_.mw.glif</string>
     <key>moonL</key>
     <string>moonL_.glif</string>
     <key>moonL.dot</key>
     <string>moonL_.dot.glif</string>
+    <key>moonL.fina</key>
+    <string>moonL_.fina.glif</string>
+    <key>moonL.init</key>
+    <string>moonL_.init.glif</string>
+    <key>moonL.medi</key>
+    <string>moonL_.medi.glif</string>
     <key>moonM</key>
     <string>moonM_.glif</string>
     <key>moonM.dot</key>
     <string>moonM_.dot.glif</string>
+    <key>moonM.fina</key>
+    <string>moonM_.fina.glif</string>
+    <key>moonM.init</key>
+    <string>moonM_.init.glif</string>
+    <key>moonM.medi</key>
+    <string>moonM_.medi.glif</string>
     <key>moonMiddleDot</key>
     <string>moonM_iddleD_ot.glif</string>
     <key>moonN</key>
     <string>moonN_.glif</string>
     <key>moonN.dot</key>
     <string>moonN_.dot.glif</string>
+    <key>moonN.fina</key>
+    <string>moonN_.fina.glif</string>
+    <key>moonN.init</key>
+    <string>moonN_.init.glif</string>
+    <key>moonN.medi</key>
+    <string>moonN_.medi.glif</string>
     <key>moonNumSign</key>
     <string>moonN_umS_ign.glif</string>
     <key>moonO</key>
     <string>moonO_.glif</string>
+    <key>moonO.fina</key>
+    <string>moonO_.fina.glif</string>
+    <key>moonO.init</key>
+    <string>moonO_.init.glif</string>
+    <key>moonO.medi</key>
+    <string>moonO_.medi.glif</string>
     <key>moonP</key>
     <string>moonP_.glif</string>
     <key>moonP.dot</key>
     <string>moonP_.dot.glif</string>
+    <key>moonP.fina</key>
+    <string>moonP_.fina.glif</string>
+    <key>moonP.init</key>
+    <string>moonP_.init.glif</string>
+    <key>moonP.medi</key>
+    <string>moonP_.medi.glif</string>
     <key>moonParenLeft</key>
     <string>moonP_arenL_eft.glif</string>
     <key>moonParenRight</key>
@@ -290,6 +452,12 @@
     <string>moonP_lus.glif</string>
     <key>moonQ</key>
     <string>moonQ_.glif</string>
+    <key>moonQ.fina</key>
+    <string>moonQ_.fina.glif</string>
+    <key>moonQ.init</key>
+    <string>moonQ_.init.glif</string>
+    <key>moonQ.medi</key>
+    <string>moonQ_.medi.glif</string>
     <key>moonQturned</key>
     <string>moonQ_turned.glif</string>
     <key>moonQuestion</key>
@@ -298,20 +466,50 @@
     <string>moonQ_uotation.glif</string>
     <key>moonR</key>
     <string>moonR_.glif</string>
+    <key>moonR.fina</key>
+    <string>moonR_.fina.glif</string>
+    <key>moonR.init</key>
+    <string>moonR_.init.glif</string>
+    <key>moonR.medi</key>
+    <string>moonR_.medi.glif</string>
     <key>moonS</key>
     <string>moonS_.glif</string>
     <key>moonS.dot</key>
     <string>moonS_.dot.glif</string>
+    <key>moonS.fina</key>
+    <string>moonS_.fina.glif</string>
+    <key>moonS.init</key>
+    <string>moonS_.init.glif</string>
+    <key>moonS.medi</key>
+    <string>moonS_.medi.glif</string>
     <key>moonScircumflex</key>
     <string>moonS_circumflex.glif</string>
     <key>moonSolidus</key>
     <string>moonS_olidus.glif</string>
     <key>moonT</key>
     <string>moonT_.glif</string>
+    <key>moonT.fina</key>
+    <string>moonT_.fina.glif</string>
+    <key>moonT.init</key>
+    <string>moonT_.init.glif</string>
+    <key>moonT.medi</key>
+    <string>moonT_.medi.glif</string>
     <key>moonThe</key>
     <string>moonT_he.glif</string>
     <key>moonU</key>
     <string>moonU_.glif</string>
+    <key>moonU.fina</key>
+    <string>moonU_.fina.glif</string>
+    <key>moonU.fina.mw</key>
+    <string>moonU_.fina.mw.glif</string>
+    <key>moonU.init</key>
+    <string>moonU_.init.glif</string>
+    <key>moonU.init.mw</key>
+    <string>moonU_.init.mw.glif</string>
+    <key>moonU.medi</key>
+    <string>moonU_.medi.glif</string>
+    <key>moonU.medi.mw</key>
+    <string>moonU_.medi.mw.glif</string>
     <key>moonU.mw</key>
     <string>moonU_.mw.glif</string>
     <key>moonUbreve</key>
@@ -320,12 +518,36 @@
     <string>moonU_stroke.glif</string>
     <key>moonV</key>
     <string>moonV_.glif</string>
+    <key>moonV.fina</key>
+    <string>moonV_.fina.glif</string>
+    <key>moonV.fina.mw</key>
+    <string>moonV_.fina.mw.glif</string>
+    <key>moonV.init</key>
+    <string>moonV_.init.glif</string>
+    <key>moonV.init.mw</key>
+    <string>moonV_.init.mw.glif</string>
+    <key>moonV.medi</key>
+    <string>moonV_.medi.glif</string>
+    <key>moonV.medi.mw</key>
+    <string>moonV_.medi.mw.glif</string>
     <key>moonV.mw</key>
     <string>moonV_.mw.glif</string>
     <key>moonVerse</key>
     <string>moonV_erse.glif</string>
     <key>moonW</key>
     <string>moonW_.glif</string>
+    <key>moonW.fina</key>
+    <string>moonW_.fina.glif</string>
+    <key>moonW.fina.mw</key>
+    <string>moonW_.fina.mw.glif</string>
+    <key>moonW.init</key>
+    <string>moonW_.init.glif</string>
+    <key>moonW.init.mw</key>
+    <string>moonW_.init.mw.glif</string>
+    <key>moonW.medi</key>
+    <string>moonW_.medi.glif</string>
+    <key>moonW.medi.mw</key>
+    <string>moonW_.medi.mw.glif</string>
     <key>moonW.mw</key>
     <string>moonW_.mw.glif</string>
     <key>moonWH</key>
@@ -334,12 +556,36 @@
     <string>moonW_stroke.glif</string>
     <key>moonX</key>
     <string>moonX_.glif</string>
+    <key>moonX.fina</key>
+    <string>moonX_.fina.glif</string>
+    <key>moonX.fina.mw</key>
+    <string>moonX_.fina.mw.glif</string>
+    <key>moonX.init</key>
+    <string>moonX_.init.glif</string>
+    <key>moonX.init.mw</key>
+    <string>moonX_.init.mw.glif</string>
+    <key>moonX.medi</key>
+    <string>moonX_.medi.glif</string>
+    <key>moonX.medi.mw</key>
+    <string>moonX_.medi.mw.glif</string>
     <key>moonX.mw</key>
     <string>moonX_.mw.glif</string>
     <key>moonY</key>
     <string>moonY_.glif</string>
+    <key>moonY.fina</key>
+    <string>moonY_.fina.glif</string>
+    <key>moonY.init</key>
+    <string>moonY_.init.glif</string>
+    <key>moonY.medi</key>
+    <string>moonY_.medi.glif</string>
     <key>moonZ</key>
     <string>moonZ_.glif</string>
+    <key>moonZ.fina</key>
+    <string>moonZ_.fina.glif</string>
+    <key>moonZ.init</key>
+    <string>moonZ_.init.glif</string>
+    <key>moonZ.medi</key>
+    <string>moonZ_.medi.glif</string>
     <key>more.hy</key>
     <string>more.hy.glif</string>
     <key>necessary</key>
