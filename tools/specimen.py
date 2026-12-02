@@ -9,12 +9,12 @@ sheet was printed at 100 % before judging any dimension.
 Usage: specimen.py [--font F] [--sizes 8,12,16,20] [--out specimen.svg]  -> SVG + PDF + PNG per page
 """
 import argparse, os, sys, subprocess
-import uharfbuzz as hb
-from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(ROOT, 'sources'))
+from shaping import open_font, shape  # noqa: E402
 MM = 72 / 25.4                      # PostScript points per millimetre
 A4 = (210 * MM, 297 * MM)
 MARGIN = 15 * MM
@@ -41,15 +41,12 @@ def main():
     ap.add_argument('--sizes', default='8,12,16,20', help='cell sizes in mm')
     ap.add_argument('--out', default=os.path.join(ROOT, 'build', 'specimen.svg'))
     a = ap.parse_args()
-    font = TTFont(a.font); upm = font['head'].unitsPerEm; glyphs = font.getGlyphSet()
+    font, hbfont = open_font(a.font)
+    upm = font['head'].unitsPerEm; glyphs = font.getGlyphSet()
     version = next((r.toUnicode() for r in font['name'].names if r.nameID == 5), 'unknown')
-    hbfont = hb.Font(hb.Face(hb.Blob.from_file_path(a.font)))
 
     def shaped(text, feats):
-        buf = hb.Buffer(); buf.add_str(text); buf.guess_segment_properties(); buf.language = 'en'
-        hb.shape(hbfont, buf, feats)
-        return [(font.getGlyphName(i.codepoint), p.x_advance)
-                for i, p in zip(buf.glyph_infos, buf.glyph_positions) if p.x_advance]
+        return [(name, pos.x_advance) for name, pos in shape(font, hbfont, text, 'en', feats) if pos.x_advance]
 
     outputs = []
     base_path = a.out[:-4]

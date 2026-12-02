@@ -199,21 +199,14 @@ def text_to_braille(text, font_path=None, lang='en', features=None, strict=True)
     Line breaks are preserved. A glyph with no code raises `Untransportable` unless `strict` is
     False, in which case it becomes the braille error cell U+28FF and the caller can count them.
     """
-    import uharfbuzz as hb
-    from fontTools.ttLib import TTFont
-    font_path = font_path or os.path.join(FONTS_DIR, 'otf', 'MoonUniform-Bold.otf')
-    font = TTFont(font_path)
-    hbfont = hb.Font(hb.Face(hb.Blob.from_file_path(font_path)))
+    from shaping import open_font, shape
+    font, hbfont = open_font(font_path or os.path.join(FONTS_DIR, 'otf', 'MoonUniform-Bold.otf'))
     codes = {name: braille for name, _, braille in transport_table()}
     out = []
     for index, line in enumerate(text.split('\n')):
         if index:
             out.append('\n')
-        buffer = hb.Buffer(); buffer.add_str(line); buffer.guess_segment_properties()
-        buffer.language = lang
-        hb.shape(hbfont, buffer, features or {})
-        for info, position in zip(buffer.glyph_infos, buffer.glyph_positions):
-            name = font.getGlyphName(info.codepoint)
+        for name, position in shape(font, hbfont, line, lang, features):
             if position.x_advance == 0:
                 continue                                  # ignorable character: nothing to carry
             cells = position.x_advance // bm.ADV

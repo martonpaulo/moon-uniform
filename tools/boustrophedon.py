@@ -17,14 +17,13 @@ Usage: boustrophedon.py [--font F] [--cells N] [--ltr] [--features calt=0,...] [
 Output: SVG (and a PNG next to it when rsvg-convert is available).
 """
 import argparse, os, sys, subprocess
-import uharfbuzz as hb
-from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, 'sources'))
 import build_moon as bm   # noqa: E402  (path set above)
+from shaping import open_font, parse_features, shape  # noqa: E402
 
 
 def cell_glyphs(name, advance, upm):
@@ -38,21 +37,10 @@ def cell_glyphs(name, advance, upm):
     return [name] + ['space'] * (cells - 1)   # unknown composite: keep its width, draw it once
 
 
-def parse_features(text):
-    feats = {}
-    for item in filter(None, (text or '').split(',')):
-        k, _, v = item.partition('=')
-        feats[k] = v.strip() not in ('0', 'off', 'false')
-    return feats
-
-
 def shape_cells(hbfont, font, text, feats, upm, lang='en'):
     """Shape the text and return one entry per Moon cell: (glyph name, is_space)."""
-    buf = hb.Buffer(); buf.add_str(text); buf.guess_segment_properties(); buf.language = lang
-    hb.shape(hbfont, buf, feats)
     out = []
-    for info, pos in zip(buf.glyph_infos, buf.glyph_positions):
-        name = font.getGlyphName(info.codepoint)
+    for name, pos in shape(font, hbfont, text, lang, feats):
         if pos.x_advance == 0:          # ignorable glyph: no cell at all
             continue
         for cell in cell_glyphs(name, pos.x_advance, upm):
@@ -99,8 +87,8 @@ def main():
     text = open(a.textfile, encoding='utf-8').read() if a.textfile else sys.stdin.read()
     text = ' '.join(l.strip() for l in text.splitlines() if l.strip() and not l.startswith('#'))
 
-    font = TTFont(a.font); upm = font['head'].unitsPerEm; glyphs = font.getGlyphSet()
-    hbfont = hb.Font(hb.Face(hb.Blob.from_file_path(a.font)))
+    font, hbfont = open_font(a.font)
+    upm = font['head'].unitsPerEm; glyphs = font.getGlyphSet()
     lines = wrap(shape_cells(hbfont, font, text, parse_features(a.features), upm, a.lang), a.cells)
 
     scale = a.cell / upm

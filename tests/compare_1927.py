@@ -3,10 +3,9 @@
 abbreviations, but digraphs, THE, AND and suffix signs on) and compares it word by word with
 Everson's decoded transcription. Exit status 1 on any mismatch."""
 import os, sys
-import uharfbuzz as hb
-from fontTools.ttLib import TTFont
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sources'))
 from tables import SUFFIXES
+from shaping import open_font, shape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -30,13 +29,10 @@ def to_symbols(names):
         else: out.append(f'<{n}>')
     return ''.join(out)
 
-font = TTFont(FONT)
-face = hb.Face(hb.Blob.from_file_path(FONT)); hbfont = hb.Font(face)
+font, hbfont = open_font(FONT)
 text = read(os.path.join(HERE, 'fixtures', 'moon_magazine_1927_p42.txt'))
 expected = read(os.path.join(HERE, 'fixtures', 'expected_1927_p42.txt'))
-buf = hb.Buffer(); buf.add_str(text); buf.guess_segment_properties(); buf.language = 'en'
-hb.shape(hbfont, buf, FEATURES)
-got = to_symbols([font.getGlyphName(i.codepoint) for i in buf.glyph_infos])
+got = to_symbols([name for name, _ in shape(font, hbfont, text, 'en', FEATURES)])
 gw, ew = got.split(' '), expected.split(' ')
 bad = [(i, e, g) for i, (e, g) in enumerate(zip(ew, gw)) if e != g]
 print(f'words: {len(ew)} expected, {len(gw)} produced, {len(bad)} mismatches')

@@ -2,11 +2,11 @@
 """Regression test: every case has its expected glyph sequence written down before running.
 Exit status 1 on any mismatch. Usage: regression.py [font.otf|font.ttf]"""
 import os, sys
-import uharfbuzz as hb
-from fontTools.ttLib import TTFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(ROOT, 'sources'))
+from shaping import open_font, shape  # noqa: E402
 FONT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'fonts', 'otf', 'MoonUniform-Regular.otf')
 
 G2, S1927, G1, G05 = {}, {"calt": False}, {"calt": False, "clig": False}, {"calt": False, "clig": False, "liga": False}
@@ -87,8 +87,7 @@ CASES = [
     ("\"q\"", "en", {"ss04": True}, "moonQuotation moonQ moonQuotation"),
 ]
 
-font = TTFont(FONT)
-face = hb.Face(hb.Blob.from_file_path(FONT)); hbfont = hb.Font(face)
+font, hbfont = open_font(FONT)
 fails = 0
 # metrics contract (F08): the ignorable glyph takes no cell; every other glyph is a whole number of cells
 hmtx = font['hmtx']
@@ -98,10 +97,7 @@ bad_adv = [g for g in font.getGlyphOrder() if g != 'nothing' and hmtx[g][0] % 10
 if bad_adv:
     fails += 1; print('FAIL metrics: advance not a whole number of cells:', bad_adv[:10])
 for text, lang, feats, expected in CASES:
-    buf = hb.Buffer(); buf.add_str(text); buf.guess_segment_properties(); buf.language = lang
-    buf.script = {"el": "Grek", "ru": "Cyrl", "hy": "Armn", "ar": "Arab"}.get(lang, "Latn")
-    hb.shape(hbfont, buf, feats)
-    got = ' '.join(font.getGlyphName(i.codepoint) for i in buf.glyph_infos)
+    got = ' '.join(name for name, _ in shape(font, hbfont, text, lang, feats))
     if got != expected:
         fails += 1
         print(f'FAIL {text!r} [{lang} {feats}]\n     expected: {expected}\n     got:      {got}')

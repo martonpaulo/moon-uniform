@@ -15,40 +15,30 @@ import os
 import subprocess
 import sys
 
-import uharfbuzz as hb
 from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.ttLib import TTFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, 'sources'))
 import metadata  # noqa: E402
+from build_moon import UPM  # noqa: E402
+from shaping import open_font, shape as shape_glyphs  # noqa: E402
 
 FONT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'fonts', 'otf', 'MoonUniform-Bold.otf')
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'docs', 'figures', 'banner.png')
 
-UPM = 1000
 INK = '#1C5A49'        # the project's green, the same one the README badges use
 PAPER = '#F5F3EE'
 LABEL = '#6B7C74'
 WIDTH = 1600
 
 
-def shape(text, features):
+def shape(font, hbfont, text, features):
     """Glyph names and pen positions for one line, with the font's real features applied."""
-    with open(FONT, 'rb') as fh:
-        face = hb.Face(fh.read())
-    font = hb.Font(face)
-    buf = hb.Buffer()
-    buf.add_str(text)
-    buf.guess_segment_properties()
-    buf.language = 'en'
-    hb.shape(font, buf, features)
-    order = TTFont(FONT).getGlyphOrder()
     x = 0
     out = []
-    for info, pos in zip(buf.glyph_infos, buf.glyph_positions):
-        out.append((order[info.codepoint], x + pos.x_offset, pos.y_offset))
+    for name, pos in shape_glyphs(font, hbfont, text, 'en', features):
+        out.append((name, x + pos.x_offset, pos.y_offset))
         x += pos.x_advance
     return out, x
 
@@ -81,13 +71,14 @@ def render(parts, width, height, png_path):
 
 
 def main():
-    glyphs = TTFont(FONT).getGlyphSet()
+    font, hbfont = open_font(FONT)
+    glyphs = font.getGlyphSet()
 
     # The name, set the way the font sets it: default features, English.
-    name_placed, name_width = shape(metadata.FAMILY.upper(), {})
+    name_placed, name_width = shape(font, hbfont, metadata.FAMILY.upper(), {})
     # The alphabet, with every lexical feature off, so it is 26 letters and not a contraction.
     plain = {'liga': False, 'clig': False, 'calt': False}
-    abc_placed, abc_width = shape('ABCDEFGHIJKLMNOPQRSTUVWXYZ', plain)
+    abc_placed, abc_width = shape(font, hbfont, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', plain)
 
     pad = 90
     name_size = min(150, (WIDTH - 2 * pad) / name_width * UPM)

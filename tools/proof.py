@@ -4,12 +4,12 @@
 Usage: proof.py [font.otf] [output.png]
 """
 import sys, os, subprocess, html
-import uharfbuzz as hb
-from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(ROOT, 'sources'))
+from shaping import open_font, shape as shape_glyphs  # noqa: E402
 FONT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'fonts', 'otf', 'MoonUniform-Regular.otf')
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'build', 'proof-features.png')
 
@@ -48,19 +48,13 @@ CASES = [
     ("\U0001BEF0 \U0001BEF1 \U0001BEF2 \U0001BEF3 \U0001BEF4 \U0001BEF5 \U0001BEF6 \U0001BEF7 \U0001BEF8 \U0001BEF9", "en", {}, "dotted letters for mathematics (1BEF0-1BEF9): A E G K L M N P S &"),
 ]
 
-font = TTFont(FONT)
+font, hbfont = open_font(FONT)
 glyphset = font.getGlyphSet()
-blob = hb.Blob.from_file_path(FONT); face = hb.Face(blob); hbfont = hb.Font(face)
 
 
 def shape(text, lang, features):
-    buf = hb.Buffer(); buf.add_str(text); buf.guess_segment_properties()
-    buf.language = lang
-    buf.script = {"el": "Grek", "ru": "Cyrl", "hy": "Armn", "ar": "Arab"}.get(lang, "Latn")
-    hb.shape(hbfont, buf, features)
-    names = [font.getGlyphName(i.codepoint) for i in buf.glyph_infos]
-    advs = [p.x_advance for p in buf.glyph_positions]
-    return names, advs
+    glyphs = shape_glyphs(font, hbfont, text, lang, features)
+    return [name for name, _ in glyphs], [pos.x_advance for _, pos in glyphs]
 
 
 SCALE = 0.05     # font units -> px

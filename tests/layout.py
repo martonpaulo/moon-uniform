@@ -14,7 +14,6 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 sys.path.insert(0, os.path.join(ROOT, 'sources'))
 
-import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 import boustrophedon as bou
 import specimen as spec
@@ -29,9 +28,8 @@ def check(condition, message):
 
 
 # --- F04: cells, not glyphs -------------------------------------------------------------------
-font = TTFont(FONT)
+font, hbfont = bou.open_font(FONT)
 upm = font['head'].unitsPerEm
-hbfont = hb.Font(hb.Face(hb.Blob.from_file_path(FONT)))
 
 cells = [name for name, is_space in bou.shape_cells(hbfont, font, 'about', {}, upm)]
 check(cells == ['moonA', 'moonB'], f"'about' must expand to its two cells, got {cells}")
@@ -47,6 +45,10 @@ check(list(reversed(lines[1])) == ['moonB', 'moonA'], 'a reverse line must prese
 # an ignorable character occupies no cell at all
 cells = [name for name, is_space in bou.shape_cells(hbfont, font, 'a\u200bb', {}, upm)]
 check(cells == ['moonA', 'moonB'], f'zero-width characters must not take a cell, got {cells}')
+
+# the feature lists the tools take on a command line or from a template
+feats = bou.parse_features('calt=0, ss01,liga=off,clig=1')
+check(feats == {'calt': False, 'ss01': True, 'liga': False, 'clig': True}, f'feature list misread: {feats}')
 
 # --- F05: specimen completeness and page bounds -----------------------------------------------
 out = os.path.join(ROOT, 'build', 'specimen.svg')

@@ -18,7 +18,7 @@ a new one stops and asks first.
 | Path | Holds | Rule |
 |---|---|---|
 | `metadata.json` | Every fact the project states about itself: version, names, copyright, contact, licence | The only place those values are written; `sources/metadata.py` loads it and never restates it |
-| `sources/` | Font sources: glyph generator, data tables, feature generator, metadata loader, generated `moon.fea` | `moon.fea` is generated; never edit it by hand |
+| `sources/` | Font sources: glyph generator, data tables, feature generator, metadata loader, the HarfBuzz shaping helper every tool and test uses (`shaping.py`), generated `moon.fea` | `moon.fea` is generated; never edit it by hand |
 | `tools/` | Proof sheet, boustrophedon page composer, specimen sheets, specimen-site assets | Read the fonts, write into `build/` |
 | `tests/` | Regression suite, historical comparison, coverage check, fixtures | Every behaviour change adds a case with its expected glyph sequence |
 | `fonts/otf`, `fonts/ttf`, `fonts/webfonts` | The compiled fonts, one folder per format | Build output, committed so a reader needs no toolchain and so CI can prove the sources still produce them; never hand-edited |

@@ -24,8 +24,6 @@ Templates get these functions and values:
 Usage: site_assets.py <template-dir> <output-dir>
 """
 import os, re, shutil, sys, html, hashlib, json, datetime, urllib.parse
-import uharfbuzz as hb
-from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, pass_context
@@ -36,15 +34,15 @@ from markupsafe import Markup
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-UPM = 1000
 ASCENT, DESCENT = 780, 220        # the SVG window, in font units above and below the baseline
-SCRIPTS = {'el': 'Grek', 'ru': 'Cyrl', 'hy': 'Armn', 'ar': 'Arab'}
 
 sys.path.insert(0, os.path.join(ROOT, 'sources'))
 import metadata as md   # noqa: E402
 import tables as tb     # noqa: E402  the short forms, so the page cannot disagree with the font
 import materials        # noqa: E402  the wanted list, read from docs/materials.md
 import build_moon as bm  # noqa: E402  the weight table, so the site cannot invent a weight
+from build_moon import UPM  # noqa: E402
+from shaping import open_font, parse_features, shape as shape_glyphs  # noqa: E402
 
 _fonts = {}
 
@@ -52,31 +50,14 @@ _fonts = {}
 def load(weight):
     """One TTFont and one HarfBuzz font per weight, kept for the whole run."""
     if weight not in _fonts:
-        path = os.path.join(ROOT, 'fonts', 'otf', f'MoonUniform-{weight}.otf')
-        blob = hb.Blob.from_file_path(path)
-        _fonts[weight] = (TTFont(path), hb.Font(hb.Face(blob)))
+        _fonts[weight] = open_font(os.path.join(ROOT, 'fonts', 'otf', f'MoonUniform-{weight}.otf'))
     return _fonts[weight]
-
-
-def parse_features(spec):
-    out = {}
-    for part in filter(None, (p.strip() for p in str(spec).split(','))):
-        tag, _, value = part.partition('=')
-        out[tag.strip()] = bool(int(value or 1))
-    return out
 
 
 def shape(text, lang, features, weight):
     font, hbfont = load(weight)
-    buf = hb.Buffer()
-    buf.add_str(text)
-    buf.guess_segment_properties()
-    buf.language = lang
-    buf.script = SCRIPTS.get(lang, 'Latn')
-    hb.shape(hbfont, buf, parse_features(features))
-    names = [font.getGlyphName(i.codepoint) for i in buf.glyph_infos]
-    advances = [p.x_advance for p in buf.glyph_positions]
-    return font, names, advances
+    glyphs = shape_glyphs(font, hbfont, text, lang, parse_features(features))
+    return font, [name for name, _ in glyphs], [pos.x_advance for _, pos in glyphs]
 
 
 def moon(text, lang='en', features='', weight='Regular'):

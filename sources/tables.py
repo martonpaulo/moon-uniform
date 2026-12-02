@@ -1,8 +1,12 @@
-"""Data tables for the Moon Uniform font (see ../CATALOGO-MoonType.md for the sources).
+"""Data tables for the Moon Uniform font (see ../docs/catalogue.md for the sources).
 
 Grade 2 contractions follow the RNIB "Moon Alphabet" sheet; the other-script mappings follow
 Michael Everson's N4128 (2011), page 3, and William Moon's 1877 "Specimens" sheet.
 """
+
+# The OpenType script each non-Latin sample language is shaped under; every other language is
+# Latin. The feature file registers its non-Latin language systems from the same table.
+LANGUAGE_SCRIPTS = {'el': 'Grek', 'ru': 'Cyrl', 'hy': 'Armn', 'ar': 'Arab'}
 
 # glyph name of each Latin letter
 L = {c: 'moon' + c.upper() for c in 'abcdefghijklmnopqrstuvwxyz'}
