@@ -99,6 +99,19 @@
 {% endmacro %}
 
 {#
+  A segmented switch: one choice from a few, as radio buttons in one clipped border. The type
+  tester's level switch on the Try it page and the front page's two switches are this one macro,
+  and site/static/try.js reads them by `name` (#86). `options` is a list of (text, value, checked).
+#}
+{% macro switch(name, label, options) %}
+<span class="seg" role="radiogroup" aria-label="{{ label }}" style="--levels: {{ options | length }}">
+  {% for text, value, checked in options %}
+  <label><input type="radio" name="{{ name }}" value="{{ value }}"{{ ' checked' if checked }}> {{ text }}</label>
+  {% endfor %}
+</span>
+{% endmacro %}
+
+{#
   A list of plain statements, each a bold claim and its qualification.
 #}
 {% macro claims(items) %}

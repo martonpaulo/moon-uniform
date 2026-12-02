@@ -49,6 +49,16 @@
        url("../fonts/otf/MoonUniform-Bold.otf") format("opentype");
 }
 
+/* The dotted family, one style. Only a page that sets text in it fetches it: the front page's
+   Dotty row (#86). */
+@font-face {
+  font-family: "Moon Uniform Dotty";
+  font-weight: 400;
+  font-display: block;
+  src: url("../fonts/webfonts/MoonUniformDotty-Regular.woff2") format("woff2"),
+       url("../fonts/otf/MoonUniformDotty-Regular.otf") format("opentype");
+}
+
 
 /* ---------------------------------------------------------------------------
    Tokens
@@ -182,7 +192,6 @@
   --sign-md: 2rem;
   --sign-lg: 2.5rem;
   --sign-xl: 3rem;
-  --sign-hero: 10rem;    /* the masthead word on a wide screen (#68) */
   --sign-2xl: 3.5rem;    /* the weight rows: large enough that 70 and 130 units read apart (#69) */
 
   /* Stacking. Every z-index on the site is one of these, in this order, so two
@@ -469,6 +478,7 @@ input[type="text"] {
    control is added to the selector, not given a hover of its own. */
 select,
 textarea,
+input[type="text"],
 .seg label,
 .code .copy {
   transition: border-color var(--duration) var(--ease-out), background var(--duration) var(--ease-out),
@@ -1008,6 +1018,81 @@ h3 {
    it is this site's green here and each other site's own colour there. */
 .cta {
   box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+/* The secondary action beside a primary one: the same shape, drawn in outline, with no halo, so one
+   action on the page still reads as the main one (#86). */
+.cta--quiet {
+  background: var(--paper);
+  color: var(--accent);
+  box-shadow: none;
+}
+
+/* A segmented switch: one choice from a few, as radio buttons in one clipped border (the switch
+   macro). The type tester on the Try it page and the front page share it (#86).
+
+   It spans the space it is given, so two switches stacked share one left edge and one right edge,
+   and the segments divide the width evenly. */
+.seg {
+  display: grid;
+  grid-template-columns: repeat(var(--levels, 4), minmax(0, 1fr));
+  width: 100%;
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+/* Each segment holds its hidden radio, so the radio cannot sit outside the page: on the Try it
+   page a clipping card hid that, on the front page it widened the page (#86). */
+.seg label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  border-right: var(--hairline) solid var(--rule-strong);
+  text-align: center;
+  cursor: pointer;
+}
+
+.seg label:last-child {
+  border-right: 0;
+}
+
+.seg label:has(input:checked) {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: var(--weight-display);
+}
+
+/* A control that sits flush inside a surface with a clipped, rounded edge cannot have its focus
+   ring drawn outside it: the surface cuts three sides off and leaves a straight stub crossing a
+   rounded corner. The same ring, drawn within the element, is whole. */
+.seg label:has(input:focus-visible) {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+
+.seg input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* The type tester's notice that the browser did not apply the rules, shown by try.js. */
+.warn {
+  display: none;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--text-sm);
+}
+
+.warn.is-on {
+  display: block;
 }
 
 /* An address into the repository, which is not public yet. It is not a link and must not look like
@@ -1983,7 +2068,8 @@ a[href^="http"]::after {
   }
 
   select:hover,
-  textarea:hover {
+  textarea:hover,
+  input[type="text"]:hover {
     border-color: var(--accent);
   }
 
@@ -1997,6 +2083,11 @@ a[href^="http"]::after {
   .steps > .hoverable:hover,
   .tbl tbody tr:hover {
     box-shadow: calc(var(--row-bleed) * -1) 0 0 var(--paper-sunk), var(--row-bleed) 0 0 var(--paper-sunk);
+  }
+
+  .seg label:hover:not(:has(input:checked)) {
+    background: var(--paper-sunk);
+    color: var(--accent);
   }
 
   .cta:hover {

@@ -6,6 +6,14 @@ Fixes for every finding of the independent audit of 0.7, a repository reorganise
 conventions of open font projects, and documentation that cites its sources instead of storing them.
 
 ### Changed
+- The home page is ordered by who reads it: the name and one sentence, the font set large with a
+  field to type your own English and switches for the weight and the short forms; then the
+  downloads, each row saying what its format is for; the alphabet, the weights with Dotty, and
+  cards comparing letter by letter with Grade 2 and showing `ss01` and `ss05`; the specification
+  with five limits; two sentences on Moon; and a corrected web sample with every weight, the `.moon`
+  rule and a feature table. The menu gains Download and loses Home. Moon Uniform Dotty now ships a
+  WOFF2 too, so the Dotty row is live text
+  ([#86](https://github.com/martonpaulo/moon-uniform/issues/86)).
 - The repository carries UFO sources: `make build` writes one UFO per font and a designspace into
   `sources/`, read back from the compiled CFF fonts, and `gftools builder sources/config.yaml`
   (`make gftools`) builds every family from them, as Google Fonts builds. `make validate` fails when

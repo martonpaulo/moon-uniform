@@ -7,14 +7,6 @@
    The type tester
    --------------------------------------------------------------------------- */
 
-/* A control that sits flush inside a surface with a clipped, rounded edge cannot have its focus
-   ring drawn outside it: the surface cuts three sides off and leaves a straight stub crossing a
-   rounded corner. The same ring, drawn within the element, is whole. The ring itself is defined
-   once, in site.css; only its offset changes here. */
-.seg label:has(input:focus-visible) {
-  outline-offset: calc(var(--focus-width) * -1);
-}
-
 /* What you type and what it becomes are one card with one border, so the text box's focus ring
    belongs to the card. Drawn on the square text box, the ring crossed the card's rounded corner and
    the corner looked broken (#84). An outline follows its own element's border-radius in Blink,
@@ -131,58 +123,7 @@
   overflow: auto;
 }
 
-/* Both rows span the panel, so they share one left edge and one right edge. Set to their content
-   they ended at two different places, and a rounded pill beside a square select was two shapes
-   doing the same job. The segments divide the width evenly. */
-.seg {
-  display: grid;
-  grid-template-columns: repeat(var(--levels, 4), minmax(0, 1fr));
-  width: 100%;
-  border: var(--hairline) solid var(--rule-strong);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-}
-
-.seg label {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--touch-target);
-  padding: var(--space-2) var(--space-3);
-  border-right: var(--hairline) solid var(--rule-strong);
-  text-align: center;
-  cursor: pointer;
-}
-
-/* Pointer only, as every hover in site.css's Interaction section. */
-@media (hover: hover) and (pointer: fine) {
-  .seg label:hover:not(:has(input:checked)) {
-    background: var(--paper-sunk);
-    color: var(--accent);
-  }
-}
-
-.seg label:last-child {
-  border-right: 0;
-}
-
-.seg label:has(input:checked) {
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: var(--weight-display);
-}
-
-/* The offset is inset by the focus rule in site.css, which is where the reason is written. */
-.seg label:has(input:focus-visible) {
-  outline: var(--focus-width) solid var(--focus);
-}
-
-.seg input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
+/* The level switch (.seg) is shared with the front page and lives in site.css (#86). */
 
 /* The selects are drawn as the grade switch is: the same corner, height, border and fill, and a
    12 px chevron in the soft ink instead of the browser's own menu chrome (#76). The chevron is two
@@ -220,19 +161,6 @@ input[type="checkbox"] {
   width: var(--space-4);
   height: var(--space-4);
   accent-color: var(--accent);
-}
-
-.warn {
-  display: none;
-  margin: 0;
-  padding: var(--space-3) var(--space-4);
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: var(--text-sm);
-}
-
-.warn.is-on {
-  display: block;
 }
 
 /* Relief, not a ghost. A raised line on paper is low contrast; it is never

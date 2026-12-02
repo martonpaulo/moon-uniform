@@ -35,11 +35,7 @@
     <p class="warn" id="warning" role="status"></p>
     <div class="stage"><div id="output" class="live" lang="en" style="font-size: {{ SIZE_DEFAULT }}px">{{ START }}</div></div>
     <div class="controls">
-      <span class="seg" role="radiogroup" aria-label="How much to shorten" style="--levels: {{ LEVELS | length }}">
-        {% for name, features, css in LEVELS %}
-        <label><input type="radio" name="level" value="{{ css }}"{{ ' checked' if not css }}> {{ name }}</label>
-        {% endfor %}
-      </span>
+      {{ ui.switch('level', 'How much to shorten', LEVELS | switch_options) }}
       <span class="controls__set">
         <label>Size
           <select id="size">

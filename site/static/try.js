@@ -1,5 +1,7 @@
-/* The type tester: the one page that uses the live webfont, and the check that says
-   whether the reader's browser actually applied the rules. */
+/* The type tester: live text in the webfont, and the check that says whether the reader's browser
+   actually applied the rules. The Try it page and the front page both run it (#86). Each control is
+   optional: the Try it page has a size, a weight menu and Raised; the front page has a weight
+   switch and a two-level switch, and sizes its line in its stylesheet. */
 (function () {
   'use strict';
 
@@ -10,32 +12,39 @@
   var weight = document.getElementById('weight');
   var raised = document.getElementById('raised');
   var warning = document.getElementById('warning');
-  var levels = [].slice.call(document.querySelectorAll('input[name="level"]'));
+  if (!input || !output) { return; }
+  var radios = [].slice.call(document.querySelectorAll('input[name="level"], input[name="weight"]'));
 
-  function chosenLevel() {
-    var chosen = '';
-    levels.forEach(function (radio) { if (radio.checked) { chosen = radio.value; } });
-    return chosen;
+  function chosen(name) {
+    var value = '';
+    radios.forEach(function (radio) {
+      if (radio.name === name && radio.checked) { value = radio.value; }
+    });
+    return value;
   }
 
   function render() {
-    var level = chosenLevel();
-    output.className = 'live' + (level ? ' ' + level : '');
+    var level = chosen('level');
+    output.className = output.className.replace(/\s*\b(g1927|g1|ghalf)\b/g, '') +
+      (level ? ' ' + level : '');
     output.textContent = input.value;
-    output.style.fontSize = size.value + 'px';
-    output.style.fontWeight = weight.value;
+    if (size) { output.style.fontSize = size.value + 'px'; }
+    var w = weight ? weight.value : chosen('weight');
+    if (w) { output.style.fontWeight = w; }
   }
 
   input.addEventListener('input', render);
-  size.addEventListener('change', render);
-  weight.addEventListener('change', render);
-  levels.forEach(function (radio) { radio.addEventListener('change', render); });
-  raised.addEventListener('change', function () {
-    body.classList.toggle('is-raised', raised.checked);
-  });
+  if (size) { size.addEventListener('change', render); }
+  if (weight) { weight.addEventListener('change', render); }
+  radios.forEach(function (radio) { radio.addEventListener('change', render); });
+  if (raised) {
+    raised.addEventListener('change', function () {
+      body.classList.toggle('is-raised', raised.checked);
+    });
+  }
 
   // A narrow screen starts smaller: the default fills it with two words.
-  if (window.matchMedia('(max-width: 40rem)').matches) { size.value = '32'; }
+  if (size && window.matchMedia('(max-width: 40rem)').matches) { size.value = '32'; }
   render();
 
   /* Does this browser apply the rules? Measure it rather than assume: "the" is one Moon cell when
@@ -47,6 +56,7 @@
   }
 
   function inspect() {
+    if (!warning) { return; }
     var probe = document.createElement('span');
     probe.className = 'live';
     probe.lang = 'en';

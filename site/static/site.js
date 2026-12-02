@@ -217,7 +217,7 @@
     var failed = false;
     if (document.fonts && document.fonts.forEach) {
       document.fonts.forEach(function (face) {
-        if (face.family.replace(/["']/g, '') === 'Moon Uniform' && face.status === 'error') {
+        if (face.family.replace(/["']/g, '').indexOf('Moon Uniform') === 0 && face.status === 'error') {
           failed = true;
         }
       });
@@ -241,12 +241,16 @@
   if (specimens.length) {
     root.classList.add('moon-wait');
     if (document.fonts && document.fonts.load) {
-      /* Each weight the page uses is asked for by name: document.fonts.ready alone can resolve
-         before the browser has started fetching a face the page has not laid out yet. */
-      var weights = {};
-      specimens.forEach(function (text) { weights[getComputedStyle(text).fontWeight] = true; });
-      Promise.all(Object.keys(weights).map(function (weight) {
-        return document.fonts.load(weight + ' 16px "Moon Uniform"');
+      /* Each face the page uses, family and weight, is asked for by name: document.fonts.ready
+         alone can resolve before the browser has started fetching a face the page has not laid out
+         yet. The family is the computed one, so the Dotty row asks for Moon Uniform Dotty (#86). */
+      var faces = {};
+      specimens.forEach(function (text) {
+        var style = getComputedStyle(text);
+        faces[style.fontWeight + ' 16px ' + style.fontFamily] = true;
+      });
+      Promise.all(Object.keys(faces).map(function (face) {
+        return document.fonts.load(face);
       })).then(probePage, function () { settle(false); });
     } else {
       window.addEventListener('load', probePage);

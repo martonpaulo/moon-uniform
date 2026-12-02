@@ -1,6 +1,7 @@
 {#
-  The masthead. One definition, included by the shell; the links come from PAGES, so a page cannot
-  exist without a way to reach it.
+  The masthead. One definition, included by the shell; the links come from NAV, which PAGES builds,
+  so a page cannot exist without a way to reach it. The front page is reached by the mark, and the
+  front page's download section has a link of its own (#86).
 
   The links are markup, not script: they are all present and reachable with no JavaScript at all.
   On a narrow screen site.js folds them behind the button below, which starts hidden for that
@@ -16,8 +17,8 @@
     </button>
 
     <nav id="site-nav" aria-label="Pages">
-      {% for page in PAGES %}
-        <a href="{{ page_href(page.file) }}"{% if PAGE == page.id %} aria-current="page"{% endif %}>{{ page.nav }}</a>
+      {% for label, id, file, fragment in NAV %}
+        <a href="{{ page_href(file) }}{{ '#' ~ fragment if fragment }}"{% if PAGE == id %} aria-current="page"{% endif %}>{{ label }}</a>
       {% endfor %}
     </nav>
   </div>

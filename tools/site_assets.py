@@ -21,6 +21,7 @@ Templates get these functions and values:
     cells(text, ...)                                       how many Moon cells it occupies
     grid(chars, ...)                                       one labelled cell per character
     spec()                                                 the specification table from metadata.json
+    font_set()                                             the OTF set as a zip, until a release exists
     figure(name, label)                                    a figure from build/, as a picture
     code(source, language)                                 a code sample, highlighted at build time
     meta                                                   sources/metadata.py itself
@@ -54,10 +55,15 @@ from shaping import open_font, parse_features, shape as shape_glyphs  # noqa: E4
 _fonts = {}
 
 
+DOTTY = 'Dotty'   # the "weight" a specimen names to be set in Moon Uniform Dotty (#86)
+
+
 def load(weight):
-    """One TTFont and one HarfBuzz font per weight, kept for the whole run."""
+    """One TTFont and one HarfBuzz font per weight, kept for the whole run. DOTTY is the dotted
+    family, which has one style."""
     if weight not in _fonts:
-        _fonts[weight] = open_font(bm.font_path(weight))
+        path = bm.font_path(family=md.DOTTY_FAMILY) if weight == DOTTY else bm.font_path(weight)
+        _fonts[weight] = open_font(path)
     return _fonts[weight]
 
 
@@ -157,7 +163,10 @@ def moon(text, lang='en', features='', weight='Regular'):
            f'preserveAspectRatio="xMinYMid meet" focusable="false" aria-hidden="true">'
            f'<path fill="currentColor" d="{path}"/></svg>')
     css, style = feature_markup(features)
-    if weight != 'Regular':
+    if weight == DOTTY:
+        # single quotes: the style is written inside a double-quoted attribute
+        style += f"font-family:'{md.DOTTY_FAMILY}';"
+    elif weight != 'Regular':
         style += f'font-weight:{CSS_WEIGHTS[weight]};'
     live = (f'<span class="mn__text{css}" lang="{html.escape(lang)}" aria-hidden="true"'
             + (f' style="{style}"' if style else '') + f'>{html.escape(text)}</span>')
@@ -346,35 +355,35 @@ def spec():
     The labels and the order live here, in the page's own code, and the values come from
     metadata.json. A field left empty there is simply not shown, so the table never has a blank row
     and metadata.json never repeats itself to feed it.
+
+    What the colophon already says is not repeated here: the author, the repository, the issues and
+    the address are in the footer on every page (#86). The grid and the strokes come from the
+    builder's own constants, so the table cannot describe a font that was not built.
     """
     facts = font_facts()
+    strokes = ', '.join(str(stroke) for stroke, _dot, _css in bm.WEIGHTS.values())
     rows = [
-        ('Author', md.AUTHOR),
-        ('Author site', md.AUTHOR_SITE),
+        # the pre-release is said once, under the downloads (#86)
+        ('Version', md.VERSION + (f', released {md.RELEASED}' if md.RELEASED else '')),
         ('Foundry', md.FOUNDRY),
-        ('Version', md.VERSION),
-        ('Released', md.RELEASED),
-        ('Status', md.STATUS),
         ('Styles', ', '.join(md.STYLES) + f', and {md.DOTTY_FAMILY}'),
         ('Formats', ', '.join(md.FORMATS)),
-        ('OpenType features', ', '.join(md.FEATURES)),
+        ('Character set', f'{facts["codepoints"]} code points, {facts["glyphs"]} glyphs'),
         ('Scripts', ', '.join(md.SCRIPTS)),
         ('Languages', ', '.join(md.LANGUAGES)),
-        ('Character set', f'{facts["codepoints"]} code points, {facts["glyphs"]} glyphs'),
+        ('OpenType features', ', '.join(md.FEATURES)),
+        ('Grid', f'A {UPM}-unit cell around a {bm.X1 - bm.X0}-unit body, every sign a whole '
+                 f'number of cells wide; strokes of {strokes} units'),
+        # docs/font-reference.md: the size RNIB states Moon is produced at
+        ('Reading size', 'An 8 mm cell, the size RNIB states Moon is produced at'),
         ('Licence', md.LICENSE_NAME),
         ('Trademark', md.TRADEMARK),
-        ('Sample text', md.SAMPLE_TEXT),
-        ('Repository', md.REPOSITORY),
-        ('Issues', f'{md.REPOSITORY}/issues' if md.REPOSITORY else ''),
-        ('Contact', md.EMAIL),
         ('Funding', md.FUNDING),
         ('Credits', ', '.join(md.CREDITS)),
     ]
-    # The repository and the address are links once, in the footer; here they are plain text (#65).
-    plain = {'Repository', 'Contact'}
     return Markup(''.join(
         f'<div class="hoverable"><dt>{html.escape(label)}</dt>'
-        f'<dd>{html.escape(str(value)) if label in plain else linkify(str(value))}</dd></div>'
+        f'<dd>{linkify(str(value))}</dd></div>'
         for label, value in rows if str(value).strip()))
 
 
@@ -496,6 +505,17 @@ PAGES = [
 
 PAGE_BY_ID = {page['id']: page for page in PAGES}
 PAGE_BY_FILE = {page['file']: page for page in PAGES}
+
+# The bar's links: every page but the front page, which the mark links, and the home page's
+# download section after Short forms (#86). Download is a place on the front page, not a page, so it
+# is here and not in PAGES: it has no title, no description and no sitemap entry of its own.
+# (label, page id it belongs to, file, fragment)
+NAV = []
+for _page in PAGES:
+    if _page['id'] != 'home':
+        NAV.append((_page['nav'], _page['id'], _page['file'], ''))
+    if _page['id'] == 'shortforms':
+        NAV.append(('Download', 'download', 'index.html', 'download'))
 
 
 def json_ld(page):
@@ -867,18 +887,114 @@ SAMPLES = [
 SIZES = [24, 32, 48, 64, 96, 120]
 SIZE_DEFAULT = 48
 
-# The sample the "get it" section shows. Here rather than in the template, because the template is
-# markup and this is content the highlighter has to receive exactly as written.
-CSS_SAMPLE = """@font-face {
-  font-family: "Moon Uniform";
-  src: url("MoonUniform-Regular.woff2") format("woff2"),
-       url("MoonUniform-Regular.otf")   format("opentype");
-  font-weight: 400;
-}
+# The sample the "use on the web" section shows. Here rather than in the template, because the
+# template is markup and this is content the highlighter has to receive exactly as written. One
+# @font-face per weight from the builder's table and one for Dotty, then the rule that uses them: the
+# sample it replaced declared a face and never set any text in it (#86).
+def font_face(family, file, css_weight):
+    return (f'@font-face {{\n  font-family: "{family}";\n'
+            f'  src: url("{file}.woff2") format("woff2");\n'
+            f'  font-weight: {css_weight};\n}}')
 
-/* Grade 2 is what you get by default. Shorten less with these: */
-.grade-1 { font-feature-settings: "calt" 0, "clig" 0; }
-.full    { font-feature-settings: "calt" 0, "clig" 0, "liga" 0; }"""
+
+CSS_SAMPLE = '\n'.join(
+    [font_face(md.FAMILY, md.psname(style), css_weight)
+     for style, (_stroke, _dot, css_weight) in bm.WEIGHTS.items()]
+    + [font_face(md.DOTTY_FAMILY, md.psname('Regular', md.DOTTY_FAMILY), 400), '',
+       f'.moon {{ font-family: "{md.FAMILY}"; }}',
+       f'.moon-dotty {{ font-family: "{md.DOTTY_FAMILY}"; }}'])
+HTML_SAMPLE = f'<p class="moon" lang="en">{md.SAMPLE_TEXT}</p>'
+
+
+def feature_css(features):
+    """A feature string of LEVELS as the font-feature-settings value a stylesheet writes."""
+    return ', '.join(f'"{tag}" {int(on)}' for tag, on in parse_features(features).items())
+
+
+# The stylistic sets, in the words docs/font-reference.md uses for them.
+STYLISTIC_SETS = [
+    ('ss01', 'Star numerals, adopted in 1847'),
+    ('ss02', 'StaffsMaths digits'),
+    ('ss03', 'H as a plain ring'),
+    ('ss04', 'Quotation marks as two high dots'),
+    ('ss05', 'Moonwriter letter forms'),
+    ('ss06', 'H as a solid dot, from the 1877 sheet'),
+    ('ss07', 'Arabic figures, used 1880–1937'),
+]
+
+# The web section's feature table: what to write, and what it does. The levels come from LEVELS, so
+# the table cannot name a level the type tester does not offer.
+FEATURE_ROWS = (
+    [('lang="en"', 'Turns on the Grade 2 short forms. Text in another language, or with no '
+                   'language, keeps every letter.')]
+    + [(feature_css(features), f'Sets the {name} level') for name, features, _css in LEVELS if features]
+    + [(f'"{tag}" 1', what) for tag, what in STYLISTIC_SETS])
+
+# The front page's tester offers the two ends of LEVELS: the default, and every letter (#86). The
+# Try it page has all four.
+HOME_LEVELS = [LEVELS[0], LEVELS[-1]]
+
+# The Dotty row under the weights: the same sample, set in Moon Uniform Dotty.
+DOTTY_ROW = (md.DOTTY_FAMILY.replace(md.FAMILY, '').strip(), 'mn--2xl', '', 'reading by hand', DOTTY)
+
+# The specimen cards, two by two: the same phrase letter by letter and in Grade 2, then two
+# stylistic sets. The phrase is short, so a card on a phone still sets it large. (label, text,
+# features)
+COMPARE_TEXT = 'the thing'
+SPECIMEN_CARDS = [
+    ('Letter by letter', COMPARE_TEXT, PLAIN),
+    ('Grade 2 short forms', COMPARE_TEXT, ''),
+    ('ss01 · star numerals', '1847', 'ss01'),
+    ('ss05 · Moonwriter forms', 'ACDKVX', 'ss05'),
+]
+
+
+def widest(cards):
+    """The most cells any of these cards sets. Two cards in a row share one sign size, the largest
+    at which the wider still fits its card, so the short forms' saving is seen at one scale (#86)."""
+    return max(cells(text, features=features) for _label, text, features in cards)
+
+# What the font does not do, from the README's Limitations, which stays the full list.
+LIMITS = [
+    ('Not a certified transcription.', 'The complete RNIB Grade 2 has exceptions no font can '
+     'express. For official transcription, use dedicated software.'),
+    ('Not tested by touch, in relief or on Windows.', 'Nobody has read the fonts on paper, no '
+     'raised print has been made, and they have been checked on macOS only.'),
+    ('Moon is not in Unicode.', 'The 2011 proposal was never approved, so text is exchanged as '
+     'Latin letters set in this font.'),
+    ('Character coverage is not language support.', 'Vietnamese tone marks, for example, fall '
+     'back to the base letter.'),
+    ('No capital sign.', 'RNIB provides one for exceptional cases, but its shape is in no source '
+     'this project has.'),
+]
+
+# Until a release exists, the primary download is the OTF set the site already serves, packed
+# with the licence. The file is written into the built site with fixed dates, so the same fonts
+# give the same bytes and the same ?v= on every build.
+FONT_SET = 'fonts/MoonUniform-OTF.zip'
+
+
+@pass_context
+def font_set(context):
+    """The address of the OTF set, relative to the page, versioned as asset() does."""
+    import zipfile
+    path = os.path.join(OUTPUT['dir'], FONT_SET)
+    if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        files = sorted(os.listdir(os.path.join(ROOT, 'fonts', 'otf')))
+        with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as archive:
+            for name, source in ([(f'otf/{n}', os.path.join(ROOT, 'fonts', 'otf', n)) for n in files]
+                                 + [('OFL.txt', os.path.join(ROOT, 'OFL.txt'))]):
+                # the fonts' own fixed build date, so the zip is as reproducible as they are
+                stamp = datetime.datetime.fromtimestamp(md.BUILD_EPOCH, datetime.timezone.utc)
+                info = zipfile.ZipInfo(f'MoonUniform/{name}', date_time=(
+                    stamp.year, stamp.month, stamp.day, stamp.hour, stamp.minute, stamp.second))
+                info.compress_type = zipfile.ZIP_DEFLATED
+                with open(source, 'rb') as f:
+                    archive.writestr(info, f.read())
+    with open(path, 'rb') as f:
+        digest = hashlib.sha256(f.read()).hexdigest()[:8]
+    return f'{context.get("TO_ROOT", "")}{FONT_SET}?v={digest}'
 
 
 # ---------------------------------------------------------------- the short forms
@@ -961,6 +1077,17 @@ LIVE_CLASSES = {features: css for _, features, css in LEVELS if features}
 def live_class(features):
     """The class that sets a live sample to the same level as the outline beside it."""
     return LIVE_CLASSES.get(features, '')
+
+
+def switch_options(levels):
+    """Levels as the switch macro's options: the name, the class, and the default checked."""
+    return [(name, css, not css) for name, _features, css in levels]
+
+
+# The front page's weight switch, from the builder's weight table; Bold is the one to emboss and
+# the one the masthead sets (#86).
+WEIGHT_OPTIONS = [(style, str(css_weight), style == 'Bold')
+                  for style, (_stroke, _dot, css_weight) in bm.WEIGHTS.items()]
 
 
 def write_sitemap(out_dir):
@@ -1066,7 +1193,10 @@ def main():
                        PLAIN=PLAIN, LEVELS=LEVELS, SAMPLES=SAMPLES,
                        WATERFALL_ROWS=WATERFALL_ROWS, WEIGHT_ROWS=WEIGHT_ROWS,
                        BASE_SIGNS=BASE_SIGNS, WANTED=WANTED, HISTORICAL_WORDS=HISTORICAL_WORDS,
-                       CSS_SAMPLE=CSS_SAMPLE, PAGE='', DOWNLOAD_URL=DOWNLOAD_URL,
+                       CSS_SAMPLE=CSS_SAMPLE, HTML_SAMPLE=HTML_SAMPLE, FEATURE_ROWS=FEATURE_ROWS,
+                       HOME_LEVELS=HOME_LEVELS, DOTTY_ROW=DOTTY_ROW, SPECIMEN_CARDS=SPECIMEN_CARDS,
+                       LIMITS=LIMITS, font_set=font_set, NAV=NAV, widest=widest,
+                       PAGE='', DOWNLOAD_URL=DOWNLOAD_URL,
                        SIZES=SIZES, SIZE_DEFAULT=SIZE_DEFAULT,
                        LOGOGRAM_ROWS=LOGOGRAM_ROWS, WORDSIGN_ROWS=WORDSIGN_ROWS,
                        ABBREVIATION_ROWS=ABBREVIATION_ROWS, SUFFIX_ROWS=SUFFIX_ROWS,
@@ -1074,6 +1204,8 @@ def main():
                        BOUNDARY_ROWS=BOUNDARY_ROWS, SHORTFORM_COUNTS=SHORTFORM_COUNTS,
                        CASES=CASES)
     env.filters['live_class'] = live_class
+    env.filters['switch_options'] = switch_options
+    env.globals['WEIGHT_OPTIONS'] = WEIGHT_OPTIONS
 
     os.makedirs(out_dir, exist_ok=True)
     OUTPUT['dir'] = out_dir
