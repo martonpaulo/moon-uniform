@@ -196,7 +196,6 @@ only list. Each row says why the check cannot pass today, and what would close i
 
 | Check | Kind | Why it is excluded |
 |---|---|---|
-| `googlefonts/glyphsets/shape_languages` | owner decision | The Arabic positional forms exist since [#54](https://github.com/martonpaulo/moon-uniform/issues/54), each drawn as its isolated sign. The check still asks for letters the font does not map: the tatweel (U+0640), which Unicode calls a letter, so an empty cell fails `empty_letters`, the Urdu ٹ ڈ ڑ, and the African Latin letters ɛ Ɛ ɔ Ɔ ɲ Ɲ ɓ Ɓ ɗ Ɗ ƙ Ƙ ƴ Ƴ ʼ of Bambara, Dyula, Fanti, Fulah, Hausa and Akuapem Twi. No Moon source gives them a sign. |
 | `googlefonts/description/min_length` | fontbakery defect | fontbakery 1.1.0 measures the label of its METADATA.pb type, not the file, so it fails for every family. `tests/google_fonts.py` checks the 200-byte floor on the real file. |
 | `googlefonts/metadata/includes_production_subsets` | network | Reads `fonts.google.com`, which the cloud network refuses; the gate must give the same answer on every machine. Run the profile without the exclusions on a network that reaches it before sending the request. |
 | `googlefonts/axes_match` | network | As the row above. |

@@ -66,6 +66,8 @@ CASES = [
     ("ɛɔɲɓɗƙƴ ƐƆƝƁƊƘƳ", "ha", G1, "moonE moonO moonN moonB moonD moonK moonY space moonE moonO moonN moonB moonD moonK moonY"),
     ("ʼthe", "en", G2, "moonApostrophe moonThe"),
     ("ٹڈڑ", "ar", G2, "moonL moonE.fina moonS.init"),
+    # the tatweel draws the neutral mark and still joins its neighbours (#54)
+    ("بـب", "ar", G2, "moonT.fina accentMark moonT.init"),
     # --- F09: word boundaries follow the whole repertoire, not a hand-written letter list
     ("aboutæ æabout aboutå abouté about1 1about", "en", G2,
      "moonA moonB moonO moonU moonT ae space ae moonA moonB moonO moonU moonT space "
@@ -125,9 +127,9 @@ for cp in LEGACY_ACCENTS:
     if pen.value:
         fails += 1; print(f'FAIL cmap: U+{cp:04X} must be an empty cell, but {name} has ink')
 # The accents ˆ ˇ, which Unicode calls modifier letters, share one small mark of one cell (#54).
-if not (cmap.get(0x2C6) == cmap.get(0x2C7) == 'accentMark' and hmtx['accentMark'][0] == 1000):
-    fails += 1; print('FAIL cmap: U+02C6 and U+02C7 must share the one-cell accentMark, got',
-                      cmap.get(0x2C6), cmap.get(0x2C7))
+if not (cmap.get(0x2C6) == cmap.get(0x2C7) == cmap.get(0x640) == 'accentMark' and hmtx['accentMark'][0] == 1000):
+    fails += 1; print('FAIL cmap: U+02C6, U+02C7 and the tatweel U+0640 must share the one-cell accentMark, got',
+                      cmap.get(0x2C6), cmap.get(0x2C7), cmap.get(0x640))
 # Everson's proposed block was never encoded, and the owner dropped it from the build (#54).
 proposed = [cp for cp in cmap if 0x1BEA0 <= cp <= 0x1BEFF]
 if proposed:

@@ -849,7 +849,7 @@ what was verified.
 
 ### 15.1 What the font contains
 
-Three static weights and a dot-matrix variant, 414 glyphs, 1343 code points. The font holds the 26
+Three static weights and a dot-matrix variant, 414 glyphs, 1344 code points. The font holds the 26
 letters, the two logograms, the digraph letters, three numeral systems and the letters with stroke.
 Its punctuation is that of the RNIB sheet plus Everson's conjectured signs. It also has the guide
 brackets and the dotted letters for mathematics, though no code point reaches the dotted letters
@@ -857,7 +857,7 @@ since Everson's proposed block left the cmap ([#54](https://github.com/martonpau
 switches. Greek, Cyrillic, Armenian and Arabic are mapped by the shape rule of §8, with what is
 attested separated from what is conjectured. The code points cover Google Fonts' Latin Core set.
 Moon has no sign for its 13 spacing accents: 11 set an empty cell, and ˆ and ˇ, which Unicode calls
-letters, set a short high bar that is not a Moon sign. The dotless ȷ is the J, the African Latin
+letters, set a short high bar that is not a Moon sign, as does the Arabic tatweel. The dotless ȷ is the J, the African Latin
 letters ɛ ɔ ɲ ɓ ɗ ƙ ƴ fall back to E O N B D K Y, and the Urdu ٹ ڈ ڑ follow ت د ر, all conjectures ([`font-reference.md`](font-reference.md#characters-moon-does-not-write)).
 
 ### 15.2 What was verified, and how

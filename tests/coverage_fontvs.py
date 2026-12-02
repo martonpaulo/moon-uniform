@@ -21,11 +21,7 @@ TARGET = ['ar', 'cs', 'de', 'el', 'en', 'es', 'fr', 'id', 'it', 'nl', 'pl', 'pt'
 
 # Code points deliberately absent from the cmap, with the reason. They are reported, never counted as
 # support, and they do not fail the run. Anything else missing does.
-EXCLUDED = {
-    0x0640: 'ARABIC TATWEEL: an elongation of the joining line, which a non-joining script has no use '
-            'for. Unicode calls it a letter, so mapping it to the zero-width glyph would make the font '
-            'claim a letter it does not draw (fontbakery empty_letters).',
-}
+EXCLUDED = {}   # none since the tatweel draws a mark (#54)
 
 
 def load():

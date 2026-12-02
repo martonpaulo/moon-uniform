@@ -262,7 +262,7 @@ form draws its isolated sign and that the digraph signs still form.
 
 ## Character coverage
 
-The font has 1343 code points, among them all of Google Fonts' Latin Core set. It covers 100 % of the fontvs.com sets for Arabic, Czech, German, Greek, English,
+The font has 1344 code points, among them all of Google Fonts' Latin Core set. It covers 100 % of the fontvs.com sets for Arabic, Czech, German, Greek, English,
 Spanish, French, Indonesian, Italian, Dutch, Polish, Portuguese, Russian, Turkish and Vietnamese
 (`tests/coverage_fontvs.py`). Hindi, Thai, Japanese, Korean and Chinese are out of scope: no Moon source covers those
 scripts. Besides the Moon signs, the font maps these:
@@ -294,8 +294,7 @@ Five different treatments, and the difference is deliberate.
 | :--- | :--- | :--- |
 | Zero-width `nothing` glyph | Harakat, combining marks, Greek breathings and accents, format controls, the soft hyphen, `^` and `~` | Invisible or purely combining in print too, so consuming them loses nothing |
 | Empty cell, the space glyph | The legacy spacing accents `` ` `` ´ ¨ ¯ ¸ ˜ ˘ ˙ ˚ ˛ ˝ | Google Fonts' Latin Core set asks for them, and Moon has no sign for them. Applications use them as ordinary punctuation, so each keeps one cell of the standard advance instead of vanishing (fontbakery `legacy_accents`), as an accented letter falls back to its base letter (owner, 2026-12-02, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)) |
-| Small mark, `accentMark` | The spacing accents ˆ (U+02C6) and ˇ (U+02C7) | No Moon sign. A minimal mark, so the letter is not blank: Unicode calls these two letters, and a letter must draw ink (fontbakery `empty_letters`). Both draw one short bar at the height of the high dot, the hyphen's bar moved up (owner, 2026-12-02, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)) |
-| Left out of the cmap | The Arabic tatweel ـ | Unicode classes it as a letter, and a font must not claim a letter it does not draw (fontbakery `empty_letters`). `tests/coverage_fontvs.py` records it as an explicit exclusion. Google Fonts' `shape_languages` check asks for it, so what it draws waits for the owner, as for ˆ and ˇ ([#54](https://github.com/martonpaulo/moon-uniform/issues/54)) |
+| Small mark, `accentMark` | The spacing accents ˆ (U+02C6) and ˇ (U+02C7), and the Arabic tatweel ـ (U+0640) | No Moon sign. A minimal mark, so the letter is not blank: Unicode calls these three letters, and a letter must draw ink (fontbakery `empty_letters`). Both draw one short bar at the height of the high dot, the hyphen's bar moved up. The tatweel lengthens a joining line, which Moon does not have, and still lets its neighbours take their joined forms (owner, 2026-12-02, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)) |
 
 ### Extensions (not attested in any Moon source; chosen for full print coverage)
 
