@@ -1339,7 +1339,7 @@ figcaption {
   white-space: nowrap;
 }
 
-/* The specimen box keeps room for a descender the Moon M does not have, so its ink sits above the
+/* The specimen box keeps room for a descender the Moon D does not have, so its ink sits above the
    middle. The nudge puts the ink's centre on the word's, and it is a margin rather than a transform
    because a transform would give the outline its own layer to be rasterised in. */
 .bar .mark .mn {

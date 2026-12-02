@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Draws the favicon from the font, so the mark and the typeface can never drift apart.
 
-The mark is the Moon M, which is what "Moon Uniform" starts with and one of the signs a reader
-learns first. Three things decide how it is drawn:
+The mark is the Moon D, a half circle that also reads as a crescent moon: one sign that names the
+project and shows the script (owner's choice, 2026-12-02, #89). Three things decide how it is drawn:
 
 * It carries its own ground. The first version was transparent, with a `prefers-color-scheme` rule
   to swap the ink, and that fails: a browser may resolve that query against the page, against the
   system, or not at all, and several surfaces — the bookmark bar, the address bar, a history list —
   composite an icon onto a plate of their own choosing. Tested against a light strip, a dark strip,
   mid grey and a coloured tab, only a self-contained tile is right on all four. So this is a piece
-  of type: the sign in paper, pressed into a block of ink.
+  of type: the sign in paper, pressed into a block of the site's accent green.
 * It fills the tile, and it is drawn heavier than the Bold weight it comes from. A tab is sixteen
   pixels across, and a line that is right at reading size disappears at that one, so the mark is
   thickened the way a rasteriser thickens a stem, and for the same reason.
@@ -30,14 +30,14 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, 'sources'))
 from build_moon import font_path  # noqa: E402
 
-GLYPH = 'moonM'
+GLYPH = 'moonD'
 SOURCE = font_path('Bold')
 CANVAS = 100          # the viewBox, square
 MARGIN = 20           # inside the tile, in the same units
 WEIGHT = 7            # added to the stroke, in the same units
 RADIUS = 22           # the tile's corner, matching the site's own
 
-INK = '#17130d'       # the block
+INK = '#1c5a49'       # the block: the site's --accent
 PAPER = '#fbf7ef'     # the sign pressed into it
 
 
