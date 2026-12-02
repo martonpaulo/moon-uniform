@@ -64,10 +64,9 @@ the existing one does not fit. Deviating is allowed, but deviating silently prod
 
 - Never edit `sources/moon.fea` or any file in `fonts/`: both are build output. Change the generator
   or the tables and rebuild. CI fails when a fresh build differs from what is committed.
-- A repertoire change is complete only when `make test` passes on the OTF, the TTF and the Dotty
-  variant. The 1927 comparison must also still report zero mismatches.
-- Do not let two distinct signs collapse into one shape in any released variant. A dot-matrix or
-  reduced output that loses a distinction is experimental until the distinction is restored. It
+- A repertoire change is complete only when `make test` passes on the OTF and the TTF. The 1927
+  comparison must also still report zero mismatches.
+- Do not let two distinct signs collapse into one shape in any released variant. A reduced output that loses a distinction is experimental until the distinction is restored. It
   says so where a reader can see it.
 - Keep conjecture visible. A mapping without a source is labelled in the catalogue and in
   `docs/font-reference.md`, never presented as attested.

@@ -6,7 +6,6 @@
    - each set, turned on, reaches the live text: its tag is in the output's font-feature-settings,
      together with the chosen level's own features (an inline value replaces the class's);
    - turned off again, the inline value is gone and the level's class sets the text alone;
-   - Dotty in the weight menu sets the text in Moon Uniform Dotty, and Regular sets it back;
    - the sentence repeated from Short forms is gone.
 
    Usage: node tests/try_page.js [build/site]
@@ -51,16 +50,11 @@ const SETS = ['ss01', 'ss02', 'ss03', 'ss04', 'ss05', 'ss06', 'ss07'];
     }
   }
 
-  await page.selectOption('#weight', 'dotty');
-  if (!(await style()).family.includes('Moon Uniform Dotty')) { problems.push('Dotty: the text is not set in Moon Uniform Dotty'); }
-  await page.selectOption('#weight', '400');
-  if ((await style()).family.includes('Dotty')) { problems.push('Regular after Dotty: still Dotty'); }
-
   const text = await page.textContent('main');
   if (/each\s+cell\s+saved/i.test(text)) { problems.push('the sentence repeated from Short forms is still there'); }
 
   await browser.close();
   problems.forEach((line) => console.log(line));
   if (problems.length) { console.log(`${problems.length} problem(s)`); process.exit(1); }
-  console.log(`try page: ${SETS.length} alternates with every level, Dotty, pass`);
+  console.log(`try page: ${SETS.length} alternates with every level, pass`);
 })();

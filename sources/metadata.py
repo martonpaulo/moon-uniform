@@ -20,7 +20,6 @@ with open(PATH, encoding='utf-8') as _f:
 VERSION = DATA['version']
 
 FAMILY = DATA['family']
-DOTTY_FAMILY = DATA['dottyFamily']
 STYLES = tuple(DATA['styles'])
 FORMATS = tuple(DATA['formats'])
 FEATURES = tuple(DATA['features'])
@@ -54,7 +53,6 @@ DOWNLOAD_URL = DATA['downloadUrl']
 GOOGLE_FONTS_DATE_ADDED = DATA['googleFontsDateAdded']
 
 DESCRIPTION = DATA['description']
-DOTTY_DESCRIPTION = DATA['dottyDescription']
 
 COPYRIGHT = f'Copyright {COPYRIGHT_YEAR} {COPYRIGHT_HOLDER} ({REPOSITORY})'
 

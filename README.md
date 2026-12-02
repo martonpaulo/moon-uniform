@@ -51,9 +51,9 @@ embossing, and type ordinary English.
 | :--- | :--- |
 | `make validate` | Runs the full gate continuous integration runs: rebuilds and compares the committed fonts and generated files, runs the test suite, the fontbakery and OTS checks, and builds the proofs, specimens and site |
 | `make all` | Builds and tests: builds every binary into `fonts/`, then the whole test suite |
-| `make build` | Builds the feature file, three weights in OTF, TTF and WOFF2, the Dotty variant in OTF and TTF, and the UFO and designspace sources. Run it after changing anything in `sources/` |
+| `make build` | Builds the feature file, three weights in OTF, TTF and WOFF2, the braille transport table, and the UFO and designspace sources. Run it after changing anything in `sources/` |
 | `make gftools` | Builds every family from the UFOs with `gftools builder sources/config.yaml` into `build/gftools/`, the way Google Fonts builds; needs `gftools` in its own environment |
-| `make test` | Runs the regression, 1927-page, layout, dot-matrix, metadata, Google Fonts file, wanted-list, SEO and repository-link contracts |
+| `make test` | Runs the regression, 1927-page, layout, braille transport, metadata, Google Fonts file, wanted-list, SEO and repository-link contracts |
 | `make coverage` | Confirms that every target language still reaches full character coverage. Run it before a release |
 | `make site` | Assembles the specimen site into `build/site/`, with its sitemap and `robots.txt` |
 | `make specimens` | Checks in Chromium and WebKit that each page shows its specimens as live text, and as drawings where the browser does not apply the rules; needs Node and Playwright |
@@ -63,11 +63,11 @@ embossing, and type ordinary English.
 | `make banner` | Redraws `docs/figures/banner.png`, the name over the alphabet, from the current build |
 | `make social-card` | Renders the card at the top of this README; needs Playwright and ImageMagick |
 | `make wanted` | Rewrites this README's copy of the wanted list from `docs/materials.md` |
-| `make features`, `make fonts`, `make dotty` | Build one stage of `make build` on its own |
+| `make features`, `make fonts`, `make transport` | Build one stage of `make build` on its own |
 | `make clean` | Deletes `build/`, with the generated proofs, sheets and assembled site, and the Python caches |
-| `fontbakery check-universal fonts/ttf/MoonUniform-*.ttf` | Checks the TrueType binaries of one family before a release; Dotty's run is `fonts/ttf/MoonUniformDotty-*.ttf` |
-| `fontbakery check-universal --exclude-checkid=opentype/monospace fonts/otf/MoonUniform-*.otf` | Checks the CFF binaries, one family per run, because fontbakery reads a whole run as one family and reports Dotty's deliberate differences as faults; `opentype/monospace` crashes on CFF ([fontbakery issue 4829](https://github.com/fonttools/fontbakery/issues/4829)) and the TrueType run covers the same ground |
-| `make font-checks` | Runs fontbakery's `googlefonts` profile on the family staged for Google Fonts, the `universal` profile once per family and format as above, and OTS over every binary, one file per run |
+| `fontbakery check-universal fonts/ttf/MoonUniform-*.ttf` | Checks the TrueType binaries before a release |
+| `fontbakery check-universal --exclude-checkid=opentype/monospace fonts/otf/MoonUniform-*.otf` | Checks the CFF binaries; `opentype/monospace` crashes on CFF ([fontbakery issue 4829](https://github.com/fonttools/fontbakery/issues/4829)) and the TrueType run covers the same ground |
+| `make font-checks` | Runs fontbakery's `googlefonts` profile on the family staged for Google Fonts, the `universal` profile once per format as above, and OTS over every binary, one file per run |
 | `python -m ots fonts/otf/MoonUniform-Regular.otf` | Sanitises one binary per run, so loop over the files rather than passing several |
 
 `make` uses `.venv/bin/python` when it exists and `python3` otherwise, and continuous integration runs `make validate`, failing when the committed fonts no longer match the sources.
@@ -101,8 +101,8 @@ This repository holds no credentials, a local build reads none, and the workflow
   the forms traced on a Possum Moonwriter, all as switchable alternates.
 - **Covers the adaptations Moon had.** Greek, Cyrillic, Armenian and Arabic, with what is attested
   kept apart from what is a guess.
-- **Produces what a transcriber needs.** Three weights and a dot-matrix variant for braille
-  embossers. A braille transport encoding and printable specimen sheets for swell paper. A page
+- **Produces what a transcriber needs.** Three weights, a braille transport encoding and
+  printable specimen sheets for swell paper. A page
   composer for the historical alternating-line layout.
 
 On the web, load the WOFF2 and switch levels with feature settings:
@@ -144,7 +144,7 @@ Laid out the way font projects are, so anyone who has seen one knows where to lo
 | [`sources/`](sources/) | Glyph generator, data tables, feature generator, metadata loader, generated `moon.fea`, the generated UFO and designspace sources and the `gftools` recipe |
 | [`fonts/otf/`](fonts/otf/), [`fonts/ttf/`](fonts/ttf/), [`fonts/webfonts/`](fonts/webfonts/) | The compiled fonts, one folder per format |
 | [`tools/`](tools/) | Proof sheet, specimen sheets, page composer, site builder, font comparison |
-| [`tests/`](tests/) | Regression, the 1927 comparison, layout, dot-matrix, metadata and coverage |
+| [`tests/`](tests/) | Regression, the 1927 comparison, layout, braille transport, metadata and coverage |
 | [`site/`](site/) | The specimen site's templates |
 | [`docs/`](docs/) | Catalogue, product definition, font manual, sources, figures |
 | `build/` | Generated proofs, sheets and the assembled site; never committed |
@@ -218,7 +218,7 @@ a copy, or work at one of these institutions, [get in touch](mailto:info@martonp
 - **Not validated by touch.** Stroke weights and cell sizes are typographic decisions. No Moon
   reader has tested them on paper, and no such test is planned. Braille norms are not Moon norms.
 - **Not validated in relief.** No embossed print, swell-paper sheet or other raised output of the
-  fonts, the dot-matrix variant or the specimen sheets has been made and checked.
+  fonts or the specimen sheets has been made and checked.
 - **Not validated on Windows.** The fonts have been checked on macOS only. No Windows application,
   browser or DirectWrite rendering has been tested.
 - **Moon is not in Unicode.** The 2011 proposal was never approved, so exchanging text relies on

@@ -8,8 +8,7 @@ shows. For each specimen on every built page this reads what a browser reads, as
 - the text and its `lang`;
 - the features: the level class's font-feature-settings, read from site/static/site.css, or the
   inline font-feature-settings;
-- the weight: the inline font-weight, else the 400 of `.mn__text`; an inline font-family of Moon
-  Uniform Dotty sets the dotted family;
+- the weight: the inline font-weight, else the 400 of `.mn__text`;
 
 shapes it with HarfBuzz, the script left for HarfBuzz to infer from the text as a browser does,
 and expects that glyph sequence, drawn, to be the drawing's path, and its advance to be the
@@ -61,8 +60,6 @@ def features_of(classes, style, levels):
 
 
 def weight_of(style):
-    if re.search(r"font-family:'" + re.escape(sa.md.DOTTY_FAMILY) + "';", style):
-        return sa.DOTTY   # the dotted family, one style (#86)
     rule = re.search(r'font-weight:(\d+);', style)
     value = int(rule.group(1)) if rule else 400
     return next((name for name, css in sa.CSS_WEIGHTS.items() if css == value), None)

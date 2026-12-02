@@ -96,11 +96,10 @@
   <h3>The alphabet</h3>
   <div class="chars chars--alphabet">{{ grid('ABCDEFGHIJKLMNOPQRSTUVWXYZ', features=PLAIN) }}</div>
 
-  <h3>Three weights, and Dotty</h3>
+  <h3>Three weights</h3>
   <p class="note">Only the line's thickness changes between the weights, because the line is what
-    the finger follows. Dotty sets the same shapes as a 5 × 5 pattern of dots, as a braille
-    machine prints Moon.</p>
-  {{ ui.steps(WEIGHT_ROWS + [DOTTY_ROW], stacked=True) }}
+    the finger follows.</p>
+  {{ ui.steps(WEIGHT_ROWS, stacked=True) }}
 
   <h3>Short forms and alternates</h3>
   <div class="cards cards--specimens">

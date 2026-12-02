@@ -1,7 +1,7 @@
-# Moon Uniform build: features -> fonts -> dotty variant -> tests -> proofs
+# Moon Uniform build: features -> fonts -> braille transport -> tests -> proofs
 PY ?= $(shell test -x .venv/bin/python && echo .venv/bin/python || echo python3)
 
-.PHONY: all validate check-generated font-checks google-fonts build gftools features fonts dotty test proof coverage specimen boustrophedon banner social-card wanted site selection specimens try-page clean
+.PHONY: all validate check-generated font-checks google-fonts build gftools features fonts transport test proof coverage specimen boustrophedon banner social-card wanted site selection specimens try-page clean
 
 all: build test
 
@@ -54,8 +54,6 @@ check-generated:
 	@untracked="$$(git ls-files --others --exclude-standard -- $(GENERATED))"; \
 		if [ -n "$$untracked" ]; then echo "$$untracked"; echo "generated files not tracked"; exit 1; fi
 
-# One invocation per family: fontbakery treats everything in a run as one family, so checking
-# Moon Uniform and Moon Uniform Dotty together reports their deliberate differences as faults.
 # opentype/monospace crashes on CFF fonts (fontbakery issue 4829: KeyError 'glyf'), and an ERROR
 # fails the run; the TTFs cover the same check, so the OTF runs exclude it. ots takes one file per
 # run: given several it checks the first and ignores the rest, or refuses outright, depending on
@@ -67,9 +65,7 @@ UNIVERSAL := $(PY) -m fontbakery check-universal --no-progress --error-code-on F
 font-checks:
 	$(PY) tools/google_fonts.py --stage build/google-fonts --check
 	$(UNIVERSAL) fonts/ttf/MoonUniform-*.ttf
-	$(UNIVERSAL) fonts/ttf/MoonUniformDotty-*.ttf
 	$(UNIVERSAL) --exclude-checkid=opentype/monospace fonts/otf/MoonUniform-*.otf
-	$(UNIVERSAL) --exclude-checkid=opentype/monospace fonts/otf/MoonUniformDotty-*.otf
 	for font in fonts/otf/*.otf fonts/ttf/*.ttf fonts/webfonts/*.woff2; do \
 		$(PY) -m ots "$$font" || exit 1; \
 	done
@@ -82,7 +78,7 @@ google-fonts:
 
 # 'build' is the one-command build every font repository is expected to have. It also writes the
 # UFO and designspace sources under sources/ that gftools reads (#85).
-build: features fonts dotty
+build: features fonts transport
 
 # The Google Fonts build: gftools builder (fontmake underneath) compiles every family from the
 # committed UFOs into build/gftools/, without this repository's Python. gftools is not in
@@ -97,17 +93,16 @@ features:
 fonts:
 	$(PY) sources/build_moon.py
 
-dotty:
-	$(PY) sources/build_dotty.py
+transport:
+	$(PY) sources/braille_transport.py
 
 test:
 	$(PY) tests/regression.py
 	$(PY) tests/regression.py fonts/ttf/MoonUniform-Regular.ttf
 	$(PY) tests/regression.py fonts/otf/MoonUniform-Bold.otf
-	$(PY) tests/regression.py fonts/otf/MoonUniformDotty-Regular.otf
 	$(PY) tests/compare_1927.py
 	$(PY) tests/layout.py
-	$(PY) tests/dot_matrix.py
+	$(PY) tests/braille_transport.py
 	$(PY) tests/metadata.py
 	$(PY) tests/ufo_sources.py
 	$(PY) tests/google_fonts.py
@@ -165,7 +160,7 @@ selection: site
 specimens: site
 	node tests/specimens.js build/site
 
-# The Try it page sets every stylistic set with every level, and Dotty (#95). A real browser, so it
+# The Try it page sets every stylistic set with every level (#95). A real browser, so it
 # runs beside make validate like selection.
 try-page: site
 	node tests/try_page.js build/site

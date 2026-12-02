@@ -4,7 +4,7 @@ that own them (#97).
 
 - the excerpt is the opening of tests/fixtures/moon_magazine_1927_p42.txt, word for word, and
   every word is set in Moon at the level of the 1927 books;
-- the braille transport sample is what sources/build_dotty.py encodes for the text it names;
+- the braille transport sample is what sources/braille_transport.py encodes for the text it names;
 - the citation names the title, the version and the repository of CITATION.cff;
 - the page points at CITATION.cff, CHANGELOG.md and the transport table.
 
@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 sys.path.insert(0, os.path.join(ROOT, 'sources'))
 
 import site_assets as sa  # noqa: E402
-import build_dotty  # noqa: E402
+import braille_transport  # noqa: E402
 
 
 def main():
@@ -55,9 +55,9 @@ def main():
         if not levels or any(level != sa.LIVE_CLASSES[sa.LEVEL_1927] for level in levels):
             problems.append('research: the Moon excerpt is not set at the level of the 1927 books')
 
-    sample = build_dotty.text_to_braille(sa.TRANSPORT_TEXT)
+    sample = braille_transport.text_to_braille(sa.TRANSPORT_TEXT)
     if f'<span class="braille" lang="en-Brai">{sample}</span>' not in page:
-        problems.append(f'research: no braille transport of "{sa.TRANSPORT_TEXT}" as build_dotty.py encodes it')
+        problems.append(f'research: no braille transport of "{sa.TRANSPORT_TEXT}" as braille_transport.py encodes it')
 
     cite = re.search(r'<p class="cite[^"]*">(.*?)</p>', page, re.S)
     cite = html.unescape(cite.group(1)) if cite else ''

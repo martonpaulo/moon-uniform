@@ -12,8 +12,7 @@
 Both files are generated, never edited: `make validate` rebuilds them and fails when the committed
 copy differs, so they cannot drift from metadata.json. Every value comes from metadata.json through
 sources/metadata.py, except each style's weight, which is read from the binary's OS/2 table so the
-file states what the font says. Only the Moon Uniform family is submitted; Moon Uniform Dotty is
-not part of the request.
+file states what the font says.
 
 The format is the text form of Google Fonts' FamilyProto (google/fonts, `fonts_public.proto`), in
 the field order their own tooling writes. `date_added` is the date the request was prepared, from

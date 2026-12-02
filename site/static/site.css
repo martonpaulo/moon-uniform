@@ -49,16 +49,6 @@
        url("../fonts/otf/MoonUniform-Bold.otf") format("opentype");
 }
 
-/* The dotted family, one style. Only a page that sets text in it fetches it: the front page's
-   Dotty row (#86). */
-@font-face {
-  font-family: "Moon Uniform Dotty";
-  font-weight: 400;
-  font-display: block;
-  src: url("../fonts/webfonts/MoonUniformDotty-Regular.woff2") format("woff2"),
-       url("../fonts/otf/MoonUniformDotty-Regular.otf") format("opentype");
-}
-
 
 /* ---------------------------------------------------------------------------
    Tokens

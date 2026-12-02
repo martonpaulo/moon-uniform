@@ -849,7 +849,7 @@ what was verified.
 
 ### 15.1 What the font contains
 
-Three static weights and a dot-matrix variant, 403 glyphs, 1344 code points. The font holds the 26
+Three static weights, 403 glyphs, 1344 code points. The font holds the 26
 letters, the two logograms, the digraph letters, three numeral systems and the letters with stroke.
 Its punctuation is that of the RNIB sheet plus Everson's conjectured signs. It also has the guide
 brackets. The dotted letters for mathematics and the turned Q are recorded here but not drawn: their
@@ -865,9 +865,9 @@ letters ɛ ɔ ɲ ɓ ɗ ƙ ƴ fall back to E O N B D K Y, and the Urdu ٹ ڈ ڑ f
 | Claim | How it is checked | Result |
 |---|---|---|
 | The contraction rules reproduce real Moon | `tests/compare_1927.py` shapes the reconstructed text of page 42 of the May 1927 magazine and compares it with Everson's transcription | 179 words, zero mismatches |
-| Behaviour does not regress | `tests/regression.py`: 46 cases, each with its expected glyph sequence written before the run, on the OTF, the TTF, the Bold and the Dotty variant | passes |
+| Behaviour does not regress | `tests/regression.py`: 46 cases, each with its expected glyph sequence written before the run, on the OTF, the TTF and the Bold | passes |
 | The page tools preserve reading order and fit the page | `tests/layout.py` | passes |
-| No reduction merges two different signs | `tests/dot_matrix.py` | passes |
+| The braille transport gives each sign its own code | `tests/braille_transport.py` | passes |
 | Character coverage | `tests/coverage_fontvs.py`, reproducing the fontvs.com calculation | 100 % for the fifteen languages of that set |
 | Binary sanity | `fontbakery check-opentype`, `python -m ots` | no failures |
 

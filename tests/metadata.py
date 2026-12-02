@@ -39,7 +39,7 @@ def check_binaries():
         font = TTFont(path)
         n = names(font)
         base = os.path.basename(path)
-        family = md.DOTTY_FAMILY if 'Dotty' in base else md.FAMILY
+        family = md.FAMILY
         style = base.rsplit('-', 1)[1].replace('.otf', '')
 
         check(n.get(0) == md.COPYRIGHT, f'{base}: copyright is {n.get(0)!r}')
@@ -57,14 +57,13 @@ def check_binaries():
         # Regular and Bold carry none: name IDs 1 and 2 already name them (googlefonts/font_names, #54).
         if style in ('Regular', 'Bold'):
             check(16 not in n and 17 not in n, f'{base}: carries name ID 16 or 17')
-        elif family == md.FAMILY:
+        else:
             check(n.get(16) == md.FAMILY and n.get(17) == style,
                   f'{base}: typographic names are {n.get(16)!r}, {n.get(17)!r}')
         # PANOSE Latin Pictorial, monospaced (#54): the font draws signs, not Latin text.
-        if family == md.FAMILY:
-            panose = font['OS/2'].panose
-            check((panose.bFamilyType, panose.bProportion) == (5, 3),
-                  f'{base}: PANOSE family {panose.bFamilyType}, spacing {panose.bProportion}')
+        panose = font['OS/2'].panose
+        check((panose.bFamilyType, panose.bProportion) == (5, 3),
+              f'{base}: PANOSE family {panose.bFamilyType}, spacing {panose.bProportion}')
         # head.fontRevision is a 16.16 fixed-point number, so 0.7 stores as 0.69999...
         check(abs(font['head'].fontRevision - float(md.VERSION)) < 1 / 65536,
               f'{base}: head.fontRevision is {font["head"].fontRevision}')

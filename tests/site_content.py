@@ -8,7 +8,7 @@ the manual. And the built pages must carry each item their issue asked for, read
 - the keyboard map: KEY_MAP names exactly the keys of the document's keyboard map;
 - the extensions: EXTENSIONS holds exactly the print signs of the document's Extensions table;
 - the Alphabet page: the keyboard map, every extension and every script letter as a cell, every
-  stylistic set set with and without itself, Dotty among the weights, an Arabic sample, and a link
+  stylistic set set with and without itself, an Arabic sample, and a link
   to every printable sheet, each of which exists in the built site.
 
 Run it after `make site`; `make validate` does.
@@ -116,8 +116,6 @@ def alphabet_problems(page):
             problems.append(f'alphabet: no row for {tag}')
         elif f"'{tag}' 1" not in row.group(1) or labels(row.group(1)).count(sample) != 2:
             problems.append(f'alphabet: the {tag} row does not set "{sample}" with and without the set')
-    if f"font-family:'{sa.md.DOTTY_FAMILY}'" not in page:
-        problems.append(f'alphabet: no specimen set in {sa.md.DOTTY_FAMILY}')
     if not re.search(r'class="mn__text[^"]*" lang="ar"', page):
         problems.append('alphabet: no Arabic sample')
     sheets = re.findall(r'href="((?:\.\./)*sheets/([^"?]+\.pdf))\?v=', page)

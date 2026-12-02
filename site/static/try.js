@@ -39,11 +39,7 @@
     output.style.fontFeatureSettings = sets.length
       ? [levels[level]].concat(sets).filter(Boolean).join(', ') : '';
     var w = weight ? weight.value : chosen('weight');
-    // Dotty is a family of its own with one style, not a weight of Moon Uniform.
-    var option = weight ? weight.options[weight.selectedIndex] : null;
-    var family = option ? option.getAttribute('data-family') : null;
-    output.style.fontFamily = family ? '"' + family + '"' : '';
-    if (family) { output.style.fontWeight = '400'; } else if (w) { output.style.fontWeight = w; }
+    if (w) { output.style.fontWeight = w; }
   }
 
   input.addEventListener('input', render);

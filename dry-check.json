@@ -19,9 +19,6 @@
    "site/static/try.js": {
     "number": 1
    },
-   "sources/build_dotty.py": {
-    "number": 29
-   },
    "sources/build_moon.py": {
     "number": 333
    },

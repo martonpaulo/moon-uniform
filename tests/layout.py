@@ -157,8 +157,7 @@ for path in sorted(glob.glob(os.path.join(ROOT, 'fonts', 'otf', '*.otf')) +
           f'{name}: the line is {hhea.ascent - hhea.descent} units, under 1.2 UPM')
     check(os2.usWinAscent >= head.yMax and os2.usWinDescent >= -head.yMin,
           f'{name}: win metrics {os2.usWinAscent}/{os2.usWinDescent} clip the ink {head.yMax}/{head.yMin}')
-    if 'Dotty' not in name:
-        family_lines.add(line)
+    family_lines.add(line)
 check(len(family_lines) == 1, f'the weights do not share one line: {sorted(family_lines)}')
 
 print(f'{"FAIL" if failures else "PASS"}: layout contracts ({len(failures)} failures)')

@@ -150,11 +150,10 @@
   <div class="flow">
     <h2>The line is what the finger follows</h2>
     <p>The shapes are the same in all three weights. Only the thickness of the line changes, from
-      70 units to 130 in a cell of 1000. There is also {{ meta.DOTTY_FAMILY }}, which turns the
-      same shapes into a 5 × 5 pattern of dots, for braille machines and pin displays.</p>
+      70 units to 130 in a cell of 1000.</p>
   </div>
 
-  {{ ui.steps(WEIGHT_ROWS + [DOTTY_ROW], stacked=True) }}
+  {{ ui.steps(WEIGHT_ROWS, stacked=True) }}
 
 {% endcall %}
 

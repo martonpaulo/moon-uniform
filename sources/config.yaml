@@ -4,7 +4,6 @@
 # family is built static only.
 sources:
   - MoonUniform.designspace
-  - MoonUniformDotty-Regular.ufo
 buildVariable: false
 buildStatic: true
 buildOTF: true

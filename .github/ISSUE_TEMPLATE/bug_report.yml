@@ -50,7 +50,6 @@ body:
         - OTF
         - TTF
         - WOFF2
-        - Dot-matrix variant
         - Built from source
     validations:
       required: true

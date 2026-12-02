@@ -74,7 +74,7 @@ Every one of these already runs. The point is that a release must not skip them.
 | Check | Command | What it catches |
 |---|---|---|
 | The sources still produce the committed fonts | `make build` then `tools/compare_fonts.py` | A binary edited by hand, or a build that drifted from its sources |
-| Behaviour has not regressed | `make test` | A rule change that broke a contraction, the page layout, or the dot-matrix distinctions |
+| Behaviour has not regressed | `make test` | A rule change that broke a contraction, the page layout, or the braille transport |
 | The historical page still reproduces | `tests/compare_1927.py` | The rules stopped matching real Moon. Zero mismatches or it is not a release |
 | The metadata agrees with itself | `tests/metadata.py` | The binaries, the documents and `metadata.json` disagreeing about the version, the names or the contact |
 | The binaries are well formed | `fontbakery check-universal --error-code-on FAIL` | Name-table, metric and table faults that break a font in one application and not another |
@@ -98,7 +98,7 @@ and the version never moves because a build ran.
 ## 6. What a release contains
 
 `.github/workflows/release.yml` assembles it. It holds the OTF, TTF and WOFF2 files for all three
-weights, and the OTF and TTF of the Dotty variant. It also holds `OFL.txt`, `FONTLOG.txt`,
+weights. It also holds `OFL.txt`, `FONTLOG.txt`,
 `AUTHORS.txt`, `CONTRIBUTORS.txt`, the CC BY licence, the README and the changelog. The fonts are unsigned, which
 is correct: fonts are data and carry no code signature.
 
@@ -148,8 +148,7 @@ folder of `google/fonts` carries. `tools/google_fonts.py` writes both from `meta
 built TTFs. `METADATA.pb` gives the category `MONOSPACE` and the classifications `MONOSPACE` and
 `SYMBOLS`, since the font draws signs, not Latin text (owner, 2026-12-02,
 [#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
-`make validate` writes them again and fails when the committed copy differs. Only the
-Moon Uniform family is submitted. Moon Uniform Dotty is not part of the request.
+`make validate` writes them again and fails when the committed copy differs.
 
 ### The gftools build
 
@@ -157,7 +156,7 @@ Google Fonts builds a family with `gftools builder` and labels a submission with
 build "missing sources" ([google/fonts#11525](https://github.com/google/fonts/issues/11525)). So
 `make build` writes, beside the Python that stays the true source:
 
-- `sources/MoonUniform-Light.ufo`, `-Regular.ufo`, `-Bold.ufo` and `sources/MoonUniformDotty-Regular.ufo`,
+- `sources/MoonUniform-Light.ufo`, `-Regular.ufo` and `-Bold.ufo`,
   each read back from the CFF font just compiled. Each UFO holds the outlines (cubic, as Google Fonts
   reviewers ask, [google/fonts#10635](https://github.com/google/fonts/issues/10635)), advances,
   characters, name and metric values. It also holds `moon.fea` as `features.fea`.

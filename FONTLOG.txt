@@ -16,8 +16,7 @@ features, and cites the source of every sign it contains.
 
 The family has three static weights — Light, Regular and Bold — which differ in
 stroke thickness rather than in shape, because in Moon the stroke is what the
-finger follows. A companion family, Moon Uniform Dotty, resamples the same
-outlines onto a 5x5 dot matrix for pin displays and embossers.
+finger follows.
 
 Every outline is generated from geometric primitives in sources/build_moon.py
 inside a 700x700 body on a 1000-unit cell; no glyph is drawn by hand and there
@@ -42,6 +41,9 @@ ChangeLog
 ---------
 
 The full history is in CHANGELOG.md, which this section summarises.
+
+2 December 2026 (Marton Paulo) Moon Uniform (unreleased)
+- Moon Uniform Dotty, the 5x5 dot-matrix family, is removed from the project.
 
 1 December 2026 (Marton Paulo) Moon Uniform (unreleased)
 - The licence no longer reserves the font name "Moon Uniform": Google Fonts

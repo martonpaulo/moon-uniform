@@ -14,7 +14,7 @@
   issue tracker match the public Pages site. Every workflow runs on GitHub-hosted runners, never a
   self-hosted one, because a public repository runs pull-request code.
 - Public identifiers: font family `Moon Uniform`. PostScript names `MoonUniform-Light`,
-  `MoonUniform-Regular`, `MoonUniform-Bold`, `MoonUniformDotty-Regular`
+  `MoonUniform-Regular`, `MoonUniform-Bold`. Dotty removed, owner 2026-12-02, [#54](https://github.com/martonpaulo/moon-uniform/issues/54).
 - Landing page: `https://moonuniform.martonpaulo.com/`, live since 2026-09-06. The specimen
   site lives in `site/`, is assembled by `make site` and is deployed by `.github/workflows/deploy.yml`.
   The site is public, and the repository matches it once its visibility is public ([#8](https://github.com/martonpaulo/moon-uniform/issues/8)).

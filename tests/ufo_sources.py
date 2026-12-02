@@ -55,7 +55,7 @@ def points(draw):
 
 
 ufos = sorted(glob.glob(os.path.join(SOURCES, '*.ufo')))
-check(len(ufos) == 4, f'expected four UFOs (three weights and Dotty), found {len(ufos)}')
+check(len(ufos) == 3, f'expected three UFOs, one per weight, found {len(ufos)}')
 for path in ufos:
     name = os.path.basename(path)[:-len('.ufo')]
     font = TTFont(os.path.join(ROOT, 'fonts', 'otf', name + '.otf'))

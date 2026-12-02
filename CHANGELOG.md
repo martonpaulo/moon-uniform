@@ -17,6 +17,9 @@ Changes that meet the Google Fonts requirements
   apostrophe sign, and the Urdu ٹ ڈ ڑ → the signs of ت د ر with their positional forms. 1344 code points.
 
 ### Removed
+- Moon Uniform Dotty, the 5×5 dot-matrix family, by the owner's decision: its fonts, UFO source,
+  builder, tests and site specimens are gone. The 3×3 braille transport stays, now built by
+  `sources/braille_transport.py`.
 - Everson's proposed block, U+1BEA0 to U+1BEFF, is no longer in the cmap: Unicode never assigned
   it. The dotted letters for mathematics and the turned Q, which only that block reached, left the
   font with it. The catalogue still records both signs.

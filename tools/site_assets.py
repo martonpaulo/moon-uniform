@@ -55,15 +55,10 @@ from shaping import open_font, parse_features, shape as shape_glyphs  # noqa: E4
 _fonts = {}
 
 
-DOTTY = 'Dotty'   # the "weight" a specimen names to be set in Moon Uniform Dotty (#86)
-
-
 def load(weight):
-    """One TTFont and one HarfBuzz font per weight, kept for the whole run. DOTTY is the dotted
-    family, which has one style."""
+    """One TTFont and one HarfBuzz font per weight, kept for the whole run."""
     if weight not in _fonts:
-        path = bm.font_path(family=md.DOTTY_FAMILY) if weight == DOTTY else bm.font_path(weight)
-        _fonts[weight] = open_font(path)
+        _fonts[weight] = open_font(bm.font_path(weight))
     return _fonts[weight]
 
 
@@ -163,10 +158,7 @@ def moon(text, lang='en', features='', weight='Regular'):
            f'preserveAspectRatio="xMinYMid meet" focusable="false" aria-hidden="true">'
            f'<path fill="currentColor" d="{path}"/></svg>')
     css, style = feature_markup(features)
-    if weight == DOTTY:
-        # single quotes: the style is written inside a double-quoted attribute
-        style += f"font-family:'{md.DOTTY_FAMILY}';"
-    elif weight != 'Regular':
+    if weight != 'Regular':
         style += f'font-weight:{CSS_WEIGHTS[weight]};'
     live = (f'<span class="mn__text{css}" lang="{html.escape(lang)}" aria-hidden="true"'
             + (f' style="{style}"' if style else '') + f'>{html.escape(text)}</span>')
@@ -366,7 +358,7 @@ def spec():
         # the pre-release is said once, under the downloads (#86)
         ('Version', md.VERSION + (f', released {md.RELEASED}' if md.RELEASED else '')),
         ('Foundry', md.FOUNDRY),
-        ('Styles', ', '.join(md.STYLES) + f', and {md.DOTTY_FAMILY}'),
+        ('Styles', ', '.join(md.STYLES)),
         ('Formats', ', '.join(md.FORMATS)),
         ('Character set', f'{facts["codepoints"]} code points, {facts["glyphs"]} glyphs'),
         ('Scripts', ', '.join(md.SCRIPTS)),
@@ -893,13 +885,13 @@ def citation():
 
 
 # The braille transport of a short text, as tools and embossers receive it: two braille cells for
-# each Moon cell, from sources/build_dotty.py's own table (#97).
+# each Moon cell, from sources/braille_transport.py's own table (#97).
 TRANSPORT_TEXT = 'the moon'
 
 
 def transport_sample():
-    import build_dotty
-    return build_dotty.text_to_braille(TRANSPORT_TEXT)
+    import braille_transport
+    return braille_transport.text_to_braille(TRANSPORT_TEXT)
 
 
 # The eight base shapes, with the names the RNIB teaching manual gives them: five that make four
@@ -990,7 +982,7 @@ SIZE_DEFAULT = 48
 
 # The sample the "use on the web" section shows. Here rather than in the template, because the
 # template is markup and this is content the highlighter has to receive exactly as written. One
-# @font-face per weight from the builder's table and one for Dotty, then the rule that uses them: the
+# @font-face per weight from the builder's table, then the rule that uses them: the
 # sample it replaced declared a face and never set any text in it (#86).
 def font_face(family, file, css_weight):
     return (f'@font-face {{\n  font-family: "{family}";\n'
@@ -1001,9 +993,7 @@ def font_face(family, file, css_weight):
 CSS_SAMPLE = '\n'.join(
     [font_face(md.FAMILY, md.psname(style), css_weight)
      for style, (_stroke, _dot, css_weight) in bm.WEIGHTS.items()]
-    + [font_face(md.DOTTY_FAMILY, md.psname('Regular', md.DOTTY_FAMILY), 400), '',
-       f'.moon {{ font-family: "{md.FAMILY}"; }}',
-       f'.moon-dotty {{ font-family: "{md.DOTTY_FAMILY}"; }}'])
+    + ['', f'.moon {{ font-family: "{md.FAMILY}"; }}'])
 HTML_SAMPLE = f'<p class="moon" lang="en">{md.SAMPLE_TEXT}</p>'
 
 
@@ -1044,9 +1034,6 @@ FEATURE_ROWS = (
 # The front page's tester offers the two ends of LEVELS: the default, and every letter (#86). The
 # Try it page has all four.
 HOME_LEVELS = [LEVELS[0], LEVELS[-1]]
-
-# The Dotty row under the weights: the same sample, set in Moon Uniform Dotty.
-DOTTY_ROW = (md.DOTTY_FAMILY.replace(md.FAMILY, '').strip(), 'mn--2xl', '', 'reading by hand', DOTTY)
 
 # The specimen cards, two by two: the same phrase letter by letter and in Grade 2, then two
 # stylistic sets. The phrase is short, so a card on a phone still sets it large. (label, text,
@@ -1346,10 +1333,10 @@ def main():
                        WATERFALL_ROWS=WATERFALL_ROWS, WEIGHT_ROWS=WEIGHT_ROWS,
                        BASE_SIGNS=BASE_SIGNS, WANTED=WANTED, HISTORICAL_WORDS=HISTORICAL_WORDS,
                        CSS_SAMPLE=CSS_SAMPLE, HTML_SAMPLE=HTML_SAMPLE, FEATURE_ROWS=FEATURE_ROWS,
-                       HOME_LEVELS=HOME_LEVELS, DOTTY_ROW=DOTTY_ROW, SPECIMEN_CARDS=SPECIMEN_CARDS,
+                       HOME_LEVELS=HOME_LEVELS, SPECIMEN_CARDS=SPECIMEN_CARDS,
                        LIMITS=LIMITS, font_set=font_set, sheets=sheets, KEY_MAP=KEY_MAP,
                        EXTENSIONS=EXTENSIONS, SCRIPTS=SCRIPTS, STYLISTIC_SETS=STYLISTIC_SETS,
-                       DOTTY=DOTTY, NAV=NAV, widest=widest,
+                       NAV=NAV, widest=widest,
                        PAGE='', DOWNLOAD_URL=DOWNLOAD_URL,
                        SIZES=SIZES, SIZE_DEFAULT=SIZE_DEFAULT,
                        LOGOGRAM_ROWS=LOGOGRAM_ROWS, WORDSIGN_ROWS=WORDSIGN_ROWS,

@@ -243,7 +243,7 @@
     if (document.fonts && document.fonts.load) {
       /* Each face the page uses, family and weight, is asked for by name: document.fonts.ready
          alone can resolve before the browser has started fetching a face the page has not laid out
-         yet. The family is the computed one, so the Dotty row asks for Moon Uniform Dotty (#86). */
+         yet (#86). */
       var faces = {};
       specimens.forEach(function (text) {
         var style = getComputedStyle(text);

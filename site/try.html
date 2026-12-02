@@ -49,7 +49,6 @@
             {% for style, css_weight, _bold in WEIGHT_OPTIONS %}
             <option value="{{ css_weight }}"{{ ' selected' if style == 'Regular' }}>{{ style }}</option>
             {% endfor %}
-            <option value="dotty" data-family="{{ meta.DOTTY_FAMILY }}">Dotty</option>
           </select>
         </label>
         <label><input type="checkbox" id="raised"> Raised</label>
