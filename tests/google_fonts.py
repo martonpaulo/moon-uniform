@@ -93,6 +93,13 @@ def main():
                                                                  'classifications: "SYMBOLS"']:
         failures.append('METADATA.pb: the classifications are not MONOSPACE and SYMBOLS')
 
+    # English is the primary language, and no language list is given: fontspector fails one on a
+    # family that is not Noto (#54).
+    if any(l.startswith('languages: ') for l in pb):
+        failures.append('METADATA.pb: lists languages, which only a Noto family may')
+    if 'primary_language: "en_Latn"' not in pb:
+        failures.append('METADATA.pb: the primary language is not en_Latn')
+
     # The subsets of the one font (#54): one per script, the menu, and the extended subsets.
     subsets = [l.split('"')[1] for l in pb if l.startswith('subsets: ')]
     expected = sorted(['menu', 'latin', 'latin-ext', 'vietnamese', 'greek', 'greek-ext', 'cyrillic',

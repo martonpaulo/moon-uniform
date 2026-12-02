@@ -153,7 +153,9 @@ So the first conflict is settled, and the second is an exception the request ask
 `METADATA.pb` maps the article and the images into the family's `article/` folder.
 `documentation/request-image.png`, in the same style, is the picture for the request. `METADATA.pb` gives the category `MONOSPACE` and the classifications `MONOSPACE` and
 `SYMBOLS`, since the font draws signs, not Latin text (owner, 2026-12-02,
-[#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
+[#54](https://github.com/martonpaulo/moon-uniform/issues/54)). It gives `en_Latn` as the primary language and
+lists no other, since fontspector fails a non-Noto family with a language list. It also names the
+subsets the font covers.
 `make validate` writes them again and fails when the committed copy differs.
 
 ### The gftools build

@@ -78,5 +78,6 @@ source {
   config_yaml: "sources/config.yaml"
 }
 minisite_url: "https://moonuniform.martonpaulo.com"
+primary_language: "en_Latn"
 classifications: "MONOSPACE"
 classifications: "SYMBOLS"

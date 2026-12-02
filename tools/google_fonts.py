@@ -58,6 +58,10 @@ MENU_SUBSET = 'menu'
 # holds, so its subsets name what that font covers instead of a trimmed build. What no subset holds
 # (combining marks, some spaces, dashes and bracket pieces) stays in the downloaded file.
 EXTENDED_SUBSETS = ('latin-ext', 'vietnamese', 'greek-ext', 'cyrillic-ext')
+# The primary language, in gflanguages' form: English, since the short forms are registered for
+# English only (#54). METADATA.pb lists no other language: fontspector's
+# googlefonts/metadata/validate fails a family that is not Noto and has a `languages` field.
+PRIMARY_LANGUAGE = 'en_Latn'
 # The gftools recipe that builds fonts/ (#54). Google Fonts' packager runs it on the repository and
 # then copies each source.files entry, so the font files it takes are the ones the repository holds.
 CONFIG_YAML = 'sources/config.yaml'
@@ -115,6 +119,7 @@ def metadata_pb():
         '}',
         # Without the trailing slash, as googlefonts/metadata/minisite_url asks.
         f'minisite_url: {quoted(meta.SITE_URL.rstrip("/"))}',
+        f'primary_language: {quoted(PRIMARY_LANGUAGE)}',
         *[f'classifications: {quoted(value)}' for value in CLASSIFICATIONS],
     ]
     return '\n'.join(lines) + '\n'
