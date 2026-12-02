@@ -38,7 +38,6 @@ subsets: "latin"
 subsets: "menu"
 source {
   repository_url: "https://github.com/martonpaulo/moon-uniform"
-  branch: "main"
   files {
     source_file: "fonts/ttf/MoonUniform-Light.ttf"
     dest_file: "MoonUniform-Light.ttf"
@@ -55,6 +54,8 @@ source {
     source_file: "OFL.txt"
     dest_file: "OFL.txt"
   }
+  branch: "main"
+  config_yaml: "sources/config.yaml"
 }
 minisite_url: "https://moonuniform.martonpaulo.com"
 classifications: "MONOSPACE"

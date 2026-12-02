@@ -25,12 +25,22 @@ python="$(command -v python3.12 || command -v python3)"
 venv="$root/.venv"
 create=("$python" -m venv "$venv")
 install=("$venv/bin/python" -m pip install --quiet --disable-pip-version-check -r "$root/requirements.txt")
+# gftools builds fonts/ (make fonts) from an environment of its own, since its pins conflict with
+# fontbakery's (#54).
+gfvenv="$root/.venv-gftools"
+gfcreate=("$python" -m venv "$gfvenv")
+gfinstall=("$gfvenv/bin/python" -m pip install --quiet --disable-pip-version-check -r "$root/requirements-gftools.txt")
 if [[ "${1:-}" == "--dry-run" ]]; then
   [[ -x "$venv/bin/python" ]] || echo "python: would run: ${create[*]}"
   echo "python: would run: ${install[*]}"
+  [[ -x "$gfvenv/bin/python" ]] || echo "python: would run: ${gfcreate[*]}"
+  echo "python: would run: ${gfinstall[*]}"
   exit 0
 fi
-# Idempotent: an existing .venv is kept, and pip installs only what requirements.txt still lacks.
+# Idempotent: an existing environment is kept, and pip installs only what its file still lacks.
 [[ -x "$venv/bin/python" ]] || "${create[@]}"
 "${install[@]}"
 echo "python: $("$venv/bin/python" --version) in .venv with requirements.txt"
+[[ -x "$gfvenv/bin/python" ]] || "${gfcreate[@]}"
+"${gfinstall[@]}"
+echo "python: gftools in .venv-gftools with requirements-gftools.txt"

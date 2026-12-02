@@ -1,7 +1,7 @@
-# gftools builder recipe for the Google Fonts build (#85): `gftools builder sources/config.yaml`.
-# The UFOs and the designspace it reads are written by `make build` from the Python builders, which
-# stay the source of truth. The weights are drawn separately and do not interpolate, so every
-# family is built static only.
+# gftools builder recipe (#85), run by `make fonts`: it builds every binary in fonts/, the files the
+# repository publishes and Google Fonts receives (#54). The UFOs and the designspace it reads are
+# written by `make ufos` from the Python builder, which stays the source of truth. The weights are
+# drawn separately and do not interpolate, so the family is built static only.
 sources:
   - MoonUniform.designspace
 buildVariable: false
@@ -10,4 +10,4 @@ buildOTF: true
 buildTTF: true
 buildWebfont: true
 autohintTTF: true
-outputDir: ../build/gftools
+outputDir: ../fonts

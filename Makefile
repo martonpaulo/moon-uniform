@@ -1,7 +1,10 @@
-# Moon Uniform build: features -> fonts -> braille transport -> tests -> proofs
+# Moon Uniform build: features -> UFO sources -> fonts (gftools) -> braille transport -> tests -> proofs
 PY ?= $(shell test -x .venv/bin/python && echo .venv/bin/python || echo python3)
+# gftools pins versions fontbakery cannot share, so it lives in an environment of its own, built from
+# requirements-gftools.txt; its folder goes first on PATH, since gftools calls fontmake by name.
+GFTOOLS_ENV ?= .venv-gftools
 
-.PHONY: all validate check-generated font-checks google-fonts build gftools features fonts transport test proof coverage specimen boustrophedon banner social-card wanted site selection specimens try-page clean
+.PHONY: all validate check-generated font-checks google-fonts build features ufos fonts transport test proof coverage specimen boustrophedon banner social-card wanted site selection specimens try-page clean
 
 all: build test
 
@@ -76,22 +79,23 @@ font-checks:
 google-fonts:
 	$(PY) tools/google_fonts.py
 
-# 'build' is the one-command build every font repository is expected to have. It also writes the
-# UFO and designspace sources under sources/ that gftools reads (#85).
-build: features fonts transport
-
-# The Google Fonts build: gftools builder (fontmake underneath) compiles every family from the
-# committed UFOs into build/gftools/, without this repository's Python. gftools is not in
-# requirements.txt, because its pins conflict with fontbakery's: install it in an environment of its
-# own. docs/publishing.md names how its output differs from fonts/.
-gftools:
-	gftools builder sources/config.yaml
+# 'build' is the one-command build every font repository is expected to have. Python writes the
+# UFO and designspace sources under sources/ (#85), and gftools builds fonts/ from them: the files in
+# the repository are the files Google Fonts builds and receives, with no second build (#54).
+build: features ufos fonts transport
 
 features:
 	$(PY) sources/gen_fea.py
 
-fonts:
+ufos:
 	$(PY) sources/build_moon.py
+
+# fontTools stamps head.modified with the build time unless SOURCE_DATE_EPOCH is set; the fixed
+# epoch of sources/metadata.py keeps a rebuild byte-identical (#54).
+BUILD_EPOCH = $(shell $(PY) -c "import sys; sys.path.insert(0, 'sources'); import metadata; print(metadata.BUILD_EPOCH)")
+
+fonts:
+	SOURCE_DATE_EPOCH=$(BUILD_EPOCH) PATH="$(abspath $(GFTOOLS_ENV))/bin:$$PATH" gftools builder sources/config.yaml
 
 transport:
 	$(PY) sources/braille_transport.py

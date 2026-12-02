@@ -128,9 +128,9 @@ The rest is ordinary work this project is already close to:
 - Hosted in public version control: a decision, see §2.
 - TTF binaries: built already.
 - Sources in a font-editor format, or a build script that converts its sources to UFO, with the UFOs
-  in the repository. This project generates its outlines from Python. So `make build` also writes
-  one UFO per font and a designspace, and `gftools builder sources/config.yaml` builds the families
-  from them ([#85](https://github.com/martonpaulo/moon-uniform/issues/85), see
+  in the repository. This project generates its outlines from Python. So `make build` writes one
+  UFO per font and a designspace, and `gftools builder sources/config.yaml` builds `fonts/` from
+  them ([#85](https://github.com/martonpaulo/moon-uniform/issues/85), see
   [The gftools build](#the-gftools-build)).
 - Passing **fontbakery's `googlefonts` profile**, which is stricter than the `universal` profile.
   `make validate` runs it since [#54](https://github.com/martonpaulo/moon-uniform/issues/54), with
@@ -153,38 +153,31 @@ built TTFs. `METADATA.pb` gives the category `MONOSPACE` and the classifications
 ### The gftools build
 
 Google Fonts builds a family with `gftools builder` and labels a submission without sources it can
-build "missing sources" ([google/fonts#11525](https://github.com/google/fonts/issues/11525)). So
-`make build` writes, beside the Python that stays the true source:
+build "missing sources" ([google/fonts#11525](https://github.com/google/fonts/issues/11525)). The
+owner chose one truth: the repository holds exactly what goes to Google Fonts, with no second build
+(owner, 2026-12-02, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)). So `make build`
+runs in two steps.
 
-- `sources/MoonUniform-Light.ufo`, `-Regular.ufo` and `-Bold.ufo`,
-  each read back from the CFF font just compiled. Each UFO holds the outlines (cubic, as Google Fonts
-  reviewers ask, [google/fonts#10635](https://github.com/google/fonts/issues/10635)), advances,
-  characters, name and metric values. It also holds `moon.fea` as `features.fea`.
-- `sources/MoonUniform.designspace`, the three weights as masters and as static instances. The
-  weights are drawn separately and do not interpolate, so nothing is variable.
+1. `make ufos`: the Python, which stays the true source, draws every outline and writes
+   - `sources/MoonUniform-Light.ufo`, `-Regular.ufo` and `-Bold.ufo`, each read back from a CFF
+     font it compiles into `build/ufo-source/`. Each UFO holds the outlines (cubic, as Google Fonts
+     reviewers ask, [google/fonts#10635](https://github.com/google/fonts/issues/10635)), advances,
+     characters, name and metric values. It also holds `moon.fea` as `features.fea`.
+   - `sources/MoonUniform.designspace`, the three weights as masters and as static instances. The
+     weights are drawn separately and do not interpolate, so nothing is variable.
+2. `make fonts`: `gftools builder sources/config.yaml` builds every OTF, TTF and WOFF2 in `fonts/`
+   from those UFOs. `METADATA.pb` names the same recipe as `config_yaml`, and its `source.files`
+   take the TTFs from `fonts/ttf/`, so Google Fonts' packager builds and copies the files the
+   repository holds.
 
-`make validate` fails when the committed UFOs differ from what `make build` writes, and
-`tests/ufo_sources.py` proves each UFO matches its OTF glyph for glyph. `make gftools` runs
-`gftools builder sources/config.yaml`, which builds every family into `build/gftools/`. The gftools
-package is not in `requirements.txt`, because its pins conflict with fontbakery's. Install it in an
-environment of its own.
+`make validate` fails when the committed UFOs differ from what `make ufos` writes, and when a fresh
+`make build` gives fonts that differ from the committed ones, table by table.
+`tests/ufo_sources.py` proves each UFO matches the CFF font the Python drew, glyph for glyph. The
+gftools packages are pinned in `requirements-gftools.txt` and installed in `.venv-gftools`, apart
+from `requirements.txt`, because their pins conflict with fontbakery's.
 
-On the gftools TTFs, fontbakery's `googlefonts` profile reports no FAIL, as on `fonts/`. It runs
-with the exclusions in the table below. The profile's successor, fontspector, which Google Fonts now
-runs, has not been run on them yet. It builds only with network access to `learn.microsoft.com`.
-
-Compared table by table with `fonts/` (gftools 0.10.8), the `GSUB`, `GDEF`, `OS/2` and `post`
-tables match, and so do the `cmap` mappings. The CFF outlines match point for point. The differences, each
-from gftools or fontmake rather than from the sources:
-
-| Table | Difference | Why |
-|---|---|---|
-| `name` | ID 3 is `0.7;????;MoonUniform-Regular`. The TTFs' ID 5 ends in `; ttfautohint (v1.8.4.16-eb64)` | gftools rewrites ID 3 by Google Fonts' rules. Its autohint step keeps ttfautohint's version note, which the Python build turns off |
-| `cmap` | an extra format 12 subtable under platform 0, encoding 4 | ufo2ft writes it when a font maps characters beyond the Basic Multilingual Plane; the mappings are the same |
-| `hhea` | `caretSlopeRise` is 1000, not 1 | The same upright caret, scaled to the em |
-| `hmtx` | 21 left side bearings of each OTF differ by 1 unit, and two of the TTFs' | Both builds set each bearing to the glyph's own xMin; fontmake measures the CFF box another way, and its TrueType outlines differ as the next row says |
-| `glyf` | TrueType outlines differ by under 1 % of a glyph's area | fontmake converts the UFO's whole-unit cubics to quadratics; the Python build converts the unrounded curves |
-| `CFF ` | the top and private dictionaries differ in `Weight`, `Copyright`, `isFixedPitch`, `version`, the underline values and the width defaults | fontmake's defaults and storage choices, not drawn differences |
+The profile's successor, fontspector, which Google Fonts now runs, has not been run on the fonts yet.
+It builds only with network access to `learn.microsoft.com`.
 
 ### The googlefonts profile findings
 

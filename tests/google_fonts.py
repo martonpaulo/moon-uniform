@@ -54,6 +54,20 @@ def main():
                                                                  'classifications: "SYMBOLS"']:
         failures.append('METADATA.pb: the classifications are not MONOSPACE and SYMBOLS')
 
+    # One truth (#54): Google Fonts builds with the recipe that builds fonts/, and takes from fonts/
+    # the files it lists, so what it receives is what the repository holds.
+    if f'  config_yaml: "{google_fonts.CONFIG_YAML}"' not in pb:
+        failures.append(f'METADATA.pb: the source does not name {google_fonts.CONFIG_YAML}')
+    with open(os.path.join(ROOT, google_fonts.CONFIG_YAML), encoding='utf-8') as handle:
+        output = [l.split(':', 1)[1].strip() for l in handle if l.startswith('outputDir:')]
+    if output != ['../fonts']:
+        failures.append(f'{google_fonts.CONFIG_YAML}: gftools does not write fonts/ ({output})')
+    for line in pb:
+        if line.strip().startswith('source_file: '):
+            path = line.split('"')[1]
+            if not os.path.exists(os.path.join(ROOT, path)):
+                failures.append(f'METADATA.pb: source file {path} is not in the repository')
+
     description = os.path.join(google_fonts.OUT, 'DESCRIPTION.en_us.html')
     size = os.path.getsize(description)
     if size <= DESCRIPTION_MIN_BYTES:

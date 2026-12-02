@@ -33,6 +33,7 @@ Python 3.11+, plus `rsvg-convert` (librsvg) for the PNG and PDF proofs and the s
 git clone https://github.com/martonpaulo/moon-uniform.git
 cd moon-uniform
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+python3 -m venv .venv-gftools && .venv-gftools/bin/pip install -r requirements-gftools.txt
 make all
 ```
 
@@ -51,8 +52,7 @@ embossing, and type ordinary English.
 | :--- | :--- |
 | `make validate` | Runs the full gate continuous integration runs: rebuilds and compares the committed fonts and generated files, runs the test suite, the fontbakery and OTS checks, and builds the proofs, specimens and site |
 | `make all` | Builds and tests: builds every binary into `fonts/`, then the whole test suite |
-| `make build` | Builds the feature file, three weights in OTF, TTF and WOFF2, the braille transport table, and the UFO and designspace sources. Run it after changing anything in `sources/` |
-| `make gftools` | Builds every family from the UFOs with `gftools builder sources/config.yaml` into `build/gftools/`, the way Google Fonts builds; needs `gftools` in its own environment |
+| `make build` | Builds the feature file, the UFO and designspace sources, then three weights in OTF, TTF and WOFF2 with `gftools builder sources/config.yaml`, the way Google Fonts builds, and the braille transport table. Run it after changing anything in `sources/` |
 | `make test` | Runs the regression, 1927-page, layout, braille transport, metadata, Google Fonts file, wanted-list, SEO and repository-link contracts |
 | `make coverage` | Confirms that every target language still reaches full character coverage. Run it before a release |
 | `make site` | Assembles the specimen site into `build/site/`, with its sitemap and `robots.txt` |
@@ -63,7 +63,7 @@ embossing, and type ordinary English.
 | `make banner` | Redraws `docs/figures/banner.png`, the name over the alphabet, from the current build |
 | `make social-card` | Renders the card at the top of this README; needs Playwright and ImageMagick |
 | `make wanted` | Rewrites this README's copy of the wanted list from `docs/materials.md` |
-| `make features`, `make fonts`, `make transport` | Build one stage of `make build` on its own |
+| `make features`, `make ufos`, `make fonts`, `make transport` | Build one stage of `make build` on its own |
 | `make clean` | Deletes `build/`, with the generated proofs, sheets and assembled site, and the Python caches |
 | `fontbakery check-universal fonts/ttf/MoonUniform-*.ttf` | Checks the TrueType binaries before a release |
 | `fontbakery check-universal --exclude-checkid=opentype/monospace fonts/otf/MoonUniform-*.otf` | Checks the CFF binaries; `opentype/monospace` crashes on CFF ([fontbakery issue 4829](https://github.com/fonttools/fontbakery/issues/4829)) and the TrueType run covers the same ground |
@@ -80,6 +80,7 @@ This repository holds no credentials, a local build reads none, and the workflow
 | Name | Where | What for |
 | :--- | :--- | :--- |
 | `PY` | `make PY=/path/to/python` | Optional. Overrides the interpreter, which defaults to `.venv/bin/python` when it exists and `python3` otherwise |
+| `GFTOOLS_ENV` | `make GFTOOLS_ENV=/path/to/env` | Optional. The environment whose `bin/` holds `gftools`, defaults to `.venv-gftools` |
 | `SOURCE_DATE_EPOCH` | Environment, at build time | Optional. Fixes the timestamp written into the binaries, so a rebuild is byte-identical. Defaults to a fixed epoch |
 | `REPOSITORY_VISIBILITY` | Set by the Deploy workflow | Optional. Whether the specimen site may link into this repository, decided at build time instead of by the reader's browser |
 | `LATEST_RELEASE_URL` | Set by the Deploy workflow | Optional. The release the site offers for download, or empty when there is none |
@@ -151,9 +152,10 @@ Laid out the way font projects are, so anyone who has seen one knows where to lo
 
 Unusually for a font project, the true source in `sources/` is Python rather than Glyphs or UFO files.
 Every outline is generated from primitives, which keeps the repertoire consistent and lets stroke
-weight be a parameter. `make build` is the one-command build. It also writes one UFO per font and a
-designspace, read back from the fonts it compiles. So `gftools builder sources/config.yaml` builds
-the same families without this repository's Python. The UFOs are generated, never edited by hand.
+weight be a parameter. `make build` is the one-command build. The Python writes one UFO per font and
+a designspace, and `gftools builder sources/config.yaml` builds every file in `fonts/` from them. That
+is the build Google Fonts runs, so the repository holds the same files Google Fonts receives. The UFOs
+are generated, never edited by hand.
 
 <br />
 

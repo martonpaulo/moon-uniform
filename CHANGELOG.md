@@ -25,6 +25,13 @@ Changes that meet the Google Fonts requirements
   font with it. The catalogue still records both signs.
 
 ### Changed
+- `gftools builder sources/config.yaml` builds every file in `fonts/` from the UFO sources, which the
+  Python still writes. The repository now holds the files Google Fonts builds and receives, with no
+  second build. `METADATA.pb` names the recipe as `config_yaml`. gftools is pinned in
+  `requirements-gftools.txt` and runs from `.venv-gftools`. The characters, advances and features
+  stay the same. fontmake converts the TrueType outlines from the UFO's whole-unit curves, and the
+  name ID 3 form, the hinting and the CFF dictionaries follow gftools. `make gftools` is gone:
+  `make fonts` is that build.
 - The copyright line is `Copyright 2026 The Moon Uniform Project Authors
   (https://github.com/martonpaulo/moon-uniform)`, the form Google Fonts asks for, in every font,
   `metadata.json`, `METADATA.pb` and the first line of `OFL.txt`. `AUTHORS.txt` lists the authors.

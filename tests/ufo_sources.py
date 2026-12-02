@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Proves that each committed UFO describes the CFF font built beside it (#85).
+"""Proves that each committed UFO describes the CFF font the Python builder drew (#85).
 
-`make validate` already proves the UFOs are what the builders write. This proves what they write is
+`make validate` already proves the UFOs are what the builder writes. This proves what it writes is
 right: the same glyphs in the same order, the same advances, the same characters, the same
-features, and outlines that are cubic and land on the CFF font's points, so a gftools build from the
-UFOs draws what the Python build draws.
+features, and outlines that are cubic and land on the Python font's points, so the gftools build
+of fonts/ from the UFOs draws what the Python draws (#54). The Python font is the working file
+`make ufos` leaves in build/ufo-source/.
 
 Usage: ufo_sources.py        Exit 1 on the first disagreement.
 """
@@ -19,6 +20,8 @@ from fontTools.ufoLib import UFOReader
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SOURCES = os.path.join(ROOT, 'sources')
+sys.path.insert(0, SOURCES)
+from build_moon import WORK_DIR  # noqa: E402
 
 failures = []
 
@@ -58,7 +61,10 @@ ufos = sorted(glob.glob(os.path.join(SOURCES, '*.ufo')))
 check(len(ufos) == 3, f'expected three UFOs, one per weight, found {len(ufos)}')
 for path in ufos:
     name = os.path.basename(path)[:-len('.ufo')]
-    font = TTFont(os.path.join(ROOT, 'fonts', 'otf', name + '.otf'))
+    drawn = os.path.join(WORK_DIR, name + '.otf')
+    if not os.path.exists(drawn):
+        sys.exit(f'ufo_sources.py: no {os.path.relpath(drawn, ROOT)}; run make ufos first')
+    font = TTFont(drawn)
     reader = UFOReader(path)
     glyph_set = reader.getGlyphSet()
     lib = reader.readLib()

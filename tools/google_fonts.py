@@ -45,6 +45,9 @@ CATEGORY = 'MONOSPACE'
 CLASSIFICATIONS = ('MONOSPACE', 'SYMBOLS')
 # Every Google Fonts family carries "menu", the subset that draws the family's own name in a menu.
 MENU_SUBSET = 'menu'
+# The gftools recipe that builds fonts/ (#54). Google Fonts' packager runs it on the repository and
+# then copies each source.files entry, so the font files it takes are the ones the repository holds.
+CONFIG_YAML = 'sources/config.yaml'
 # The one record of the profile's remaining findings, each with its reason: a table whose rows open
 # with a check id in backticks, under this heading of docs/publishing.md.
 FINDINGS_DOC = os.path.join(ROOT, 'docs', 'publishing.md')
@@ -86,12 +89,14 @@ def metadata_pb():
         f'date_added: {quoted(meta.GOOGLE_FONTS_DATE_ADDED)}',
         *[font_entry(style) for style in meta.STYLES],
         *[f'subsets: {quoted(subset)}' for subset in subsets],
+        # SourceProto in field-number order: repository_url 1, files 4, branch 5, config_yaml 6
         'source {',
         f'  repository_url: {quoted(meta.REPOSITORY)}',
-        '  branch: "main"',
         *[f'  files {{\n    source_file: {quoted("fonts/ttf/" + name)}\n    dest_file: {quoted(name)}\n  }}'
           for name in files],
         '  files {\n    source_file: "OFL.txt"\n    dest_file: "OFL.txt"\n  }',
+        '  branch: "main"',
+        f'  config_yaml: {quoted(CONFIG_YAML)}',
         '}',
         # Without the trailing slash, as googlefonts/metadata/minisite_url asks.
         f'minisite_url: {quoted(meta.SITE_URL.rstrip("/"))}',

@@ -124,6 +124,9 @@ for path in sorted(glob.glob(os.path.join(ROOT, 'fonts', 'ttf', '*.ttf'))):
              if glyf[glyph].numberOfContours and glyf[glyph].xMin != hmtx[glyph][1]]
     check(not moved, f'{name}: {len(moved)} glyphs have a left side bearing other than their xMin, e.g. {moved[:3]}')
 from fontTools.pens.boundsPen import BoundsPen
+# A CFF bearing is the outline's xMin rounded half up, as fontTools and ufo2ft round (otRound), so a
+# box that starts at 102.5 has a bearing of 103, where Python's round() would give 102.
+from fontTools.misc.roundTools import otRound
 for path in sorted(glob.glob(os.path.join(ROOT, 'fonts', 'otf', '*.otf'))):
     face = TTFont(path)
     name = os.path.basename(path)
@@ -135,7 +138,7 @@ for path in sorted(glob.glob(os.path.join(ROOT, 'fonts', 'otf', '*.otf'))):
     for glyph in face.getGlyphOrder():
         bounds = BoundsPen(glyphs)
         glyphs[glyph].draw(bounds)
-        if bounds.bounds and round(bounds.bounds[0]) != face['hmtx'][glyph][1]:
+        if bounds.bounds and otRound(bounds.bounds[0]) != face['hmtx'][glyph][1]:
             moved.append(glyph)
     check(not moved, f'{name}: {len(moved)} glyphs have a left side bearing other than their xMin, e.g. {moved[:3]}')
 

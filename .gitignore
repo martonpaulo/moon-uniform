@@ -2,8 +2,9 @@ __pycache__/
 *.pyc
 .DS_Store
 .venv/
+.venv-gftools/
 build/
-# gftools builder's working files (make gftools)
+# gftools builder's working files (make fonts)
 build.ninja
 .ninja_log
 sources/instance_ufos/

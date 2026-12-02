@@ -12,18 +12,18 @@ Single stroke of width STROKE with round caps. Every glyph is a list of primitiv
   joint(p)                 round joint disc
 Primitives are merged with skia-pathops so the final outlines have no overlaps.
 
-Usage: build_moon.py [style ...]   Builds fonts into ../fonts/ (reads moon.fea from this folder).
+Usage: build_moon.py [style ...]   Writes the UFO sources and the designspace beside this file (reads
+                                   moon.fea from this folder); gftools builds ../fonts/ from them.
 """
 import math, sys, os, unicodedata
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.t2CharStringPen import T2CharStringPen
-from fontTools.pens.ttGlyphPen import TTGlyphPen
-from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.misc.timeTools import timestampSinceEpoch
 import pathops
 import ufo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FONTS_DIR = os.path.join(ROOT, 'fonts')   # per-format subfolders: otf, ttf, webfonts
+FONTS_DIR = os.path.join(ROOT, 'fonts')   # per-format subfolders: otf, ttf, webfonts, built by gftools
+WORK_DIR = os.path.join(ROOT, 'build', 'ufo-source')   # the CFF fonts the UFOs are read back from
 from tables import (ABBREVS, SUFFIXES, WORDSIGNS, COMPOUNDABLE, L as LETTER,
                     GREEK, GREEK_LOWER, CYRILLIC, ARMENIAN, ARABIC)
 
@@ -32,7 +32,7 @@ PSNAME = ps_name('Regular')
 
 
 def font_path(style='Regular', fmt='otf', family=FAMILY):
-    """Where the build writes one binary: fonts/<otf|ttf|webfonts>/<PostScript name>.<fmt>."""
+    """Where gftools writes one binary: fonts/<otf|ttf|webfonts>/<PostScript name>.<fmt>."""
     folder = 'webfonts' if fmt == 'woff2' else fmt
     return os.path.join(FONTS_DIR, folder, f'{ps_name(style, family)}.{fmt}')
 
@@ -674,18 +674,22 @@ def notdef_path():
     return p
 
 
-def build(out_path, fea_path=None, ttf=False, style='Regular'):
-    """Compiles one static instance. ttf=False -> CFF outlines (cubic); ttf=True -> glyf (quadratic, via cu2qu)."""
+def build(out_path, fea_path=None, style='Regular'):
+    """Compiles one static instance with CFF outlines, the font ufo.write_ufo reads back.
+
+    It is a working file in build/, never published: gftools builds the fonts in fonts/ from the
+    UFO written from it, so the repository holds the files Google Fonts builds (#54).
+    """
     stroke, dot_r, weight_class = WEIGHTS[style]
     psname = ps_name(style)
     order = ['.notdef', 'space'] + list(G.keys()) + list(COMPOSITES.keys())
-    fb = FontBuilder(UPM, isTTF=ttf)
+    fb = FontBuilder(UPM, isTTF=False)
     fb.setupGlyphOrder(order)
     fb.setupCharacterMap(build_cmap())
     outlines, metrics = {}, {}
 
     def emit(name, path, adv):
-        outlines[name] = compile_outline(path, adv, ttf)
+        outlines[name] = compile_outline(path, adv)
         metrics[name] = (adv, 0)   # the bearing is set from the compiled outline below
         if name == 'nothing':
             metrics[name] = (0, 0)      # zero advance: ignorable characters take no cell
@@ -696,11 +700,8 @@ def build(out_path, fea_path=None, ttf=False, style='Regular'):
     for name, path, adv in paths:
         emit(name, path, adv)
 
-    if ttf:
-        fb.setupGlyf(outlines)
-    else:
-        fb.setupCFF(psname, {'FullName': f'{FAMILY} {style}', 'FamilyName': FAMILY, 'Weight': style,
-                             'version': VERSION}, outlines, {})
+    fb.setupCFF(psname, {'FullName': f'{FAMILY} {style}', 'FamilyName': FAMILY, 'Weight': style,
+                         'version': VERSION}, outlines, {})
     set_left_bearings(fb.font, metrics)
     fb.setupHorizontalMetrics(metrics)
     # usWin* must contain every drawn pixel, or clipping follows on Windows. The guide brackets of
@@ -743,25 +744,15 @@ def build(out_path, fea_path=None, ttf=False, style='Regular'):
     # Fixed pitch: every advance is one cell, except the composites, which are a whole number of cells,
     # and the ignorable glyph, which is zero. The grid is the design, so the flag states it.
     fb.setupPost(isFixedPitch=1)
-    if ttf:
-        fb.setupDummyDSIG()
     if fea_path and os.path.exists(fea_path):
         from fontTools.feaLib.builder import addOpenTypeFeatures
         addOpenTypeFeatures(fb.font, fea_path)
-    if ttf and 'DSIG' in fb.font:
-        del fb.font['DSIG']
     fb.save(out_path)
-    if ttf:
-        autohint(out_path)
     print('wrote', out_path, 'glyphs:', len(order))
 
 
-def compile_outline(path, adv, ttf):
-    """A CFF charstring (cubic) or, for ttf, a glyf glyph (quadratic, via cu2qu) of one path."""
-    if ttf:
-        tt = TTGlyphPen(None)
-        path.draw(Cu2QuPen(tt, max_err=1.0, reverse_direction=True))
-        return tt.glyph()
+def compile_outline(path, adv):
+    """A CFF charstring (cubic) of one path."""
     pen = T2CharStringPen(adv, None)
     path.draw(pen)
     return pen.getCharString()
@@ -770,67 +761,28 @@ def compile_outline(path, adv, ttf):
 def set_left_bearings(font, metrics):
     """Sets each left side bearing in `metrics` to the xMin of the outline the font stores.
 
-    A TrueType rasterizer places a glyph at its xMin minus this bearing, so the two must agree. The
-    quadratic outline cu2qu makes has a wider box than the cubic path, by up to 3 units, and the
-    charstrings' whole units round differently from the path, so the bearing is read from the
-    compiled outline table, never from the path (#85). Call it after setupGlyf or setupCFF.
+    The charstrings' whole units round differently from the path, so the bearing is read from the
+    compiled outline table, never from the path (#85). Call it after setupCFF.
     """
-    if 'glyf' in font:
-        glyf = font['glyf']
-        def x_min(name):
-            glyph = glyf[name]
-            if not glyph.numberOfContours:
-                return 0
-            glyph.recalcBounds(glyf)
-            return glyph.xMin
-    else:
-        charstrings = font['CFF '].cff.topDictIndex[0].CharStrings
-        def x_min(name):
-            bounds = charstrings[name].calcBounds(charstrings)
-            return bounds[0] if bounds else 0
+    charstrings = font['CFF '].cff.topDictIndex[0].CharStrings
     for name, (advance, _) in metrics.items():
-        metrics[name] = (advance, x_min(name))
-
-
-def autohint(out_path):
-    """Adds ttfautohint's TrueType instructions to a saved TTF, keeping the fixed build date."""
-    hinted = False
-    try:   # TrueType instructions from ttfautohint (optional; improves small sizes on screen)
-        import ttfautohint
-        ttfautohint.ttfautohint(in_file=out_path, out_file=out_path, no_info=True, symbol=True,
-                                default_script='latn', fallback_script='latn')
-        hinted = True
-    except Exception as e:   # noqa: BLE001 - hinting is optional
-        print('ttfautohint skipped:', e)
-    if hinted:   # a hinted font must round ppem to integers, or the instructions see fractional sizes
-        from fontTools.ttLib import TTFont as _TTFont
-        # recalcTimestamp defaults to True on a plain TTFont, and then save() stamps the current
-        # time into head.modified. FontBuilder turns it off, which is why the OTFs are stable;
-        # turn it off here too, or the fixed epoch set two lines below is undone by the save.
-        f = _TTFont(out_path, recalcTimestamp=False)
-        f['head'].flags |= 1 << 3
-        # ttfautohint stamps its own build time into head; put the fixed one back.
-        f['head'].created = f['head'].modified = timestampSinceEpoch(BUILD_EPOCH)
-        f.save(out_path)
+        bounds = charstrings[name].calcBounds(charstrings)
+        metrics[name] = (advance, bounds[0] if bounds else 0)
 
 
 if __name__ == '__main__':
+    # Python draws the outlines and writes the UFO sources; `make fonts` then builds every binary
+    # in fonts/ from them with gftools, the build Google Fonts runs (#54). The CFF font compiled
+    # here only carries the outlines and the tables into the UFO, so it stays in build/.
     here = os.path.dirname(os.path.abspath(__file__))
     fea = os.path.join(here, 'moon.fea')
-    os.makedirs(FONTS_DIR, exist_ok=True)
-    from fontTools.ttLib import TTFont
+    os.makedirs(WORK_DIR, exist_ok=True)
     styles = sys.argv[1:] or list(WEIGHTS)
     for style in styles:
-        for folder in ('otf', 'ttf', 'webfonts'):
-            os.makedirs(os.path.join(FONTS_DIR, folder), exist_ok=True)
-        otf = font_path(style)
-        build(otf, fea, ttf=False, style=style)
+        otf = os.path.join(WORK_DIR, f'{ps_name(style)}.otf')
+        build(otf, fea, style=style)
         # The UFO source of this weight, read back from the font just compiled (#85)
         ufo.write_ufo(os.path.join(here, ps_name(style) + '.ufo'), otf, open(fea, encoding='utf-8').read())
         print('wrote', ps_name(style) + '.ufo')
-        build(font_path(style, 'ttf'), fea, ttf=True, style=style)
-        webfont = font_path(style, 'woff2')
-        w = TTFont(otf, recalcTimestamp=False); w.flavor = 'woff2'; w.save(webfont)
-        print('wrote', webfont)
     ufo.write_designspace(os.path.join(here, PSNAME.split('-')[0] + '.designspace'), FAMILY,
                           [(f'{ps_name(style)}.ufo', style, WEIGHTS[style][2]) for style in WEIGHTS])
