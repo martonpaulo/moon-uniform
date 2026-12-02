@@ -117,7 +117,7 @@ def excluded_checks():
             ids.append(found.group(1))
         elif line.startswith('| `'):
             # A row the pattern cannot read would drop its check from the exclusions without a word.
-            raise SystemExit(f'google_fonts: unreadable findings row: {line[:80]}')
+            raise SystemExit(f'google_fonts: unreadable findings row: {line}')
     return ids
 
 
