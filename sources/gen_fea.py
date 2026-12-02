@@ -134,10 +134,17 @@ def main(out_path):
                   f"}} {name};", "",
                   f"feature {form} {{\n    script arab;\n    lookup {name};\n}} {form};", ""]
     # ---------------- liga (Grade 1)
+    # The shaper sets the Arabic positional forms before liga, so each letter of a digraph is
+    # matched in every form it can take: ب ه is still the THE sign (#54).
+    def forms(glyph):
+        if glyph not in bm.ARABIC_LETTER_GLYPHS:
+            return glyph
+        return '[' + ' '.join([glyph] + [f'{glyph}.{form}' for form in bm.ARABIC_FORMS]) + ']'
+
     A("lookup DIGRAPHS {")
-    A("    sub moonT moonH by moonThe;")
-    A("    sub moonC moonH by moonCH;")
-    A("    sub moonW moonH by moonWH;")
+    for first, second, digraph in (('moonT', 'moonH', 'moonThe'), ('moonC', 'moonH', 'moonCH'),
+                                   ('moonW', 'moonH', 'moonWH')):
+        A(f"    sub {forms(first)} {forms(second)} by {digraph};")
     A("} DIGRAPHS;")
     A("")
     A("lookup AND {")

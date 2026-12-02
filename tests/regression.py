@@ -57,9 +57,11 @@ CASES = [
     ("go good", "id", G2, "moonG moonO space moonG moonO moonO moonD"),
     ("λικε", "el", G2, "moonL moonI moonK moonE"),
     ("اب", "ar", G2, "moonT moonI"),
-    # Arabic positional forms (#54): each is its isolated sign, so no digraph forms across letters
+    # Arabic positional forms (#54): each is its isolated sign, and the digraph signs still form
     ("بتب", "ar", G2, "moonT.fina moonS.medi moonT.init"),
-    ("به", "ar", G2, "moonH.fina moonT.init"),
+    ("به", "ar", G2, "moonThe"),
+    ("جه خه", "ar", G2, "moonWH space moonCH"),
+    ("ببه", "ar", G2, "moonThe moonT.init"),
     # --- F09: word boundaries follow the whole repertoire, not a hand-written letter list
     ("aboutæ æabout aboutå abouté about1 1about", "en", G2,
      "moonA moonB moonO moonU moonT ae space ae moonA moonB moonO moonU moonT space "

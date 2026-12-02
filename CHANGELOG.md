@@ -11,8 +11,7 @@ Changes that meet the Google Fonts requirements
   empty cell of the standard advance. ˆ (U+02C6) and ˇ (U+02C7), which Unicode calls letters, set one
   short high bar, a minimal mark that is not a Moon sign.
 - Arabic initial, medial and final forms through `init`, `medi` and `fina`, each drawn exactly as
-  the isolated sign, since Moon signs never join. The Grade 1 digraphs no longer form across two
-  Arabic letters.
+  the isolated sign, since Moon signs never join. The digraph signs form as before.
 
 ### Removed
 - Everson's proposed block, U+1BEA0 to U+1BEFF, is no longer in the cmap: Unicode never assigned

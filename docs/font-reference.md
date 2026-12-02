@@ -244,11 +244,10 @@ Additional letters: A/E/U/W with stroke, turned Q (`moonAstroke` … `moonQturne
 Moon signs never join, so an Arabic letter has one shape in every position. The `init`, `medi` and
 `fina` features still give each Arabic letter the font maps an initial, medial and final glyph
 (`moonT.init` and so on), each drawn exactly as the isolated sign. A shaper finds the positional
-forms an Arabic font is expected to have, and a reader feels no difference. As a result the Grade 1
-digraph letters no longer form across two Arabic letters (ب ه was set as the one THE sign, and now
-it stays two signs). Added for Google Fonts' `googlefonts/glyphsets/shape_languages` check
+forms an Arabic font is expected to have, and a reader feels no difference. The digraph signs match
+every form of their letters, so ب ه is still the one THE sign. Added for Google Fonts' `googlefonts/glyphsets/shape_languages` check
 ([#54](https://github.com/martonpaulo/moon-uniform/issues/54)). `tests/regression.py` proves each
-form draws its isolated sign.
+form draws its isolated sign and that the digraph signs still form.
 
 ### locl and accents
 - Swedish (`lang="sv"`): ä → `:A` (abbreviation sign used as a diacritic, Everson p. 2), and å → A with stroke.

@@ -200,9 +200,9 @@ feature fina {
 } fina;
 
 lookup DIGRAPHS {
-    sub moonT moonH by moonThe;
-    sub moonC moonH by moonCH;
-    sub moonW moonH by moonWH;
+    sub [moonT moonT.init moonT.medi moonT.fina] [moonH moonH.init moonH.medi moonH.fina] by moonThe;
+    sub [moonC moonC.init moonC.medi moonC.fina] [moonH moonH.init moonH.medi moonH.fina] by moonCH;
+    sub [moonW moonW.init moonW.medi moonW.fina] [moonH moonH.init moonH.medi moonH.fina] by moonWH;
 } DIGRAPHS;
 
 lookup AND {
