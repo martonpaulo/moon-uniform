@@ -202,16 +202,17 @@ a copy, or work at one of these institutions, [get in touch](mailto:info@martonp
 
 ## Limitations
 
-- **Not released yet.** Version 0.7 is a pre-release: the shapes and the rules are settled, but
-  nobody has read the font by touch, and that test comes first. Build it yourself until then.
+- **Not released yet.** Version 0.7 is a pre-release: the shapes and the rules are settled and
+  built from cited sources. The next step is a question to Google Fonts; the fonts change only after
+  its answer. The built fonts are in `fonts/`, or build them yourself.
 - **Not a certified transcription.** The complete RNIB Grade 2 has exceptions no font can express.
   For official transcription, use dedicated software. What this font does is documented, tested and
   bounded; what it does not do is listed in the font manual.
 - **Character coverage is not language support.** The coverage check counts code points in the
   cmap. It does not measure preserved distinctions: Vietnamese tone marks, for example, fall back to
   the base letter, which is a lossy decision rather than full support.
-- **Not validated by touch.** Stroke weights and cell sizes are typographic decisions until a Moon
-  reader tests them on paper. Braille norms are not Moon norms.
+- **Not validated by touch.** Stroke weights and cell sizes are typographic decisions. No Moon
+  reader has tested them on paper, and no such test is planned. Braille norms are not Moon norms.
 - **Moon is not in Unicode.** The 2011 proposal was never approved, so exchanging text relies on
   Latin plus this font. The proposed code points are mapped for compatibility, not as an encoding to
   store text in.

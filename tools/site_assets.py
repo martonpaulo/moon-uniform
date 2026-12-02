@@ -521,7 +521,6 @@ DOC_BASE = f'{md.REPOSITORY.rstrip("/")}/blob/main/'
 # What a refused pointer says. Written once: the same sentence explains the held links and
 # the download button, because it is the same reason in both places.
 TIP_PRIVATE = 'The repository is still private, so this page cannot be opened yet.'
-TIP_UNRELEASED = 'No release is published yet. Version 1.0 waits for a Moon reader to test the fonts on paper.'
 
 
 def src(key, text):
@@ -899,7 +898,6 @@ def main():
                        src=src, doc=doc, report_bug=report_bug, asset=asset, photo=photo, meta=md, font_facts=font_facts(),
                        PAGES=PAGES, PAGE_BY_ID=PAGE_BY_ID, page_url=page_url,
                        page_href=page_href, json_ld=json_ld,
-                       TIP_UNRELEASED=TIP_UNRELEASED,
                        PLAIN=PLAIN, LEVELS=LEVELS, SAMPLES=SAMPLES,
                        WATERFALL_ROWS=WATERFALL_ROWS, WEIGHT_ROWS=WEIGHT_ROWS,
                        BASE_SIGNS=BASE_SIGNS, WANTED=WANTED, HISTORICAL_WORDS=HISTORICAL_WORDS,

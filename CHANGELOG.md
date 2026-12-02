@@ -6,13 +6,20 @@ Fixes for every finding of the independent audit of 0.7, a repository reorganise
 conventions of open font projects, and documentation that cites its sources instead of storing them.
 
 ### Changed
+- No release, version or page waits for a tactile test any more: that test will not take place.
+  The home page, the README, the product definition and `docs/publishing.md` say the fonts are
+  built from cited sources and untested by touch, and that the next step is a question to Google
+  Fonts, whose answer comes before any change to the fonts. The request in `docs/publishing.md` is
+  rewritten as that question, for the Add Font template of `google/fonts`. `tests/site_copy.py`
+  fails on a page that promises a tactile test
+  ([#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
 - The Google Fonts submission is prepared: `tools/google_fonts.py` writes `METADATA.pb` and
   `DESCRIPTION.en_us.html` into `googlefonts/moonuniform/` from `metadata.json`, `make validate`
   runs fontbakery's `googlefonts` profile on the family, and `docs/publishing.md` records each
   finding it still reports, with its reason, and the request text for the owner to send
   ([#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
 - Every page of the site was reread against the repository: the pre-release sentence says what is
-  true now (the built fonts are in `fonts/`, version 1.0 waits for a test on paper), the licence
+  true now (the built fonts are in `fonts/`), the licence
   card drops the reserved-name clause, the wanted list records the 2026-12-01 replies from RNIB,
   Perkins and Houghton Library, each page has one name wherever it is linked, and no dash is used
   as punctuation. `tests/site_copy.py` checks the built pages for both in `make validate`

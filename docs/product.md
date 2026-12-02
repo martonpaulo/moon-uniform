@@ -50,8 +50,8 @@ result. The workaround works and is slow, and its errors are invisible to a sigh
   unmapped or labels the mapping an extension. Reason: an invented sign that looks documented
   corrupts the research the project exists to preserve.
 - **Claim tactile validation it does not have.** Dimensions and stroke weights are typographic
-  decisions until a Moon reader tests them. Reason: braille norms are not Moon norms, and a
-  confident number would be repeated by people who cannot verify it.
+  decisions; no Moon reader has tested them, and no such test is planned. Reason: braille norms
+  are not Moon norms, and a confident number would be repeated by people who cannot verify it.
 - **Support scripts Moon never had.** No Devanagari, Thai, Han or Kana. Reason: the historical record
   has romanised adaptations, not a mapping for those writing systems, and a generated one would be
   fabrication.
@@ -82,7 +82,8 @@ result. The workaround works and is slow, and its errors are invisible to a sigh
 - **Reference material is not all redistributable.** The RNIB font and the source charts are
   consulted, not shipped; the licences are recorded per file.
 - **No tactile testing capability in-house.** No embosser, swell-paper printer or Moon reader is
-  available to the project, so tactile claims stay out of the product until that changes.
+  available to the project, so tactile claims stay out of the product. No release, version or page
+  waits for a tactile test.
 - **Everything ships as a font plus scripts.** No service, no account, no runtime dependency beyond
   the font file itself.
 
@@ -91,3 +92,4 @@ result. The workaround works and is slow, and its errors are invisible to a sigh
 | Limit | Set by | Recorded with |
 | :--- | :--- | :--- |
 | The specimen site has one light colour scheme: no dark palette and no appearance control. The page takes its colours from the material, warm stock and black type, and a dark page would no longer show what the printed sheet looks like. | Owner, 2026-12-01, on proposal 6 of the 2026-12-01 UI and UX audit | [#61](https://github.com/martonpaulo/moon-uniform/issues/61) |
+| No release step, version number or page text waits for a tactile test by a Moon reader: that test will not take place. The site and the documents say the fonts are untested by touch. | Owner, 2026-12-02, with decision D14 A | [#54](https://github.com/martonpaulo/moon-uniform/issues/54) |

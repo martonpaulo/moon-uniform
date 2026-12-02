@@ -26,8 +26,9 @@
              why there is nothing to download (#62). #}
           <a class="cta" href="{{ page_href('try.html') }}">Try it</a>
           <span class="badge">Pre-release</span>
-          <p>Version {{ meta.VERSION }} is a pre-release, and no release is published yet. Version
-            1.0 waits for a Moon reader to test the fonts on paper.</p>
+          <p>Version {{ meta.VERSION }} is a pre-release, and no release is published yet. The fonts
+            are built from cited sources but have not been tested by touch. The next step is a
+            question to Google Fonts.</p>
         {% endif %}
       </div>
 
@@ -131,8 +132,10 @@
     {% if DOWNLOAD_URL %}
     <p>Each release has OTF for desktop programs, hinted TTF for screens, and WOFF2 for the web.</p>
     {% else %}
-    <p>No release is published yet. The shapes and the rules are settled, but nobody has read
-      the font by touch. Version 1.0 waits for that test.</p>
+    <p>No release is published yet. The shapes and the rules are settled and come from cited
+      sources, but nobody has read the font by touch, and no such test is planned. The next step
+      is to ask Google Fonts whether it can carry the family, and the fonts change only after
+      its answer.</p>
     <p>The built fonts are already in the repository, linked at the foot of this page, in the
       <code>fonts</code> folder: OTF for desktop programs, hinted TTF for screens, and WOFF2 for
       the web. You can also build them yourself with <code>make build</code>.</p>

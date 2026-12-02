@@ -45,8 +45,8 @@
   [`sources/metadata.py`](sources/metadata.py) only loads that file for the builders and the site;
   the version is mirrored into the font `name` and `head` tables and checked by `tests/metadata.py`.
   Versions increment only during an explicitly requested release, which updates `metadata.json`, adds
-  a `CHANGELOG.md` entry, rebuilds every binary and tags the commit. `1.0` waits for tactile
-  evaluation.
+  a `CHANGELOG.md` entry, rebuilds every binary and tags the commit. No version waits for a
+  tactile evaluation, which will not take place (owner, 2026-12-02, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
 - Merge policy: merge commits only, every commit of the branch preserved. Never squash.
 - Commit subject: a commit made for an issue ends with `(#<issue number>)`.
 - Delete branches after merge: enabled
