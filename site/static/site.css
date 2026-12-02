@@ -181,11 +181,16 @@
   /* Specimen heights. In rem, so a reader who enlarges their text enlarges
      the signs with it. */
   --sign-sm: 1.5rem;
-  --sign-md: 2rem;
-  --sign-lg: 2.5rem;
-  --sign-xl: 3rem;
+  --sign-md: calc(2rem * var(--sign-density));
+  --sign-lg: calc(2.5rem * var(--sign-density));
+  --sign-xl: calc(3rem * var(--sign-density));
   --sign-hero: 10rem;    /* the masthead word on a wide screen (#68) */
-  --sign-2xl: 3.5rem;    /* the weight rows: large enough that 70 and 130 units read apart (#69) */
+  --sign-2xl: calc(3.5rem * var(--sign-density));  /* the weight rows: large enough that 70 and 130 units read apart (#69) */
+  /* On a 1x screen (about 110 ppi, such as a 34-inch 3440 × 1440 monitor) a stroke of 3 or 4
+     pixels has too few pixels for a smooth curve, and the live font steps the same way: pixel
+     density, not the outlines (#81). The displayed specimens grow there until their strokes span
+     6 pixels or more; running-text signs (--sign-sm) and the masthead keep their size. */
+  --sign-density: 1;
 
   /* Stacking. Every z-index on the site is one of these, in this order, so two
      layers never fight over a number chosen on the spot. */
@@ -194,6 +199,10 @@
   --z-tip:    80;   /* the tooltip, above everything */
 
   color-scheme: light;
+}
+
+@media (resolution < 1.5dppx) {
+  :root { --sign-density: 1.5; }
 }
 
 /* Breakpoints, and only these four. A media query in any stylesheet of this

@@ -81,6 +81,7 @@ test:
 	$(PY) tests/google_fonts.py
 	$(PY) tests/wanted.py
 	$(PY) tests/measure.py
+	$(PY) tests/sign_density.py
 	$(PY) tests/seo.py
 	$(PY) tests/repository_links.py
 
