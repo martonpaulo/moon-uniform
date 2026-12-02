@@ -21,12 +21,14 @@
   <unicode hex="0119"/>
   <unicode hex="011A"/>
   <unicode hex="011B"/>
+  <unicode hex="0190"/>
   <unicode hex="0204"/>
   <unicode hex="0205"/>
   <unicode hex="0206"/>
   <unicode hex="0207"/>
   <unicode hex="0228"/>
   <unicode hex="0229"/>
+  <unicode hex="025B"/>
   <unicode hex="0388"/>
   <unicode hex="0395"/>
   <unicode hex="03AD"/>
@@ -36,6 +38,7 @@
   <unicode hex="0490"/>
   <unicode hex="0491"/>
   <unicode hex="062F"/>
+  <unicode hex="0688"/>
   <unicode hex="1E14"/>
   <unicode hex="1E15"/>
   <unicode hex="1E16"/>

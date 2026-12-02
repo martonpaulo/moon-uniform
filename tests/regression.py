@@ -62,6 +62,10 @@ CASES = [
     ("به", "ar", G2, "moonThe"),
     ("جه خه", "ar", G2, "moonWH space moonCH"),
     ("ببه", "ar", G2, "moonThe moonT.init"),
+    # Base-letter fallbacks (#54): African Latin letters, the modifier apostrophe, Urdu retroflexes
+    ("ɛɔɲɓɗƙƴ ƐƆƝƁƊƘƳ", "ha", G1, "moonE moonO moonN moonB moonD moonK moonY space moonE moonO moonN moonB moonD moonK moonY"),
+    ("ʼthe", "en", G2, "moonApostrophe moonThe"),
+    ("ٹڈڑ", "ar", G2, "moonL moonE.fina moonS.init"),
     # --- F09: word boundaries follow the whole repertoire, not a hand-written letter list
     ("aboutæ æabout aboutå abouté about1 1about", "en", G2,
      "moonA moonB moonO moonU moonT ae space ae moonA moonB moonO moonU moonT space "

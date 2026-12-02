@@ -12,11 +12,13 @@ Changes that meet the Google Fonts requirements
   short high bar, a minimal mark that is not a Moon sign.
 - Arabic initial, medial and final forms through `init`, `medi` and `fina`, each drawn exactly as
   the isolated sign, since Moon signs never join. The digraph signs form as before.
+- Base-letter fallbacks: ɛ Ɛ → E, ɔ Ɔ → O, ɲ Ɲ → N, ɓ Ɓ → B, ɗ Ɗ → D, ƙ Ƙ → K, ƴ Ƴ → Y, ʼ → the
+  apostrophe sign, and the Urdu ٹ ڈ ڑ → the signs of ت د ر with their positional forms. 1343 code points.
 
 ### Removed
 - Everson's proposed block, U+1BEA0 to U+1BEFF, is no longer in the cmap: Unicode never assigned
   it. The dotted letters for mathematics and the turned Q, which only that block reached, are still
-  drawn but unreachable. 1325 code points.
+  drawn but unreachable.
 
 ### Changed
 - The copyright line is `Copyright 2026 The Moon Uniform Project Authors

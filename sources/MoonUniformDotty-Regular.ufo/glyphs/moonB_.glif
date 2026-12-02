@@ -3,6 +3,8 @@
   <advance width="1000"/>
   <unicode hex="0042"/>
   <unicode hex="0062"/>
+  <unicode hex="0181"/>
+  <unicode hex="0253"/>
   <unicode hex="0392"/>
   <unicode hex="03B2"/>
   <unicode hex="03D0"/>

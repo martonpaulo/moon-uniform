@@ -21,7 +21,8 @@ NON_ENGLISH_LATIN = [lang for lang in LATIN_LANGUAGES if lang != 'ENG']
 def letter_like_glyphs():
     """Glyph names reachable from a Unicode letter, so word boundaries follow the real repertoire."""
     cmap = bm.build_cmap()
-    names = {glyph for cp, glyph in cmap.items() if unicodedata.category(chr(cp)).startswith('L')}
+    names = {glyph for cp, glyph in cmap.items() if unicodedata.category(chr(cp)).startswith('L')
+             and cp != APOSTROPHE_LETTER}
     # the Arabic positional forms stand for the same letters (#54)
     names |= {f'{glyph}.{form}' for glyph in bm.ARABIC_LETTER_GLYPHS for form in bm.ARABIC_FORMS}
     return sorted(names)
@@ -41,6 +42,11 @@ def whole_word_rules(items):
     for seq, res in items:
         out.append(f"    sub {q(seq)} by {res};")
     return out
+
+
+# U+02BC MODIFIER LETTER APOSTROPHE is a letter to Unicode, but it draws the apostrophe sign, which
+# is a word boundary as ' is (#54).
+APOSTROPHE_LETTER = 0x2BC
 
 
 # One-cell ligatures: the glyph, and how many characters it stands for.

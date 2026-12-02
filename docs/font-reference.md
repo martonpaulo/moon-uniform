@@ -262,7 +262,7 @@ form draws its isolated sign and that the digraph signs still form.
 
 ## Character coverage
 
-The font has 1325 code points, among them all of Google Fonts' Latin Core set. It covers 100 % of the fontvs.com sets for Arabic, Czech, German, Greek, English,
+The font has 1343 code points, among them all of Google Fonts' Latin Core set. It covers 100 % of the fontvs.com sets for Arabic, Czech, German, Greek, English,
 Spanish, French, Indonesian, Italian, Dutch, Polish, Portuguese, Russian, Turkish and Vietnamese
 (`tests/coverage_fontvs.py`). Hindi, Thai, Japanese, Korean and Chinese are out of scope: no Moon source covers those
 scripts. Besides the Moon signs, the font maps these:
@@ -270,11 +270,17 @@ scripts. Besides the Moon signs, the font maps these:
 - typographic punctuation (dashes → hyphen, ‘ ’ → apostrophe, “ ” « » ‹ › → the triangles, … → three low dots, an
   extension that is not attested, ¿ ¡ → ? !, [ ] { } → triangles)
 - Latin letters without a decomposition (æ œ ø → AE/OE, ð þ → THE, ł → L, đ → D, ŋ → NG, ı İ → I, ȷ → J, ĳ → IJ)
+- the African Latin letters of Bambara, Dyula, Fanti, Fulah, Hausa and Twi, which fall back to the letter they are
+  drawn from, as accented letters do: ɛ Ɛ → E, ɔ Ɔ → O, ɲ Ɲ → N, ɓ Ɓ → B, ɗ Ɗ → D, ƙ Ƙ → K, ƴ Ƴ → Y. The modifier
+  letter apostrophe ʼ is the apostrophe sign, and a word boundary like ' (owner, 2026-12-02,
+  [#54](https://github.com/martonpaulo/moon-uniform/issues/54))
 - diacritics of Latin Extended‑B/Additional and Greek tonos, which fall back to the base letter
 - Ukrainian/Serbian Cyrillic (Є Ї Ґ Ў Ј Ѣ Ѳ Ѵ, conjectured from Everson's shape rule)
 - Arabic‑Indic digits, Arabic punctuation, and Persian/Urdu ک ی ھ ہ ے
 
-Persian/Urdu letters follow Everson's shape rule (پ → T like ب, چ → C like ج, گ → AND like ك). Arabic percent, date
+Persian/Urdu letters follow Everson's shape rule (پ → T like ب, چ → C like ج, گ → AND like ك). The Urdu retroflex
+letters take the sign of the letter they are drawn from, with its positional forms: ٹ → S like ت, ڈ → E like د,
+ڑ → L like ر, a conjecture ([#54](https://github.com/martonpaulo/moon-uniform/issues/54)). Arabic percent, date
 separator and decimal/thousands separators map to solidus, hyphen and comma. Polytonic Greek and the Greek letter
 symbols fall back to the base letter (ϗ kai → AND). The bare hamza ء follows its carrier, as the alif carriers
 أ إ آ and the forms ؤ ئ already do — a conjecture, since Everson's plate has no hamza sign.

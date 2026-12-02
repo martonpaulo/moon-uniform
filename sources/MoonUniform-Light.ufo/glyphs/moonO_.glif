@@ -18,6 +18,7 @@
   <unicode hex="014F"/>
   <unicode hex="0150"/>
   <unicode hex="0151"/>
+  <unicode hex="0186"/>
   <unicode hex="01A0"/>
   <unicode hex="01A1"/>
   <unicode hex="01D1"/>
@@ -38,6 +39,7 @@
   <unicode hex="022F"/>
   <unicode hex="0230"/>
   <unicode hex="0231"/>
+  <unicode hex="0254"/>
   <unicode hex="038F"/>
   <unicode hex="03A9"/>
   <unicode hex="03C9"/>

@@ -522,6 +522,12 @@ COMPOSITE_CMAP = {'0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four'
                   'þ': 'moonThe', 'Þ': 'moonThe', 'ł': 'moonL', 'Ł': 'moonL', 'đ': 'moonD', 'Đ': 'moonD',
                   'ħ': 'moonH', 'Ħ': 'moonH', 'ŋ': 'ng', 'Ŋ': 'ng', 'ı': 'moonI', 'İ': 'moonI', 'ȷ': 'moonJ', 'ſ': 'moonS',
                   'ĸ': 'moonK', 'ĉ': 'moonCH', 'Ĉ': 'moonCH', 'ĳ': 'ij', 'Ĳ': 'ij', 'ŧ': 'moonT', 'Ŧ': 'moonT',
+                  # African Latin letters fall back to the letter they are drawn from, as accented
+                  # letters fall back to their base (owner, 2026-12-02, #54); the modifier letter
+                  # apostrophe is the apostrophe sign
+                  'ɛ': 'moonE', 'Ɛ': 'moonE', 'ɔ': 'moonO', 'Ɔ': 'moonO', 'ɲ': 'moonN', 'Ɲ': 'moonN',
+                  'ɓ': 'moonB', 'Ɓ': 'moonB', 'ɗ': 'moonD', 'Ɗ': 'moonD', 'ƙ': 'moonK', 'Ƙ': 'moonK',
+                  'ƴ': 'moonY', 'Ƴ': 'moonY', 'ʼ': 'moonApostrophe',
                   # typographic punctuation -> the Moon signs
                   '‐': 'moonHyphen', '‑': 'moonHyphen', '‒': 'moonHyphen', '–': 'moonHyphen', '—': 'moonHyphen',
                   '―': 'moonHyphen', '‘': 'moonApostrophe', '’': 'moonApostrophe', '‚': 'moonApostrophe',
@@ -540,7 +546,9 @@ COMPOSITE_CMAP = {'0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four'
                   # Arabic punctuation and Persian/Urdu letters, mapped by shape like Everson's table (ب = T bar, ج = C ...)
                   '٪': 'moonSolidus', '؉': 'moonSolidus', '؍': 'moonSolidus', '٫': 'moonDecimal', '٬': 'moonComma',
                   '٭': 'moonMiddleDot', '۔': 'moonFullStop', '﴾': 'moonParenLeft', '﴿': 'moonParenRight',
-                  'ٯ': 'moonZ', 'پ': 'moonT', 'چ': 'moonC', 'ژ': 'moonY', 'ڜ': 'moonA', 'ڢ': 'moonN', 'ڤ': 'moonN',
+                  'ٯ': 'moonZ', 'پ': 'moonT', 'چ': 'moonC', 'ژ': 'moonY',
+                  # Urdu retroflex letters take the sign of the letter they are drawn from (#54)
+                  'ٹ': 'moonS', 'ڈ': 'moonE', 'ڑ': 'moonL', 'ڜ': 'moonA', 'ڢ': 'moonN', 'ڤ': 'moonN',
                   'ڥ': 'moonN', 'ڧ': 'moonZ', 'ڨ': 'moonZ', 'گ': 'moonAnd',
                   # Greek letter symbols: ϐ β, ϑ θ, ϒ Υ, ϕ φ, ϖ π, ϗ kai (= and)
                   'ϐ': 'moonB', 'ϑ': 'moonThe', 'ϒ': 'moonU', 'ϓ': 'moonU', 'ϔ': 'moonU', 'ϕ': 'moonF', 'ϖ': 'moonP',
