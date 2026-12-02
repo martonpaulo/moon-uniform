@@ -1,5 +1,15 @@
 # Changelog — Moon Uniform
 
+## Unreleased
+
+Changes that meet the Google Fonts requirements
+([#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
+
+### Added
+- Google Fonts' Latin Core set is complete. The dotless ȷ (U+0237) draws the Moon J. The 13 spacing
+  accents (U+0060, U+00A8, U+00AF, U+00B4, U+00B8, U+02C6, U+02C7, U+02D8 to U+02DD) have no Moon
+  sign, so each sets an empty cell of the standard advance. 1408 code points.
+
 ## 1.0 — 2026-12-02
 
 The first public release.

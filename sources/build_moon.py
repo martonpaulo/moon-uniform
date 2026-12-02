@@ -507,7 +507,7 @@ COMPOSITE_CMAP = {'0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four'
                   # letters without a canonical decomposition
                   'æ': 'ae', 'Æ': 'ae', 'œ': 'oe', 'Œ': 'oe', 'ø': 'oe', 'Ø': 'oe', 'ð': 'moonThe', 'Ð': 'moonThe',
                   'þ': 'moonThe', 'Þ': 'moonThe', 'ł': 'moonL', 'Ł': 'moonL', 'đ': 'moonD', 'Đ': 'moonD',
-                  'ħ': 'moonH', 'Ħ': 'moonH', 'ŋ': 'ng', 'Ŋ': 'ng', 'ı': 'moonI', 'İ': 'moonI', 'ſ': 'moonS',
+                  'ħ': 'moonH', 'Ħ': 'moonH', 'ŋ': 'ng', 'Ŋ': 'ng', 'ı': 'moonI', 'İ': 'moonI', 'ȷ': 'moonJ', 'ſ': 'moonS',
                   'ĸ': 'moonK', 'ĉ': 'moonCH', 'Ĉ': 'moonCH', 'ĳ': 'ij', 'Ĳ': 'ij', 'ŧ': 'moonT', 'Ŧ': 'moonT',
                   # typographic punctuation -> the Moon signs
                   '‐': 'moonHyphen', '‑': 'moonHyphen', '‒': 'moonHyphen', '–': 'moonHyphen', '—': 'moonHyphen',
@@ -539,14 +539,15 @@ COMPOSITE_CMAP = {'0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four'
                   'Ѳ': 'moonF', 'ѳ': 'moonF', 'Ѵ': 'moonI', 'ѵ': 'moonI'}
 # Characters that are simply not written in Moon: zero-width 'nothing'. Combining marks, format
 # controls, the soft hyphen and the ASCII circumflex and tilde, which no Moon source gives a sign to.
-# Two kinds of character are deliberately left out of the cmap instead, so that they surface as a
-# missing glyph rather than being deleted in silence: anything Unicode calls a letter (the tatweel ـ
-# and the bare hamza, before it was mapped to its carrier), and the legacy spacing accents
-# ` ´ ¨ ¯ ¸ ˆ ˜ ˇ ˘ ˙ ˚ ˛ ˝, which applications use as ordinary punctuation.
+# The legacy spacing accents ` ´ ¨ ¯ ¸ ˆ ˜ ˇ ˘ ˙ ˚ ˛ ˝ of GF Latin Core are not among them: they have
+# no Moon sign, and applications use them as ordinary punctuation, so each takes the empty cell of
+# the space glyph rather than vanish (owner, 2026-12-02, #54), as an accented letter falls back to
+# its base letter.
 NOTHING = [0xAD, 0x5E, 0x7E, 0x200B, 0x200C, 0x200D, 0x200E, 0x200F, 0x2060, 0xFEFF,
            0x653, 0x654, 0x655, 0x1FBD, 0x1FBF, 0x1FC0, 0x1FC1, 0x1FCD, 0x1FCE, 0x1FCF, 0x1FDD, 0x1FDE, 0x1FDF, 0x1FED, 0x1FEE, 0x1FEF, 0x1FFD, 0x1FFE] + \
           list(range(0x64B, 0x653)) + [0x670] + list(range(0x300, 0x370))
 SPACES = list(range(0x2000, 0x200B)) + [0x202F, 0x205F, 0x3000]
+LEGACY_ACCENTS = [0x60, 0xA8, 0xAF, 0xB4, 0xB8, 0x2C6, 0x2C7, 0x2D8, 0x2D9, 0x2DA, 0x2DB, 0x2DC, 0x2DD]
 
 
 def build_cmap():
@@ -557,7 +558,7 @@ def build_cmap():
     for c, name in COMPOSITE_CMAP.items():
         cmap[ord(c)] = name
     for cp in NOTHING: cmap[cp] = 'nothing'
-    for cp in SPACES: cmap[cp] = 'space'
+    for cp in SPACES + LEGACY_ACCENTS: cmap[cp] = 'space'
     # Arabic-Indic and Eastern Arabic-Indic digits -> the same digit glyphs (numeral sign added by ccmp)
     for i, d in enumerate(['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']):
         cmap[0x660 + i] = d; cmap[0x6F0 + i] = d

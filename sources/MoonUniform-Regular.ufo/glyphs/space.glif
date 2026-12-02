@@ -2,7 +2,20 @@
 <glyph name="space" format="2">
   <advance width="1000"/>
   <unicode hex="0020"/>
+  <unicode hex="0060"/>
   <unicode hex="00A0"/>
+  <unicode hex="00A8"/>
+  <unicode hex="00AF"/>
+  <unicode hex="00B4"/>
+  <unicode hex="00B8"/>
+  <unicode hex="02C6"/>
+  <unicode hex="02C7"/>
+  <unicode hex="02D8"/>
+  <unicode hex="02D9"/>
+  <unicode hex="02DA"/>
+  <unicode hex="02DB"/>
+  <unicode hex="02DC"/>
+  <unicode hex="02DD"/>
   <unicode hex="2000"/>
   <unicode hex="2001"/>
   <unicode hex="2002"/>

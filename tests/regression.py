@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Regression test: every case has its expected glyph sequence written down before running.
 Exit status 1 on any mismatch. Usage: regression.py [font.otf|font.ttf]"""
-import os, sys
+import os, sys, unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, 'sources'))
 from build_moon import font_path  # noqa: E402
 from shaping import open_font, shape  # noqa: E402
+from fontTools.pens.recordingPen import RecordingPen  # noqa: E402
 FONT = sys.argv[1] if len(sys.argv) > 1 else font_path()
 
 G2, S1927, G1, G05 = {}, {"calt": False}, {"calt": False, "clig": False}, {"calt": False, "clig": False, "liga": False}
@@ -86,6 +87,8 @@ CASES = [
     ("1880 47 0.5", "en", {"ss07": True}, "one.num.fig eight.fig eight.fig zero.fig space four.num.fig seven.fig space zero.num.fig moonDecimal five.fig"),
     ("1234567890", "en", {"ss07": True}, "one.num.fig two.fig three.fig four.fig five.fig six.fig seven.fig eight.fig nine.fig zero.fig"),
     ("\"q\"", "en", {"ss04": True}, "moonQuotation moonQ moonQuotation"),
+    # --- GF Latin Core (#54): a spacing accent keeps an empty cell, the dotless j is the J
+    ("a\u00b4b \u0237", "en", G1, "moonA space moonB space moonJ"),
 ]
 
 font, hbfont = open_font(FONT)
@@ -97,6 +100,32 @@ if hmtx['nothing'][0] != 0:
 bad_adv = [g for g in font.getGlyphOrder() if g != 'nothing' and hmtx[g][0] % 1000]
 if bad_adv:
     fails += 1; print('FAIL metrics: advance not a whole number of cells:', bad_adv[:10])
+# GF Latin Core (#54): the dotless j draws the Moon J, and each legacy spacing accent is an empty
+# cell of the standard advance (the space glyph's), never the zero-width glyph and never missing.
+cmap = font.getBestCmap()
+glyphset = font.getGlyphSet()
+if cmap.get(0x237) != 'moonJ':
+    fails += 1; print('FAIL cmap: U+0237 must map to moonJ, got', cmap.get(0x237))
+LEGACY_ACCENTS = [0x60, 0xA8, 0xAF, 0xB4, 0xB8, 0x2C6, 0x2C7, 0x2D8, 0x2D9, 0x2DA, 0x2DB, 0x2DC, 0x2DD]
+for cp in LEGACY_ACCENTS:
+    name = cmap.get(cp)
+    if name is None or hmtx[name][0] != 1000:
+        fails += 1; print(f'FAIL cmap: U+{cp:04X} must be a one-cell glyph, got {name}')
+        continue
+    pen = RecordingPen(); glyphset[name].draw(pen)
+    if pen.value:
+        fails += 1; print(f'FAIL cmap: U+{cp:04X} must be an empty cell, but {name} has ink')
+# fontbakery's empty_letters is excluded from make font-checks for the letters below alone, so this
+# is that check for every other letter: a code point Unicode calls a letter draws ink.
+EMPTY_LETTERS = {0x2C6, 0x2C7}   # the spacing accents ˆ ˇ, which Unicode calls modifier letters
+inked = {}
+for cp, name in cmap.items():
+    if not unicodedata.category(chr(cp)).startswith('L') or cp in EMPTY_LETTERS:
+        continue
+    if name not in inked:
+        pen = RecordingPen(); glyphset[name].draw(pen); inked[name] = bool(pen.value)
+    if not inked[name]:
+        fails += 1; print(f'FAIL cmap: the letter U+{cp:04X} maps to the empty glyph {name}')
 for text, lang, feats, expected in CASES:
     got = ' '.join(name for name, _ in shape(font, hbfont, text, lang, feats))
     if got != expected:
