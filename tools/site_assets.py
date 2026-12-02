@@ -8,11 +8,13 @@ and between the platforms each of them runs on. A specimen that renders as plain
 someone's phone is worse than no specimen.
 
 So every fixed specimen is shaped here, with the same HarfBuzz the tests use, and written into the
-page as outlines. Only the type tester and the browser check use the live webfont, and both say so.
+page twice: as live text in the webfont, which is what a reader sees, and as outlines, hidden. A
+probe in site.js shows the outlines instead where the browser does not apply the rules (#81).
 
 Templates get these functions and values:
 
-    moon(text, lang='en', features='', weight='Regular')   inline SVG of the shaped text
+    moon(text, lang='en', features='', weight='Regular', drawn=False)
+                                                           the specimen: live text and its drawing
     cells(text, ...)                                       how many Moon cells it occupies
     grid(chars, ...)                                       one labelled cell per character
     spec()                                                 the specification table from metadata.json
@@ -24,7 +26,7 @@ Templates get these functions and values:
 Usage: site_assets.py <template-dir> <output-dir>
 """
 import os, re, shutil, sys, html, hashlib, json, datetime, urllib.parse
-from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.transformPen import TransformPen
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, pass_context
 from pygments import highlight
@@ -60,34 +62,108 @@ def shape(text, lang, features, weight):
     return font, [name for name, _ in glyphs], [pos.x_advance for _, pos in glyphs]
 
 
-def moon(text, lang='en', features='', weight='Regular'):
-    """The text, shaped and drawn as outlines. currentColor so the stylesheet still owns the colour.
+def number(value):
+    """A coordinate as SVG text: a whole number plainly, anything else to a thousandth."""
+    return str(int(value)) if value == int(value) else f'{value:.3f}'.rstrip('0')
+
+
+def outline(names, advances, glyphset):
+    """The glyphs as one SVG path, in a window ASCENT above and DESCENT below the baseline.
 
     The coordinates are flipped and offset as the path is drawn, rather than by a transform on the
     element. Font space runs upwards and SVG space downwards, and a rasteriser that has to apply a
     negative scale before antialiasing gives visibly rougher edges than one handed final numbers.
-    """
-    font, names, advances = shape(text, lang, features, weight)
-    glyphset = font.getGlyphSet()
-    width = int(sum(advances)) or UPM
 
-    # One path for the whole line, not one per glyph. Each edge is then antialiased once, in a
-    # single pass over one compound shape, which is the standard remedy for the artefacts that
-    # appear where a renderer antialiases many adjacent shapes independently.
-    pen = SVGPathPen(glyphset)
+    One path for the whole line, not one per glyph. Each edge is then antialiased once, in a single
+    pass over one compound shape, which is the standard remedy for the artefacts that appear where
+    a renderer antialiases many adjacent shapes independently.
+
+    Every command after the first is relative, so a glyph that recurs is the same run of text
+    wherever it stands and the page compresses it once: the drawings stay in every page as the
+    hidden fallback (#81), and this keeps them from costing what they did when they were shown.
+    The outlines are on whole font units, so the relative numbers are exact.
+    """
+    pen = RecordingPen()
     x = 0
     for name, advance in zip(names, advances):
         glyphset[name].draw(TransformPen(pen, (1, 0, 0, -1, x, 0)))
         x += advance
-    outline = pen.getCommands()
+    commands, (cx, cy), start = [], (0, 0), (0, 0)
+    for op, points in pen.value:
+        if op in ('closePath', 'endPath'):
+            commands.append('z')
+            cx, cy = start
+            continue
+        if op not in ('moveTo', 'lineTo', 'curveTo'):
+            raise SystemExit(f'outline: {op} in {names}; the fonts are cubic CFF')
+        moves = ' '.join(f'{number(px - cx)} {number(py - cy)}' for px, py in points)
+        if op == 'moveTo':
+            commands.append(f'M{moves}' if not commands else f'm{moves}')
+            start = points[-1]
+        elif op == 'lineTo' and points[0][1] == cy:
+            commands.append(f'h{number(points[0][0] - cx)}')
+        elif op == 'lineTo' and points[0][0] == cx:
+            commands.append(f'v{number(points[0][1] - cy)}')
+        else:
+            commands.append(('l' if op == 'lineTo' else 'c') + moves)
+        cx, cy = points[-1]
+    return ''.join(commands).replace(' -', '-')
+
+
+# The CSS weight of each style, from the builder's own table, so live text asks for the face the
+# drawing was made from.
+CSS_WEIGHTS = {style: css_weight for style, (_stroke, _dot, css_weight) in bm.WEIGHTS.items()}
+
+
+def feature_markup(features):
+    """The class or the style that asks the browser for the features the build shaped with.
+
+    A level the site already names (LEVELS) is its class; anything else, a stylistic set, is the
+    same features written out as font-feature-settings.
+    """
+    if features in LIVE_CLASSES:
+        return f' {LIVE_CLASSES[features]}', ''
+    settings = ','.join(f"'{tag}' {int(on)}" for tag, on in parse_features(features).items())
+    return '', (f'font-feature-settings:{settings};' if settings else '')
+
+
+def moon(text, lang='en', features='', weight='Regular', drawn=False):
+    """One specimen: the text in the webfont, and beside it the same text shaped here and drawn.
+
+    The live text is what a reader sees (#81). A system font rasteriser draws it, which on a 1x
+    screen is visibly smoother than an SVG path of the same outline. It carries the language, the
+    features and the weight this build shaped the drawing with, so a browser that applies the
+    font's rules sets exactly the drawing's glyphs; tests/specimen_text.py proves that for every
+    specimen. The drawing stays in the page, hidden, and site.js shows it instead of the text on a
+    browser that does not apply the rules (the browser check's probe, run once per page). With
+    scripts off the text shows.
+
+    The wrapper carries the one accessible name; the text and the drawing are hidden from the
+    accessibility tree, so a screen reader announces the specimen once. `drawn` keeps the drawing
+    alone: for the browser check's reference rows, which must not depend on the browser, and for
+    the bar's mark, a logo rather than a specimen, which as text would fetch the bold face on
+    every page.
+    """
+    font, names, advances = shape(text, lang, features, weight)
+    width = int(sum(advances)) or UPM
+    path = outline(names, advances, font.getGlyphSet())
     # --w is the aspect ratio, so the stylesheet can size a specimen by height in running text or by
     # width in the masthead without knowing anything about the string.
     aspect = width / (ASCENT + DESCENT)
+    svg = (f'<svg viewBox="0 -{ASCENT} {width} {ASCENT + DESCENT}" '
+           f'preserveAspectRatio="xMinYMid meet" focusable="false" aria-hidden="true">'
+           f'<path fill="currentColor" d="{path}"/></svg>')
+    live = ''
+    if not drawn:
+        css, style = feature_markup(features)
+        if weight != 'Regular':
+            style += f'font-weight:{CSS_WEIGHTS[weight]};'
+        live = (f'<span class="mn__text{css}" lang="{html.escape(lang)}" aria-hidden="true"'
+                + (f' style="{style}"' if style else '') + f'>{html.escape(text)}</span>')
     return Markup(
-        f'<svg class="mn" role="img" aria-label="{html.escape(text)}" '
-        f'data-cells="{round(width / UPM, 2):g}" viewBox="0 -{ASCENT} {width} {ASCENT + DESCENT}" '
-        f'style="--w:{aspect:.4f}" preserveAspectRatio="xMinYMid meet" focusable="false">'
-        f'<path fill="currentColor" d="{outline}"/></svg>')
+        f'<span class="mn{" mn--drawn" if drawn else ""}" role="img" '
+        f'aria-label="{html.escape(text)}" data-cells="{round(width / UPM, 2):g}" '
+        f'style="--w:{aspect:.4f}">{live}{svg}</span>')
 
 
 def cells(text, lang='en', features='', weight='Regular'):

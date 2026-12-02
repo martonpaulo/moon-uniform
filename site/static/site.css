@@ -23,10 +23,12 @@
    act. So colour here always means "something happens".
    ========================================================================== */
 
+/* block, not swap: Moon set in a fallback face is a row of Latin letters, which is a wrong specimen
+   rather than an early one (#81). */
 @font-face {
   font-family: "Moon Uniform";
   font-weight: 300;
-  font-display: swap;
+  font-display: block;
   src: url("../fonts/webfonts/MoonUniform-Light.woff2") format("woff2"),
        url("../fonts/otf/MoonUniform-Light.otf") format("opentype");
 }
@@ -34,7 +36,7 @@
 @font-face {
   font-family: "Moon Uniform";
   font-weight: 400;
-  font-display: swap;
+  font-display: block;
   src: url("../fonts/webfonts/MoonUniform-Regular.woff2") format("woff2"),
        url("../fonts/otf/MoonUniform-Regular.otf") format("opentype");
 }
@@ -42,7 +44,7 @@
 @font-face {
   font-family: "Moon Uniform";
   font-weight: 700;
-  font-display: swap;
+  font-display: block;
   src: url("../fonts/webfonts/MoonUniform-Bold.woff2") format("woff2"),
        url("../fonts/otf/MoonUniform-Bold.otf") format("opentype");
 }
@@ -177,16 +179,11 @@
   /* Specimen heights. In rem, so a reader who enlarges their text enlarges
      the signs with it. */
   --sign-sm: 1.5rem;
-  --sign-md: calc(2rem * var(--sign-density));
-  --sign-lg: calc(2.5rem * var(--sign-density));
-  --sign-xl: calc(3rem * var(--sign-density));
+  --sign-md: 2rem;
+  --sign-lg: 2.5rem;
+  --sign-xl: 3rem;
   --sign-hero: 10rem;    /* the masthead word on a wide screen (#68) */
-  --sign-2xl: calc(3.5rem * var(--sign-density));  /* the weight rows: large enough that 70 and 130 units read apart (#69) */
-  /* On a 1x screen (about 110 ppi, such as a 34-inch 3440 × 1440 monitor) a stroke of 3 or 4
-     pixels has too few pixels for a smooth curve, and the live font steps the same way: pixel
-     density, not the outlines (#81). The displayed specimens grow there until their strokes span
-     6 pixels or more; running-text signs (--sign-sm) and the masthead keep their size. */
-  --sign-density: 1;
+  --sign-2xl: 3.5rem;    /* the weight rows: large enough that 70 and 130 units read apart (#69) */
 
   /* Stacking. Every z-index on the site is one of these, in this order, so two
      layers never fight over a number chosen on the spot. */
@@ -195,10 +192,6 @@
   --z-tip:    80;   /* the tooltip, above everything */
 
   color-scheme: light;
-}
-
-@media (resolution < 1.5dppx) {
-  :root { --sign-density: 1.5; }
 }
 
 /* Breakpoints, and only these four. A media query in any stylesheet of this
@@ -782,7 +775,48 @@ h3 {
    One rule for how a Moon specimen is sized, everywhere: height from the
    scale, width from the shaped aspect ratio the build wrote in, and never
    wider than the space it is given.
+
+   A specimen is live text in the webfont, with the build's drawing of the
+   same glyphs beside it, hidden (#81). The system's font rasteriser draws
+   text smoothly where an SVG path steps on a 1x screen. site.js shows the
+   drawings instead, on the whole page, where the browser does not apply the
+   font's rules.
    --------------------------------------------------------------------------- */
+
+/* The box is a size container, so the text can shrink with it as the drawing's viewBox would: a
+   specimen never wider than its space. Layout containment also puts the box's baseline on its
+   bottom edge, as an image's is, so -0.22em sits the sign on the line in both forms. */
+.mn {
+  display: inline-block;
+  container-type: inline-size;
+  width: calc(var(--w, 4) * var(--sign, var(--sign-sm)));
+  max-width: 100%;
+  vertical-align: -0.22em;
+}
+
+/* One cell is one em, so the text fills the box the drawing would. Everything a context could pass
+   down that changes the shaping is reset: the features the build used are the only ones asked for. */
+.mn__text {
+  display: block;
+  font-family: "Moon Uniform", monospace;
+  font-size: min(var(--sign, var(--sign-sm)), 100cqi / var(--w, 4));
+  font-style: normal;
+  font-weight: 400;
+  font-synthesis: none;
+  font-variant: normal;
+  font-feature-settings: normal;
+  letter-spacing: 0;
+  word-spacing: 0;
+  text-transform: none;
+  line-height: 1;
+  white-space: pre;
+}
+
+/* Until site.js has measured the page, the text is kept out of sight rather than shown in a shape
+   it may be about to lose. The space stays, so nothing moves when it appears. */
+.moon-wait .mn__text {
+  visibility: hidden;
+}
 
 /* The half-pixel stroke is stem darkening, and it is the difference between a drawn specimen and
    the same letters in the live font. A font rasteriser thickens a stem by a fraction of a pixel so
@@ -790,16 +824,23 @@ h3 {
    comes out thinner and rougher than the text beside it. `non-scaling-stroke` keeps the amount at
    half a device pixel whatever size the specimen is drawn at, which is what a rasteriser does.
    Measured against the live webfont at 24, 32 and 64 px: 0.3 is too little, 0.8 too much. */
-.mn {
-  display: inline-block;
-  height: var(--sign, var(--sign-sm));
-  width: calc(var(--w, 4) * var(--sign, var(--sign-sm)));
-  max-width: 100%;
-  vertical-align: -0.22em;
+.mn svg {
+  display: none;
+  width: 100%;
+  height: auto;
   stroke: currentColor;
   stroke-width: 0.5;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
+}
+
+.mn--drawn svg,
+.moon-drawn .mn svg {
+  display: block;
+}
+
+.moon-drawn .mn__text {
+  display: none;
 }
 
 .mn--md { --sign: var(--sign-md); }
@@ -1055,8 +1096,11 @@ h3 {
   width: 99%;
 }
 
+/* A sign in a table gives way to the column rather than widening the table: as a percentage its
+   width counts for nothing when the table sizes its columns, as an image's max-width did when
+   specimens were drawings, and it still stops at its own size (#81). */
 .tbl .s .mn {
-  height: auto;
+  width: min(100%, calc(var(--w, 4) * var(--sign, var(--sign-sm))));
 }
 
 /* Signs in a table, and the short forms beside their words, are set at the 32 px step, where a

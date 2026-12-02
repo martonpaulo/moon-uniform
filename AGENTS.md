@@ -57,8 +57,10 @@
 - Browser engine families: **Chromium (Blink/HarfBuzz) and WebKit (CoreText)** are acceptance
   targets and are verified; **Gecko is not a target** and is untested. Windows and DirectWrite are
   untested on any engine. The specimen site is built so this matters as little as possible — every
-  fixed specimen is drawn to SVG at build time — and the browser check measures what a given browser
-  actually does, so a reader on an untested engine finds out rather than being told.
+  fixed specimen is live webfont text with its build-time SVG drawing hidden beside it, shown instead
+  wherever a probe finds the browser does not apply the rules ([#81](https://github.com/martonpaulo/moon-uniform/issues/81)) — and the browser check
+  measures what a given browser actually does, so a reader on an untested engine finds out rather
+  than being told.
 - Skills baseline revision: `892941919aa85a8db78f7f8553905f680a7b65f3`
 - Skills baseline applied: `2026-12-02`
 - Skills baseline divergence `font-convention-root-files`: `OFL.txt`, `FONTLOG.txt`, `AUTHORS.txt`,

@@ -1,7 +1,7 @@
 # Moon Uniform build: features -> fonts -> dotty variant -> tests -> proofs
 PY ?= $(shell test -x .venv/bin/python && echo .venv/bin/python || echo python3)
 
-.PHONY: all validate check-generated font-checks google-fonts build features fonts dotty test proof coverage specimen boustrophedon banner social-card wanted site selection clean
+.PHONY: all validate check-generated font-checks google-fonts build features fonts dotty test proof coverage specimen boustrophedon banner social-card wanted site selection specimens clean
 
 all: build test
 
@@ -12,7 +12,8 @@ all: build test
 # between machines without the font differing. seo.py and repository_links.py run again at the
 # end: make test ran them against the page table alone, and with a built site they also check the
 # rendered head, the sitemap and robots.txt; site_assets.py checks the built site's asset versions;
-# site_copy.py checks the built pages' copy: no dash as punctuation, one name per page (#83).
+# site_copy.py checks the built pages' copy: no dash as punctuation, one name per page (#83);
+# specimen_text.py checks that each specimen's live text sets the glyphs of its drawing (#81).
 COMMITTED_FONTS := build/committed-fonts
 
 validate:
@@ -31,6 +32,7 @@ validate:
 	$(PY) tests/repository_links.py
 	$(PY) tests/site_assets.py
 	$(PY) tests/site_copy.py
+	$(PY) tests/specimen_text.py
 	$(MAKE) baseline-checks
 
 check-generated:
@@ -81,7 +83,6 @@ test:
 	$(PY) tests/metadata.py
 	$(PY) tests/google_fonts.py
 	$(PY) tests/wanted.py
-	$(PY) tests/sign_density.py
 	$(PY) tests/seo.py
 	$(PY) tests/repository_links.py
 
@@ -129,6 +130,11 @@ site: boustrophedon
 # runner does not carry; it runs beside make validate rather than inside it.
 selection: site
 	node tests/selection.js build/site
+
+# Each page shows its specimens as live text, and as drawings where the browser does not apply the
+# rules (#81). A real browser again, so it runs beside make validate like selection.
+specimens: site
+	node tests/specimens.js build/site
 
 # build/ is disposable output: proofs, sheets, the staged Google Fonts family and the site.
 clean:

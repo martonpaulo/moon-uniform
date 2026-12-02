@@ -42,6 +42,14 @@ conventions of open font projects, and documentation that cites its sources inst
   addresses answer with a redirect page, so no address on the site shows a file extension ([#46](https://github.com/martonpaulo/moon-uniform/issues/46)).
 
 ### Fixed
+- The site's specimens are live text in the webfont, which a 1x screen draws as smoothly as the Try
+  it page, instead of SVG paths, which stepped there. Each keeps its build-time drawing hidden
+  beside it; the browser check's probe, now shared in `site.js` and strict to a fraction of one
+  cell, runs once per page and shows the drawings wherever the browser does not apply the rules.
+  With scripts off the text shows. The 1.5× size on 1x screens is removed. The drawings' paths
+  are relative, so each page's HTML is lighter than before. `tests/specimen_text.py` proves each text
+  sets its drawing's glyphs, and `make specimens` checks the fallback in Chromium and WebKit
+  ([#81](https://github.com/martonpaulo/moon-uniform/issues/81)).
 - The Try it focus ring follows the card's rounded corner instead of crossing it
   ([#84](https://github.com/martonpaulo/moon-uniform/issues/84)).
 - Selecting live Moon text never cuts a sign in half. Browsers split a short form's width evenly

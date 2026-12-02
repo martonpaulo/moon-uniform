@@ -2,8 +2,8 @@
 {% set PAGE = 'check' %}
 
 {% block head %}
-{# This page sets live text in the webfont, so it is worth fetching before the stylesheet
-   asks for it. Every other page draws its specimens as outlines and never loads it. #}
+{# This page sets most of its text in the webfont, so it is worth fetching before the stylesheet
+   asks for it. Its «Font» rows stay drawings: they are the reference the browser is compared to. #}
 <link rel="preload" href="{{ asset('fonts/webfonts/MoonUniform-Regular.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ asset('static/browser-check.css') }}">
 {% endblock %}
@@ -53,7 +53,7 @@
           </div>
           <div>
             <span class="who">Font</span>
-            <span>{{ moon(text, lang=lang, features=level) }}</span>
+            <span>{{ moon(text, lang=lang, features=level, drawn=True) }}</span>
           </div>
         </div>
       </article>

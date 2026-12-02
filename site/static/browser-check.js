@@ -3,35 +3,6 @@
 (function () {
   'use strict';
 
-  var TOLERANCE = 0.08;   // a fraction of one Moon cell: sub-pixel rounding, not a substitution
-
-  function cellWidth(sample) {
-    var probe = document.createElement('span');
-    probe.className = sample.className;
-    probe.lang = sample.lang;
-    probe.style.cssText = sample.style.cssText +
-      ';position:absolute;left:-9999px;top:0;white-space:pre;font-size:' +
-      getComputedStyle(sample).fontSize;
-    probe.textContent = 'ZZZZZZZZZZ';   // ten single-cell letters; no short form applies
-    document.body.appendChild(probe);
-    var width = probe.getBoundingClientRect().width / 10;
-    probe.remove();
-    return width;
-  }
-
-  function cellsUsed(sample, unit) {
-    /* Measured on a copy that cannot wrap. The visible one sits in a scrolling box, so its own
-       rectangle is the width of the box rather than the width of the line. The size comes from a
-       rule that only applies inside .rows, so it has to be carried across explicitly. */
-    var copy = sample.cloneNode(true);
-    copy.style.cssText += ';position:absolute;left:-9999px;top:0;white-space:pre;font-size:' +
-      getComputedStyle(sample).fontSize;
-    document.body.appendChild(copy);
-    var cells = copy.getBoundingClientRect().width / unit;
-    copy.remove();
-    return cells;
-  }
-
   function mark(block, matched) {
     var pill = block.querySelector('.pill');
     pill.textContent = matched ? 'Match' : 'Differs';
@@ -40,21 +11,20 @@
   }
 
   function run() {
-    var cases = [].slice.call(document.querySelectorAll('.case'));
+    var blocks = [].slice.call(document.querySelectorAll('.case')).filter(function (block) {
+      return block.querySelector('.live') && block.querySelector('.mn');
+    });
+    // The shared probe in site.js, measured in one pass over every case.
+    var cells = window.moonProbe.cellsOf(blocks.map(function (block) {
+      return block.querySelector('.live');
+    }));
     var matched = 0;
     var checked = 0;
 
-    cases.forEach(function (block) {
-      var live = block.querySelector('.live');
-      var drawn = block.querySelector('.mn');
-      if (!live || !drawn) { return; }
-
-      var unit = cellWidth(live);
-      if (!unit) { return; }
-
-      var yours = cellsUsed(live, unit);
-      var ours = parseFloat(drawn.getAttribute('data-cells'));
-      var same = Math.abs(yours - ours) <= TOLERANCE * Math.max(ours, 1);
+    blocks.forEach(function (block, i) {
+      if (isNaN(cells[i])) { return; }
+      var ours = parseFloat(block.querySelector('.mn').getAttribute('data-cells'));
+      var same = window.moonProbe.sameCells(cells[i], ours);
 
       mark(block, same);
       checked += 1;

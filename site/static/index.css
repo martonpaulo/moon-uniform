@@ -43,16 +43,15 @@
 }
 
 .hero .strip .mn {
+  --sign: var(--sign-hero);
   display: block;
   width: 100%;
-  height: auto;
   vertical-align: baseline;
 }
 
 @media (min-width: 48rem) {
   .hero .strip .mn {
-    width: auto;
-    height: var(--sign-hero);
+    width: calc(var(--w) * var(--sign));
   }
 }
 

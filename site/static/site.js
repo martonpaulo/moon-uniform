@@ -167,6 +167,92 @@
     }
   });
 
+  /* Does this browser apply the font's rules? The browser check's probe, shared (#81): each live
+     sample is set in one line off screen, beside ten single-cell letters set the same way, and the
+     number of cells it takes is compared with the cells the build shaped it in. The browser check
+     runs it per case; every page runs it once over its specimens. All copies are laid out before
+     any is measured, so the page is laid out once, not once per sample. */
+  var TOLERANCE = 0.08;   // a fraction of one Moon cell: sub-pixel rounding, not a substitution
+
+  function offscreen(sample, text) {
+    var copy = sample.cloneNode(false);
+    copy.style.cssText = sample.style.cssText +
+      ';position:absolute;left:-9999px;top:0;display:inline;white-space:pre;font-size:' +
+      getComputedStyle(sample).fontSize;
+    copy.textContent = text;
+    return copy;
+  }
+
+  function cellsOf(samples) {
+    var copies = samples.map(function (sample) {
+      return [offscreen(sample, 'ZZZZZZZZZZ'), offscreen(sample, sample.textContent)];
+    });
+    var holder = document.createDocumentFragment();
+    copies.forEach(function (pair) { holder.appendChild(pair[0]); holder.appendChild(pair[1]); });
+    document.body.appendChild(holder);
+    var cells = copies.map(function (pair) {
+      var unit = pair[0].getBoundingClientRect().width / 10;
+      return unit ? pair[1].getBoundingClientRect().width / unit : NaN;
+    });
+    copies.forEach(function (pair) { pair[0].remove(); pair[1].remove(); });
+    return cells;
+  }
+
+  /* A fraction of one cell, whatever the length: a short form saves at least one whole cell, so a
+     tolerance that grew with the string, as it once did here, let a line of 14 cells set in 15
+     pass as the same (#81). */
+  function sameCells(yours, ours) {
+    return Math.abs(yours - ours) <= TOLERANCE;
+  }
+
+  window.moonProbe = { cellsOf: cellsOf, sameCells: sameCells };
+
+  /* The page's specimens are live text with their drawings hidden beside them. Where the webfont
+     fails or any specimen sets in a different number of cells than the build shaped, the browser
+     is not applying the rules, and every specimen on the page is shown as its drawing instead. */
+  var root = document.documentElement;
+  var specimens = [].slice.call(document.querySelectorAll('.mn__text'));
+
+  function fontFailed() {
+    var failed = false;
+    if (document.fonts && document.fonts.forEach) {
+      document.fonts.forEach(function (face) {
+        if (face.family.replace(/["']/g, '') === 'Moon Uniform' && face.status === 'error') {
+          failed = true;
+        }
+      });
+    }
+    return failed;
+  }
+
+  function settle(applied) {
+    root.classList.toggle('moon-drawn', !applied);
+    root.classList.remove('moon-wait');
+  }
+
+  function probePage() {
+    var cells = cellsOf(specimens);
+    settle(!fontFailed() && specimens.every(function (text, i) {
+      var ours = parseFloat(text.parentNode.getAttribute('data-cells'));
+      return isNaN(cells[i]) || sameCells(cells[i], ours);
+    }));
+  }
+
+  if (specimens.length) {
+    root.classList.add('moon-wait');
+    if (document.fonts && document.fonts.load) {
+      /* Each weight the page uses is asked for by name: document.fonts.ready alone can resolve
+         before the browser has started fetching a face the page has not laid out yet. */
+      var weights = {};
+      specimens.forEach(function (text) { weights[getComputedStyle(text).fontWeight] = true; });
+      Promise.all(Object.keys(weights).map(function (weight) {
+        return document.fonts.load(weight + ' 16px "Moon Uniform"');
+      })).then(probePage, function () { settle(false); });
+    } else {
+      window.addEventListener('load', probePage);
+    }
+  }
+
   /* Whether the repository is public and whether there is a release to download are decided when
      the site is built (sources/metadata.py, REPOSITORY_PUBLIC), and the pages arrive with the final
      links already written. Nothing here asks the code host. */

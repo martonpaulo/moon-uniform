@@ -52,9 +52,10 @@ embossing, and type ordinary English.
 | `make validate` | Runs the full gate continuous integration runs: rebuilds and compares the committed fonts and generated files, runs the test suite, the fontbakery and OTS checks, and builds the proofs, specimens and site |
 | `make all` | Builds and tests: builds every binary into `fonts/`, then the whole test suite |
 | `make build` | Builds the feature file, three weights in OTF, TTF and WOFF2, and the Dotty variant. Run it after changing anything in `sources/` |
-| `make test` | Runs the regression, 1927-page, layout, dot-matrix, metadata, Google Fonts file, wanted-list, sign-density, SEO and repository-link contracts |
+| `make test` | Runs the regression, 1927-page, layout, dot-matrix, metadata, Google Fonts file, wanted-list, SEO and repository-link contracts |
 | `make coverage` | Confirms that every target language still reaches full character coverage. Run it before a release |
 | `make site` | Assembles the specimen site into `build/site/`, with its sitemap and `robots.txt` |
+| `make specimens` | Checks in Chromium and WebKit that each page shows its specimens as live text, and as drawings where the browser does not apply the rules; needs Node and Playwright |
 | `make proof` | Writes the feature proof sheet, shaped with HarfBuzz, to `build/` |
 | `make specimen` | Writes printable A4 tactile sheets at 8, 12, 16 and 20 mm; 8 mm is the size RNIB states Moon is produced at |
 | `make boustrophedon` | Sets the 1927 page in the historical alternating layout |
@@ -220,8 +221,9 @@ a copy, or work at one of these institutions, [get in touch](mailto:info@martonp
 - **Moon is not in Unicode.** The 2011 proposal was never approved, so exchanging text relies on
   Latin plus this font. The proposed code points are mapped for compatibility, not as an encoding to
   store text in.
-- **Rendering varies by browser.** Chrome (HarfBuzz) and Safari (CoreText) are verified on macOS. The specimen site avoids the question by drawing every fixed specimen at
-  build time, and its browser-check page measures what a given browser actually does.
+- **Rendering varies by browser.** Chrome (HarfBuzz) and Safari (CoreText) are verified on macOS. The specimen site sets its specimens as live text and falls back to
+  drawings made at build time wherever the browser does not apply the rules, and its browser-check
+  page measures what a given browser actually does.
 
 <br />
 
