@@ -6,6 +6,9 @@ Fixes for every finding of the independent audit of 0.7, a repository reorganise
 conventions of open font projects, and documentation that cites its sources instead of storing them.
 
 ### Changed
+- The Research page sets the opening of the 1927 page in Moon beside its English, explains the
+  braille transport with a sample, and says how to cite the project from `CITATION.cff`, with a
+  link to this changelog ([#97](https://github.com/martonpaulo/moon-uniform/issues/97)).
 - The home page is ordered by who reads it: the name and one sentence, the font set large with a
   field to type your own English and switches for the weight and the short forms; then the
   downloads, each row saying what its format is for; the alphabet, the weights with Dotty, and
