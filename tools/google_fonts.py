@@ -62,6 +62,15 @@ EXTENDED_SUBSETS = ('latin-ext', 'vietnamese', 'greek-ext', 'cyrillic-ext')
 # English only (#54). METADATA.pb lists no other language: fontspector's
 # googlefonts/metadata/validate fails a family that is not Noto and has a `languages` field.
 PRIMARY_LANGUAGE = 'en_Latn'
+# The glyph groups the family page shows, in this order (owner-approved, 2026-12-02, #54). The
+# punctuation is the RNIB sheet's (docs/catalogue.md section 4), not Everson's conjectured signs.
+# FamilyProto field 19, written last and glyphs space-separated, as google/fonts' own files write
+# them (ofl/allkin/METADATA.pb).
+ORDERED_SAMPLE_GLYPHS = (
+    ('Letters', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'),
+    ('Figures', '0123456789'),
+    ('Punctuation', ".,:'!?-()"),
+)
 # The gftools recipe that builds fonts/ (#54). Google Fonts' packager runs it on the repository and
 # then copies each source.files entry, so the font files it takes are the ones the repository holds.
 CONFIG_YAML = 'sources/config.yaml'
@@ -121,6 +130,8 @@ def metadata_pb():
         f'minisite_url: {quoted(meta.SITE_URL.rstrip("/"))}',
         f'primary_language: {quoted(PRIMARY_LANGUAGE)}',
         *[f'classifications: {quoted(value)}' for value in CLASSIFICATIONS],
+        *[f'ordered_sample_glyphs {{\n  name: {quoted(name)}\n  glyphs: {quoted(" ".join(glyphs))}\n}}'
+          for name, glyphs in ORDERED_SAMPLE_GLYPHS],
     ]
     return '\n'.join(lines) + '\n'
 

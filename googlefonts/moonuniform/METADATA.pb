@@ -81,3 +81,15 @@ minisite_url: "https://moonuniform.martonpaulo.com"
 primary_language: "en_Latn"
 classifications: "MONOSPACE"
 classifications: "SYMBOLS"
+ordered_sample_glyphs {
+  name: "Letters"
+  glyphs: "A B C D E F G H I J K L M N O P Q R S T U V W X Y Z"
+}
+ordered_sample_glyphs {
+  name: "Figures"
+  glyphs: "0 1 2 3 4 5 6 7 8 9"
+}
+ordered_sample_glyphs {
+  name: "Punctuation"
+  glyphs: ". , : ' ! ? - ( )"
+}

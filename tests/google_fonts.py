@@ -106,11 +106,22 @@ def main():
                        'cyrillic-ext', 'armenian', 'arabic'])
     if subsets != expected:
         failures.append(f'METADATA.pb: subsets {subsets}, expected {expected}')
+    # The family page's glyph groups (#54): Letters, Figures and Punctuation, in that order.
+    groups = [l.split('"')[1] for l in pb if l.startswith('  name: ') and 'ordered_sample_glyphs {' in
+              pb[pb.index(l) - 1]]
+    if groups != ['Letters', 'Figures', 'Punctuation']:
+        failures.append(f'METADATA.pb: sample glyph groups {groups}, expected Letters, Figures, Punctuation')
     # Google Fonts asks that the soft hyphen stay out of the cmap (fontbakery soft_hyphen, #54).
     for style in google_fonts.meta.STYLES:
         path = os.path.join(google_fonts.TTF, f'{google_fonts.meta.psname(style)}.ttf')
-        if SOFT_HYPHEN in google_fonts.TTFont(path).getBestCmap():
+        cmap = google_fonts.TTFont(path).getBestCmap()
+        if SOFT_HYPHEN in cmap:
             failures.append(f'{os.path.basename(path)}: maps the soft hyphen U+00AD')
+        # A sample glyph the font does not draw shows as tofu on the family page.
+        for name, glyphs in google_fonts.ORDERED_SAMPLE_GLYPHS:
+            for glyph in glyphs:
+                if ord(glyph) not in cmap:
+                    failures.append(f'{os.path.basename(path)}: sample group {name} shows {glyph!r}, not mapped')
 
     # One truth (#54): Google Fonts builds with the recipe that builds fonts/, and takes from fonts/
     # the files it lists, so what it receives is what the repository holds.

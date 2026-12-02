@@ -6,6 +6,8 @@ Changes that meet the Google Fonts requirements
 ([#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
 
 ### Added
+- `METADATA.pb` names three glyph groups for the family page: Letters (A to Z), Figures (0 to 9)
+  and Punctuation (the RNIB sheet's . , : ' ! ? - ( )).
 - The line and paragraph separators (U+2028, U+2029) map to the zero-width glyph. 1345 code points.
 - `documentation/article/ARTICLE.en_us.html`, the family's About text for Google Fonts, about 500
   words with three images rendered from the fonts by `tools/article_images.py` (`make article`), under
