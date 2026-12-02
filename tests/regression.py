@@ -106,7 +106,7 @@ cmap = font.getBestCmap()
 glyphset = font.getGlyphSet()
 if cmap.get(0x237) != 'moonJ':
     fails += 1; print('FAIL cmap: U+0237 must map to moonJ, got', cmap.get(0x237))
-LEGACY_ACCENTS = [0x60, 0xA8, 0xAF, 0xB4, 0xB8, 0x2C6, 0x2C7, 0x2D8, 0x2D9, 0x2DA, 0x2DB, 0x2DC, 0x2DD]
+LEGACY_ACCENTS = [0x60, 0xA8, 0xAF, 0xB4, 0xB8, 0x2D8, 0x2D9, 0x2DA, 0x2DB, 0x2DC, 0x2DD]
 for cp in LEGACY_ACCENTS:
     name = cmap.get(cp)
     if name is None or hmtx[name][0] != 1000:
@@ -115,12 +115,11 @@ for cp in LEGACY_ACCENTS:
     pen = RecordingPen(); glyphset[name].draw(pen)
     if pen.value:
         fails += 1; print(f'FAIL cmap: U+{cp:04X} must be an empty cell, but {name} has ink')
-# fontbakery's empty_letters is excluded from make font-checks for the letters below alone, so this
-# is that check for every other letter: a code point Unicode calls a letter draws ink.
-EMPTY_LETTERS = {0x2C6, 0x2C7}   # the spacing accents ˆ ˇ, which Unicode calls modifier letters
+# A code point Unicode calls a letter draws ink (fontbakery empty_letters), so the accents ˆ ˇ,
+# which Unicode calls modifier letters, are not mapped to the empty cell (#54).
 inked = {}
 for cp, name in cmap.items():
-    if not unicodedata.category(chr(cp)).startswith('L') or cp in EMPTY_LETTERS:
+    if not unicodedata.category(chr(cp)).startswith('L'):
         continue
     if name not in inked:
         pen = RecordingPen(); glyphset[name].draw(pen); inked[name] = bool(pen.value)

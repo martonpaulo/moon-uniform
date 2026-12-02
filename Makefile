@@ -61,9 +61,7 @@ check-generated:
 # run: given several it checks the first and ignores the rest, or refuses outright, depending on
 # the version. A loop is the only form that checks all. runs the checks on every CPU:
 # the same results in less than half the time (#91).
-# empty_letters fails on the spacing accents ˆ ˇ, which Unicode calls letters and which draw an empty
-# cell by the owner's decision (#54); tests/regression.py runs the same rule on every other letter.
-UNIVERSAL := $(PY) -m fontbakery check-universal --no-progress --error-code-on FAIL --exclude-checkid=empty_letters
+UNIVERSAL := $(PY) -m fontbakery check-universal --no-progress --error-code-on FAIL
 font-checks:
 	$(PY) tools/google_fonts.py --stage build/google-fonts --check
 	$(UNIVERSAL) fonts/ttf/MoonUniform-*.ttf

@@ -22,9 +22,6 @@ def letter_like_glyphs():
     """Glyph names reachable from a Unicode letter, so word boundaries follow the real repertoire."""
     cmap = bm.build_cmap()
     names = {glyph for cp, glyph in cmap.items() if unicodedata.category(chr(cp)).startswith('L')}
-    # Unicode calls the spacing accents ˆ ˇ letters, but they draw the empty cell of the space glyph
-    # (#54), and a space must stay a word boundary.
-    names.discard('space')
     return sorted(names)
 
 

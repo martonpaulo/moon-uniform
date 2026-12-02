@@ -249,7 +249,7 @@ Additional letters: A/E/U/W with stroke, turned Q (`moonAstroke` … `moonQturne
 
 ## Character coverage
 
-The font has 1408 code points, among them every code point of Google Fonts' Latin Core set. It covers 100 % of the fontvs.com sets for Arabic, Czech, German, Greek, English,
+The font has 1406 code points, among them Google Fonts' Latin Core set but for ˆ and ˇ. It covers 100 % of the fontvs.com sets for Arabic, Czech, German, Greek, English,
 Spanish, French, Indonesian, Italian, Dutch, Polish, Portuguese, Russian, Turkish and Vietnamese
 (`tests/coverage_fontvs.py`). Hindi, Thai, Japanese, Korean and Chinese are out of scope: no Moon source covers those
 scripts. Besides the Moon signs, the font maps these:
@@ -269,12 +269,13 @@ The keys `$ % # > &` keep the RNIB convention (WH, CH, numeral sign, THE, AND).
 
 ### Characters Moon does not write
 
-Four different treatments, and the difference is deliberate.
+Five different treatments, and the difference is deliberate.
 
 | Treatment | Applies to | Why |
 | :--- | :--- | :--- |
 | Zero-width `nothing` glyph | Harakat, combining marks, Greek breathings and accents, format controls, the soft hyphen, `^` and `~` | Invisible or purely combining in print too, so consuming them loses nothing |
-| Empty cell, the space glyph | The legacy spacing accents `` ` `` ´ ¨ ¯ ¸ ˆ ˜ ˇ ˘ ˙ ˚ ˛ ˝ | Google Fonts' Latin Core set asks for them, and Moon has no sign for them. Applications use them as ordinary punctuation, so each keeps one cell of the standard advance instead of vanishing (fontbakery `legacy_accents`), as an accented letter falls back to its base letter (owner, 2026-12-02, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)). Unicode calls ˆ and ˇ letters, so fontbakery's `empty_letters` fails on them: `make font-checks` excludes that check, and `tests/regression.py` applies its rule to every other letter |
+| Empty cell, the space glyph | The legacy spacing accents `` ` `` ´ ¨ ¯ ¸ ˜ ˘ ˙ ˚ ˛ ˝ | Google Fonts' Latin Core set asks for them, and Moon has no sign for them. Applications use them as ordinary punctuation, so each keeps one cell of the standard advance instead of vanishing (fontbakery `legacy_accents`), as an accented letter falls back to its base letter (owner, 2026-12-02, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)) |
+| Left out of the cmap, for now | The spacing accents ˆ (U+02C6) and ˇ (U+02C7) | Latin Core asks for them too, but Unicode calls them letters, and a letter must draw ink (fontbakery `empty_letters`), so an empty cell is not an option. What they draw waits for the owner ([#54](https://github.com/martonpaulo/moon-uniform/issues/54)) |
 | Left out of the cmap | The Arabic tatweel ـ | Unicode classes it as a letter, and a font must not claim a letter it does not draw (fontbakery `empty_letters`). `tests/coverage_fontvs.py` records it as an explicit exclusion |
 
 ### Extensions (not attested in any Moon source; chosen for full print coverage)
@@ -424,7 +425,7 @@ small (see `../docs/figures/hinting-comparison.png`). The OTFs are unhinted, as 
 - Word-boundary rules need a glyph before/after. At the start or end of a text run, the missing context is treated as a boundary (the desired behaviour).
 - Boustrophedon itself (alternating line direction) cannot be done by a font. The guide brackets are provided as glyphs for typesetting it by hand.
 - Armenian covers only the 12 attested letters. Arabic inherits the غ/ي duplication of Everson's table.
-- The 13 spacing accents of Google Fonts' Latin Core set (`` ` `` ´ ¨ ¯ ¸ ˆ ˜ ˇ ˘ ˙ ˚ ˛ ˝) have no Moon sign. Each sets an empty cell, so a reader feels a gap where print shows an accent.
+- Google Fonts' Latin Core set has 13 spacing accents, and Moon has no sign for them. Eleven (`` ` `` ´ ¨ ¯ ¸ ˜ ˘ ˙ ˚ ˛ ˝) set an empty cell, so a reader feels a gap where print shows an accent. ˆ and ˇ are not mapped yet, so the font misses two code points of that set.
 - The complete RNIB Grade 2 (1996 transcribers' manual) has exceptions that no font reproduces. For official transcription, use dedicated software (Duxbury).
 - The RNIB manual provides a capital-letter indicator for exceptional cases (Duxbury `[caplv3]`). Its shape is not in any source we have, so the font has no capital sign.
 - Not validated in relief: no embossed or swell-paper output of the fonts or the dot-matrix variant has been made and checked. No Moon reader has tested them by touch either.

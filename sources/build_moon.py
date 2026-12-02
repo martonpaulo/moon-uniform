@@ -539,7 +539,7 @@ COMPOSITE_CMAP = {'0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four'
                   'Ѳ': 'moonF', 'ѳ': 'moonF', 'Ѵ': 'moonI', 'ѵ': 'moonI'}
 # Characters that are simply not written in Moon: zero-width 'nothing'. Combining marks, format
 # controls, the soft hyphen and the ASCII circumflex and tilde, which no Moon source gives a sign to.
-# The legacy spacing accents ` ´ ¨ ¯ ¸ ˆ ˜ ˇ ˘ ˙ ˚ ˛ ˝ of GF Latin Core are not among them: they have
+# The legacy spacing accents ` ´ ¨ ¯ ¸ ˜ ˘ ˙ ˚ ˛ ˝ of GF Latin Core are not among them: they have
 # no Moon sign, and applications use them as ordinary punctuation, so each takes the empty cell of
 # the space glyph rather than vanish (owner, 2026-12-02, #54), as an accented letter falls back to
 # its base letter.
@@ -547,7 +547,9 @@ NOTHING = [0xAD, 0x5E, 0x7E, 0x200B, 0x200C, 0x200D, 0x200E, 0x200F, 0x2060, 0xF
            0x653, 0x654, 0x655, 0x1FBD, 0x1FBF, 0x1FC0, 0x1FC1, 0x1FCD, 0x1FCE, 0x1FCF, 0x1FDD, 0x1FDE, 0x1FDF, 0x1FED, 0x1FEE, 0x1FEF, 0x1FFD, 0x1FFE] + \
           list(range(0x64B, 0x653)) + [0x670] + list(range(0x300, 0x370))
 SPACES = list(range(0x2000, 0x200B)) + [0x202F, 0x205F, 0x3000]
-LEGACY_ACCENTS = [0x60, 0xA8, 0xAF, 0xB4, 0xB8, 0x2C6, 0x2C7, 0x2D8, 0x2D9, 0x2DA, 0x2DB, 0x2DC, 0x2DD]
+# ˆ U+02C6 and ˇ U+02C7 stay out of the cmap: Unicode calls them letters, and a letter must draw
+# ink (fontbakery empty_letters). What they draw waits for the owner (#54).
+LEGACY_ACCENTS = [0x60, 0xA8, 0xAF, 0xB4, 0xB8, 0x2D8, 0x2D9, 0x2DA, 0x2DB, 0x2DC, 0x2DD]
 
 
 def build_cmap():
