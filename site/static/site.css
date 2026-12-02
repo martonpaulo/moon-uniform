@@ -839,9 +839,16 @@ h3 {
   vector-effect: non-scaling-stroke;
 }
 
-.mn--drawn svg,
 .moon-drawn .mn svg {
   display: block;
+}
+
+/* A specimen that is a picture alone (the browser check's reference rows): a PNG drawn at build
+   time at 1x, 2x and 3x, filling the box the text would (#81). */
+.mn--drawn img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .moon-drawn .mn__text {

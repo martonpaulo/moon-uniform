@@ -63,7 +63,7 @@ make site       # the specimen site into build/site/
 ```
 
 Dependencies: `fonttools`, `skia-pathops`, `uharfbuzz`, `brotli`, `cu2qu`, `jinja2`, `ttfautohint-py`
-(optional), and `rsvg-convert` for the PNG and PDF proofs. Binary checks:
+(optional), and `rsvg-convert` for the PNG and PDF proofs and the site's pictures. Binary checks:
 `fontbakery check-universal fonts/ttf/MoonUniform-*.ttf` (no failures; Dotty in its own run) and `python -m ots <font>`. Rendering
 verified in Chrome (Blink/HarfBuzz) and Safari (WebKit/CoreText) with identical results for all
 grades and features; Windows (DirectWrite) is not tested.

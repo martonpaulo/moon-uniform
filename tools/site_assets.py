@@ -10,15 +10,18 @@ someone's phone is worse than no specimen.
 So every fixed specimen is shaped here, with the same HarfBuzz the tests use, and written into the
 page twice: as live text in the webfont, which is what a reader sees, and as outlines, hidden. A
 probe in site.js shows the outlines instead where the browser does not apply the rules (#81).
+The two drawings that cannot be text, the boustrophedon figure and the browser check's reference
+rows, are PNGs drawn here at 1x, 2x and 3x (tools/raster.py), since an SVG path steps on a 1x
+screen.
 
 Templates get these functions and values:
 
-    moon(text, lang='en', features='', weight='Regular', drawn=False)
-                                                           the specimen: live text and its drawing
+    moon(text, lang='en', features='', weight='Regular')   the specimen: live text and its drawing
+    drawn(text, lang='en', features='', weight='Regular')  the specimen as a picture alone, at 1x-3x
     cells(text, ...)                                       how many Moon cells it occupies
     grid(chars, ...)                                       one labelled cell per character
     spec()                                                 the specification table from metadata.json
-    figure(name, label)                                    a figure from build/, inlined and recoloured
+    figure(name, label)                                    a figure from build/, as a picture
     code(source, language)                                 a code sample, highlighted at build time
     meta                                                   sources/metadata.py itself
     font_facts                                             counts read from the compiled font
@@ -33,6 +36,8 @@ from pygments import highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import get_lexer_by_name
 from markupsafe import Markup
+
+import raster
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -127,7 +132,7 @@ def feature_markup(features):
     return '', (f'font-feature-settings:{settings};' if settings else '')
 
 
-def moon(text, lang='en', features='', weight='Regular', drawn=False):
+def moon(text, lang='en', features='', weight='Regular'):
     """One specimen: the text in the webfont, and beside it the same text shaped here and drawn.
 
     The live text is what a reader sees (#81). A system font rasteriser draws it, which on a 1x
@@ -139,10 +144,8 @@ def moon(text, lang='en', features='', weight='Regular', drawn=False):
     scripts off the text shows.
 
     The wrapper carries the one accessible name; the text and the drawing are hidden from the
-    accessibility tree, so a screen reader announces the specimen once. `drawn` keeps the drawing
-    alone: for the browser check's reference rows, which must not depend on the browser. The bar's
-    mark is text too: the owner's 1x monitor steps its drawing, so every page fetches the bold face
-    for it (#81).
+    accessibility tree, so a screen reader announces the specimen once. The bar's mark is text too:
+    the owner's 1x monitor steps its drawing, so every page fetches the bold face for it (#81).
     """
     font, names, advances = shape(text, lang, features, weight)
     width = int(sum(advances)) or UPM
@@ -153,17 +156,93 @@ def moon(text, lang='en', features='', weight='Regular', drawn=False):
     svg = (f'<svg viewBox="0 -{ASCENT} {width} {ASCENT + DESCENT}" '
            f'preserveAspectRatio="xMinYMid meet" focusable="false" aria-hidden="true">'
            f'<path fill="currentColor" d="{path}"/></svg>')
-    live = ''
-    if not drawn:
-        css, style = feature_markup(features)
-        if weight != 'Regular':
-            style += f'font-weight:{CSS_WEIGHTS[weight]};'
-        live = (f'<span class="mn__text{css}" lang="{html.escape(lang)}" aria-hidden="true"'
-                + (f' style="{style}"' if style else '') + f'>{html.escape(text)}</span>')
+    css, style = feature_markup(features)
+    if weight != 'Regular':
+        style += f'font-weight:{CSS_WEIGHTS[weight]};'
+    live = (f'<span class="mn__text{css}" lang="{html.escape(lang)}" aria-hidden="true"'
+            + (f' style="{style}"' if style else '') + f'>{html.escape(text)}</span>')
     return Markup(
-        f'<span class="mn{" mn--drawn" if drawn else ""}" role="img" '
+        f'<span class="mn" role="img" '
         f'aria-label="{html.escape(text)}" data-cells="{round(width / UPM, 2):g}" '
         f'style="--w:{aspect:.4f}">{live}{svg}</span>')
+
+
+# ---------------------------------------------------------------------- pictures
+# The two drawings that cannot be live text are PNGs drawn here (#81): see tools/raster.py for why
+# and how. Each is written under drawings/ in the built site at every size a screen may ask for,
+# and named in the page through srcset, so a screen gets its own device pixels and the stroke is
+# STROKE_PX of them. render_pages() sets OUTPUT before any page is rendered.
+OUTPUT = {'dir': None}
+DRAWINGS = 'drawings'
+DENSITIES = (1, 2, 3)
+# The figure's widths in device pixels, besides the widest column at 1x and at 2x, which figure()
+# derives: a phone's column at 1x, and at 2x and 3x (a 390 px phone's column is about 1000 device
+# pixels at 3x).
+FIGURE_WIDTHS = (400, 640, 1280)
+# The share of the window the content column takes, from site.css: two gutters of 4vw, and from
+# 64rem up also the rail's 11vw and the gap's 3.5vw.
+COLUMN_SHARE_WIDE = 1 - (2 * 4 + 11 + 3.5) / 100
+COLUMN_SHARE_NARROW = 1 - 2 * 4 / 100
+NAME_HEX = 12                  # hex digits of a reference row's file name: its text, level, weight
+SVG_NS = 'http://www.w3.org/2000/svg'
+
+
+def css_token(name):
+    """A custom property of site/static/site.css, as written there, so a size or a colour the
+    stylesheet owns is not restated here."""
+    with open(os.path.join(ROOT, 'site', 'static', 'site.css'), encoding='utf-8') as f:
+        found = re.search(rf'{re.escape(name)}:\s*([^;]+);', f.read())
+    if not found:
+        raise SystemExit(f'site.css defines no {name}')
+    return found.group(1).split('/*')[0].strip()
+
+
+def css_px(name):
+    """A length token of site.css in CSS pixels, at the browser's default 16 px root."""
+    value = css_token(name)
+    for unit, factor in (('rem', 16), ('px', 1)):
+        if value.endswith(unit):
+            return float(value[:-len(unit)]) * factor
+    raise SystemExit(f'site.css: {name} is {value}, not a length in rem or px')
+
+
+def picture_file(context, stem, svg, width, height, units_per_px):
+    """Draws one size of a picture and returns its address relative to the page, versioned."""
+    name = f'{DRAWINGS}/{stem}.png'
+    path = os.path.join(OUTPUT['dir'], name)
+    if not os.path.exists(path):
+        raster.render(svg, width, height, units_per_px, css_token('--ink'), path)
+    with open(path, 'rb') as f:
+        digest = hashlib.sha256(f.read()).hexdigest()[:8]
+    return f'{context.get("TO_ROOT", "")}{name}?v={digest}'
+
+
+@pass_context
+def drawn(context, text, lang='en', features='', weight='Regular'):
+    """The specimen as a picture alone, for the browser check's reference rows: what the font
+    produces, which must not depend on the browser that is being checked.
+
+    Its height is the rows' --sign-lg, so the picture's 1x, 2x and 3x files are exactly that many
+    device pixels tall on a screen of that density. The img carries the accessible name the
+    specimen had as a drawing, and the wrapper keeps the cells the browser check compares.
+    """
+    font, names, advances = shape(text, lang, features, weight)
+    width = int(sum(advances)) or UPM
+    path = outline(names, advances, font.getGlyphSet())
+    em = ASCENT + DESCENT
+    svg = (f'<svg xmlns="{SVG_NS}" viewBox="0 -{ASCENT} {width} {em}" '
+           'fill="#000" stroke="#000" stroke-width="{stroke}" stroke-linejoin="round">'
+           f'<path d="{path}"/></svg>')
+    height = round(css_px('--sign-lg'))
+    stem = hashlib.sha256(f'{text}|{lang}|{features}|{weight}'.encode('utf-8')).hexdigest()[:NAME_HEX]
+    files = {k: picture_file(context, f'{stem}-{k}x', svg, round(width * height * k / em),
+                             height * k, em / (height * k)) for k in DENSITIES}
+    srcset = ', '.join(f'{files[k]} {k}x' for k in DENSITIES)
+    return Markup(
+        f'<span class="mn mn--drawn" data-cells="{round(width / UPM, 2):g}" '
+        f'style="--w:{width / em:.4f}"><img src="{files[1]}" srcset="{srcset}" '
+        f'width="{round(width * height / em)}" height="{height}" alt="{html.escape(text)}" '
+        'decoding="async"></span>')
 
 
 def cells(text, lang='en', features='', weight='Regular'):
@@ -194,21 +273,50 @@ def linkify(value):
     return html.escape(value)
 
 
-def figure(name, label):
-    """Inlines a figure from build/ so it takes the page's colours instead of arriving as an image.
+@pass_context
+def figure(context, name, label):
+    """A figure from build/ as a picture in the ink, on no ground, at every width the column takes.
 
     tools/boustrophedon.py writes a standalone SVG with a white ground and black marks, which is
     right for a file on its own and wrong on a warm sheet: a pure white rectangle in the middle of
-    the page reads as a hole. Inlined, the ground goes and the marks become currentColor.
+    the page reads as a hole. The ground goes and the marks are drawn in --ink (tools/raster.py),
+    since the same figure inlined as SVG steps on a 1x screen (#81).
+
+    The figure fills the content column less its padding and border (.figure in site.css), so
+    `sizes` follows the column: --column at its widest, and below that the share of the window the
+    column takes between the gutters, the rail and the gap (COLUMN_SHARE_*). Where that estimate is
+    off it errs a little wide, which only picks the next larger file.
     """
     path = os.path.join(ROOT, 'build', name)
     with open(path, encoding='utf-8') as f:
         svg = f.read()
+    box = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg)
+    scale = re.search(r'scale\(([\d.]+),', svg)
+    if not box or not scale:
+        raise SystemExit(f'figure({name!r}): no viewBox or glyph scale to draw it at')
+    view_w, view_h, scale = float(box.group(1)), float(box.group(2)), float(scale.group(1))
     svg = re.sub(r'<rect[^>]*fill="white"[^>]*/>', '', svg, count=1)
     svg = svg.replace(' fill="black"', '')
-    svg = svg.replace('<svg ', f'<svg class="figure" role="img" aria-label="{html.escape(label)}" '
-                               'fill="currentColor" ', 1)
-    return Markup(svg)
+    svg = svg.replace('<svg ', '<svg fill="#000" stroke="#000" stroke-width="{stroke}" '
+                               'stroke-linejoin="round" ', 1)
+    inset = 2 * (css_px('--space-2') + css_px('--hairline'))
+    widest = round(css_px('--column') - inset)
+    stem = os.path.splitext(name)[0]
+    files = []
+    for width in sorted({*FIGURE_WIDTHS, widest, 2 * widest}):
+        # the glyphs are drawn in font units scaled by `scale`: one final pixel spans this many
+        units_per_px = view_w / width / scale
+        files.append((width, picture_file(context, f'{stem}-{width}w', svg, width,
+                                          round(width * view_h / view_w), units_per_px)))
+    one_x = next(address for width, address in files if width == widest)
+    srcset = ', '.join(f'{address} {width}w' for width, address in files)
+    sizes = (f'(min-width: {(widest + inset) / COLUMN_SHARE_WIDE / 16:.1f}rem) {widest}px, '
+             f'(min-width: 64rem) calc({COLUMN_SHARE_WIDE * 100:g}vw - {inset:g}px), '
+             f'calc({COLUMN_SHARE_NARROW * 100:g}vw - {inset:g}px)')
+    return Markup(
+        f'<img class="figure" src="{one_x}" srcset="{srcset}" sizes="{sizes}" '
+        f'width="{widest}" height="{round(widest * view_h / view_w)}" '
+        f'alt="{html.escape(label)}" loading="lazy" decoding="async">')
 
 
 def code(source, language):
@@ -951,7 +1059,7 @@ def main():
     template_dir, out_dir = sys.argv[1], sys.argv[2]
     env = Environment(loader=FileSystemLoader(template_dir), undefined=StrictUndefined,
                       autoescape=True, trim_blocks=False)
-    env.globals.update(moon=moon, cells=cells, grid=grid, spec=spec, figure=figure, code=code,
+    env.globals.update(moon=moon, drawn=drawn, cells=cells, grid=grid, spec=spec, figure=figure, code=code,
                        src=src, doc=doc, report_bug=report_bug, asset=asset, photo=photo, meta=md, font_facts=font_facts(),
                        PAGES=PAGES, PAGE_BY_ID=PAGE_BY_ID, page_url=page_url,
                        page_href=page_href, json_ld=json_ld,
@@ -968,6 +1076,7 @@ def main():
     env.filters['live_class'] = live_class
 
     os.makedirs(out_dir, exist_ok=True)
+    OUTPUT['dir'] = out_dir
     render_pages(env, template_dir, out_dir)
     copy_assets(template_dir, out_dir)
     write_sitemap(out_dir)

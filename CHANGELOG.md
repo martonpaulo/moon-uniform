@@ -60,6 +60,13 @@ conventions of open font projects, and documentation that cites its sources inst
   are relative, so each page's HTML is lighter than before. `tests/specimen_text.py` proves each text
   sets its drawing's glyphs, and `make specimens` checks the fallback in Chromium and WebKit
   ([#81](https://github.com/martonpaulo/moon-uniform/issues/81)).
+- The two drawings that cannot be live text, the History page's boustrophedon figure and the
+  browser check's reference rows, are PNGs drawn at build time instead of inline SVG, which stepped
+  on a 1x screen: rendered at four times the size with the outline thickened by 0.58 device pixels,
+  then reduced with a Lanczos filter, the rendering the owner chose by eye. Each screen gets its own
+  device pixels through `srcset` (1x, 2x and 3x for the rows, widths up to twice the column for the
+  figure), and `tests/drawings.py` fails if either surface is drawn as SVG again or a size is missing
+  ([#81](https://github.com/martonpaulo/moon-uniform/issues/81)).
 - The Try it focus ring follows the card's rounded corner instead of crossing it
   ([#84](https://github.com/martonpaulo/moon-uniform/issues/84)).
 - Selecting live Moon text never cuts a sign in half. Browsers split a short form's width evenly

@@ -27,7 +27,7 @@ from.
 <br />
 
 ## 🌱 Quick Start
-Python 3.11+, plus `rsvg-convert` (librsvg) for the PNG and PDF proofs.
+Python 3.11+, plus `rsvg-convert` (librsvg) for the PNG and PDF proofs and the site's pictures.
 
 ```bash
 git clone https://github.com/martonpaulo/moon-uniform.git

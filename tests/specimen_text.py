@@ -28,9 +28,9 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import site_assets as sa  # noqa: E402  its outline() draws the glyphs this test shaped
 
 SPECIMEN = re.compile(
-    r'<span class="mn( mn--drawn)?" role="img" aria-label="([^"]*)" data-cells="([^"]*)" '
-    r'style="--w:[^"]*">(?:<span class="mn__text([^"]*)" lang="([^"]*)" aria-hidden="true"'
-    r'(?: style="([^"]*)")?>([^<]*)</span>)?<svg [^>]*aria-hidden="true"><path fill="currentColor" '
+    r'<span class="mn" role="img" aria-label="([^"]*)" data-cells="([^"]*)" '
+    r'style="--w:[^"]*"><span class="mn__text([^"]*)" lang="([^"]*)" aria-hidden="true"'
+    r'(?: style="([^"]*)")?>([^<]*)</span><svg [^>]*aria-hidden="true"><path fill="currentColor" '
     r'd="([^"]*)"/></svg></span>')
 SETTING = re.compile(r'["\'](\w{4})["\']\s*(\d)')
 
@@ -87,13 +87,12 @@ def main():
         name = os.path.relpath(page, site)
         source = open(page, encoding='utf-8').read()
         found = SPECIMEN.findall(source)
-        boxes = len(re.findall(r'<span class="mn[ "]', source))
+        # the browser check's reference rows are pictures, checked by tests/drawings.py
+        boxes = len(re.findall(r'<span class="mn"', source))
         if len(found) != boxes:
             problems.append(f'{name}: {boxes - len(found)} specimens do not have the shape '
                             'moon() writes')
-        for drawn, label, cells, classes, lang, style, text, path in found:
-            if drawn:
-                continue
+        for label, cells, classes, lang, style, text, path in found:
             text, label = html.unescape(text), html.unescape(label)
             where = f'{name}: {text!r}'
             if label != text:
