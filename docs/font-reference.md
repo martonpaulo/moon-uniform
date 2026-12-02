@@ -69,8 +69,8 @@ grades and features. Windows (DirectWrite) is not tested.
 
 ## Binary checks, and the warnings that stay
 
-`fontbakery check-universal` reports no failures on any binary. Five checks warn on every build, and
-because `opentype/monospace` warns twice there are six rows below. They are decisions, not
+`fontbakery check-universal` reports no failures on any binary. Six checks warn on every build, and
+because `opentype/monospace` warns twice there are seven rows below. They are decisions, not
 oversights, and each one is here so that a future reader does not have to decide whether it
 matters.
 
@@ -89,6 +89,7 @@ names the TTFs.
 | `contour_count` | The check compares against contour counts typical of Latin letters. Moon letters are single strokes, arcs and dots, so they do not match. |
 | `math_signs_width` | Several mathematical signs are composites, so they occupy more than one cell and cannot share a width with the single-cell ones. |
 | `alt_caron` | Concerns the comma-shaped caron of ď ť ľ. Moon has no diacritics: those characters fall back to the base letter, so there is no caron to shape. |
+| `unreachable_glyphs` | The dotted letters for mathematics and the turned Q had no code point but Everson's proposed block, which the owner dropped ([#54](https://github.com/martonpaulo/moon-uniform/issues/54)). They are still drawn. Whether they stay, or get a feature or a code point, is open. |
 
 Three warnings were removed rather than explained.
 
