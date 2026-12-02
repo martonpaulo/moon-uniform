@@ -114,6 +114,16 @@ def main():
             checked += 1
     if not checked:
         problems.append('no specimen with live text found')
+    # The owner's 1x monitor steps every sign that `antialiased` thins (#81): Moon text takes the
+    # system's smoothing, and the bar's mark is text, not a drawing.
+    css = re.sub(r'/\*.*?\*/', '', open(os.path.join(ROOT, 'site', 'static', 'site.css'), encoding='utf-8').read(), flags=re.S)
+    for selector in ('.mn__text', '.live'):
+        rule = re.search(re.escape(selector) + r'\s*\{([^}]*)\}', css)
+        if not rule or not re.search(r'-webkit-font-smoothing:\s*auto', rule.group(1)):
+            problems.append(f'site.css: {selector} does not set -webkit-font-smoothing: auto')
+    bar = open(os.path.join(ROOT, 'site', 'partials', 'bar.html'), encoding='utf-8').read()
+    if 'drawn=True' in bar:
+        problems.append('site/partials/bar.html draws the mark instead of setting it as text')
     for problem in problems:
         print(f'FAIL  {problem}')
     print(f'specimen text: {checked} specimens, {"fail" if problems else "pass"}')

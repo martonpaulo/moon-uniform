@@ -799,6 +799,11 @@ h3 {
 .mn__text {
   display: block;
   font-family: "Moon Uniform", monospace;
+  /* The body asks for `antialiased`; on macOS that turns off the system's stem darkening, and on a
+     1x screen the signs then step on every curve and diagonal. The owner compared both on his
+     34-inch 1x monitor (#81): `auto` is smooth. Every Moon text takes the system's default. */
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
   font-size: min(var(--sign, var(--sign-sm)), 100cqi / var(--w, 4));
   font-style: normal;
   font-weight: 400;
@@ -857,6 +862,8 @@ h3 {
 
 .live {
   font-family: "Moon Uniform", monospace;
+  -webkit-font-smoothing: auto;   /* as .mn__text, #81 */
+  -moz-osx-font-smoothing: auto;
   font-synthesis: none;
   line-height: 1.5;
   word-break: break-word;

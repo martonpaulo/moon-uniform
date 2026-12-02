@@ -140,9 +140,9 @@ def moon(text, lang='en', features='', weight='Regular', drawn=False):
 
     The wrapper carries the one accessible name; the text and the drawing are hidden from the
     accessibility tree, so a screen reader announces the specimen once. `drawn` keeps the drawing
-    alone: for the browser check's reference rows, which must not depend on the browser, and for
-    the bar's mark, a logo rather than a specimen, which as text would fetch the bold face on
-    every page.
+    alone: for the browser check's reference rows, which must not depend on the browser. The bar's
+    mark is text too: the owner's 1x monitor steps its drawing, so every page fetches the bold face
+    for it (#81).
     """
     font, names, advances = shape(text, lang, features, weight)
     width = int(sum(advances)) or UPM
