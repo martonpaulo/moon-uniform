@@ -223,8 +223,8 @@ are written:
 
 Three facts you should know. The glyph shapes and rules come from cited historical sources, but no
 Moon reader has tested the fonts by touch, no embossed or swell-paper print of them has been made and
-checked, and no such test is planned. The fonts have been checked on macOS only (Chrome, Safari and
-Firefox); Windows and DirectWrite are not validated. AI coding tools were used:
+checked, and no such test is planned. The fonts have been checked on macOS only (Chrome and Safari;
+Firefox is untested); Windows and DirectWrite are not validated. AI coding tools were used:
 most of the build scripts, tests and documentation were written with an AI coding assistant, under
 the author's direction and review.
 

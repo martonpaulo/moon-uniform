@@ -8,7 +8,7 @@ Set and study Moon tactile text — an open font family that applies the histori
 
 [![Validate](https://github.com/martonpaulo/moon-uniform/actions/workflows/validate.yml/badge.svg)](https://github.com/martonpaulo/moon-uniform/actions/workflows/validate.yml) [![Deploy](https://github.com/martonpaulo/moon-uniform/actions/workflows/deploy.yml/badge.svg)](https://github.com/martonpaulo/moon-uniform/actions/workflows/deploy.yml) [![Release](https://github.com/martonpaulo/moon-uniform/actions/workflows/release.yml/badge.svg)](https://github.com/martonpaulo/moon-uniform/actions/workflows/release.yml)
 
-[![Python 3.12](https://img.shields.io/badge/Python-3.12-1C5A49)](https://www.python.org/) [![fontTools 4.64](https://img.shields.io/badge/fontTools-4.64-1C5A49)](https://github.com/fonttools/fonttools) [![fontbakery 1.1](https://img.shields.io/badge/fontbakery-1.1-1C5A49)](https://github.com/fonttools/fontbakery)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-1C5A49)](https://www.python.org/) [![fontTools 4.69](https://img.shields.io/badge/fontTools-4.69-1C5A49)](https://github.com/fonttools/fonttools) [![fontbakery 1.1](https://img.shields.io/badge/fontbakery-1.1-1C5A49)](https://github.com/fonttools/fontbakery)
 
 </div>
 
@@ -17,7 +17,7 @@ alphabet William Moon published in 1845, for people who lose their sight later i
 braille hard to learn. This font draws the script, applies the historical short-form rules to
 ordinary English, and names a source for every sign it contains.
 
-Until now, setting Moon meant choosing between a **1998 free font that knows nothing about short
+Until now, setting Moon meant choosing between a **1998 freeware font that knows nothing about short
 forms**, and **commercial transcription software made for embossing machines**. This is a third
 option: a font that carries the rules, together with the research that says where each rule came
 from.
@@ -52,7 +52,7 @@ embossing, and type ordinary English.
 | `make validate` | Runs the full gate continuous integration runs: rebuilds and compares the committed fonts and generated files, runs the test suite, the fontbakery and OTS checks, and builds the proofs, specimens and site |
 | `make all` | Builds and tests: builds every binary into `fonts/`, then the whole test suite |
 | `make build` | Builds the feature file, three weights in OTF, TTF and WOFF2, and the Dotty variant. Run it after changing anything in `sources/` |
-| `make test` | Runs the regression, 1927-page, layout, dot-matrix, metadata, wanted-list and SEO contracts |
+| `make test` | Runs the regression, 1927-page, layout, dot-matrix, metadata, Google Fonts file, wanted-list, sign-density, SEO and repository-link contracts |
 | `make coverage` | Confirms that every target language still reaches full character coverage. Run it before a release |
 | `make site` | Assembles the specimen site into `build/site/`, with its sitemap and `robots.txt` |
 | `make proof` | Writes the feature proof sheet, shaped with HarfBuzz, to `build/` |
@@ -62,10 +62,10 @@ embossing, and type ordinary English.
 | `make social-card` | Renders the card at the top of this README; needs Playwright and ImageMagick |
 | `make wanted` | Rewrites this README's copy of the wanted list from `docs/materials.md` |
 | `make features`, `make fonts`, `make dotty` | Build one stage of `make build` on its own |
-| `make clean` | Deletes `build/`, the generated proofs, sheets and assembled site |
+| `make clean` | Deletes `build/`, with the generated proofs, sheets and assembled site, and the Python caches |
 | `fontbakery check-universal fonts/ttf/*.ttf` | Checks the TrueType binaries before a release |
 | `fontbakery check-universal --exclude-checkid=opentype/monospace fonts/otf/MoonUniform-*.otf` | Checks the CFF binaries, one family per run, because fontbakery reads a whole run as one family and reports Dotty's deliberate differences as faults; `opentype/monospace` crashes on CFF ([fontbakery issue 4829](https://github.com/fonttools/fontbakery/issues/4829)) and the TrueType run covers the same ground |
-| `make font-checks` | Runs the three fontbakery runs above and OTS over every binary, one file per run |
+| `make font-checks` | Runs fontbakery's `googlefonts` profile on the family staged for Google Fonts, the `universal` profile once per family and format as above, and OTS over every binary, one file per run |
 | `python -m ots fonts/otf/MoonUniform-Regular.otf` | Sanitises one binary per run, so loop over the files rather than passing several |
 
 `make` uses `.venv/bin/python` when it exists and `python3` otherwise, and continuous integration runs `make validate`, failing when the committed fonts no longer match the sources.
