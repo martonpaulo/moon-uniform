@@ -130,8 +130,9 @@ site: boustrophedon
 selection: site
 	node tests/selection.js build/site
 
+# build/ is disposable output: proofs, sheets, the staged Google Fonts family and the site.
 clean:
-	rm -rf sources/__pycache__ tests/__pycache__ tools/__pycache__ build/site
+	rm -rf build sources/__pycache__ tests/__pycache__ tools/__pycache__ scripts/__pycache__
 
 # The Workbench baseline's repository checks, unchanged copies under scripts/ (#44).
 .PHONY: baseline-checks
