@@ -153,9 +153,9 @@ Counts of the basic shapes disagree, and each count belongs to its source:
 **Shape variants across sources** (full matrix in §11):
 - **H** has three forms:
   - (a) a **solid dot** in the 1877 foreign-language specimens (Fig. 2: "OU\ ΓΛ−•Γ\" = OUR FATHER).
-  - (b) a **thick ring** in the 1877 embossed chart (Fig. 1), the 1927 cover, the poster the poster, fakoo (fakoo) and
+  - (b) a **thick ring** in the 1877 embossed chart (Fig. 1), the 1927 cover, the poster, fakoo and
     the Newcastle chart.
-  - (c) a **half-filled small circle** (◐) in the RNIB sheet (the RNIB sheet), the RNIB font, the unattributed list
+  - (c) a **half-filled small circle** (◐) in the RNIB sheet, the RNIB font, the unattributed list
     and Everson's chart.
 - **Lower case** does not exist. The RNIB font and the poster map Latin lower case to the same glyphs.
 - **Capitals are normally not marked**, but an optional indicator exists for exceptional uses. Both
@@ -331,7 +331,7 @@ That is the rule the font's `clig` feature implements, and it explains why the f
 | ‑ful | `:L` | RNIB, Everson |
 | ‑ity | `:Y` | RNIB, Everson |
 
-Old charts (1927) and the German ones (fakoo, fakoo and the poster) have only the first four. The RNIB sheet
+Old charts (1927) and the German ones (fakoo and the poster) have only the first four. The RNIB sheet
 and Everson have eight. Compounding (Everson p. 2): `COM:T:G` = commenting, `K‑LEDGE` = knowledge,
 `K‑:G` = knowing and `L‑:S` = likeness.
 In Swedish `:A` = ä. The 1927 page (§15d) also shows the suffix before a plural: `ORNA:TS` = ornaments.
