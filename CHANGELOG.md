@@ -31,6 +31,8 @@ Changes that meet the Google Fonts requirements
   font with it. The catalogue still records both signs.
 
 ### Changed
+- The font description (name ID 10, from `metadata.json`) is 194 characters, within the 200 Google
+  Fonts allows.
 - `METADATA.pb` declares the subsets `latin-ext`, `vietnamese`, `greek-ext` and `cyrillic-ext` as well,
   since the one font covers them. The code points no subset holds stay in the downloaded file.
 - `gftools builder sources/config.yaml` builds every file in `fonts/` from the UFO sources, which the

@@ -16,6 +16,8 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, 'sources'))
 import metadata as md   # noqa: E402
 
+DESCRIPTION_MAX = 200   # characters of name ID 10 that googlefonts/name/description_max_length allows
+
 failures = []
 
 
@@ -60,6 +62,10 @@ def check_binaries():
         else:
             check(n.get(16) == md.FAMILY and n.get(17) == style,
                   f'{base}: typographic names are {n.get(16)!r}, {n.get(17)!r}')
+        # name ID 10 is metadata.json's description, within the 200 characters Google Fonts allows
+        # (googlefonts/name/description_max_length, #54).
+        check(n.get(10) == md.DESCRIPTION, f'{base}: description is {n.get(10)!r}')
+        check(len(n.get(10) or '') <= DESCRIPTION_MAX, f'{base}: description is over {DESCRIPTION_MAX} characters')
         # PANOSE Latin Pictorial, monospaced (#54): the font draws signs, not Latin text.
         panose = font['OS/2'].panose
         check((panose.bFamilyType, panose.bProportion) == (5, 3),
