@@ -60,6 +60,11 @@ def check_binaries():
         elif family == md.FAMILY:
             check(n.get(16) == md.FAMILY and n.get(17) == style,
                   f'{base}: typographic names are {n.get(16)!r}, {n.get(17)!r}')
+        # PANOSE Latin Pictorial, monospaced (#54): the font draws signs, not Latin text.
+        if family == md.FAMILY:
+            panose = font['OS/2'].panose
+            check((panose.bFamilyType, panose.bProportion) == (5, 3),
+                  f'{base}: PANOSE family {panose.bFamilyType}, spacing {panose.bProportion}')
         # head.fontRevision is a 16.16 fixed-point number, so 0.7 stores as 0.69999...
         check(abs(font['head'].fontRevision - float(md.VERSION)) < 1 / 65536,
               f'{base}: head.fontRevision is {font["head"].fontRevision}')

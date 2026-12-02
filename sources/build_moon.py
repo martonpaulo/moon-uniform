@@ -722,8 +722,11 @@ def build(out_path, fea_path=None, ttf=False, style='Regular'):
                 sxHeight=350, sCapHeight=700, fsType=0, usWeightClass=weight_class, version=4,
                 fsSelection=(0x20 if style == 'Bold' else 0x40) | 0x80,             # BOLD or REGULAR, + USE_TYPO_METRICS
                 ulCodePageRange1=(1 << 0) | (1 << 2) | (1 << 3) | (1 << 6),        # Latin 1, Cyrillic, Greek, Arabic
-                panose=dict(bFamilyType=2, bSerifStyle=11, bWeight=6, bProportion=9, bContrast=1,
-                            bStrokeVariation=1, bArmStyle=2, bLetterForm=1, bMidline=1, bXHeight=3))
+                # PANOSE Latin Pictorial (5): the font draws signs, not Latin text, and in that
+                # family the fourth digit is spacing, 3 = monospaced. The other digits describe
+                # pictorial features no Moon sign has, so they say "any" (owner, 2026-12-02, #54).
+                panose=dict(bFamilyType=5, bSerifStyle=0, bWeight=0, bProportion=3, bContrast=0,
+                            bStrokeVariation=0, bArmStyle=0, bLetterForm=0, bMidline=0, bXHeight=0))
     # From OS/2 version 3 the spec defines this as the mean of every positive advance, so it is
     # derived from hmtx rather than declared. It used to be the cell width, on the reasoning that
     # Windows GDI reads it as the step of a monospaced font — but this family has never been tested

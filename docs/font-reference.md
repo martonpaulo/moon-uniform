@@ -121,6 +121,11 @@ one cell of 1000 units, with taller win values. Google Fonts asks for a line of 
 (fontbakery `googlefonts/vertical_metrics`). No outline or advance changed, but the default line
 height in an application grew from 1000 to 1230 units. `tests/layout.py` checks the contract.
 
+PANOSE: family type 5, Latin Pictorial, with the spacing digit 3, monospaced, in every weight. Moon
+Uniform draws signs, not Latin text, so the Latin Text family (2) no longer applies. The other digits
+describe pictorial features and are 0, "any" (owner, 2026-12-02,
+[#54](https://github.com/martonpaulo/moon-uniform/issues/54)). Dotty keeps Latin Text.
+
 ## Keyboard map (compatible with the RNIB MOON font)
 
 | Key | Glyph |
