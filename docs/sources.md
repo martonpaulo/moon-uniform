@@ -2,7 +2,7 @@
 
 Every source behind this project: what it is, when it was consulted, how it was accessed, what it
 established, and where to obtain it. **The sources are cited, not copied.** Charts, proposals,
-photographs and third-party fonts are consulted at their own locations and their content lives on
+photographs and third-party fonts are consulted at their own locations. Their content lives on
 here as descriptions, tables and measurements, which is what a catalogue is for. Only material this
 project produced, or material under a licence that clearly permits redistribution, is stored in the
 repository.
@@ -13,7 +13,7 @@ with the reason).
 
 Every source carries the link it was reached through, so it can be reopened without being
 rediscovered. What is still **wanted**, and who holds it, is tracked separately in
-[`materials.md`](materials.md); this file records what a source established once it had been read.
+[`materials.md`](materials.md). This file records what a source established once it had been read.
 
 ---
 
@@ -62,7 +62,7 @@ rediscovered. What is still **wanted**, and who holds it, is tracked separately 
 
 ## 2b. Modern research on Moon readers
 
-Read in full on 2026-09-06. None of it is redistributed; each row links to where it was obtained.
+Read in full on 2026-09-06. None of it is redistributed. Each row links to where it was obtained.
 
 | Source | Where | What it established here |
 |---|---|---|
@@ -72,7 +72,7 @@ Read in full on 2026-09-06. None of it is redistributed; each row links to where
 
 ## 2c. Historical catalogues and holdings
 
-Read in full on 2026-09-06; all public domain.
+Read in full on 2026-09-06. All of it is public domain.
 
 | Source | Where | What it established here |
 |---|---|---|
@@ -108,21 +108,29 @@ Read: `code-knacker.de` (a German table), `github.com/letterly/letterly.github.i
 the RNIB font, which maps `-ment` wrongly), the Wellcome record for the 1877 edition, the Commons file
 pages for the chart images.
 
-Seen only as search results, and used only where the snippet was enough: Britannica; Atlas Obscura;
-TES Magazine; Second Sense (2018); a State Library of New South Wales blog (2026); the University of
-Illinois RBML; ClearVision; the University of Birmingham's Moon Project (1996–1997) and McCall &
-McLinden (2001); the Perkins Archive plate showing that the initials of Lord, God, Jesus and Christ
-stood for those names in one edition; `github.com/bloo-berries/Moon-Type-Generator`; the German,
-Spanish, French, Polish, Russian, Ukrainian, Japanese, Korean, Chinese and Basque Wikipedias;
-FontSpace and Identifont licence statements; two USPTO patents citing Moon.
+Seen only as search results, and used only where the snippet was enough:
+
+- Britannica, Atlas Obscura, TES Magazine and Second Sense (2018).
+- A State Library of New South Wales blog (2026), the University of Illinois RBML and ClearVision.
+- The University of Birmingham's Moon Project (1996–1997) and McCall & McLinden (2001).
+- The Perkins Archive plate showing that the initials of Lord, God, Jesus and Christ stood for those
+  names in one edition.
+- `github.com/bloo-berries/Moon-Type-Generator`.
+- The German, Spanish, French, Polish, Russian, Ukrainian, Japanese, Korean, Chinese and Basque
+  Wikipedias.
+- FontSpace and Identifont licence statements, and two USPTO patents citing Moon.
 
 Failed: `scriptsource.org/scr/Moon` (403), LSU Libraries (certificate), `zgmx.org.cn` (connection
 refused), the guessed Dutch and Swedish Wikipedia titles (404).
 
-Historical works listed but **still** not read in full: Allen, *Finger Reading* (1929); the AFB
-*Manuals for Instruction in Braille and Moon Type* (1958); the Moon Society teaching manual (1943).
+Historical works listed but **still** not read in full:
+
+- Allen, *Finger Reading* (1929).
+- The AFB *Manuals for Instruction in Braille and Moon Type* (1958).
+- The Moon Society teaching manual (1943).
+
 Rutherfurd (1898), Wait (1916), the Perkins list (1910) and the Pennsylvania catalogues (1914, 1924)
-have since been read; §2c records what each established, and Wait established nothing.
+have since been read. What each established is in §2c, and Wait established nothing.
 
 ### Received material-priority report
 
@@ -130,9 +138,10 @@ The owner supplied `moon-uniform-source-material-priorities.md` on 2026-09-06. I
 byte-for-byte as [`research/material-priorities.md`](research/material-priorities.md): 50,182 bytes,
 SHA-256 `2e6c7db1b638f855644cb02eb3fe7fa7d8dba90ee3f0e769dd7fa9b34459a9c3`.
 Its acquisition priorities, source-availability claims and issue references are received research,
-not independently revalidated facts or accepted instructions. It is the **input** to
-[`materials.md`](materials.md), which is the living answer to it and is where acquisition state is
-now kept; the archived snapshot is never edited. The supplied
+not independently revalidated facts or accepted instructions.
+
+It is the **input** to [`materials.md`](materials.md). That file is the living answer to it and is
+where acquisition state is now kept. The archived snapshot is never edited. The supplied
 Markdown hard line breaks are preserved with the original content. Referenced third-party source
 documents are cited, not copied into the repository.
 
@@ -148,18 +157,18 @@ documents are cited, not copied into the repository.
 
 **The two photographs, in full.** Both come from the Wellcome Collection's digitisation of
 [*Light for the Blind*, 1873](https://wellcomecollection.org/works/kvqj6gvn), which the Wellcome
-catalogue marks **Public Domain Mark**. They are stored rather than linked because a history page
-without a face is a worse page, and because their licence plainly allows it — which is the test
-this file has always set, not an exception to it.
+catalogue marks **Public Domain Mark**. They are stored rather than linked for two reasons. A
+history page without a face is a worse page, and their licence plainly allows it. That licence is
+the test this file has always set, not an exception to it.
 
 | File | What it shows | Source |
 |---|---|---|
 | `william-moon-1873.jpg` | The frontispiece photograph of William Moon, with his signature | [Wellcome Collection b2487727x](https://wellcomecollection.org/works/kvqj6gvn), image 0006 |
 | `light-for-the-blind-1873.jpg` | The title page of *Light for the Blind*, London: Longmans, 1873 | The same volume, image 0009 |
 
-The credit travels with the picture: `PHOTOS` in
+The attribution travels with the picture. `PHOTOS` in
 [`../tools/site_assets.py`](../tools/site_assets.py) holds the file, its description and its
-attribution together, so a page cannot show one without the others. No Moon **chart** is stored:
+attribution together. So a page cannot show one without the others. No Moon **chart** is stored:
 those were removed from this repository on purpose, and citing them remains the rule.
 
 Nothing else is stored. Reference material consulted during the work was removed from the working
@@ -167,4 +176,4 @@ tree once the catalogue recorded what it established.
 
 > **Before publishing:** files removed from the working tree remain in this repository's Git history.
 > A repository that becomes public needs either a history rewrite (`git filter-repo`) or a fresh
-> history, so that the third-party charts, proposals and the RNIB font are not distributed with it.
+> history. Without one, the third-party charts, proposals and the RNIB font are distributed with it.

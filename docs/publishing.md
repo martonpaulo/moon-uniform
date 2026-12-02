@@ -1,8 +1,8 @@
 # What publishing this font requires
 
 Publishing a typeface is not uploading a file. A font is a program that other people's documents
-depend on, under a licence that binds whoever redistributes it, and once a version is out it cannot
-be recalled from the machines that installed it. This is the list of everything that has to be true
+depend on, under a licence that binds whoever redistributes it. Once a version is out, it cannot be
+recalled from the machines that installed it. This is the list of everything that has to be true
 before Moon Uniform is published anywhere, each item with the thing that proves it.
 
 Nothing here authorises a release. [`../AGENTS.md`](../AGENTS.md) records that publication needs the
@@ -26,15 +26,15 @@ are already known rather than discovered halfway through.
 **Nobody has read this font by touch, and no such test will take place.** Stroke weights and cell
 sizes are typographic decisions, built from cited sources. No release step, version number or page
 waits for a tactile test any more (owner, 2026-12-02,
-[#54](https://github.com/martonpaulo/moon-uniform/issues/54)); instead, every release and page says
+[#54](https://github.com/martonpaulo/moon-uniform/issues/54)). Instead, every release and page says
 plainly that the fonts are untested by touch.
 
-The fonts are version `0.x`. The next step is the question to Google Fonts in §7; the binaries
+The fonts are version `0.x`. The next step is the question to Google Fonts in §7. The binaries
 change only after its answer.
 
 ## 2. The repository can be made public
 
-The fonts are public artefacts; the repository is a separate decision, and it has its own blocker.
+The fonts are public artefacts. The repository is a separate decision, and it has its own blocker.
 
 - **The Git history was rewritten before publication** to drop third-party charts, the Unicode
   proposal and the RNIB font that were once in the tree. [`sources.md`](sources.md) records this.
@@ -42,15 +42,15 @@ The fonts are public artefacts; the repository is a separate decision, and it ha
   pre-publication check in the publishing conventions stays as well.
 - **Workflows run on GitHub-hosted runners only**, since a public repository runs pull-request code.
 - **The contact address must be the project's own**, `info@martonpaulo.com`, everywhere including
-  commit authorship. `tests/metadata.py` proves the tree; the history has to be checked separately.
+  commit authorship. `tests/metadata.py` proves the tree. The history has to be checked separately.
 - **The specimen site learns the new visibility on its next deploy.** Whether its repository links
-  are real or held back is decided when `.github/workflows/deploy.yml` builds it, and a change of
+  are real or held back is decided when `.github/workflows/deploy.yml` builds it. A change of
   visibility raises no event, so run `gh workflow run deploy.yml` after making the repository public.
   A published release needs nothing: the finished Release run starts that workflow itself.
 
 ## 3. The licence obligations are met
 
-The fonts are under the **SIL Open Font License 1.1**, with no reserved font name: Google Fonts
+The fonts are under the **SIL Open Font License 1.1**, with no reserved font name. Google Fonts
 admits none, and the owner chose that channel ([#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
 That choice carries obligations on whoever redistributes them, and this project is the first such
 person.
@@ -69,7 +69,7 @@ whichever part they are using.
 
 ## 4. The binaries are correct, and it is proved rather than assumed
 
-Every one of these already runs; the point is that a release must not skip them.
+Every one of these already runs. The point is that a release must not skip them.
 
 | Check | Command | What it catches |
 |---|---|---|
@@ -81,8 +81,8 @@ Every one of these already runs; the point is that a release must not skip them.
 | The binaries survive sanitisation | `python -m ots <font>` | Structures a browser's font sanitiser would reject, leaving the page with no font at all |
 
 Five fontbakery checks warn deliberately, and each one is explained in
-[`font-reference.md`](font-reference.md), which also says why the command names the TTFs and one
-family at a time. A warning that is not on that list is not yet understood, and understanding it is
+[`font-reference.md`](font-reference.md). That page also says why the command names the TTFs and
+one family at a time. A warning that is not on that list is not yet understood, and understanding it is
 part of the release rather than after it.
 
 ## 5. The version is the version everywhere
@@ -97,15 +97,15 @@ and the version never moves because a build ran.
 
 ## 6. What a release contains
 
-`.github/workflows/release.yml` assembles it: the OTF, TTF and WOFF2 files for all three weights, the
-OTF and TTF of the Dotty variant, plus `OFL.txt`, `FONTLOG.txt`, `AUTHORS.txt`, `CONTRIBUTORS.txt`, the CC BY
-licence, the README and the changelog. The fonts are unsigned, which is correct: fonts are data and
-carry no code signature.
+`.github/workflows/release.yml` assembles it. It holds the OTF, TTF and WOFF2 files for all three
+weights, and the OTF and TTF of the Dotty variant. It also holds `OFL.txt`, `FONTLOG.txt`,
+`AUTHORS.txt`, `CONTRIBUTORS.txt`, the CC BY licence, the README and the changelog. The fonts are unsigned, which
+is correct: fonts are data and carry no code signature.
 
 ## 7. If the family is ever submitted to Google Fonts
 
-Google Fonts is the largest way a free font reaches people, and it is a distribution channel with
-its own admission requirements — not simply a place to upload a release. Its
+Google Fonts is the largest way a free font reaches people. It is a distribution channel with its
+own admission requirements, not simply a place to upload a release. Its
 [onboarding guide](https://googlefonts.github.io/gf-guide/onboarding.html) sets them out. Two of
 them conflict with decisions this project has already made, which is the reason this section exists.
 
@@ -113,8 +113,8 @@ them conflict with decisions this project has already made, which is the reason 
 
 1. **No Reserved Font Name is permitted.** Google Fonts requires that "the Open Font License should
    not have any Reserved Font Names". Settled: the owner gave the reservation up for Google Fonts
-   (D7 B in [#7](https://github.com/martonpaulo/moon-uniform/issues/7), 2026-11-29), accepting that
-   a modified copy may now carry the name; `OFL.txt` reserves none since
+   (D7 B in [#7](https://github.com/martonpaulo/moon-uniform/issues/7), 2026-11-29). The owner
+   accepted that a modified copy may now carry the name. `OFL.txt` reserves none since
    [#54](https://github.com/martonpaulo/moon-uniform/issues/54).
 2. **The Latin glyph set requirement.** Google Fonts expects at least the "GF Latin Core" set. Moon
    Uniform maps those code points, but it draws **Moon** for them, not Latin letterforms. The owner
@@ -123,29 +123,29 @@ them conflict with decisions this project has already made, which is the reason 
 
 The rest is ordinary work this project is already close to:
 
-- wholly OFL 1.1, and every current and future style in the family under it — true;
-- hosted in public version control — a decision, see §2;
-- TTF binaries — built already;
-- sources in a font-editor format, or a build script that converts its sources to UFO, with the UFOs
-  in the repository — this project generates its outlines from Python, so `make build` also writes
+- Wholly OFL 1.1, with every current and future style in the family under it: true.
+- Hosted in public version control: a decision, see §2.
+- TTF binaries: built already.
+- Sources in a font-editor format, or a build script that converts its sources to UFO, with the UFOs
+  in the repository. This project generates its outlines from Python. So `make build` also writes
   one UFO per font and a designspace, and `gftools builder sources/config.yaml` builds the families
   from them ([#85](https://github.com/martonpaulo/moon-uniform/issues/85), see
-  [The gftools build](#the-gftools-build));
-- passing **fontbakery's `googlefonts` profile**, which is stricter than the `universal` profile;
+  [The gftools build](#the-gftools-build)).
+- Passing **fontbakery's `googlefonts` profile**, which is stricter than the `universal` profile.
   `make validate` runs it since [#54](https://github.com/martonpaulo/moon-uniform/issues/54), with
-  the findings below excluded;
-- a Contributor Licence Agreement signed by every copyright holder.
+  the findings below excluded.
+- A Contributor Licence Agreement signed by every copyright holder.
 
-The owner decided to submit (D7 B in [#7](https://github.com/martonpaulo/moon-uniform/issues/7)),
-so the first conflict is settled and the second is an exception the request asks for.
+The owner decided to submit (D7 B in [#7](https://github.com/martonpaulo/moon-uniform/issues/7)).
+So the first conflict is settled, and the second is an exception the request asks for.
 [#54](https://github.com/martonpaulo/moon-uniform/issues/54) tracks the remaining work.
 
 ### The Google Fonts files
 
 `googlefonts/moonuniform/` holds `METADATA.pb` and `DESCRIPTION.en_us.html`, the two files a family
 folder of `google/fonts` carries. `tools/google_fonts.py` writes both from `metadata.json` and the
-built TTFs; `make validate` writes them again and fails when the committed copy differs. Only the
-Moon Uniform family is submitted; Moon Uniform Dotty is not part of the request.
+built TTFs. `make validate` writes them again and fails when the committed copy differs. Only the
+Moon Uniform family is submitted. Moon Uniform Dotty is not part of the request.
 
 ### The gftools build
 
@@ -154,24 +154,24 @@ build "missing sources" ([google/fonts#11525](https://github.com/google/fonts/is
 `make build` writes, beside the Python that stays the true source:
 
 - `sources/MoonUniform-Light.ufo`, `-Regular.ufo`, `-Bold.ufo` and `sources/MoonUniformDotty-Regular.ufo`,
-  each read back from the CFF font just compiled: its outlines (cubic, as Google Fonts reviewers ask,
-  [google/fonts#10635](https://github.com/google/fonts/issues/10635)), advances, characters, name
-  and metric values, and `moon.fea` as `features.fea`;
+  each read back from the CFF font just compiled. Each UFO holds the outlines (cubic, as Google Fonts
+  reviewers ask, [google/fonts#10635](https://github.com/google/fonts/issues/10635)), advances,
+  characters, name and metric values. It also holds `moon.fea` as `features.fea`.
 - `sources/MoonUniform.designspace`, the three weights as masters and as static instances. The
   weights are drawn separately and do not interpolate, so nothing is variable.
 
 `make validate` fails when the committed UFOs differ from what `make build` writes, and
 `tests/ufo_sources.py` proves each UFO matches its OTF glyph for glyph. `make gftools` runs
-`gftools builder sources/config.yaml`, which builds every family into `build/gftools/`. gftools is not
-in `requirements.txt`, because its pins conflict with fontbakery's; install it in an environment of
-its own.
+`gftools builder sources/config.yaml`, which builds every family into `build/gftools/`. The gftools
+package is not in `requirements.txt`, because its pins conflict with fontbakery's. Install it in an
+environment of its own.
 
-On the gftools TTFs, fontbakery's `googlefonts` profile, with the exclusions in the table below,
-reports no FAIL, as on `fonts/`. fontspector, the profile's successor that Google Fonts now runs, has
-not been run on them yet: it builds only with network access to `learn.microsoft.com`.
+On the gftools TTFs, fontbakery's `googlefonts` profile reports no FAIL, as on `fonts/`. It runs
+with the exclusions in the table below. The profile's successor, fontspector, which Google Fonts now
+runs, has not been run on them yet. It builds only with network access to `learn.microsoft.com`.
 
-Compared table by table with `fonts/` (gftools 0.10.8), the `GSUB`, `GDEF`, `OS/2`, `post` tables
-and the character map match, and the CFF outlines match point for point. The differences, each
+Compared table by table with `fonts/` (gftools 0.10.8), the `GSUB`, `GDEF`, `OS/2` and `post`
+tables match, and so do the `cmap` mappings. The CFF outlines match point for point. The differences, each
 from gftools or fontmake rather than from the sources:
 
 | Table | Difference | Why |
@@ -187,7 +187,7 @@ from gftools or fontmake rather than from the sources:
 
 `make font-checks` stages the family as a `google/fonts` folder in `build/google-fonts/moonuniform/`
 and runs `fontbakery check-googlefonts` on it, failing on any FAIL. The checks in this table are
-excluded from that run; `tools/google_fonts.py` reads their ids from this table, so this table is the
+excluded from that run. `tools/google_fonts.py` reads their ids from this table, so this table is the
 only list. Each row says why the check cannot pass today, and what would close it.
 
 | Check | Kind | Why it is excluded |
@@ -223,11 +223,11 @@ circumstances, you can request an exception to these requirements on your issue"
 public. Opening it is the owner's step, or an agent's on his yes. Before opening it:
 
 1. Check the family name on [namecheck.fontdata.com](https://namecheck.fontdata.com/). If the name
-   is taken, do not send. If it is free, tick its box in the text.
+   is taken, do not send. If it is free, tick its checkbox in the text.
 2. Set the title to `Add Moon Uniform`, and paste the text below as the issue body.
 3. In the Image section, attach `site/social-card.jpg` in place of the line in brackets.
 
-The text keeps the template's headings and requirement lines word for word. A box is ticked only
+The text keeps the template's headings and requirement lines word for word. A checkbox is ticked only
 where the family meets the requirement today. The googlefonts results are from a run without
 exclusions on an open network, on 2026-12-02.
 
@@ -308,5 +308,5 @@ Recorded so nobody adds them out of habit:
 - **No code signature.** Fonts are data. The release policy in `AGENTS.md` says so.
 - **No secret storage.** Nothing in the build or the release needs a credential beyond the token
   GitHub Actions provides itself.
-- **No package registry.** The font is not an npm or PyPI package; a release and the specimen site
-  are the distribution.
+- **No package registry.** The font is not an npm or PyPI package. A release and the specimen
+  site are the distribution.

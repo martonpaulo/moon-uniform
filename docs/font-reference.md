@@ -66,18 +66,18 @@ Dependencies: `fonttools`, `skia-pathops`, `uharfbuzz`, `brotli`, `cu2qu`, `jinj
 (optional), and `rsvg-convert` for the PNG and PDF proofs and the site's pictures. Binary checks:
 `fontbakery check-universal fonts/ttf/MoonUniform-*.ttf` (no failures; Dotty in its own run) and `python -m ots <font>`. Rendering
 verified in Chrome (Blink/HarfBuzz) and Safari (WebKit/CoreText) with identical results for all
-grades and features; Windows (DirectWrite) is not tested.
+grades and features. Windows (DirectWrite) is not tested.
 
 ## Binary checks, and the warnings that stay
 
 `fontbakery check-universal` reports no failures on any binary. Five checks warn on every build, and
 because `opentype/monospace` warns twice there are six rows below. They are decisions, not
-oversights, and each one is here so that a future reader does not have to work out whether it
+oversights, and each one is here so that a future reader does not have to decide whether it
 matters.
 
-Run the command on one family at a time, from one directory: given the OTFs and the TTFs together
-fontbakery reads them as a single family and reports failures that are only the same font counted
-twice, and `Moon Uniform Dotty` is its own family with its own ink extent. On a CFF binary,
+Run the command on one family at a time, from one directory. Given the OTFs and the TTFs together,
+fontbakery reads them as a single family. It then reports failures that are only the same font
+counted twice. `Moon Uniform Dotty` is its own family with its own ink extent. On a CFF binary,
 `opentype/monospace` and `soft_hyphen` end in `ERROR: KeyError 'glyf'` — both reach for a table an
 OTF does not have. That is a fault in the tool, not in the font, which is why the command above
 names the TTFs.
@@ -91,25 +91,27 @@ names the TTFs.
 | `math_signs_width` | Several mathematical signs are composites, so they occupy more than one cell and cannot share a width with the single-cell ones. |
 | `alt_caron` | Concerns the comma-shaped caron of ď ť ľ. Moon has no diacritics: those characters fall back to the base letter, so there is no caron to shape. |
 
-Three warnings were removed rather than explained. `xavgcharwidth` was the most recent:
+Three warnings were removed rather than explained.
+
+`xavgcharwidth` was the most recent.
 `xAvgCharWidth` carried the cell width, 1000, on the reasoning that Windows GDI reads it as the step
-of a monospaced font. From OS/2 version 3 the spec defines the field as the mean of every positive advance, which
-here is 1674, and this family has never been tested on Windows or DirectWrite — an untested benefit
-against a certain deviation. Both builders now derive it from `hmtx` with
+of a monospaced font. From OS/2 version 3 the spec defines the field as the mean of every positive
+advance, which here is 1674. This family has never been tested on Windows or DirectWrite. So the old
+value set an untested benefit against a certain deviation. Both builders now derive it from `hmtx` with
 `OS/2.recalcAvgCharWidth`, so it cannot drift from the repertoire.
 
 `ligature_carets` was real: a shortened word is one
 glyph covering several cells, and without caret positions a text cursor has nowhere to go inside it.
-`sources/gen_fea.py` now emits a `GDEF` table with a caret at every cell boundary, and an even
-division for the one-cell ligatures, whose text still has two or three characters behind it.
+`sources/gen_fea.py` now emits a `GDEF` table with a caret at every cell boundary. It divides the
+one-cell ligatures evenly, because their text still has two or three characters behind it.
 `unreachable_glyphs` was also real: `moonEllipsis` sat behind a one-part composite that nothing could
 reach, and U+2026 now maps to it directly.
 
 ## Design grid
 
-1000 UPM; advance 1000 per cell; body 700×700 (x 150–850, y 0–700). Weights: Light stroke 70 / dot 50,
+1000 UPM, advance 1000 per cell, body 700×700 (x 150–850, y 0–700). Weights: Light stroke 70 / dot 50,
 Regular 95 / 66, Bold 130 / 85 (Bold is the one to emboss).
-T bar on the mid line (350); low dots at y 66; high dots at y 634; hyphen on the baseline.
+T bar on the mid line (350), low dots at y 66, high dots at y 634, hyphen on the baseline.
 Composite glyphs occupy whole multiples of the cell. All outlines are overlap-free (skia-pathops union).
 
 ## Keyboard map (compatible with the RNIB MOON font)
@@ -157,33 +159,41 @@ Composite glyphs occupy whole multiples of the cell. All outlines are overlap-fr
 | `ss07` | Arabic figures, used 1880–1937 (*The Moon System*, 1962, p. 8): embossed line forms with an open-topped 4, a 7 without a crossbar and a plain circle for 0. Reconstructed from the photographed plate, not traced. The numeral sign is kept on the first digit of a run — see below | alternate |
 
 **`ss07` keeps the numeral sign, and that is the font's choice, not the source's.** Its 0 is a plain
-circle, the same shape as the letter O and as `ss01`'s 0, and its 1 is a stem, the same shape as the
+circle, the same shape as the letter O and as `ss01`'s 0. Its 1 is a stem, the same shape as the
 letter I. Without a mark, `10` and `IO` would read alike. The font therefore keeps the 1937 numeral
-sign before the first digit of each run, as the default digits do. The 1962 source does not say
-whether books of 1880–1937 used a numeral sign with these figures; text that reproduces a page of
-that period exactly should check the page.
+sign before the first digit of each run, as the default digits do.
 
-Each stylistic set reaches the letters **inside** composites too, not only isolated ones: under `ss05`
-the A in `about` is a Moonwriter A, and under `ss06` the H inside digit 8 is the 1877 H.
+The 1962 source does not say whether books of 1880–1937 used a numeral sign with these figures.
+Text that reproduces a page of that period exactly should check the page.
+
+Each stylistic set reaches the letters **inside** composites too, not only isolated ones. For
+example, under `ss05` the A in `about` is a Moonwriter A, and under `ss06` the H inside digit 8 is the
+1877 H.
 
 **`ss05` carries two different levels of confidence, and they must not be conflated.** The
 *principle* is attested: the Moonwriter was a machine on which the user traced each letter freehand
-inside a writing square, and RNIB's 2008 review confirms it "required drawing the Moon letters
-freehand onto a plate" (McCall and Stone, 1992). Letters constrained by that square are geometrically
-different from printed Moon, which is why the set exists. The *exact outlines* are reconstructions
-from secondary diagrams and descriptions: whether A/V/K/X really use one orthogonal side plus a
-diagonal, how far C and D close, and the arc-plus-leg treatment of B/J/F/G/U/W are unverified until
-the Possum handbook is read ([#6](https://github.com/martonpaulo/moon-uniform/issues/6)). `tests/regression.py` freezes the current sequence so it cannot
-drift by accident; that is a guard, not evidence.
+inside a writing square. RNIB's 2008 review confirms it "required drawing the Moon letters freehand
+onto a plate" (McCall and Stone, 1992). Letters constrained by that square are geometrically
+different from printed Moon, which is why the set exists.
+
+The *exact outlines* are reconstructions from secondary diagrams and descriptions. They stay unverified until the Possum handbook is read
+([#6](https://github.com/martonpaulo/moon-uniform/issues/6)). The open points are whether A/V/K/X
+really use one orthogonal side plus a diagonal, and how far C and D close. The arc-plus-leg
+treatment of B/J/F/G/U/W is open too.
+
+`tests/regression.py` freezes the current sequence so it cannot drift by accident. That is a guard,
+not evidence.
 
 **What the machine's pad shows (direct evidence, 2026-12-01).** APH's video of the surviving machine
-(accession 1992.359; [YouTube `Vz7FKBDCEQI`](https://www.youtube.com/watch?v=Vz7FKBDCEQI), 1:36–1:50)
-shows the master pad: a square recess, about 4 inches across, holding one grooved circle and two
-grooved diagonals that cross at its centre, with small dimples placed on and around the circle. The
-director calls them dots the writer memorised and moved the finger ring between. The patent
-(US 4,559,706) says the grooves guide "vertical, horizontal or diagonal strokes, or arcuate curves".
-The parts the reconstruction uses are therefore all on the pad: one circle for the arcs, the
-diagonals, and the square's sides for any orthogonal stroke. That last point is an inference: the
+(accession 1992.359, [YouTube `Vz7FKBDCEQI`](https://www.youtube.com/watch?v=Vz7FKBDCEQI), 1:36–1:50)
+shows the master pad. The pad is a square recess, about 4 inches across. It holds one grooved circle
+and two grooved diagonals that cross at its centre, with small dimples placed on and around the
+circle. The director calls them dots the writer memorised and moved the finger ring between. The
+patent (US 4,559,706) says the grooves guide "vertical, horizontal or diagonal strokes, or arcuate
+curves".
+
+So the pad holds every part the reconstruction uses: one circle for the arcs, the diagonals, and
+the square's sides for any orthogonal stroke. That last point is an inference: the
 video shows no orthogonal groove. Neither source shows a single letter traced, so this confirms the
 geometry `ss05` draws from and no individual outline.
 
@@ -192,10 +202,10 @@ actually used: digraphs, THE, AND and four suffix signs, no word signs) → **Gr
 **Grade ½** (`"calt" 0, "clig" 0, "liga" 0`, everything spelled out). The 1927 page is reproduced with zero
 mismatches by `tests/compare_1927.py`.
 
-**English contractions are registered for English only.** The lexical lookups live under `latn/ENG`;
-the other Latin languages of the coverage set, and the Greek, Cyrillic, Armenian and Arabic scripts,
+**English contractions are registered for English only.** The lexical lookups live under `latn/ENG`.
+The other Latin languages of the coverage set, and the Greek, Cyrillic, Armenian and Arabic scripts,
 receive the digraph letters and nothing lexical. Marking the language (`lang="pl"` in HTML, the
-language of the buffer in HarfBuzz) is what selects that behaviour; unmarked text is treated as the
+language of the buffer in HarfBuzz) is what selects that behaviour. Unmarked text is treated as the
 default, which is English. A Latin language outside the registered set inherits the default, so mark
 the language when it matters.
 
@@ -205,8 +215,8 @@ table entry with its citation, not widening a pattern.
 
 ## Other scripts (Everson N4128 p. 3 and the 1877 "Specimens" sheet)
 
-Moon glyphs are reused with other values; the mappings are in `tables.py` (GREEK, CYRILLIC,
-ARMENIAN, ARABIC). The `*_ATTESTED` sets mark what Everson prints in red (attested); the rest is
+Moon glyphs are reused with other values. The mappings are in `tables.py` (GREEK, CYRILLIC,
+ARMENIAN, ARABIC). The `*_ATTESTED` sets mark what Everson prints in red (attested). The rest is
 conjectured by shape.
 
 | Script | Coverage | Notes |
@@ -219,26 +229,32 @@ conjectured by shape.
 Additional letters: A/E/U/W with stroke, turned Q (`moonAstroke` … `moonQturned`).
 
 ### locl and accents
-- Swedish (`lang="sv"`): ä → `:A` (abbreviation sign used as a diacritic, Everson p. 2); å → A with stroke.
+- Swedish (`lang="sv"`): ä → `:A` (abbreviation sign used as a diacritic, Everson p. 2), and å → A with stroke.
 - German and default: ä ö ü ß → AE OE UE SS (fakoo convention). Other Latin accents fall back to the base letter.
-- Esperanto (`lang="eo"`, OpenType `NTO`), an **extension**: ĉ → CH; ĝ ĵ ŝ ŭ → the base letter with a
-  dot in its open side; ĥ → H with a dot on its right (catalogue §8c). The letters are in the cmap,
-  so they hold in every language; the tag only keeps English contractions off Esperanto text. The
+- Esperanto (`lang="eo"`, OpenType `NTO`), an **extension**, and ĉ → CH. Each of
+  ĝ ĵ ŝ ŭ → the base letter with a dot in its open side. ĥ → H with a dot on its right (catalogue
+  §8c). The letters are in the cmap, so they hold in every language. The tag only keeps English
+  contractions off Esperanto text. The
   stylistic sets do not reach these five glyphs. The H-system spellings (gh, hh, jh, sh) are not
   ligated: they also occur across word parts, as in *flughaveno* (flug + haveno), where a ligature
   would be wrong.
 
 ## Character coverage
 
-1394 code points; 100 % for the fontvs.com sets of Arabic, Czech, German, Greek, English, Spanish, French, Indonesian,
-Italian, Dutch, Polish, Portuguese, Russian, Turkish and Vietnamese (`tests/coverage_fontvs.py`). Hindi, Thai, Japanese,
-Korean and Chinese are out of scope: no Moon source covers those scripts. Besides the Moon signs: typographic punctuation (dashes → hyphen; ‘ ’ → apostrophe; “ ” « » ‹ › →
-the triangles; … → three low dots, an extension that is not attested; ¿ ¡ → ? !; [ ] { } → triangles), Latin letters
-without a decomposition (æ œ ø → AE/OE, ð þ → THE, ł → L, đ → D, ŋ → NG, ı İ → I, ĳ → IJ), diacritics of Latin
-Extended‑B/Additional and Greek tonos falling back to the base letter, Ukrainian/Serbian Cyrillic (Є Ї Ґ Ў Ј Ѣ Ѳ Ѵ,
-conjectured from Everson's shape rule), Arabic‑Indic digits, Arabic punctuation, and Persian/Urdu ک ی ھ ہ ے.
-Persian/Urdu letters follow Everson's shape rule (پ → T like ب, چ → C like ج, گ → AND like ك); Arabic percent, date
-separator and decimal/thousands separators map to solidus, hyphen and comma; polytonic Greek and the Greek letter
+The font has 1394 code points. It covers 100 % of the fontvs.com sets for Arabic, Czech, German, Greek, English,
+Spanish, French, Indonesian, Italian, Dutch, Polish, Portuguese, Russian, Turkish and Vietnamese
+(`tests/coverage_fontvs.py`). Hindi, Thai, Japanese, Korean and Chinese are out of scope: no Moon source covers those
+scripts. Besides the Moon signs, the font maps these:
+
+- typographic punctuation (dashes → hyphen, ‘ ’ → apostrophe, “ ” « » ‹ › → the triangles, … → three low dots, an
+  extension that is not attested, ¿ ¡ → ? !, [ ] { } → triangles)
+- Latin letters without a decomposition (æ œ ø → AE/OE, ð þ → THE, ł → L, đ → D, ŋ → NG, ı İ → I, ĳ → IJ)
+- diacritics of Latin Extended‑B/Additional and Greek tonos, which fall back to the base letter
+- Ukrainian/Serbian Cyrillic (Є Ї Ґ Ў Ј Ѣ Ѳ Ѵ, conjectured from Everson's shape rule)
+- Arabic‑Indic digits, Arabic punctuation, and Persian/Urdu ک ی ھ ہ ے
+
+Persian/Urdu letters follow Everson's shape rule (پ → T like ب, چ → C like ج, گ → AND like ك). Arabic percent, date
+separator and decimal/thousands separators map to solidus, hyphen and comma. Polytonic Greek and the Greek letter
 symbols fall back to the base letter (ϗ kai → AND). The bare hamza ء follows its carrier, as the alif carriers
 أ إ آ and the forms ؤ ئ already do — a conjecture, since Everson's plate has no hamza sign.
 The keys `$ % # > &` keep the RNIB convention (WH, CH, numeral sign, THE, AND).
@@ -279,7 +295,7 @@ Kept apart so they can be audited or removed. Each follows an existing Moon patt
 Every code point of Everson's proposed block is in the cmap: U+1BEA0–1BECD (letters, punctuation,
 extensions), 1BED2–9 (old-style digits), 1BEE0–9 (StaffsMaths), 1BEEA–1BEEE (conjectured punctuation),
 1BEF0–9 (dotted letters for mathematics: A = addition, E = equals, S = subtraction), 1BEFC–1BEFF (guide
-brackets). They are not assigned by Unicode; they work with this font only.
+brackets). They are not assigned by Unicode, so they work with this font only.
 
 ## Dot-matrix variant and braille transport
 
@@ -287,76 +303,79 @@ brackets). They are not assigned by Unicode; they work with this font only.
 
 **Moon Uniform Dotty** resamples every outline on a 5×5 grid and draws it as dots, the form braille
 embossers print. The grid is attested, not chosen: the 2003 VICTAR *Dotted Moon* project describes
-production "through various configurations of a **five-by-five matrix** of closely aligned dots". It keeps the cmap and the features of the main family. A reduction is only shippable
-if it does not merge signs that mean different things, so `tests/dot_matrix.py` compares every
-drawing and allows a match only when the glyphs resolve to the same base cells: a bare digit really is
-its letter's shape, and the decimal point really is the hyphen. One equivalence is recorded rather
-than fixed: the 1877 H is a solid dot, and a 5×5 grid cannot distinguish a solid dot from the middle
-dot, so `ss06` and the middle dot coincide in this variant.
+production "through various configurations of a **five-by-five matrix** of closely aligned dots". It keeps the cmap and the features of the main family.
+
+A reduction is only shippable if it does not merge signs that mean different things. So
+`tests/dot_matrix.py` compares every glyph and allows a match only when the glyphs resolve to the
+same base cells. For example, a bare digit really is its letter's shape, and the decimal point really
+is the hyphen. One equivalence is recorded rather than fixed: the 1877 H is a solid dot. A 5×5 grid
+cannot distinguish a solid dot from the middle dot, so `ss06` and the middle dot coincide in this
+variant.
 
 **The 3×3 braille transport** carries Moon through braille displays and embossers, two 8-dot cells
 per Moon cell (`build_dotty.py --text "…"`; the table is in
-[`braille-transport-table.md`](braille-transport-table.md)). It is not a resampling: at 3×3 a
-geometric sample merges B with L and E with F, so the transport is an explicit code table, unique by
+[`braille-transport-table.md`](braille-transport-table.md)). It is not a resampling. At 3×3 a
+geometric sample merges B with L and E with F. So the transport is an explicit code table, unique by
 construction. It is this project's own encoding, close in spirit to Alexander Fakoó's Moon-9 but not
-derived from it. Line breaks survive, and a character it has no code for raises an error instead of
-disappearing.
+derived from it. Line breaks survive, and any input with no code in the table raises an error instead
+of disappearing.
 
 ### What is known about reading dotted Moon, and what is not
 
-`tests/dot_matrix.py` proves that no two signs with different meanings share a drawing. That is a
-proof about the drawing, not about a finger. The reader-side evidence comes from other people's
-work, and it is worth stating precisely because it is the closest thing this project has to a
-tactile result.
+`tests/dot_matrix.py` proves that no two signs with different meanings share a glyph. That is a
+proof about the glyphs, not about a finger. The reader-side evidence comes from other people's work.
+It is worth stating precisely, because it is the closest thing this project has to a tactile
+result.
 
 **Douglas, McLinden and McCall, *An investigation into the potential of embossed 'dotted' Moon as a
 production method for children using Moon as a route to literacy*** (VICTAR, University of
-Birmingham, DfES SEN Small Grants Programme TO45, 2003) — twelve Moon readers observed, 25 teachers
-surveyed, production on an Enabling Technologies Juliet pro-embosser driven by Duxbury DBT Win 10.4:
+Birmingham, DfES SEN Small Grants Programme TO45, 2003). It observed twelve Moon readers and surveyed
+25 teachers. Its production used an Enabling Technologies Juliet pro-embosser driven by Duxbury DBT
+Win 10.4. It reports these findings:
 
 - All participants decoded dotted Moon, and **no conclusive evidence** was found that dotted Moon
   was harder or easier to decode than lined Moon. Where reading speed, comprehension and accuracy
   could be measured, neither medium was better. McCall, Douglas and McLinden (2007) report the same,
   and RNIB's 2008 review summarises it as "no differences in reading speed, comprehension or
   accuracy between the two".
-- Teachers named particular characters as unacceptable or doubtful **in dotted form**: the
-  **A K V X** group above all (X unacceptable to 7 of 25, K to 6), then **O H** (H to 4), then
-  **N Z**. Nobody objected to B F G J, E M L Y, or I T R S. Those are exactly the groups whose
-  members differ only by rotation (A K V X, N Z) or only by size (O H), which is what a 5 × 5 sample
-  has least room to carry. The observed readers did not bear the concern out.
+- Teachers named particular signs as unacceptable or doubtful **in dotted form**. The **A K V X**
+  group came above all (X unacceptable to 7 of 25, K to 6), then **O H** (H to 4), then **N Z**.
+  Nobody objected to B F G J, E M L Y, or I T R S. Those are exactly the groups whose members differ
+  only by rotation (A K V X, N Z) or only by size (O H). A 5 × 5 sample has the least room to carry
+  those differences. The observed readers did not bear the concern out.
 - Reading errors were classified as **rotation/reversal** (M read as E), **salient feature** (I read
-  as L), combinations of the two, and — specific to the dotted form — **confusion with braille**,
-  since both are made of dots. Some readers also had a negative emotional response to dotted Moon
+  as L), or combinations of the two. A fourth class is specific to the dotted form: **confusion with
+  braille**, since both are made of dots. Some readers also had a negative emotional response to dotted Moon
   because of that resemblance.
 - **There is more than one dotted-Moon standard.** The project used an Enabling Technologies
-  embosser; "an alternative method of dotted Moon production is possible using some Index Braille
-  embossers", and any distribution "would ideally be in both standards". Moon Uniform Dotty matches
+  embosser. The report notes that "an alternative method of dotted Moon production is possible using
+  some Index Braille embossers", and that any distribution "would ideally be in both standards". Moon Uniform Dotty matches
   neither vendor exactly: it is a font, and what an embosser prints is decided by the embosser.
 - Dotted Moon loses something lined Moon has: "the ability to manipulate the size of 'lined' Moon
-  characters without losing the 'whole'". As a font, Dotty scales; on an embosser, dot spacing does
-  not.
+  characters without losing the 'whole'". As a font, Dotty scales, but on an embosser dot spacing
+  does not.
 
 None of this is a measurement of Moon Uniform Dotty. It is what to ask when a device is finally
-available (issue [#10](https://github.com/martonpaulo/moon-uniform/issues/10)), and it names the six characters to look at first.
+available (issue [#10](https://github.com/martonpaulo/moon-uniform/issues/10)), and it names the six signs to look at first.
 
 ## Line breaking (verified in Chrome)
 
-Composite glyphs (about, necessary, £5.67, K‑:G …) are single glyphs and never break; every word
-measures as one box, widths are exact multiples of the cell, and columns align (`site/browser-check.html`,
+Composite glyphs (about, necessary, £5.67, K‑:G …) are single glyphs and never break. Every word
+measures as one unit, widths are exact multiples of the cell, and columns align (`site/browser-check.html`,
 "Line breaking" section).
 
 ## Hinting
 
-The TTFs carry ttfautohint instructions (`symbol` mode); at 11–16 px the difference to the unhinted outlines is
+The TTFs carry ttfautohint instructions (`symbol` mode). At 11–16 px the difference to the unhinted outlines is
 small (see `../docs/figures/hinting-comparison.png`). The OTFs are unhinted, as usual for CFF.
 
 ## What this font is not
 
 - **Not a transcription pipeline.** A font sees glyph runs, not words with meanings. An application
-  can split a word into runs by formatting, disable features, or break lines its own way, and a
+  can split a word into runs by formatting, disable features, or break lines its own way. A
   contraction that works on a whole word will then not fire. For a document that must be right, keep
-  the source text, the Moon cell sequence and the level used, and let the font draw the result.
-- **Character coverage is not language support.** `tests/coverage_fontvs.py` counts code points in
+  the source text, the Moon cell sequence and the level used. Then let the font draw the result.
+- **Code point coverage is not language support.** `tests/coverage_fontvs.py` counts code points in
   the cmap. It does not count preserved distinctions: `ma má mà mả mã mạ` all produce the same two
   glyphs, because Vietnamese tone marks fall back to the base letter. That is a lossy transliteration
   decision, and it is the honest description of what the font does with Vietnamese.
@@ -365,10 +384,11 @@ small (see `../docs/figures/hinting-comparison.png`). The OTFs are unhinted, as 
   those symbols is not the same thing as Moon input.
 - **Never feed transcribed output back in.** Text that another Moon translator has already
   transcribed is not ordinary English, and this font will contract it a second time. Measured:
-  Duxbury's `know:g` (know + ‑ing) shaped through this font with default features gives
-  `moonK moonColon moonG` — the N O W is gone, because `know` fired the word sign again. Its `;b`
-  becomes the font's comma plus B, and its `#a+e` becomes numeral sign, A, plus, E. Turning the
-  lexical features off (`liga`, `clig`, `calt`) preserves the letters in that example but is not a
+  Duxbury's `know:g` (know + ‑ing), shaped through this font with default features, gives
+  `moonK moonColon moonG`. The N O W is gone, because `know` fired the word sign again. Its `;b`
+  becomes the font's comma plus B, and its `#a+e` becomes numeral sign, A, plus, E.
+
+  Turning the lexical features off (`liga`, `clig`, `calt`) preserves the letters in that example but is not a
   general adapter. Keep three things apart: plain input text, another system's transport text, and an
   explicit Moon sign sequence.
 - **Grade names do not travel.** This font's levels reproduce the RNIB sheet, Everson and the 1927
@@ -376,26 +396,28 @@ small (see `../docs/figures/hinting-comparison.png`). The OTFs are unhinted, as 
   records the measured differences. If a document has to match a particular transcriber's output,
   say whose.
 - **Tactile use is unvalidated.** The cell sizes on the specimen sheets are typographic advances, not
-  letter heights: at 8, 12, 16 and 20 mm the Bold stroke is 1.04, 1.56, 2.08 and 2.60 mm and a common
+  letter heights. At 8, 12, 16 and 20 mm, the Bold stroke is 1.04, 1.56, 2.08 and 2.60 mm. A common
   dot is 1.36, 2.04, 2.72 and 3.40 mm across. Whether those work by touch is a question for a Moon
   reader with the sheet in hand, and braille norms do not answer it.
 
-  Two sources do give the sizes Moon is actually **produced** at, which is not the same as validation
-  but is the right thing to compare against. RNIB's 2008 review states that Moon is "physically
+  Two sources do give the sizes Moon is actually **produced** at. That is not the same as validation,
+  but it is the right thing to compare against. RNIB's 2008 review states that Moon is "physically
   larger than braille (**8x8mm** compared to 4x6mm)". The 2003 *Dotted Moon* project reports its
-  embossed characters as "approximately equivalent to **point 28** in size", about 9.9 mm — and that
+  embossed signs as "approximately equivalent to **point 28** in size", about 9.9 mm. In that project,
   36% of the teachers surveyed thought that size was **too small** for their students, against 56%
-  who thought it about right. `tools/specimen.py` therefore prints 8 mm first, then 12, 16 and 20, so
-  the attested size and the larger ones can be compared on one desk. 8 mm is a character size in the
-  source and a cell advance on the sheet; nothing here claims they are the same measurement.
+  who thought it about right.
+
+  So `tools/specimen.py` prints 8 mm first, then 12, 16 and 20. The attested size and the larger ones
+  can then be compared on one desk. In the source, 8 mm is the size of a sign. On the sheet, it is a
+  cell advance. Nothing here claims they are the same measurement.
 
 ## Known limitations
 
-- Word-boundary rules need a glyph before/after; at the start or end of a text run the missing context is treated as a boundary (the desired behaviour).
-- Boustrophedon itself (alternating line direction) cannot be done by a font; the guide brackets are provided as glyphs for typesetting it by hand.
-- Armenian covers only the 12 attested letters; Arabic inherits the غ/ي duplication of Everson's table.
-- The complete RNIB Grade 2 (1996 transcribers' manual) has exceptions that no font reproduces; for official transcription use dedicated software (Duxbury).
-- The RNIB manual provides a capital-letter indicator for exceptional cases (Duxbury `[caplv3]`); its shape is not in any source we have, so the font has no capital sign.
-- Not validated in relief: no embossed or swell-paper output of the fonts or the dot-matrix variant has been made and checked, and no Moon reader has tested them by touch.
-- Not validated on Windows: the fonts have been checked on macOS only; DirectWrite rendering is untested.
-- A semicolon sign is not attested anywhere (RNIB sheet, 1927 key, Everson, Duxbury); only fakoo defines it, as the comma sign, which is what the font does.
+- Word-boundary rules need a glyph before/after. At the start or end of a text run, the missing context is treated as a boundary (the desired behaviour).
+- Boustrophedon itself (alternating line direction) cannot be done by a font. The guide brackets are provided as glyphs for typesetting it by hand.
+- Armenian covers only the 12 attested letters. Arabic inherits the غ/ي duplication of Everson's table.
+- The complete RNIB Grade 2 (1996 transcribers' manual) has exceptions that no font reproduces. For official transcription, use dedicated software (Duxbury).
+- The RNIB manual provides a capital-letter indicator for exceptional cases (Duxbury `[caplv3]`). Its shape is not in any source we have, so the font has no capital sign.
+- Not validated in relief: no embossed or swell-paper output of the fonts or the dot-matrix variant has been made and checked. No Moon reader has tested them by touch either.
+- Not validated on Windows: the fonts have been checked on macOS only. DirectWrite rendering is untested.
+- A semicolon sign is not attested anywhere (RNIB sheet, 1927 key, Everson, Duxbury). Only fakoo defines it, as the comma sign, which is what the font does.

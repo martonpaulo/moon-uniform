@@ -2,15 +2,15 @@
 
 ## What it is
 
-Moon Uniform is an open font family and research toolkit for the Moon tactile alphabet: it draws the
-script, contracts English text into it the way Moon publications did, and keeps every shape traceable
+Moon Uniform is an open font family and research toolkit for the Moon tactile alphabet. It draws the
+script and contracts English text into it the way Moon publications did. It keeps every shape traceable
 to a documented source.
 
 ## Who it is for
 
 1. **Teachers, transcribers and volunteers** at organisations that still produce Moon (RNIB,
-   ClearVision and equivalents) who need to set a label, a worksheet or a short book and today have
-   one 1998 freeware font with no contraction support.
+   ClearVision and equivalents). They need to set a label, a worksheet or a short book, and today they
+   have one 1998 freeware font with no contraction support.
 2. **Researchers, archivists and typographers** working on tactile writing who need a font whose
    every glyph, contraction and variant cites the source it came from.
 3. **The project's own owner**, who needs the catalogue and the font to stay consistent with each
@@ -21,11 +21,11 @@ not one of them.
 
 ## The job
 
-Setting Moon text today means choosing between the RNIB freeware font, which draws letters but knows
-nothing about Grade 2 contractions, and commercial transcription software (Duxbury), which knows the
-rules but is licensed per seat and aimed at embosser output. Anyone outside those two paths types
-Moon letter by letter, applies contractions by hand from a printed chart, and has no way to check the
-result. The workaround works and is slow, and its errors are invisible to a sighted transcriber.
+Setting Moon text today means a choice between two tools. The RNIB freeware font draws letters but
+knows nothing about Grade 2 contractions. Commercial transcription software (Duxbury) knows the rules,
+but it is licensed per seat and aimed at embosser output. Anyone outside those two paths types Moon
+letter by letter and applies contractions by hand from a printed chart. That person has no way to
+check the result. The workaround works and is slow, and its errors are invisible to a sighted transcriber.
 
 ## What it does
 
@@ -46,11 +46,11 @@ result. The workaround works and is slow, and its errors are invisible to a sigh
 - **Replace a certified transcription workflow.** The complete RNIB Grade 2 has exceptions no font
   can express, because OpenType sees glyph runs and not word meanings. Reason: promising certified
   output would put an unverifiable claim in front of a reader who cannot check it.
-- **Invent signs to fill gaps.** Where no source attests a sign, the font either leaves the character
+- **Invent signs to fill gaps.** Where no source attests a sign, the font either leaves the code point
   unmapped or labels the mapping an extension. Reason: an invented sign that looks documented
   corrupts the research the project exists to preserve.
 - **Claim tactile validation it does not have.** Dimensions and stroke weights are typographic
-  decisions; no Moon reader has tested them, and no such test is planned. Reason: braille norms
+  decisions. No Moon reader has tested them, and no such test is planned. Reason: braille norms
   are not Moon norms, and a confident number would be repeated by people who cannot verify it.
 - **Support scripts Moon never had.** No Devanagari, Thai, Han or Kana. Reason: the historical record
   has romanised adaptations, not a mapping for those writing systems, and a generated one would be
@@ -74,13 +74,13 @@ result. The workaround works and is slow, and its errors are invisible to a sigh
 
 ## Constraints
 
-- **Moon is not encoded in Unicode.** The 2011 proposal (U+1BEA0–1BEFF) was never approved and the
-  roadmap placeholder has since moved, so interchange depends on ordinary Latin text plus this font,
+- **Moon is not encoded in Unicode.** The 2011 proposal (U+1BEA0–1BEFF) was never approved, and the
+  roadmap placeholder has since moved. So interchange depends on ordinary Latin text plus this font,
   not on Moon code points.
 - **The normative Grade 2 reference is offline.** The RNIB transcribers' manual of 1996 is not
-  publicly available; rules come from the RNIB chart, Everson's proposal and historical pages.
+  publicly available. Rules come from the RNIB chart, Everson's proposal and historical pages.
 - **Reference material is not all redistributable.** The RNIB font and the source charts are
-  consulted, not redistributed; the licences are recorded per file.
+  consulted, not redistributed. The licences are recorded per file.
 - **No tactile testing capability in-house.** No embosser, swell-paper printer or Moon reader is
   available to the project, so tactile claims stay out of the product. No release, version or page
   waits for a tactile test. No embossed or swell-paper output has been made and checked.

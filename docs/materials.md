@@ -1,10 +1,10 @@
 # Material tracker
 
 What this project still wants to read, what it has already read, and where each thing is. This file
-owns **acquisition state**. [`sources.md`](sources.md) owns what a source *established*; the two
+owns **acquisition state**. [`sources.md`](sources.md) owns what a source *established*. The two
 deliberately do not restate each other.
 
-Its origin is the received report archived at
+This file started from the received report archived at
 [`research/material-priorities.md`](research/material-priorities.md), which is kept byte-for-byte as
 the input it was and is never edited. This file is the working answer to it.
 
@@ -58,7 +58,7 @@ the document unambiguously.
 
 ## 2. Read
 
-These are done. The link is here so they can be reopened without searching again; what each one
+These are done. The link is here so they can be reopened without searching again. What each one
 established is in [`sources.md`](sources.md) and in the catalogue.
 
 | Material | State | Link | Retrieved |
@@ -140,5 +140,5 @@ Recorded so the next attempt does not repeat them, and so the owner knows what o
 - Nothing moves to **Read** because a search snippet was convincing.
 - Third-party material is cited at its own location and not copied into this repository, whatever its
   access state. The rights table in [`sources.md`](sources.md) governs.
-- When a source is fetched, record where it came from and when, so a later disagreement can be
+- When a source is fetched, record where it came from and when. Then a later disagreement can be
   traced to a version rather than to a memory.
