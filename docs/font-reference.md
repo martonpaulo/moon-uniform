@@ -258,7 +258,7 @@ form draws its isolated sign.
 
 ## Character coverage
 
-The font has 1406 code points, among them Google Fonts' Latin Core set but for ˆ and ˇ. It covers 100 % of the fontvs.com sets for Arabic, Czech, German, Greek, English,
+The font has 1406 code points, among them Google Fonts' Latin Core set except ˆ and ˇ. It covers 100 % of the fontvs.com sets for Arabic, Czech, German, Greek, English,
 Spanish, French, Indonesian, Italian, Dutch, Polish, Portuguese, Russian, Turkish and Vietnamese
 (`tests/coverage_fontvs.py`). Hindi, Thai, Japanese, Korean and Chinese are out of scope: no Moon source covers those
 scripts. Besides the Moon signs, the font maps these:

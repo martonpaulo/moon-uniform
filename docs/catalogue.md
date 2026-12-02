@@ -854,7 +854,7 @@ Its punctuation is that of the RNIB sheet plus Everson's conjectured signs. It a
 brackets and the dotted letters for mathematics. Grade 2 contraction, the 1927 level, Grade 1 and fully spelled text are feature
 switches. Greek, Cyrillic, Armenian and Arabic are mapped by the shape rule of §8, with what is
 attested separated from what is conjectured. The code points cover Google Fonts' Latin Core set
-but for ˆ and ˇ, which wait for a decision. Moon has no sign for the other 11 spacing accents of that
+except ˆ and ˇ, which wait for a decision. Moon has no sign for the other 11 spacing accents of that
 set, so each sets an empty cell, and the dotless ȷ is the J ([`font-reference.md`](font-reference.md#characters-moon-does-not-write)).
 
 ### 15.2 What was verified, and how
