@@ -54,8 +54,12 @@ def check_binaries():
         check(all(r.platformID == 3 for r in font['name'].names),
               f'{base}: carries Macintosh name records, which fontbakery rejects')
         # The typographic family rejoins the weights that RIBBI naming had to separate.
-        if family == md.FAMILY:
-            check(n.get(16, md.FAMILY) == md.FAMILY, f'{base}: typographic family is {n.get(16)!r}')
+        # Regular and Bold carry none: name IDs 1 and 2 already name them (googlefonts/font_names, #54).
+        if style in ('Regular', 'Bold'):
+            check(16 not in n and 17 not in n, f'{base}: carries name ID 16 or 17')
+        elif family == md.FAMILY:
+            check(n.get(16) == md.FAMILY and n.get(17) == style,
+                  f'{base}: typographic names are {n.get(16)!r}, {n.get(17)!r}')
         # head.fontRevision is a 16.16 fixed-point number, so 0.7 stores as 0.69999...
         check(abs(font['head'].fontRevision - float(md.VERSION)) < 1 / 65536,
               f'{base}: head.fontRevision is {font["head"].fontRevision}')

@@ -14,6 +14,8 @@ Changes that meet the Google Fonts requirements
 - The copyright line is `Copyright 2026 The Moon Uniform Project Authors
   (https://github.com/martonpaulo/moon-uniform)`, the form Google Fonts asks for, in every font,
   `metadata.json`, `METADATA.pb` and the first line of `OFL.txt`. `AUTHORS.txt` lists the authors.
+- Regular and Bold no longer carry the typographic family and subfamily names (name IDs 16 and
+  17), which repeated IDs 1 and 2, as Google Fonts' naming rules ask. Light keeps them.
 
 ## 1.0 — 2026-12-02
 

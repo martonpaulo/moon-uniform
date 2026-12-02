@@ -664,12 +664,15 @@ def build(out_path, fea_path=None, ttf=False, style='Regular'):
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=800, descent=-200)
     # RIBBI style linking: only Regular and Bold may sit in the family named by name ID 1, so Light
-    # gets its own legacy family and the typographic names (16/17) rejoin the three weights.
+    # gets its own legacy family and the typographic names (16/17) rejoin the three weights. Regular
+    # and Bold carry no 16/17, since IDs 1 and 2 already say the same (Google Fonts' naming rules,
+    # googlefonts/font_names, #54).
     ribbi = style in ('Regular', 'Bold')
     names = dict(name_table(style),
                  familyName=FAMILY if ribbi else f'{FAMILY} {style}',
-                 styleName=style if ribbi else 'Regular',
-                 typographicFamily=FAMILY, typographicSubfamily=style)
+                 styleName=style if ribbi else 'Regular')
+    if not ribbi:
+        names.update(typographicFamily=FAMILY, typographicSubfamily=style)
     fb.setupNameTable(names, mac=False)   # Windows records only; Macintosh records are obsolete
     # usWin* must contain every drawn pixel, or clipping follows on Windows. The guide brackets of
     # the boustrophedon marks reach beyond the 700-unit body, so the values are measured rather than

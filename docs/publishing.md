@@ -176,7 +176,7 @@ from gftools or fontmake rather than from the sources:
 
 | Table | Difference | Why |
 |---|---|---|
-| `name` | ID 3 is `0.7;????;MoonUniform-Regular`; IDs 16 and 17 are dropped in Regular and Bold; the TTFs' ID 5 ends in `; ttfautohint (v1.8.4.16-eb64)` | gftools rewrites ID 3 and drops 16 and 17 by Google Fonts' rules (the `googlefonts/font_names` finding below); its autohint step keeps ttfautohint's version note, which the Python build turns off |
+| `name` | ID 3 is `0.7;????;MoonUniform-Regular`. The TTFs' ID 5 ends in `; ttfautohint (v1.8.4.16-eb64)` | gftools rewrites ID 3 by Google Fonts' rules. Its autohint step keeps ttfautohint's version note, which the Python build turns off |
 | `cmap` | an extra format 12 subtable under platform 0, encoding 4 | ufo2ft writes it when a font maps characters beyond the Basic Multilingual Plane; the mappings are the same |
 | `hhea` | `caretSlopeRise` is 1000, not 1 | The same upright caret, scaled to the em |
 | `hmtx` | 21 left side bearings of each OTF differ by 1 unit, and two of the TTFs' | Both builds set each bearing to the glyph's own xMin; fontmake measures the CFF box another way, and its TrueType outlines differ as the next row says |
@@ -192,7 +192,6 @@ only list. Each row says why the check cannot pass today, and what would close i
 
 | Check | Kind | Why it is excluded |
 |---|---|---|
-| `googlefonts/font_names` | owner decision | Google Fonts wants no typographic family and subfamily names (name IDs 16 and 17) in Regular and Bold, the two styles that style linking already names. Removing them changes the binaries. |
 | `googlefonts/glyph_coverage` | Moon design | GF Latin Core asks for spacing accents such as U+0060, U+00A8 and U+02C7, which have no Moon sign. The request asks for the symbol classification instead. |
 | `googlefonts/glyphsets/shape_languages` | Moon design | Moon's Arabic adaptation maps each Arabic letter to one Moon sign by the shape rule of the catalogue's §8, so the Arabic positional forms the check shapes do not exist, and the tatweel (U+0640) has no Moon sign. |
 | `googlefonts/description/min_length` | fontbakery defect | fontbakery 1.1.0 measures the label of its METADATA.pb type, not the file, so it fails for every family. `tests/google_fonts.py` checks the 200-byte floor on the real file. |
