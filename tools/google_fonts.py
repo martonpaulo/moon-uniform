@@ -123,7 +123,7 @@ def excluded_checks():
 
 def check(stage):
     """fontbakery's googlefonts profile on the staged family; its exit status is the gate's."""
-    command = [sys.executable, '-m', 'fontbakery', 'check-googlefonts', '--no-progress', '--succinct',
+    command = [sys.executable, '-m', 'fontbakery', 'check-googlefonts', '--auto-jobs', '--no-progress', '--succinct',
                '--error-code-on', 'FAIL']
     # fontbakery excludes every check whose id contains the value; tests/google_fonts.py proves these
     # ids exclude exactly the checks the table names.

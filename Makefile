@@ -41,12 +41,13 @@ check-generated:
 # opentype/monospace crashes on CFF fonts (fontbakery issue 4829: KeyError 'glyf'), and an ERROR
 # fails the run; the TTFs cover the same check, so the OTF runs exclude it. ots takes one file per
 # run: given several it checks the first and ignores the rest, or refuses outright, depending on
-# the version. A loop is the only form that checks all.
+# the version. A loop is the only form that checks all. --auto-jobs runs the checks on every CPU:
+# the same results in less than half the time (#91).
 font-checks:
 	$(PY) tools/google_fonts.py --stage build/google-fonts --check
-	$(PY) -m fontbakery check-universal --no-progress --error-code-on FAIL fonts/ttf/*.ttf
-	$(PY) -m fontbakery check-universal --no-progress --error-code-on FAIL --exclude-checkid=opentype/monospace fonts/otf/MoonUniform-*.otf
-	$(PY) -m fontbakery check-universal --no-progress --error-code-on FAIL --exclude-checkid=opentype/monospace fonts/otf/MoonUniformDotty-*.otf
+	$(PY) -m fontbakery check-universal --auto-jobs --no-progress --error-code-on FAIL fonts/ttf/*.ttf
+	$(PY) -m fontbakery check-universal --auto-jobs --no-progress --error-code-on FAIL --exclude-checkid=opentype/monospace fonts/otf/MoonUniform-*.otf
+	$(PY) -m fontbakery check-universal --auto-jobs --no-progress --error-code-on FAIL --exclude-checkid=opentype/monospace fonts/otf/MoonUniformDotty-*.otf
 	for font in fonts/otf/*.otf fonts/ttf/*.ttf fonts/webfonts/*.woff2; do \
 		$(PY) -m ots "$$font" || exit 1; \
 	done
