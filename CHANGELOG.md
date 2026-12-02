@@ -12,6 +12,10 @@ conventions of open font projects, and documentation that cites its sources inst
   the committed UFOs differ from the build, and `tests/ufo_sources.py` proves each matches its OTF.
   Moon Uniform Dotty now ships a TTF too. `docs/publishing.md` names how the gftools build differs
   from `fonts/` ([#85](https://github.com/martonpaulo/moon-uniform/issues/85)).
+- Every glyph's left side bearing is its outline's own xMin. The TTFs had bearings taken from the
+  curve before its quadratic conversion, so TrueType rasterizers moved up to 235 glyphs per weight
+  by as much as 3 units; the `.notdef` box now runs counter-clockwise like every other outline.
+  `tests/layout.py` checks both ([#85](https://github.com/martonpaulo/moon-uniform/issues/85)).
 - No release, version or page waits for a tactile test any more: that test will not take place.
   The home page, the README, the product definition and `docs/publishing.md` say the fonts are
   built from cited sources and untested by touch, and that the next step is a question to Google

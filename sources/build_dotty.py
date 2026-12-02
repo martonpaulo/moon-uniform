@@ -116,13 +116,13 @@ def build_dotty(fea_path=None, glyphs=None, ttf=False):
     outlines, metrics = {}, {}
     for name, (drawn, advance) in glyphs.items():
         outlines[name] = bm.compile_outline(drawn, advance, ttf)
-        bounds = drawn.bounds
-        metrics[name] = (0, 0) if name == 'nothing' else (advance, int(round(bounds[0])) if bounds else 0)
+        metrics[name] = (0 if name == 'nothing' else advance, 0)   # bearings: set_left_bearings below
     if ttf:
         fb.setupGlyf(outlines)
     else:
         fb.setupCFF(PSNAME, {'FullName': f'{FAMILY} Regular', 'FamilyName': FAMILY, 'Weight': 'Regular',
                              'version': bm.VERSION}, outlines, {})
+    bm.set_left_bearings(fb.font, metrics)
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=800, descent=-200)
     # Windows records only; Macintosh records are obsolete.

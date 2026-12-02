@@ -110,6 +110,35 @@ for path in sorted(glob.glob(os.path.join(ROOT, 'fonts', 'otf', '*.otf')) +
         check(carets.get(glyph) == expected,
               f'{name}: {glyph} needs carets {expected}, has {carets.get(glyph)}')
 
+
+# --- The horizontal metrics agree with the outlines (#85) -----------------------------------------
+# TrueType places a glyph at its xMin minus the hmtx left side bearing, so a bearing that is not the
+# xMin moves the glyph. And .notdef, like every outline, runs counter-clockwise, the PostScript
+# direction: AreaPen gives such a contour a positive area.
+from fontTools.pens.areaPen import AreaPen
+for path in sorted(glob.glob(os.path.join(ROOT, 'fonts', 'ttf', '*.ttf'))):
+    face = TTFont(path)
+    name = os.path.basename(path)
+    glyf, hmtx = face['glyf'], face['hmtx']
+    moved = [glyph for glyph in face.getGlyphOrder()
+             if glyf[glyph].numberOfContours and glyf[glyph].xMin != hmtx[glyph][1]]
+    check(not moved, f'{name}: {len(moved)} glyphs have a left side bearing other than their xMin, e.g. {moved[:3]}')
+from fontTools.pens.boundsPen import BoundsPen
+for path in sorted(glob.glob(os.path.join(ROOT, 'fonts', 'otf', '*.otf'))):
+    face = TTFont(path)
+    name = os.path.basename(path)
+    glyphs = face.getGlyphSet()
+    pen = AreaPen(glyphs)
+    glyphs['.notdef'].draw(pen)
+    check(pen.value > 0, f'{name}: .notdef runs clockwise')
+    moved = []
+    for glyph in face.getGlyphOrder():
+        bounds = BoundsPen(glyphs)
+        glyphs[glyph].draw(bounds)
+        if bounds.bounds and round(bounds.bounds[0]) != face['hmtx'][glyph][1]:
+            moved.append(glyph)
+    check(not moved, f'{name}: {len(moved)} glyphs have a left side bearing other than their xMin, e.g. {moved[:3]}')
+
 print(f'{"FAIL" if failures else "PASS"}: layout contracts ({len(failures)} failures)')
 for message in failures:
     print('  -', message)

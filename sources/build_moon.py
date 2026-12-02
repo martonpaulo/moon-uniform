@@ -627,7 +627,8 @@ def family_ink_extent():
 def notdef_path():
     """The .notdef box. Every variant draws it, because a blank .notdef hides missing characters."""
     p = pathops.Path(); pen = p.getPen()
-    pen.moveTo((X0, Y0)); pen.lineTo((X0, Y1)); pen.lineTo((X1, Y1)); pen.lineTo((X1, Y0)); pen.closePath()
+    # counter-clockwise, the PostScript direction every other outline has; TrueType reverses it
+    pen.moveTo((X0, Y0)); pen.lineTo((X1, Y0)); pen.lineTo((X1, Y1)); pen.lineTo((X0, Y1)); pen.closePath()
     return p
 
 
@@ -643,8 +644,7 @@ def build(out_path, fea_path=None, ttf=False, style='Regular'):
 
     def emit(name, path, adv):
         outlines[name] = compile_outline(path, adv, ttf)
-        b = path.bounds
-        metrics[name] = (adv, int(round(b[0])) if b else 0)
+        metrics[name] = (adv, 0)   # the bearing is set from the compiled outline below
         if name == 'nothing':
             metrics[name] = (0, 0)      # zero advance: ignorable characters take no cell
 
@@ -659,6 +659,7 @@ def build(out_path, fea_path=None, ttf=False, style='Regular'):
     else:
         fb.setupCFF(psname, {'FullName': f'{FAMILY} {style}', 'FamilyName': FAMILY, 'Weight': style,
                              'version': VERSION}, outlines, {})
+    set_left_bearings(fb.font, metrics)
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=800, descent=-200)
     # RIBBI style linking: only Regular and Bold may sit in the family named by name ID 1, so Light
@@ -716,6 +717,31 @@ def compile_outline(path, adv, ttf):
     pen = T2CharStringPen(adv, None)
     path.draw(pen)
     return pen.getCharString()
+
+
+def set_left_bearings(font, metrics):
+    """Sets each left side bearing in `metrics` to the xMin of the outline the font stores.
+
+    A TrueType rasterizer places a glyph at its xMin minus this bearing, so the two must agree. The
+    quadratic outline cu2qu makes has a wider box than the cubic path, by up to 3 units, and the
+    charstrings' whole units round differently from the path, so the bearing is read from the
+    compiled outline table, never from the path (#85). Call it after setupGlyf or setupCFF.
+    """
+    if 'glyf' in font:
+        glyf = font['glyf']
+        def x_min(name):
+            glyph = glyf[name]
+            if not glyph.numberOfContours:
+                return 0
+            glyph.recalcBounds(glyf)
+            return glyph.xMin
+    else:
+        charstrings = font['CFF '].cff.topDictIndex[0].CharStrings
+        def x_min(name):
+            bounds = charstrings[name].calcBounds(charstrings)
+            return bounds[0] if bounds else 0
+    for name, (advance, _) in metrics.items():
+        metrics[name] = (advance, x_min(name))
 
 
 def autohint(out_path):

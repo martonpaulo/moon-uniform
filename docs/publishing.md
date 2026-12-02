@@ -178,10 +178,10 @@ from gftools or fontmake rather than from the sources:
 |---|---|---|
 | `name` | ID 3 is `0.7;????;MoonUniform-Regular`; IDs 16 and 17 are dropped in Regular and Bold; the TTFs' ID 5 ends in `; ttfautohint (v1.8.4.16-eb64)` | gftools rewrites ID 3 and drops 16 and 17 by Google Fonts' rules (the `googlefonts/font_names` finding below); its autohint step keeps ttfautohint's version note, which the Python build turns off |
 | `cmap` | an extra format 12 subtable under platform 0, encoding 4 | ufo2ft writes it when a font maps characters beyond the Basic Multilingual Plane; the mappings are the same |
-| `hhea` | `caretSlopeRise` is 1000, not 1; `minLeftSideBearing`, `minRightSideBearing` and `xMaxExtent` move by 1 to 3 units | The same upright caret, scaled to the em; the extents follow the side bearings in the next row |
-| `hmtx` | left side bearings differ by 1 unit in the OTFs and up to 3 units in the TTFs | fontmake sets each bearing to the glyph's own bounding box; the Python build takes it from the unconverted outline |
+| `hhea` | `caretSlopeRise` is 1000, not 1 | The same upright caret, scaled to the em |
+| `hmtx` | 21 left side bearings of each OTF differ by 1 unit, and two of the TTFs' | Both builds set each bearing to the glyph's own xMin; fontmake measures the CFF box another way, and its TrueType outlines differ as the next row says |
 | `glyf` | TrueType outlines differ by under 1 % of a glyph's area | fontmake converts the UFO's whole-unit cubics to quadratics; the Python build converts the unrounded curves |
-| `CFF ` | `.notdef` is drawn in the opposite direction; the top and private dictionaries differ in `Weight`, `Copyright`, `isFixedPitch`, the underline values and the width defaults | fontmake corrects the direction of the `.notdef` box, which the Python build draws clockwise; the dictionary entries are fontmake's defaults and storage choices, not drawn differences |
+| `CFF ` | the top and private dictionaries differ in `Weight`, `Copyright`, `isFixedPitch`, `version`, the underline values and the width defaults | fontmake's defaults and storage choices, not drawn differences |
 
 ### The googlefonts profile findings
 
