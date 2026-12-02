@@ -18,6 +18,9 @@ conventions of open font projects, and documentation that cites its sources inst
   the languages with the most Moon books and Campbell's Taiwanese Moon of 1888, and sums up what
   the 2003 study found about reading dotted Moon. The home page no longer counts Roman letters
   ([#96](https://github.com/martonpaulo/moon-uniform/issues/96)).
+- The Research page sets the opening of the 1927 page in Moon beside its English, explains the
+  braille transport with a sample, and says how to cite the project from `CITATION.cff`, with a
+  link to this changelog ([#97](https://github.com/martonpaulo/moon-uniform/issues/97)).
 - The home page is ordered by who reads it: the name and one sentence, the font set large with a
   field to type your own English and switches for the weight and the short forms; then the
   downloads, each row saying what its format is for; the alphabet, the weights with Dotty, and

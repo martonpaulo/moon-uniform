@@ -862,6 +862,45 @@ def historical_words():
 
 HISTORICAL_WORDS = historical_words()
 
+
+def excerpt_1927(sentences=2):
+    """The opening sentences of the 1927 page, from the fixture the comparison reads, as words.
+
+    The Research page sets each word as its own specimen, so the excerpt wraps like text; the rules
+    stop at word boundaries, so a word set alone is set as it is inside the page (#97).
+    """
+    path = os.path.join(ROOT, 'tests', 'fixtures', 'moon_magazine_1927_p42.txt')
+    with open(path, encoding='utf-8') as f:
+        text = ' '.join(line.strip() for line in f if line.strip() and not line.startswith('#'))
+    ends = [m.end() for m in re.finditer(r'[.!?](?= )', text)]
+    return text[:ends[sentences - 1]].split(' ')
+
+
+EXCERPT_1927 = excerpt_1927()
+LEVEL_1927 = 'calt=0'   # the level the 1927 magazine used: LEVELS' "1927 books"
+
+
+def citation():
+    """How to cite the project, in the APA form, from CITATION.cff, which owns every value (#97)."""
+    import yaml
+    with open(os.path.join(ROOT, 'CITATION.cff'), encoding='utf-8') as f:
+        cff = yaml.safe_load(f)
+    authors = ', '.join(f"{a['family-names']}, {a['given-names'][0]}." for a in cff['authors'])
+    year = datetime.date.fromisoformat(str(cff['date-released'])).year
+    return (f"{authors} ({year}). {cff['title']} (Version {cff['version']}) [Computer software]. "
+            f"{cff['repository-code']}")
+
+
+# The braille transport of a short text, as tools and embossers receive it: two braille cells for
+# each Moon cell, from sources/build_dotty.py's own table (#97).
+TRANSPORT_TEXT = 'the moon'
+
+
+def transport_sample():
+    import build_dotty
+    return build_dotty.text_to_braille(TRANSPORT_TEXT)
+
+
 # The eight base shapes, with the names the RNIB teaching manual gives them: five that make four
 # letters each when turned, then three pairs. Catalogue section 2 carries the source.
 BASE_SIGNS = [
@@ -1321,6 +1360,9 @@ def main():
     # the History page's numeral systems and languages (#96)
     env.globals.update(NUMERAL_SYSTEMS=NUMERAL_SYSTEMS, NUMERAL_TEXT=NUMERAL_TEXT,
                        BOOK_LANGUAGES=BOOK_LANGUAGES)
+    # the Research page's 1927 excerpt, braille transport and citation (#97)
+    env.globals.update(EXCERPT_1927=EXCERPT_1927, LEVEL_1927=LEVEL_1927, CITATION=citation(),
+                       TRANSPORT_TEXT=TRANSPORT_TEXT, TRANSPORT_SAMPLE=transport_sample())
 
     os.makedirs(out_dir, exist_ok=True)
     OUTPUT['dir'] = out_dir

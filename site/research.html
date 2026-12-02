@@ -55,6 +55,33 @@
       ('Built from sources', 'Nothing in the font is drawn by hand. Every outline comes from a rule, so a shape cannot drift.'),
   ]) }}
 
+  <h3 class="stack-top">The opening of the page</h3>
+  <div class="excerpt stack-top">
+    <p class="excerpt__english">{{ EXCERPT_1927 | join(' ') }}</p>
+    <p class="excerpt__moon" aria-label="The same text in Moon, at the level of the 1927 books">
+      {%- for word in EXCERPT_1927 %}{{ moon(word, features=LEVEL_1927) }}{{ ' ' if not loop.last }}{% endfor -%}
+    </p>
+  </div>
+  <p class="note stack-top">The English is reconstructed from the Moon, and the Moon is set by the
+    font at the level of the 1927 books. The whole page and its transcription are the test's
+    {{ doc('tests/fixtures/moon_magazine_1927_p42.txt', 'input') }} and
+    {{ doc('tests/fixtures/expected_1927_p42.txt', 'expected reading') }}.</p>
+
+{% endcall %}
+
+{% call ui.section(rail, 'Braille transport', 'transport') %}
+
+  <div class="flow">
+    <h2>Moon through a braille machine</h2>
+    <p>Braille displays and embossers carry braille cells, not Moon. So the project gives every
+      Moon sign a code of two braille cells, from a pattern of three by three dots. A simpler
+      sample of the shapes would merge B with L and E with F, so the code is a table, and no two
+      signs share a code.</p>
+    <p>“{{ TRANSPORT_TEXT }}” becomes <span class="braille" lang="en-Brai">{{ TRANSPORT_SAMPLE }}</span>.
+      The code is this project's own; the full
+      {{ doc('docs/braille-transport-table.md', 'transport table') }} lists every sign.</p>
+  </div>
+
 {% endcall %}
 
 {% call ui.section(rail, 'The sources', 'sources') %}
@@ -131,6 +158,22 @@
       ('The official Grade 2 manual is not public.', c_manual),
       ('This is not certified transcription.', c_certified),
   ]) }}
+
+{% endcall %}
+
+{% call ui.section(rail, 'How to cite', 'cite') %}
+
+  <div class="flow">
+    <h2>Citing the font and the catalogue</h2>
+    <p>If you use the font or its research, cite it. The
+      {{ doc('CITATION.cff', 'citation file') }} holds the details, and reference managers read
+      it directly:</p>
+  </div>
+
+  <p class="cite stack-top">{{ CITATION }}</p>
+
+  <p class="note stack-top">What changed in each version is in the
+    {{ doc('CHANGELOG.md', 'changelog') }}.</p>
 
 {% endcall %}
 
