@@ -15,6 +15,7 @@
   what its format is for, the title, live line, field and switches come in that order, the live
   line is bounded, the web sample is highlighted, pre-release is said once, the bar links
   #download and the sitemap lists no fragment.
+- Live Moon text sits on the baseline the site was tuned for, whatever the fonts' line (#100).
 
 Usage: site_assets.py [built-site-dir]    (default build/site; run after `make site`)
 """
@@ -95,6 +96,7 @@ def main():
             problems.append(f'site.css: a hover outside the Interaction section: {rule.strip()}')
 
     check_home(site, css, problems)
+    check_moon_baseline(css, problems)
 
     for problem in problems:
         print(problem)
@@ -130,6 +132,29 @@ def check_home(site, css, problems):
     if spec and re.search(r'href="mailto:|href="https://github\.com/[^/"]+/[^/"]+"', spec.group(1)):
         problems.append('index.html: the specification links the repository or the address (#65)')
     check_home_layout(site, home, problems)
+
+
+# Where the baseline of a line-height 1 Moon line sat when the site's offsets were tuned: 800 units
+# below the top of a 1000-unit em, the fonts' ascent before 1.100 (#100).
+TUNED_BASELINE = 800
+
+
+def check_moon_baseline(css, problems):
+    """.mn__text's margins move its line back to TUNED_BASELINE from where the fonts put it (#100).
+
+    With line-height 1, a line's baseline sits (em + ascent - descent) / 2 below its top, so a font
+    whose line is taller than its em moves every live sign down against its drawing and its words.
+    """
+    from fontTools.ttLib import TTFont
+    font = TTFont(os.path.join(ROOT, 'fonts', 'otf', 'MoonUniform-Regular.otf'))
+    em, hhea = font['head'].unitsPerEm, font['hhea']
+    shift = round(((em + hhea.ascent + hhea.descent) / 2 - TUNED_BASELINE) / em, 3)
+    rule = re.search(r'\.mn__text \{([^}]*)\}', re.sub(r'/\*.*?\*/', '', css, flags=re.S))
+    margins = re.search(r'margin-block:\s*(-?[\d.]+)(?:em)?\s+(-?[\d.]+)(?:em)?;', rule.group(1) if rule else '')
+    found = (float(margins.group(1)), float(margins.group(2))) if margins else (0.0, 0.0)
+    if found != (-shift, shift):
+        problems.append(f'site.css: .mn__text margin-block is {found[0]}em {found[1]}em; the fonts\' line '
+                        f'needs {-shift}em {shift}em to keep the baseline at {TUNED_BASELINE / em}em (#100)')
 
 
 # What each download row must say its format is for, in plain words (#86).

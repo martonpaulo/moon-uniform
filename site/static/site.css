@@ -815,6 +815,11 @@ h3 {
   text-transform: none;
   line-height: 1;
   white-space: pre;
+  /* With line-height 1, the baseline sits (1 + ascent - descent) / 2 below the box top. The 1230-unit
+     line of 1.100 (ascent 965, descent 265, #54) puts it at 0.85em; the 1000-unit line put it at
+     0.80em, where every offset of the site was tuned (#100). The margins move the line, and with it
+     the baseline the box aligns by, back by the difference; they cancel, so the box keeps its 1em. */
+  margin-block: -0.05em 0.05em;
 }
 
 /* Until site.js has measured the page, the text is kept out of sight rather than shown in a shape

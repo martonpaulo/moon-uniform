@@ -60,6 +60,8 @@ Changes that meet the Google Fonts requirements
 - The vertical metrics are one set in `hhea`, OS/2 typo and OS/2 win: ascender 965, descender −265,
   no line gap, a line of 1230 units where it was 1000 (Dotty 950 and −250). Google Fonts asks for at
   least 1.2 UPM. No outline or advance changed, but the default line height grows.
+  The specimen site moves its live Moon text back by 0.05em, so each sign sits where it sat on the
+  1000-unit line, beside its words and its drawing ([#100](https://github.com/martonpaulo/moon-uniform/issues/100)).
 
 ## 1.0 — 2026-12-02
 
