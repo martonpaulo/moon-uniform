@@ -29,7 +29,8 @@ DESCRIPTION_MIN_BYTES = 200
 def profile_checks():
     listed = subprocess.run([sys.executable, '-m', 'fontbakery', 'check-googlefonts', '--list-checks'],
                             capture_output=True, text=True, check=True)
-    return {line.strip() for line in listed.stdout.splitlines() if '/' in line and ' ' not in line.strip()}
+    # Every check id is one token; ids without a profile prefix (fontdata_namecheck) count too.
+    return {line.strip() for line in listed.stdout.splitlines() if line.strip() and ' ' not in line.strip()}
 
 
 def main():

@@ -203,6 +203,7 @@ only list. Each row says why the check cannot pass today, and what would close i
 | `googlefonts/vertical_metrics_regressions` | network | As the row above. |
 | `googlefonts/cjk_vertical_metrics` | network | As the row above. |
 | `googlefonts/cjk_vertical_metrics_regressions` | network | As the row above. |
+| `fontdata_namecheck` | network | Asks namecheck.fontdata.com, which rate-limits a machine that runs the profile often («Rate limit exceeded», 2026-12-02), so the gate would fail for a reason outside the fonts. The name was checked by hand on 2026-12-02 (no font named Moon Uniform); step 1 below repeats it before sending. |
 | `googlefonts/metadata/broken_links` | network | Opens every link of `METADATA.pb`; the cloud network refuses `martonpaulo.com`. |
 
 ### The request, ready to send

@@ -50,7 +50,8 @@ MENU_SUBSET = 'menu'
 # with a check id in backticks, under this heading of docs/publishing.md.
 FINDINGS_DOC = os.path.join(ROOT, 'docs', 'publishing.md')
 FINDINGS_HEADING = '### The googlefonts profile findings'
-FINDING_ROW = re.compile(r'^\| `(googlefonts/[A-Za-z0-9_/]+)` \|')
+# Most ids carry the profile's prefix; a few universal checks the profile runs have none (fontdata_namecheck).
+FINDING_ROW = re.compile(r'^\| `((?:googlefonts/)?[A-Za-z0-9_/]+)` \|')
 
 
 def quoted(value):

@@ -61,7 +61,9 @@ check-generated:
 # run: given several it checks the first and ignores the rest, or refuses outright, depending on
 # the version. A loop is the only form that checks all. runs the checks on every CPU:
 # the same results in less than half the time (#91).
-UNIVERSAL := $(PY) -m fontbakery check-universal --no-progress --error-code-on FAIL
+# fontdata_namecheck asks an online service that rate-limits busy machines; the name is checked by
+# hand before sending (docs/publishing.md, findings table).
+UNIVERSAL := $(PY) -m fontbakery check-universal --no-progress --error-code-on FAIL --exclude-checkid=fontdata_namecheck
 font-checks:
 	$(PY) tools/google_fonts.py --stage build/google-fonts --check
 	$(UNIVERSAL) fonts/ttf/MoonUniform-*.ttf
