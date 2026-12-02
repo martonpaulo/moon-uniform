@@ -1,18 +1,20 @@
 # Catalogue of the Moon script
 
-Every representation of William Moon's tactile writing system that this project could locate, set
-against the Latin alphabet: letters, digits, punctuation, word logograms, suffix signs, word
-abbreviations, currency, the adaptations for other languages, the Unicode proposal, the tools that
-exist, and the decisions the Moon Uniform font makes when the sources disagree.
+This catalogue sets every representation of William Moon's tactile writing system that this project
+could locate against the Latin alphabet. It covers letters, digits, punctuation, word logograms,
+suffix signs, word abbreviations and currency. It also covers the adaptations for other languages,
+the Unicode proposal and the tools that exist. Finally, it records the decisions the Moon Uniform
+font makes when the sources disagree.
 
 The survey was carried out on 2026-09-04 and 2026-09-05. Shape descriptions come from direct visual
-inspection of every chart, every page of the Unicode proposal rendered at 110-400 dpi, and the RNIB
-font rendered with FreeType. Those materials are cited in [`sources.md`](sources.md) rather than
-stored here; section 1 lists what each one established.
+inspection. The inspection covered every chart, every page of the Unicode proposal rendered at
+110-400 dpi, and the RNIB font rendered with FreeType. Those materials are cited in
+[`sources.md`](sources.md) rather than stored here. Section 1 lists what each one established.
 
-How to read this document: a sign is **attested** when a source shows it, **conjectured** when
-Everson's proposal marks it so, and an **extension** when this project added it for coverage. The
-three are never merged, because that difference is what makes the catalogue usable as evidence.
+This document gives a sign one of three labels. A sign is **attested** when a source shows it, and
+**conjectured** when Everson's proposal marks it so. It is an **extension** when this project added
+it for coverage. The three are never merged, because that difference is what makes the catalogue
+usable as evidence.
 
 ---
 
@@ -58,17 +60,17 @@ three are never merged, because that difference is what makes the catalogue usab
 | StaffsMaths Moon | Iconic digit variant (see §3) |
 | ISO 15924 `Moon` (218) | Registered script code; Wikidata Q918391 |
 
-Grades (as in braille): **Grade 1** (one Moon character per Latin letter), **Grade 2** (contracted:
+Grades (as in braille): **Grade 1** (one Moon sign per Latin letter), **Grade 2** (contracted:
 logograms, suffixes and word abbreviations, §5) and **Grade ½** ("everything spelled out"). Duxbury's
-`[g1]` keeps *limited* contractions — its help gives "and" as an example, not as an inventory, and a
-run of its Mac build also kept the TH sign — so the grade names do not by themselves establish that
+`[g1]` keeps *limited* contractions. Its help gives "and" as an example, not as an inventory, and a
+run of its Mac build also kept the TH sign. So the grade names do not by themselves establish that
 two implementations agree (§5f). The 1927 *Moon Magazine* uses an intermediate level (§15d).
 
 ---
 
 ## 1. The sources this catalogue rests on
 
-The material below was consulted at its own location and is **not stored in this repository**; what
+The material below was consulted at its own location and is **not stored in this repository**. What
 it established lives here as description and measurement. Where each source can be obtained, when it
 was read and what it settled is recorded in [`sources.md`](sources.md).
 
@@ -87,8 +89,8 @@ was read and what it settled is recorded in [`sources.md`](sources.md).
 
 ## 2. Letters A–Z (Grade 1)
 
-All sources in the folder agree on the 26 modern shapes. Approximate Unicode look-alike in the third column; the
-description is what counts.
+All sources in the folder agree on the 26 modern shapes. The third column gives an approximate Unicode
+look-alike. The description is what counts.
 
 | Latin | Shape (visual description) | ≈ | Proposed Unicode (Everson) | Base sign (RNIB names) |
 |---|---|---|---|---|
@@ -120,45 +122,52 @@ description is what counts.
 | Z | Horizontal zigzag (capital Z) | Z | U+1BEB9 | |
 
 **Eight base signs.** The names in the last column are the RNIB manual's own, from the page
-reproduced as Figure 4.21 of Fulas 2021: five groups of four (Sharp angle, Half circle, Rounded
-hook, Right angle, Line) and then "three pairs of letters" — N Z ("N on its side"), O H ("Circles")
-and P Q ("Hooks"). Five groups plus three pairs is the **eight characters** that RNIB's 2008 and
-2009 research reports count, and Moon's own *Simplified Alphabet* sheet arranges the letters the
-same way under the heading "Classified Alphabet", with the AND sign inside the N Z group. The manual
-notes one exception: in the Rounded hook column "two characters are used, viz., B and J".
+reproduced as Figure 4.21 of Fulas 2021. The manual has five groups of four (Sharp angle, Half
+circle, Rounded hook, Right angle, Line) and then "three pairs of letters": N Z ("N on its side"),
+O H ("Circles") and P Q ("Hooks"). Five groups plus three pairs make the **eight signs** that RNIB's
+2008 and 2009 research reports count. Moon's own *Simplified Alphabet* sheet arranges the letters
+the same way under the heading "Classified Alphabet", with the AND sign inside the N Z group. The
+manual notes one exception: in the Rounded hook column "two characters are used, viz., B and J".
 
-RNIB's 2008 report describes the same grouping in prose but folds P and Q into the hook group; the
+RNIB's 2008 report describes the same grouping in prose but folds P and Q into the hook group. The
 manual plate keeps them apart, and this catalogue follows the plate.
 
 Two shapes were checked against the embossed chart at native resolution rather than taken from a
-redrawing: **P and Q** carry the hook at the left and right end respectively, pointing upwards, as
-described above; and **H** is a small ring with a stroke thick enough to leave only a pinhole, which
-is why the same sign is read as a ring, a half-filled circle and a solid dot across the sources
+redrawing. **P and Q** carry the hook at the left and right end respectively, pointing upwards, as
+described above. **H** is a small ring with a stroke thick enough to leave only a pinhole. That is
+why the same sign is read as a ring, a half-filled circle and a solid dot across the sources
 (§11b).
 
-Counts of the basic shapes disagree, and each belongs to its source: **eight** signs (the RNIB
-manual's classified alphabet, and RNIB 2008/2009); **nine** characters "of the simplest formation
-placed in various positions" (Moon, 1873, *Light for the Blind*, p. 7); **fourteen** physical
-printing types for the alphabet, plus twelve for contractions and punctuation (Newcastle Vision
-Support); and Moon's own composition claim, printed on the reading key and repeated by Rutherfurd
-(1898, p. 14): "eight of the Roman letters unaltered, fourteen others with parts left out, and five
-new and very simple forms" — twenty-seven, because the AND sign is counted with the letters — plus
-"five of the forms, each turned four different ways, make twenty letters".
+Counts of the basic shapes disagree, and each count belongs to its source:
+
+- **eight** signs: the RNIB manual's classified alphabet, and RNIB 2008/2009.
+- **nine** shapes "of the simplest formation placed in various positions" (Moon, 1873, *Light for
+  the Blind*, p. 7).
+- **fourteen** physical printing types for the alphabet, plus twelve for contractions and
+  punctuation (Newcastle Vision Support).
+- Moon's own composition claim, printed on the reading key and repeated by Rutherfurd (1898, p. 14):
+  "eight of the Roman letters unaltered, fourteen others with parts left out, and five new and very
+  simple forms". That makes twenty-seven, because the AND sign is counted with the letters. The
+  claim adds that "five of the forms, each turned four different ways, make twenty letters".
 
 **Shape variants across sources** (full matrix in §11):
-- **H**: (a) **solid dot** in the 1877 foreign-language specimens (Fig. 2: "OU\ ΓΛ−•Γ\" = OUR FATHER); (b) **thick ring**
-  in the 1877 embossed chart (Fig. 1), the 1927 cover, the poster the poster, fakoo (fakoo) and the Newcastle chart;
-  (c) **half-filled small circle** (◐) in the RNIB sheet (the RNIB sheet), the RNIB font, the unattributed list and Everson's chart.
-- **Lower case** does not exist; the RNIB font and the poster map Latin lower case to the same glyphs.
-- **Capitals are normally not marked**, but an optional indicator exists for exceptional uses: both
-  Moon templates Duxbury ships differ in exactly one line, `[caplv1]` (suppress, recommended) against
-  `[caplv3]` (indicate), and the bundled help refers those exceptional cases to §3.4 of the RNIB
+- **H** has three forms:
+  - (a) a **solid dot** in the 1877 foreign-language specimens (Fig. 2: "OU\ ΓΛ−•Γ\" = OUR FATHER).
+  - (b) a **thick ring** in the 1877 embossed chart (Fig. 1), the 1927 cover, the poster the poster, fakoo (fakoo) and
+    the Newcastle chart.
+  - (c) a **half-filled small circle** (◐) in the RNIB sheet (the RNIB sheet), the RNIB font, the unattributed list
+    and Everson's chart.
+- **Lower case** does not exist. The RNIB font and the poster map Latin lower case to the same glyphs.
+- **Capitals are normally not marked**, but an optional indicator exists for exceptional uses. Both
+  Moon templates Duxbury ships differ in exactly one line: `[caplv1]` (suppress, recommended) against
+  `[caplv3]` (indicate). The bundled help refers those exceptional cases to §3.4 of the RNIB
   manual. No source in this project shows the indicator's **shape**, so the font has no capital sign.
 
 ### 2b. The Moonwriter shapes (the Moonwriter guide) differ from the charts
 
-On the Moonwriter (Possum machine, 1986) the user traces the letter with a finger inside a **writing square** whose
-four edges, two diagonals and inscribed circle are guides, so the the Moonwriter guide shapes depart from the printed charts:
+On the Moonwriter (Possum machine, 1986) the user traces the letter with a finger inside a **writing
+square**. Its four edges, two diagonals and inscribed circle are guides, so the shapes in the
+Moonwriter guide depart from the printed charts:
 
 | Letter | Printed charts | Moonwriter (the Moonwriter guide) |
 |---|---|---|
@@ -191,9 +200,10 @@ dates the changes, and its names are used here:
 
 The 1962 source is explicit about the third: "In 1937 the style of Arabic numbers was discontinued
 and a numeral sign, **which is an inverted TH character**, was adopted. When placed in front of any
-of the first ten letters of the Alphabet it changes them to numbers." That is the provenance of the
-resemblance §5a warns about: the numeral sign and the THE logogram are the same character, and only
-the dot's side distinguishes them. It is by design.
+of the first ten letters of the Alphabet it changes them to numbers."
+
+That is the provenance of the resemblance §5a warns about. The numeral sign and the THE logogram are
+the same sign, and only the dot's side distinguishes them. It is by design.
 
 ### 3a. Standard system, adopted 1937 (RNIB, Duxbury, the font, every modern chart)
 **Numeral sign** (horizontal bar with a dot **below**) followed by the letters A–J:
@@ -211,40 +221,46 @@ the dot's side distinguishes them. It is by design.
 | 9 | numeral sign + I | vertical stem |
 | 0 | numeral sign + J | J |
 
-Proposed U+1BEBC MOON NUMERAL SIGN. **Currency**: `L` + numeral sign = pounds; `P` + numeral sign = pence.
+Proposed U+1BEBC MOON NUMERAL SIGN. **Currency**: `L` + numeral sign = pounds, and `P` + numeral sign = pence.
 Decimal point = hyphen (Everson: `L ⊤ E ‑ F G` = £5.67).
 
 ### 3b. "Star" numerals, adopted 1847 (Everson's "System 1")
-The RNIB name is **star numerals**, "the original style of numbering … by means of hooked signs"; the
+The RNIB name is **star numerals**, "the original style of numbering … by means of hooked signs". The
 1962 source adds that they "will therefore only be found in very old books". Moon's own alphabet
-sheet lays them out under the headings "EVEN NUMERALS" and "ODD NUMERALS", which is where this
-catalogue's earlier name came from. **0 = O, 1 = I**, 2–9 = **diagonal strokes with a short tick** at one end
+sheet lays them out under the headings "EVEN NUMERALS" and "ODD NUMERALS". This catalogue's earlier
+name came from those headings.
+
+The forms are **0 = O, 1 = I**, and 2–9 = **diagonal strokes with a short tick** at one end
 (2, 3 top-left of "\"; 4, 5 bottom-left of "/"; 6, 7 top-right of "/"; 8, 9 bottom-right of "\"; horizontal tick for
 2 5 6 9, vertical for 3 4 7 8). Proposed U+1BED2–1BED9. The eight shapes the font draws for `ss01`
-were compared with the 1962 plate one by one — which end carries the tick, and whether it is
-horizontal or vertical — and match it.
+were compared with the 1962 plate one by one, and they match it. The comparison checked which end
+carries the tick, and whether the tick is horizontal or vertical.
 
 **A date this catalogue cannot reconcile.** By the 1962 account the star numerals were replaced in
-1880, yet Everson's Figure 3 shows them on the cover key of the May 1927 magazine, inside the Arabic
+1880. Yet Everson's Figure 3 shows them on the cover key of the May 1927 magazine, inside the Arabic
 period. Either the key was reproducing a historical system, or the change was not clean. Both
-readings are recorded; neither is adopted.
+readings are recorded, and neither is adopted.
 
 ### 3c. StaffsMaths (modern, for learners with learning difficulties)
-One glyph per digit, each with a marker dot at the top left: 0 circle, 1 stem, 2 π shape, 3 Ǝ, 4 square, 5 square
-with diagonal, 6 L with a blob, 7 angular 7, 8 hourglass, 9 reversed P. Proposed U+1BEE0–1BEE9.
+StaffsMaths has one glyph per digit, each with a marker dot at the top left. The shapes for 0–4 are
+a circle, a stem, a π shape, an Ǝ and a square. The shapes for 5–9 are a square with a diagonal, an
+L with a blob, an angular 7, an hourglass and a reversed P. Proposed U+1BEE0–1BEE9.
+
 The 2003 *Dotted Moon* project records that "the production of maths symbols (following the 'Staff
-Maths' conventions)" was wanted in schools and that Duxbury's software could not produce them, which
-is why this set is a real convention rather than a curiosity.
+Maths' conventions)" was wanted in schools. It also records that Duxbury's software could not
+produce them. That is why this set is a real convention rather than a curiosity.
 
 ### 3d. Arabic figures, adopted 1880 (`ss07`)
-Between 1880 and 1937 Moon numerals were **Arabic figures**, drawn as embossed line forms: an
-open-topped 4, a 7 without a crossbar, a plain circle for 0. The 1962 plate shows all ten. Most of
-the surviving Moon corpus in the Perkins (1910) and Library of Congress (1941) lists was printed in
-that window, so a page reproduced from those books cannot be set with the numerals it actually used.
+Between 1880 and 1937 Moon numerals were **Arabic figures**, drawn as embossed line forms. They
+include an open-topped 4, a 7 without a crossbar and a plain circle for 0. The 1962 plate shows all
+ten. Most of the surviving Moon corpus in the Perkins (1910) and Library of Congress (1941) lists
+was printed in that window. So a page reproduced from those books needs these figures to be set
+with the numerals it actually used.
+
 The font draws them as `ss07` (issue [#23](https://github.com/martonpaulo/moon-uniform/issues/23)). The shapes are
 **reconstructed** from the 1962 description and the photographed plate, not traced from a measured
-chart: the repository holds no image of the plate. The 0 is the same circle as the letter O, so the
-font keeps the numeral sign before the first digit of a run; the source does not say whether books
+chart. The repository holds no image of the plate. The 0 is the same circle as the letter O, so the
+font keeps the numeral sign before the first digit of a run. The source does not say whether books
 of the period did ([`font-reference.md`](font-reference.md#features)).
 
 ---
@@ -272,13 +288,14 @@ of the period did ([`font-reference.md`](font-reference.md#features)).
 | Guide brackets (boustrophedon) | top/bottom halves of large parentheses joining the end of a line to the next | Everson pp. 6–7 and fig. 4; **Moon's own sheet**: "the brackets guide the finger from line to line" | U+1BEFC–1BEFF | — |
 
 Reading direction: until c. 1990 books were boustrophedon (line 1 left→right, line 2 right→left, glyphs not
-mirrored, guide brackets at the ends); the RNIB standardised left→right in 1990. Moon states the rule
+mirrored, guide brackets at the ends). The RNIB standardised left→right in 1990. Moon states the rule
 and its reason on his own alphabet sheet: "The first line of reading is read from left to right, and
 the second from right to left, **to prevent the reader losing his place**; the brackets guide the
-finger from line to line." The objection that eventually ended the practice is just as old: William
-Campbell abandoned it for his Taiwanese adaptation in 1888 because reversing the letter order
-"could make reading more difficult and reduce the willingness of the sighted to help blind people
-read" (§8b).
+finger from line to line."
+
+The objection that eventually ended the practice is just as old. William Campbell abandoned it for
+his Taiwanese adaptation in 1888 because reversing the letter order "could make reading more
+difficult and reduce the willingness of the sighted to help blind people read" (§8b).
 
 ---
 
@@ -298,8 +315,10 @@ That is deliberate: the numeral sign adopted in 1937 *is* "an inverted TH charac
 The **abbreviation sign** (two stacked dots, U+1BEC0, key `:`) precedes a letter and shows that letters were omitted.
 Moon states the rule on his own alphabet sheet: "Words ending in ING, MENT, TION, and NESS, have the
 **last letter put for the whole syllable**, as G for ING, T for MENT, &c. Two dots one above the
-other giving notice of the contraction." That is the rule the font's `clig` feature implements, and
-it explains why the four signs are `:G :T :N :S` rather than initials.
+other giving notice of the contraction."
+
+That is the rule the font's `clig` feature implements, and it explains why the four signs are
+`:G :T :N :S` rather than initials.
 
 | Suffix | Moon | Sources |
 |---|---|---|
@@ -312,8 +331,9 @@ it explains why the four signs are `:G :T :N :S` rather than initials.
 | ‑ful | `:L` | RNIB, Everson |
 | ‑ity | `:Y` | RNIB, Everson |
 
-Old charts (1927) and the German ones (fakoo, fakoo and the poster) have only the first four; the RNIB sheet and Everson have
-eight. Compounding (Everson p. 2): `COM:T:G` = commenting; `K‑LEDGE` = knowledge; `K‑:G` = knowing; `L‑:S` = likeness.
+Old charts (1927) and the German ones (fakoo, fakoo and the poster) have only the first four. The RNIB sheet
+and Everson have eight. Compounding (Everson p. 2): `COM:T:G` = commenting, `K‑LEDGE` = knowledge,
+`K‑:G` = knowing and `L‑:S` = likeness.
 In Swedish `:A` = ä. The 1927 page (§15d) also shows the suffix before a plural: `ORNA:TS` = ornaments.
 
 ### 5c. One-letter words (word signs)
@@ -350,11 +370,13 @@ In Swedish `:A` = ä. The 1927 page (§15d) also shows the suffix before a plura
 | CH | child | same |
 
 **A different set, in an earlier edition.** Moon's own *Simplified Alphabet* sheet states: "The first
-letters of LORD, GOD, JESUS, and CHRIST always stand for those Holy names." So in the editions that
-sheet accompanied, **L = Lord, G = God, J = Jesus, C = Christ** — four values that collide with the
-modern *like*, *go*, *just* and *can*. This was recorded in §15.5 as a lead from a Perkins Archive
-plate; it is attested. There is no single expansion table for all historical Moon, and a religious
-profile would belong to an edition rather than to the script. The font does not offer one.
+letters of LORD, GOD, JESUS, and CHRIST always stand for those Holy names."
+
+So in the editions that sheet accompanied, **L = Lord, G = God, J = Jesus, C = Christ**. These four
+values collide with the modern *like*, *go*, *just* and *can*. It was recorded in §15.5 as a lead
+from a Perkins Archive plate, but it is attested. There is no single expansion table for all historical
+Moon, and a religious profile would belong to an edition rather than to the script. The font does
+not offer one.
 
 ### 5d. Multi-letter abbreviations
 
@@ -388,37 +410,38 @@ profile would belong to an edition rather than to the script. The font does not 
 | Dotted letters A E G K L M N P S & (conjectured) | letter + dot | A = addition, E = equals, S = subtraction | U+1BEF0–1BEF9 | — |
 
 ### 5f. Duxbury rules (RNIB "Moon Transcribers Instruction Manual", April 1996)
-Duxbury DBT (table `eng-xukmoon`, May 1999, with RNIB and Enabling Technologies): `[g2]` Grade 2 (all
-contractions), `[g1]` Grade 1 (**limited** contractions; the help gives "and" as an example, not an
-inventory), `[g0.5]` fully spelled; `[caplv1]` suppresses capitals (recommended), `[caplv3]`
-indicates them, `[/]` prevents contraction inside a letter group. No Moon-to-print. The 1996 manual
-is the normative Grade 2 reference; its **full text has not been obtained** — public excerpts and an
-RNIB-assisted implementation derived from it exist, which is not the same as saying no copy exists
-anywhere.
+Duxbury DBT (table `eng-xukmoon`, May 1999, with RNIB and Enabling Technologies) offers `[g2]` Grade 2
+(all contractions), `[g1]` Grade 1 (**limited** contractions; the help gives "and" as an example, not
+an inventory) and `[g0.5]` fully spelled. `[caplv1]` suppresses capitals (recommended), `[caplv3]`
+indicates them, and `[/]` prevents contraction inside a letter group. No Moon-to-print. The 1996
+manual is the normative Grade 2 reference. Its **full text has not been obtained**, which is not the
+same as saying no copy exists anywhere. Public excerpts exist, and so does an RNIB-assisted
+implementation derived from the manual.
 
 **Page grid.** The often-quoted "22 characters per line, 21 lines per page" is a *worked example in
 Duxbury's help* for an Enabling Technologies Juliet embosser on 13 × 10¾ inch paper excluding
 tractor-feed margins. It is not a property of Moon.
 
-**Display with the RNIB font.** The bundled help contradicts itself: a font-specific page describes
-optional display and printing with a separately installed RNIB Moon font, listing cursor-alignment
-problems and no support in Search/Replace, while a retained August 2000 limitations page and the
+**Display with the RNIB font.** The bundled help contradicts itself. A font-specific page describes
+optional display and printing with a separately installed RNIB Moon font, and lists cursor-alignment
+problems and no support in Search/Replace. But a retained August 2000 limitations page and the
 translator-detail page both say Moon-font display is unavailable. Neither has been tested on
-Windows. Both are recorded; neither is adopted.
+Windows. Both are recorded, and neither is adopted.
 
 **Which package was inspected.** DBT 15.1 SR1 for Windows and for Mac carry byte-identical Moon
-data: forward table `enmocp.btb`, 19,471 bytes, header `ENMOCP 3;4 150609`; reverse-side
-`enmocb.btb`, 23,630 bytes, byte-for-byte identical to the generic English braille table
-`engbpc.btb`, which is consistent with the documented absence of Moon-to-print. The two bundled
-templates differ in exactly one line: `[g2u][caplv3]` against `[g2u][caplv1]`. Full fingerprints and
-method: [`duxbury-inspection.md`](duxbury-inspection.md) and
+data. The forward table is `enmocp.btb`, 19,471 bytes, with the header `ENMOCP 3;4 150609`. The
+reverse-side table, `enmocb.btb`, has 23,630 bytes and is byte-for-byte identical to the generic
+English braille table `engbpc.btb`. That is consistent with the documented absence of Moon-to-print.
+The two bundled templates differ in exactly one line: `[g2u][caplv3]` against `[g2u][caplv1]`.
+
+Full fingerprints and method: [`duxbury-inspection.md`](duxbury-inspection.md) and
 [`duxbury-mac-inspection.md`](duxbury-mac-inspection.md).
 
 #### 5f-i. Candidate contractions found in Duxbury's table — not adopted
 
 These are **research candidates**, not repertoire. Each was read as a literal in the compiled table
-and then seen in a runtime translation, but every runtime run was made in demo mode, which
-deliberately inserts random `d`, `e`, `m` and `o` characters into the output. Nothing here is in
+and then seen in a runtime translation. But every runtime run was made in demo mode, which
+deliberately inserts the random letters `d`, `e`, `m` and `o` into the output. Nothing here is in
 `sources/tables.py` and nothing here is a rule until clean, licensed output confirms it.
 
 | Candidate | Suggested output | What the font does today |
@@ -431,17 +454,19 @@ deliberately inserts random `d`, `e`, `m` and `o` characters into the output. No
 | `yesterday` | Y D | spelled out |
 | `children` | CH + N | CH I L D R E N |
 
-Three words appear in the same table as apparent exceptions — `beethoven`, `firsthand`, `outhaul` —
-where Duxbury keeps T and H as letters and this font contracts them to the TH sign. Why the records
-exist, and in which grade they apply, is unresolved.
+Three words appear in the same table as apparent exceptions: `beethoven`, `firsthand` and `outhaul`.
+In them Duxbury keeps T and H as letters, and this font contracts them to the TH sign. Why the
+records exist, and in which grade they apply, is unresolved.
 
 #### 5f-ii. Duxbury's grades and this font's levels are not established as equivalent
 
 Measured, not assumed. In a verified Duxbury Grade 1 run, `ch` and `wh` stayed as separate letters
-while `the` and `th` used the TH sign; this font's Grade 1 produces the CH and WH digraphs. In a
-verified Grade ½ run — "everything spelled out" — `the` still came out as the TH sign; this font
-spells it T H E. `knowing`, `likeness` and `knowledge` also differ: Duxbury kept `know` before the
-suffix and did not hyphenate `knowledge`, where this font follows Everson's K‑:G, L‑:S and K‑LEDGE.
+while `the` and `th` used the TH sign. This font's Grade 1 produces the CH and WH digraphs. In a
+verified Grade ½ run ("everything spelled out"), `the` still came out as the TH sign. This font
+spells it T H E.
+
+The words `knowing`, `likeness` and `knowledge` also differ. Duxbury kept `know` before the suffix
+and did not hyphenate `knowledge`. This font instead follows Everson's K‑:G, L‑:S and K‑LEDGE.
 
 The useful question is not which is right but **which source or edition a level promises to
 reproduce**. This font's levels reproduce the RNIB sheet, Everson and the 1927 page, and
@@ -451,8 +476,8 @@ reproduce**. This font's levels reproduce the RNIB sheet, Everson and the 1927 p
 
 ## 6. The RNIB MOON font (1998)
 
-Family "RNIB MOON" Regular, Fontographer 4.1.5, 31/3/1998; 409 named glyphs, **84 with outlines**; Mac Roman and
-Unicode BMP cmaps (with an empty PUA U+F001–F1C0). The `glyf` table is truncated for fontTools but FreeType renders it.
+Family "RNIB MOON" Regular, Fontographer 4.1.5, 31/3/1998. It has 409 named glyphs, **84 with outlines**, and Mac
+Roman and Unicode BMP cmaps (with an empty PUA U+F001–F1C0). The `glyf` table is truncated for fontTools but FreeType renders it.
 Published by Moon Literacy in 2008 (FontSpace: "freeware, non-commercial").
 
 | Key(s) | Moon glyph |
@@ -476,21 +501,28 @@ Published by Moon Literacy in 2008 (FontSpace: "freeware, non-commercial").
 | `_` | verse divider |
 | `;` `<` `@` `[` `]` `^` `` ` `` `{` `|` `}` `~`, Latin‑1 accented | **empty** |
 
-Typing convention derived from it (used by the "letterly" converter): `#5` = digit 5; `:g` = ‑ing; `>` = the; `l#` = £.
+Typing convention derived from it (used by the "letterly" converter): `#5` = digit 5, `:g` = ‑ing, `>` = the, `l#` = £.
 
 ---
 
 ## 7. The Unicode proposal and its status
 
-- WG2 **N4128** / UTC **L2/11‑280** (2011‑06‑29), revision **N4128R** (corrects "1945" → 1845). Author Michael
-  Everson; community contact Dave Pawson. Category B.1. "40 characters" declared, 79 positions in the chart.
-- Proposed block **1BEA0–1BEFF**: basic alphabet 1BEA0–1BEB9; punctuation 1BEBA–1BEC6; extensions 1BEC7–1BECD;
-  old digits 1BED2–1BED9; StaffsMaths 1BEE0–1BEE9; conjectured punctuation 1BEEA–1BEEE; dotted letters 1BEF0–1BEF9;
-  guide brackets 1BEFC–1BEFF.
+- WG2 **N4128** / UTC **L2/11‑280** (2011‑06‑29), revision **N4128R** (corrects "1945" → 1845). The author is
+  Michael Everson, and the community contact is Dave Pawson. Category B.1. "40 characters" declared, 79 positions
+  in the chart.
+- Proposed block **1BEA0–1BEFF**:
+  - basic alphabet 1BEA0–1BEB9
+  - punctuation 1BEBA–1BEC6
+  - extensions 1BEC7–1BECD
+  - old digits 1BED2–1BED9
+  - StaffsMaths 1BEE0–1BEE9
+  - conjectured punctuation 1BEEA–1BEEE
+  - dotted letters 1BEF0–1BEF9
+  - guide brackets 1BEFC–1BEFF
 - Proposed collation: A < Á < B < C < CH < D < E < É < F < G < H < I < J < K < L < M < N < O < P < Q < Q̀ < R < S <
   T < U < Ú < V < W < WH < Ẃ < X < Y < Z.
-- **Status (Sept 2026)**: still **not encoded**; absent from the Unicode Pipeline (updated 2026‑08‑04); the SMP
-  roadmap keeps only a placeholder. Only ISO 15924 `Moon` (218) exists.
+- **Status (Sept 2026)**: still **not encoded**, and absent from the Unicode Pipeline (updated 2026‑08‑04). The
+  SMP roadmap keeps only a placeholder. Only ISO 15924 `Moon` (218) exists.
 
 ---
 
@@ -500,24 +532,25 @@ Specimens of the Lord's Prayer in 11 languages. Everson transcribes English, Fre
 (`:A` = å/ä), Russian, Arabic (consonantal transliteration), Armenian, Greek, Hindustani, Ningbo (romanisation with
 the turned Q as a tone mark). Page 3 gives Moon ↔ Greek, Arabic, Armenian and Cyrillic tables (attested letters in
 red, conjectured in black). The same Moon glyph carries different values across scripts (e.g. the THE logogram is
-Greek Θ and Cyrillic Н; the C glyph is Cyrillic С and Greek Χ). Moon (1873) claims 80 languages; the Moon Printing
+Greek Θ and Cyrillic Н; the C glyph is Cyrillic С and Greek Χ). Moon (1873) claims 80 languages. The Moon Printing
 Works reached 400–476.
 
 ### 8a. What was actually published, by language
 
 Fulas 2021 inventories the Foreign List of Moon publications: **191 titles across 40 languages**.
 The largest groups are Arabic and Swedish (23 titles each), German (20), Tamil (19), Welsh and
-Italian (11), French (10), Dutch (9); the smallest are single titles in Portuguese, Spanish,
+Italian (11), French (10) and Dutch (9). The smallest are single titles in Portuguese, Spanish,
 Judeo-Spanish, Japanese, Latin, Luganda, Punjabi, Yoruba, Norse, Shanghai and Batta Mandailing.
-Rutherfurd's Appendix D (1898) is the same list from the publisher's side and agrees with it,
-including the three Armenian titles (Psalms 34 and 86; John chap. 3; Primer) and the single
-Portuguese one (John chap. 3) that issues [#4](https://github.com/martonpaulo/moon-uniform/issues/4) and [#5](https://github.com/martonpaulo/moon-uniform/issues/5) are trying to reach. Two further scripts appear
+
+Rutherfurd's Appendix D (1898) is the same list from the publisher's side, and it agrees with Fulas.
+It includes the three Armenian titles (Psalms 34 and 86; John chap. 3; Primer) and the single
+Portuguese one (John chap. 3). Issues [#4](https://github.com/martonpaulo/moon-uniform/issues/4) and [#5](https://github.com/martonpaulo/moon-uniform/issues/5) are trying to reach these titles. Two further scripts appear
 there that the 1877 plate does not cover: **Armeno-Turkish** (Matthew in 2 volumes, and Matthew
 5–7) and **Azerbijan-Turkish** (4 titles).
 
 Published titles and adapted languages are different counts. The 476 of Moon's own 1898 list is the
 number of languages and dialects in which "the Lord's Prayer and other small portions of Scripture
-may be had in single sheets"; 40 is the number in which books were printed.
+may be had in single sheets". The number in which books were printed is 40.
 
 Rutherfurd also dates one of them: on 3 January 1865 Dr Riggs, resident in Constantinople, wrote
 that "copies of the third chapter of St John's Gospel in Armenian had been sent for the instruction
@@ -529,10 +562,10 @@ than "c. 1850–1873".
 
 The 1877 specimens are not the boundary of the historical multilingual record. Tasing Chiu, "The
 tactile reading systems in East Asia" (*Paedagogica Historica*, 2023), documents a separate
-adaptation: the missionary **William Campbell** studied Moon in England in 1887 and adapted it for
-**Pe̍h-ōe-jī**, the romanisation of Taiwanese, publishing four titles with the British and Foreign
-Bible Society in **April 1888** — *Primary Textbook*, *Reading Practice*, *St Matthew's Gospel*, and
-*Conversations with a Temple-keeper*.
+adaptation. The missionary **William Campbell** studied Moon in England in 1887 and adapted it for
+**Pe̍h-ōe-jī**, the romanisation of Taiwanese. He published four titles with the British and Foreign
+Bible Society in **April 1888**. They are *Primary Textbook*, *Reading Practice*, *St Matthew's
+Gospel*, and *Conversations with a Temple-keeper*.
 
 It is a Moon adaptation only in the loose sense, and the differences are the point:
 
@@ -546,13 +579,14 @@ It is a Moon adaptation only in the loose sense, and the differences are the poi
 | Full stop | two dots side by side | unchanged |
 
 Chiu reproduces a page of *The Gospel of Matthew Adapted for Blind Readers on the Island of Formosa*
-(1888), held by **University of Glasgow Special Collections**; the page confirms each row above.
+(1888). The book is held by **University of Glasgow Special Collections**, and the page confirms each
+row above.
 Campbell's stated reason for dropping boustrophedon is the objection the RNIB acted on a century
 later: reversing the letter order "could make reading more difficult and reduce the willingness of
 the sighted to help blind people read".
 
 Chiu also records that a survey in **1880 found nearly half of the blind people in Glasgow who could
-read used Moon type**, which is the earliest readership figure in this catalogue.
+read used Moon type**. That is the earliest readership figure in this catalogue.
 
 The font does not implement this adaptation. Campbell redrew the letters, so it is a different
 alphabet that shares a name, and one photographed page is not a chart.
@@ -561,12 +595,13 @@ alphabet that shares a name, and one photographed page is not a chart.
 
 ### 8c. Esperanto — no adaptation located; an extension
 
-No Moon edition or alphabet for Esperanto has been located. The complete history of the blind
-Esperanto movement names Moon nowhere, and the online searches of 2026-11-29 found Esperanto only in
-braille (*Esperanta Ligilo*, embossed since 1904); the record is in [`sources.md`](sources.md) §2c.
+No Moon edition or alphabet for Esperanto has been located, and the complete history of the blind
+Esperanto movement names Moon nowhere. The online searches of 2026-11-29 found Esperanto only in
+braille (*Esperanta Ligilo*, embossed since 1904). The record is in [`sources.md`](sources.md) §2c.
 The font therefore draws the six letters as a labelled **extension** (owner decision D5 A, issue
-[#21](https://github.com/martonpaulo/moon-uniform/issues/21)), following the one rule Moon already has
-for an extra sound, the dot inside the letter's open side that turns C into CH and W into WH:
+[#21](https://github.com/martonpaulo/moon-uniform/issues/21)). It follows the one rule Moon already
+has for an extra sound. That rule puts a dot inside the letter's open side, which turns C into CH
+and W into WH.
 
 | Letter | Sign | Glyph |
 |---|---|---|
@@ -580,20 +615,20 @@ for an extra sound, the dot inside the letter's open side that turns C into CH a
 ## 9. Tools, implementations and fonts found on the web
 
 ### Code
-- **letterly/letterly.github.io — `moon.html`**: the only code on GitHub using the RNIB font; a regex text→Moon
-  converter with digits (`#`), and (`&`), the/th (`>`), wh (`$`), ch (`%`), 8 suffixes, 23 word signs, 12
-  abbreviations and `£` → `l#`. Bug: ‑ment mapped to `:m` instead of `:t`.
-- **Duxbury DBT** (commercial): English/Moon tables (`eng-xukmoon`), Grades 2/1/½, Enabling Technologies embosser
-  "Moon mode", and — according to one bundled help page and against two others — optional display with a
+- **letterly/letterly.github.io — `moon.html`**: the only code on GitHub using the RNIB font. It is a regex
+  text→Moon converter. It handles digits (`#`), and (`&`), the/th (`>`), wh (`$`) and ch (`%`). It also handles
+  8 suffixes, 23 word signs, 12 abbreviations and `£` → `l#`. Bug: ‑ment mapped to `:m` instead of `:t`.
+- **Duxbury DBT** (commercial): English/Moon tables (`eng-xukmoon`), Grades 2/1/½ and the Enabling Technologies
+  embosser "Moon mode". One bundled help page, against two others, describes optional display with a
   separately installed RNIB Moon font (§5f). Its own 2003 users reported that "the software does not make use of a
   Moon font and translated text is presented as Braille".
-- **Enterprise Moon translator**: named by the Queensland Braille Writers Association in RNIB's 2009 survey as
-  what it uses alongside Duxbury to produce dotty Moon on Everest embossers. Not inspected here.
+- **Enterprise Moon translator**: the Queensland Braille Writers Association named it in RNIB's 2009 survey.
+  The association uses it alongside Duxbury to produce dotty Moon on Everest embossers. Not inspected here.
 - **Online Moon Type Generator** (Byron Knoll): Grade 1, closed source. **dCode**, **CipherChronicle**: A–Z (dCode also
   digits). **fakoo.de**: `text2moon.html` (images in standard Moon, Dotty Moon and Moon‑9), `moon-decoder.html`,
   `moon-lesen.html`.
 - **GitHub**: no dedicated Moon-alphabet repository found (`gh search repos/code`).
-- Patents citing Moon: US 9,916,770; US 11,625,105.
+- Patents citing Moon: US 9,916,770 and US 11,625,105.
 
 ### Fonts
 | Font | Author / year | Format | Where |
@@ -607,33 +642,56 @@ for an extra sound, the dot inside the letter's open side that turns C into CH a
 | Fonts named "Moon Type"/"Moon Typeface" (Befonts, dafont…) | — | — | **unrelated** decorative fonts |
 
 ### Hardware / production
-Moon Writer (Possum, 1986, see the Moonwriter guide); Moon Frame (stylus on plastic); lead type (from 1923; 14 + 12 types);
-braille embossers in "Dotty Moon": Enabling Technologies, ViewPlus Tiger, Index + Braille Maker; thermoform;
-swell paper; 3D-printed tablets with Braille and Moon (PMC7076549, 2020).
+- Moon Writer (Possum, 1986, see the Moonwriter guide)
+- Moon Frame (stylus on plastic)
+- lead type (from 1923; 14 + 12 types)
+- braille embossers in "Dotty Moon": Enabling Technologies, ViewPlus Tiger, Index + Braille Maker
+- thermoform
+- swell paper
+- 3D-printed tablets with Braille and Moon (PMC7076549, 2020)
 
 ### Image collections
-Wikimedia Commons `Category:Moon alphabet` (subcategories: charts 5, letters 57, punctuation 20 = the Commons punctuation category, writer 1);
-Wellcome Collection: *Light for the Blind*, 3rd ed., 1877, digitised (198 images, public domain).
+- Wikimedia Commons `Category:Moon alphabet` (subcategories: charts 5, letters 57, punctuation 20 = the Commons
+  punctuation category, writer 1)
+- Wellcome Collection: *Light for the Blind*, 3rd ed., 1877, digitised (198 images, public domain)
 
 ---
 
 ## 10. Books, articles and documents
 
-**Primary (19th–20th c.)**: Moon, *Light for the Blind* (1873, 1877, 1879; archive.org, Wellcome); Moon, *Reading
-for the Blind* (primer, UVic); Rutherfurd, *William Moon and his work for the blind* (1898); Robert C. Moon, "The
-Moon Type for the Blind" (1910, archive.org); Perkins, *List of Moon type books* (1910); Wait, *New Aspects of the
-Uniform Type Folly* (1916); Pennsylvania Home Teaching Society catalogue (1924); *The Moon Magazine* 86/5 (May 1927);
-Allen, *Finger Reading* (1929); Moon Society teaching manual (1943, museum.social-tech.ru); AFB, *Manuals for
-Instruction in Braille and Moon Type* (1958); RNIB *Moon Transcribers Instruction Manual* (1996); RNIB "Moon Cats"
-curriculum.
+**Primary (19th–20th c.)**:
+- Moon, *Light for the Blind* (1873, 1877, 1879; archive.org, Wellcome)
+- Moon, *Reading for the Blind* (primer, UVic)
+- Rutherfurd, *William Moon and his work for the blind* (1898)
+- Robert C. Moon, "The Moon Type for the Blind" (1910, archive.org)
+- Perkins, *List of Moon type books* (1910)
+- Wait, *New Aspects of the Uniform Type Folly* (1916)
+- Pennsylvania Home Teaching Society catalogue (1924)
+- *The Moon Magazine* 86/5 (May 1927)
+- Allen, *Finger Reading* (1929)
+- Moon Society teaching manual (1943, museum.social-tech.ru)
+- AFB, *Manuals for Instruction in Braille and Moon Type* (1958)
+- RNIB *Moon Transcribers Instruction Manual* (1996)
+- RNIB "Moon Cats" curriculum
 
-**Secondary**: Farrell, *The Story of Blindness* (1956); Cooper, TSBVI (2006); Everson N4128/N4128R (2011);
-Newcastle Vision Support "Dr Moon Page"; University of Illinois RBML (2010); LSU Libraries; Britannica; Atlas
-Obscura; Geoff Barker (2026); TES Magazine; Second Sense (2018); Wikipedias in 15 languages; omniglot, deafblind.com,
-fakoo.de, code-knacker.de, obib.de, bergziege-owl.de, kimbols.be, clearvisionproject.org, mtm.se, rgbs.ru.
+**Secondary**:
+- Farrell, *The Story of Blindness* (1956)
+- Cooper, TSBVI (2006)
+- Everson N4128/N4128R (2011)
+- Newcastle Vision Support "Dr Moon Page"
+- University of Illinois RBML (2010)
+- LSU Libraries
+- Britannica
+- Atlas Obscura
+- Geoff Barker (2026)
+- TES Magazine
+- Second Sense (2018)
+- Wikipedias in 15 languages
+- omniglot, deafblind.com, fakoo.de, code-knacker.de, obib.de, bergziege-owl.de, kimbols.be,
+  clearvisionproject.org, mtm.se, rgbs.ru
 
-⚠ **moonliteracy.org.uk** (official site since 2006, origin of the RNIB font) is hijacked by casino spam as of
-Sept 2026; use the Wayback Machine. bsblind.co.uk and scip.org.uk are dead.
+⚠ **moonliteracy.org.uk** (official site since 2006, the source of the RNIB font) is hijacked by casino spam as of
+Sept 2026. Use the Wayback Machine. bsblind.co.uk and scip.org.uk are dead.
 
 ---
 
@@ -688,19 +746,25 @@ Sept 2026; use the Wayback Machine. bsblind.co.uk and scip.org.uk are dead.
 | **Direction** | boustrophedon with guide brackets (1877–1990) | left→right (RNIB since 1990; font; Duxbury) | — |
 
 ### 11c. Data differences
-1. **U = under** only in Everson. 2. **V** printed with the B glyph in Everson's table. 3. Duxbury's Grade 1 keeps limited
-contractions — "and" is its documented example, and a verified run also kept the TH sign; Wikipedia describes
-Grade 1 as one-letter-per-letter (§5f-ii). 4. Dates: N4128 said 1945 (error), 1845 in
-N4128R; 1843 (conception), 1845 (publication), 1847 (first book). 5. "40 characters" vs 79 chart positions.
+1. **U = under** only in Everson.
+2. **V** printed with the B glyph in Everson's table.
+3. Duxbury's Grade 1 keeps limited contractions. "and" is its documented example, and a verified run also
+   kept the TH sign. Wikipedia describes Grade 1 as one-letter-per-letter (§5f-ii).
+4. Dates: N4128 said 1945 (error), and N4128R says 1845. The other dates are 1843 (conception), 1845
+   (publication) and 1847 (first book).
+5. "40 characters" vs 79 chart positions.
 6. Languages: 80 (Moon 1872), 346 (RNIB board), "more than four hundred" (*The Moon System*, 1962), 400+
-(Newcastle), 471 (Omniglot), **476** — the figure printed in Moon's own 1898 publication list ("in 476 languages
-and dialects", Rutherfurd 1898, Appendix D) and footnoted there as the number he ultimately reached. Separately,
-Fulas 2021 inventories **191 published Moon titles across 40 languages** in the Foreign List, which is the count of
-books rather than of single-sheet adaptations. 7. Basic shapes: 8 (RNIB manual and RNIB 2008/2009) vs 9 (Moon 1873)
-vs 14 physical types vs "5 forms × 4 rotations" (1877) vs 6 patterns (fakoo); see §2. 8. letterly maps
-‑ment to `:m` (bug). 9. No glyphs for `;` or accented letters in the RNIB font; fakoo recommends AE OU UE SS for
-umlauts; Everson records `:A` = ä in Swedish. 10. Names of the 3-dot signs: "parenthesis" (RNIB, 1927),
-"Klammer/Anführung" (fakoo), "LEFT/RIGHT PARENTHESIS" (Everson).
+   (Newcastle), 471 (Omniglot) and **476**. The 476 is the figure printed in Moon's own 1898 publication list
+   ("in 476 languages and dialects", Rutherfurd 1898, Appendix D). It is footnoted there as the number he
+   ultimately reached. Separately, Fulas 2021 inventories **191 published Moon titles across 40 languages** in
+   the Foreign List. That is the count of books rather than of single-sheet adaptations.
+7. Basic shapes: 8 (RNIB manual and RNIB 2008/2009) vs 9 (Moon 1873) vs 14 physical types vs "5 forms × 4
+   rotations" (1877) vs 6 patterns (fakoo). See §2.
+8. letterly maps ‑ment to `:m` (bug).
+9. The RNIB font has no glyphs for `;` or accented letters. fakoo recommends AE OU UE SS for umlauts. Everson
+   records `:A` = ä in Swedish.
+10. Names of the 3-dot signs: "parenthesis" (RNIB, 1927), "Klammer/Anführung" (fakoo), "LEFT/RIGHT
+    PARENTHESIS" (Everson).
 
 ---
 
@@ -709,16 +773,20 @@ umlauts; Everson records `:A` = ä in Swedish. 10. Names of the 3-dot signs: "pa
 [`figures/`](figures/) holds only images rendered from this project's own fonts: the weights and the
 historical alternates, the dot-matrix variant, and the hinting comparison. Proof sheets, specimen
 pages and composed pages are generated into `build/` by `make proof`, `make specimen` and
-`make boustrophedon`; they are not committed. Figures that reproduced third-party charts or
+`make boustrophedon`. They are not committed. Figures that reproduced third-party charts or
 photographs were removed when the sources were removed, and what they showed is stated in §11
 instead.
 
 ## 13. Rendering in Unicode: what is possible
 
-Moon is **not encoded**; the proposed code points U+1BEA0–1BEFF remain unassigned (Sept 2026). Three routes:
-(1) approximation with existing Unicode look-alikes (table below, verified visually against the RNIB font);
-(2) faithful rendering with the RNIB font through its ASCII keys; (3) a dedicated font mapping the proposed code
-points — which is what Moon Uniform does. The Moon‑9 variant is also representable in braille patterns (U+2800).
+Moon is **not encoded**, and the proposed code points U+1BEA0–1BEFF remain unassigned (Sept 2026). There are three
+routes:
+
+1. approximation with existing Unicode look-alikes (table below, verified visually against the RNIB font)
+2. faithful rendering with the RNIB font through its ASCII keys
+3. a dedicated font mapping the proposed code points, which is what Moon Uniform does
+
+The Moon‑9 variant is also representable in braille patterns (U+2800).
 
 | Moon | Look-alike | Code point | Quality |
 |---|---|---|---|
@@ -780,10 +848,10 @@ what was verified.
 
 ### 15.1 What the font contains
 
-Three static weights and a dot-matrix variant, 266 glyphs, 1401 code points. The 26 letters, the two
-logograms, the digraph letters, three numeral systems, the punctuation of the RNIB sheet plus
-Everson's conjectured signs, the letters with stroke, the guide brackets, and the dotted letters for
-mathematics. Grade 2 contraction, the 1927 level, Grade 1 and fully spelled text are feature
+Three static weights and a dot-matrix variant, 266 glyphs, 1401 code points. The font holds the 26
+letters, the two logograms, the digraph letters, three numeral systems and the letters with stroke.
+Its punctuation is that of the RNIB sheet plus Everson's conjectured signs. It also has the guide
+brackets and the dotted letters for mathematics. Grade 2 contraction, the 1927 level, Grade 1 and fully spelled text are feature
 switches. Greek, Cyrillic, Armenian and Arabic are mapped by the shape rule of §8, with what is
 attested separated from what is conjectured.
 
@@ -803,43 +871,46 @@ attested separated from what is conjectured.
 Reproducing the 1927 page changed the font rather than confirming it, which is the point of testing
 against a real page:
 
-- the 1927 text uses **no one-letter word signs and no abbreviations**, but does use the digraphs,
+- The 1927 text uses **no one-letter word signs and no abbreviations**, but does use the digraphs,
   THE, AND and four suffix signs. That is a level between Grade 1 and Grade 2, now available as its
-  own switch;
-- "the" is written as its logogram even at that level;
-- a suffix sign survives before a plural s (`ORNA:TS` for ornaments);
-- `-ound`, `-ence`, `-ful` and `-ity` do **not** appear in 1927: they are later RNIB additions, so
+  own switch.
+- The word "the" is written as its logogram even at that level.
+- A suffix sign survives before a plural s (`ORNA:TS` for ornaments).
+- `-ound`, `-ence`, `-ful` and `-ity` do **not** appear in 1927. They are later RNIB additions, so
   they belong to the Grade 2 switch and not to the 1927 one.
 
 ### 15.4 What an independent audit found, and what changed
 
 An audit of version 0.7, commissioned from another system and kept in
-[`research/`](research/), reproduced eleven defects. All eleven were fixed; the summary and the
+[`research/`](research/), reproduced eleven defects. All eleven were fixed. The summary and the
 mapping to commits are in [`research/README.md`](research/README.md). The four that mattered most:
 
 - English contractions were reaching **other languages and scripts**: Polish `do domu` lost a letter,
   Arabic and Greek text was mangled. The lexical features are now registered for English alone.
 - The 3×3 braille transport **merged letters** (B with L, E with F). It is now an explicit code table,
-  unique by construction, and it raises on a character it cannot carry instead of dropping it.
+  unique by construction. It raises an error on a code point it cannot carry instead of dropping it.
 - The 5×5 dot variant **merged 26 groups of signs**, including I with the exclamation mark. Now none.
 - The boustrophedon composer reversed **glyphs instead of cells**, so a composite was read backwards
   on a reverse line.
 
 The audit also asked for four scope statements, which are now in the README and the font reference:
-character coverage is not language support; the RNIB keyboard convention and plain-text semantics
-differ; a font is not a transcription pipeline; and tactile use is unvalidated.
+
+- code point coverage is not language support
+- the RNIB keyboard convention and plain-text semantics differ
+- a font is not a transcription pipeline
+- tactile use is unvalidated
 
 ### 15.5 Historical leads the audit added
 
 Recorded here so they are not lost, and marked for what they are: leads, not findings.
 
 - The Unicode **roadmap placeholder for Moon has moved** to U+161A0–161FF. The 2011 range this font
-  maps is a compatibility layer for the proposal, not an approved encoding, and neither is a safe
+  maps is a compatibility layer for the proposal, not an approved encoding. Neither range is a safe
   place to store text.
 - A Unicode memorandum from **2002** (L2/02-067) predates Everson's proposal by nine years and
   describes alternating lines without mirrored characters, from a reader's own experience.
 - ~~A Perkins Archive plate shows that in one edition the initials of Lord, God, Jesus and Christ
-  stood for those names.~~ **Settled, and no longer a lead**: Moon's own *Simplified Alphabet* sheet
+  stood for those names~~. **Settled, and no longer a lead.** Moon's own *Simplified Alphabet* sheet
   states the rule outright, so it is attested and recorded in §5c. The conclusion stands: there is no
   single expansion table for all historical Moon, and a religious profile would belong to an edition.
 - The 1877 catalogue lists a **Portuguese John 3** and an **Armenian primer**. The second is a more
