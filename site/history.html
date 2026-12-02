@@ -93,6 +93,27 @@
       history of England in twenty-two. {{ src('loc', 'By 1941') }} the Library of Congress was
       placing Moon books in twenty-four American libraries, and the monthly
       <em>Moon Magazine</em> was still arriving.</p>
+    <p>The languages with the most books, by number of titles:</p>
+  </div>
+
+  <dl class="langs stack-top">
+    {% for titles, language in BOOK_LANGUAGES %}
+    <div class="hoverable"><dt>{{ language }}</dt><dd>{{ titles }}</dd></div>
+    {% endfor %}
+  </dl>
+
+  <div class="flow stack-top">
+    <p>Eleven languages had a single title each, among them Portuguese, Japanese, Yoruba and
+      Latin. Two scripts appear in the list that Moon's chart of 1877 does not cover:
+      Armeno-Turkish and Azerbaijani Turkish. The counts are from Fulas's inventory of 2021, which
+      agrees with the publisher's own list of 1898.</p>
+    <h3>Moon in Taiwan, 1888</h3>
+    <p>The missionary William Campbell learned Moon in England in 1887 and adapted it for
+      Taiwanese, written in Latin letters. {{ src('formosa', 'Four titles were printed in April 1888') }},
+      among them the Gospel of Matthew. His version leaves out the nine letters Taiwanese does not
+      use, adds seven tone marks above the letters, draws K, P, S and T closer to print, uses
+      ordinary figures for numbers, and runs every line left to right. This font does not draw it:
+      the letters were redrawn, and one photographed page is not a chart.</p>
   </div>
 
 {% endcall %}
@@ -110,6 +131,56 @@
       ('Reading direction', 'Books alternated line direction until 1990, when the RNIB settled on left to right for everything.'),
       ('Dots instead of lines', 'Since the 1990s Moon has also been made on braille machines, as a five-by-five pattern of dots. Readers manage it about as well as the printed lines.'),
   ]) }}
+
+{% endcall %}
+
+{% call ui.section(rail, 'Numbers', 'numbers') %}
+
+  <div class="flow">
+    <h2>Four ways to write a number</h2>
+    <p>Moon has written numbers in four ways, and a book uses the one of its time.
+      <em>The Moon System</em>, published in 1962, dates three of them. Each row sets the ten
+      digits, 1 to 0. The font draws the older systems as stylistic sets.</p>
+  </div>
+
+  <table class="tbl stack-top">
+    <thead>
+      <tr>
+        <th scope="col">System</th>
+        <th scope="col" class="s">1 to 0 in Moon</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for name, adopted, features, what in NUMERAL_SYSTEMS %}
+      <tr>
+        <th scope="row" class="numsys">{{ name }}
+          <span class="numsys__note">{{ adopted }}{% if features %} · <code>{{ features }}</code>{% endif %}. {{ what }}.</span></th>
+        <td class="s">{{ moon(NUMERAL_TEXT, features=features) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p class="note stack-top">The dates do not fit every page. By the 1962 account the star numerals
+    were replaced in 1880, yet the key of a <em>Moon Magazine</em> of 1927 still shows them. The
+    {{ doc('docs/catalogue.md#3b-star-numerals-adopted-1847-eversons-system-1', 'catalogue') }}
+    records both readings and adopts neither.</p>
+
+{% endcall %}
+
+{% call ui.section(rail, 'Dotted Moon', 'dotted') %}
+
+  <div class="flow">
+    <h2>Read as well in dots as in lines</h2>
+    <p>{{ src('dotted', 'A study at the University of Birmingham in 2003') }} watched twelve Moon
+      readers and asked 25 teachers. Every reader could read Moon made of dots, and the study found
+      no clear difference from the lines in speed, understanding or accuracy.</p>
+    <p>The teachers worried about the letters that differ only by turning, A, K, V and X, and N
+      and Z, and about O and H, which differ only in size: a pattern of five by five dots has least
+      room for those. The readers did not bear the worry out. Some disliked the dots because they
+      look like braille. {{ meta.DOTTY_FAMILY }} draws Moon this way; nobody has read it on paper
+      yet.</p>
+  </div>
 
 {% endcall %}
 

@@ -6,6 +6,10 @@ Fixes for every finding of the independent audit of 0.7, a repository reorganise
 conventions of open font projects, and documentation that cites its sources instead of storing them.
 
 ### Changed
+- The History page sets the ten digits in each of Moon's four numeral systems with its date, lists
+  the languages with the most Moon books and Campbell's Taiwanese Moon of 1888, and sums up what
+  the 2003 study found about reading dotted Moon. The home page no longer counts Roman letters
+  ([#96](https://github.com/martonpaulo/moon-uniform/issues/96)).
 - The home page is ordered by who reads it: the name and one sentence, the font set large with a
   field to type your own English and switches for the weight and the short forms; then the
   downloads, each row saying what its format is for; the alphabet, the weights with Dotty, and

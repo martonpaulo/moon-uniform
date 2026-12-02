@@ -15,6 +15,7 @@ all: build test
 # site_copy.py checks the built pages' copy: no dash as punctuation, one name per page (#83);
 # specimen_text.py checks that each specimen's live text sets the glyphs of its drawing (#81);
 # drawings.py that the two drawings that cannot be text are pictures with every size (#81).
+# history_content.py that the History page shows the numerals and languages the catalogue dates (#96).
 COMMITTED_FONTS := build/committed-fonts
 
 validate:
@@ -35,6 +36,7 @@ validate:
 	$(PY) tests/site_copy.py
 	$(PY) tests/specimen_text.py
 	$(PY) tests/drawings.py
+	$(PY) tests/history_content.py
 	$(MAKE) baseline-checks
 
 # The UFO and designspace sources are written by make build (#85). A glyph added since the last
