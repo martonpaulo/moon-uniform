@@ -13,17 +13,17 @@
   ([#8](https://github.com/martonpaulo/moon-uniform/issues/8)): the sources, the catalogue and the
   issue tracker match the public Pages site. Every workflow runs on GitHub-hosted runners, never a
   self-hosted one, because a public repository runs pull-request code.
-- Public identifiers: font family `Moon Uniform`; PostScript names `MoonUniform-Light`,
+- Public identifiers: font family `Moon Uniform`. PostScript names `MoonUniform-Light`,
   `MoonUniform-Regular`, `MoonUniform-Bold`, `MoonUniformDotty-Regular`
 - Landing page: `https://moonuniform.martonpaulo.com/`, live since 2026-09-06. The specimen
   site lives in `site/`, is assembled by `make site` and is deployed by `.github/workflows/deploy.yml`.
   The site is public, and the repository matches it once its visibility is public ([#8](https://github.com/martonpaulo/moon-uniform/issues/8)).
 - Secret scanning and push protection: enabled on the public repository, at no cost. The
   pre-publication check in the publishing conventions stays the gate as well.
-- License: `OFL-1.1` for the fonts and the build sources, with no reserved font name (given up
-  for Google Fonts, owner, 2026-11-29, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)), in
-  `OFL.txt` with `LICENSE` pointing at it; `CC-BY-4.0` for the documentation and the research
-  catalogue, in `documentation-license-CC-BY-4.0.txt`. Authorship in `AUTHORS.txt` and
+- License: `OFL-1.1` for the fonts and the build sources, in `OFL.txt` with `LICENSE` pointing at
+  it. It reserves no font name, given up for Google Fonts (owner, 2026-11-29, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
+  `CC-BY-4.0` for the documentation and the research catalogue, in
+  `documentation-license-CC-BY-4.0.txt`. Authorship in `AUTHORS.txt` and
   `CONTRIBUTORS.txt`. Third-party reference material keeps its own status, recorded in
   [`docs/sources.md`](docs/sources.md), and is never redistributed by default.
 - Copyright: 2026 Marton Paulo
@@ -32,18 +32,18 @@
   address of the account belongs nowhere in the tree or the history.
 - Development language: English. Code, comments, commits, filenames, tests, configuration and
   documentation are written in English, including the research catalogue.
-- Product copy: English only. The font has no user interface and no localizable strings; the
+- Product copy: English only. The font has no user interface and no localizable strings. The
   specimen sheets and the proof page are English. Non-English text appears solely as language
   samples, in the language being sampled.
 - Branch policy: work on `main`.
 - Commit policy: commit at the end of every task, one commit per concern.
 - Push policy: push at the end of every task, to `main`, once a remote exists. A cloud session pushes `main` too, only for a `runs: cloud` issue whose gates all ran there (owner, 2026-11-27). Cloud setup command: `bash scripts/cloud-setup.sh`.
 - Cloud hand-off: on (owner, 2026-11-28): a cloud session also delivers the `[cloud]` Tasks of a split issue, on `cloud/<issue>` when it cannot push `main`.
-- Product versioning: SemVer, currently `0.x`. The canonical source is `version` in
-  [`metadata.json`](metadata.json), which also holds every other fact the project states about
-  itself — family names, copyright, contact, the specimen page's information table.
-  [`sources/metadata.py`](sources/metadata.py) only loads that file for the builders and the site;
-  the version is mirrored into the font `name` and `head` tables and checked by `tests/metadata.py`.
+- Product versioning: SemVer, currently `0.x`, with its canonical source in `version` in
+  [`metadata.json`](metadata.json). That file also holds every other fact the project states about
+  itself: family names, copyright, contact, the specimen page's information table.
+  [`sources/metadata.py`](sources/metadata.py) only loads that file for the builders and the site.
+  The version is mirrored into the font `name` and `head` tables and checked by `tests/metadata.py`.
   Versions increment only during an explicitly requested release, which updates `metadata.json`, adds
   a `CHANGELOG.md` entry, rebuilds every binary and tags the commit. No version waits for a
   tactile evaluation, which will not take place (owner, 2026-12-02, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
@@ -53,34 +53,33 @@
 - Release, signing, and secret-storage policy: GitHub Releases carrying the OTF, TTF and WOFF2 files,
   unsigned (fonts need no code signature). No secrets are stored. The family will go to Google Fonts,
   which is why it reserves no font name (owner, 2026-11-29, [#7](https://github.com/martonpaulo/moon-uniform/issues/7); work in [#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
-  Publication requires explicit authorisation; what publishing a typeface requires is in [`docs/publishing.md`](docs/publishing.md).
+  Publication requires explicit authorisation. [`docs/publishing.md`](docs/publishing.md) says what publishing a typeface requires.
 - Browser engine families: **Chromium (Blink/HarfBuzz) and WebKit (CoreText)** are acceptance
-  targets and are verified; **Gecko is not a target** and is untested. Windows and DirectWrite are
-  untested on any engine. The specimen site is built so this matters as little as possible — every
-  fixed specimen is live webfont text with its build-time SVG drawing hidden beside it, shown instead
-  wherever a probe finds the browser does not apply the rules ([#81](https://github.com/martonpaulo/moon-uniform/issues/81)) — and the browser check
-  measures what a given browser actually does, so a reader on an untested engine finds out rather
-  than being told.
+  targets and are verified, but **Gecko is not a target** and is untested. Windows and DirectWrite are
+  untested on any engine. The specimen site is built so this matters as little as possible. Every
+  fixed specimen is live webfont text, with its build-time SVG image hidden beside it. The image shows
+  instead wherever a probe finds the browser does not apply the rules ([#81](https://github.com/martonpaulo/moon-uniform/issues/81)). The browser check
+  measures what a given browser actually does, so a reader on an untested engine finds out rather than being told.
 - Skills baseline revision: `892941919aa85a8db78f7f8553905f680a7b65f3`
 - Skills baseline applied: `2026-12-02`
 - Skills baseline divergence `font-convention-root-files`: `OFL.txt`, `FONTLOG.txt`, `AUTHORS.txt`,
-  `CONTRIBUTORS.txt` and `CITATION.cff` stay at the root with their conventional capitalised names,
-  because font and citation tooling looks for them there. The project layout counts these as fixed
+  `CONTRIBUTORS.txt` and `CITATION.cff` stay at the root with their conventional capitalised names.
+  Font and citation tooling looks for them there. The project layout counts these as fixed
   by the toolchain, so nothing moves (skill-deck#286).
-- Skills baseline divergence `committed-font-binaries`: `fonts/` is build output and is committed
-  deliberately, so a reader needs no toolchain and `make validate` can prove the sources still
+- Skills baseline divergence `committed-font-binaries`: `fonts/` is build output, committed
+  deliberately. A reader then needs no toolchain, and `make validate` can prove the sources still
   produce the same fonts (skill-deck#286).
-- Skills baseline divergence `documentation-standard` at `630988bd2dc5cbb23d9d94670556e2782c38d085`: no `docs/rules/`; the rules stay in this file and `docs/`, as in Workbench (owner, 2026-11-28, [#37](https://github.com/martonpaulo/moon-uniform/issues/37)).
+- Skills baseline divergence `documentation-standard` at `630988bd2dc5cbb23d9d94670556e2782c38d085`: no `docs/rules/`. The rules stay in this file and `docs/`, as in Workbench (owner, 2026-11-28, [#37](https://github.com/martonpaulo/moon-uniform/issues/37)).
 - Skills baseline divergence `generated-check` at `630988bd2dc5cbb23d9d94670556e2782c38d085`: `make validate` already regenerates the
   committed output, the fonts compared table by table, since their bytes differ by machine ([#37](https://github.com/martonpaulo/moon-uniform/issues/37)).
 
 Treat these values as stable project decisions. Change an established identifier, license,
 visibility, branch policy, versioning model, landing-page contract, agent-automation decision, or
-release policy only through an explicit task that describes the migration and downstream effects.
+release policy only through an explicit task. That task describes the migration and its downstream effects.
 
 ## Route map
 
-Before editing under a path, read the file its row names. A module with rules of its own keeps them in its own `AGENTS.md` of at most 150 lines, beside a `CLAUDE.md` symlink, and has a row here; this file stays at most 200 lines.
+Before editing under a path, read the file its row names. A module with rules of its own keeps them in its own `AGENTS.md` of at most 150 lines, beside a `CLAUDE.md` symlink. That module has a row here. This file stays at most 200 lines.
 
 | Path | Read first |
 | :--- | :--- |
@@ -88,8 +87,8 @@ Before editing under a path, read the file its row names. A module with rules of
 
 ## Skills
 
-This repository owns no skills of its own; every task follows normal skill triggering. Record one
-here if it is ever added, naming what it owns and defers.
+This repository owns no skills of its own. Every task follows normal skill triggering. If a skill
+is ever added, record it here, naming what it owns and defers.
 
 ## Agent skill paths
 
@@ -109,7 +108,7 @@ Create no empty artifact directories.
 - Code is evidence of current behavior. `AGENTS.md` is normative for process.
   [`docs/product.md`](docs/product.md) is normative for what the product is and is not.
   [`docs/catalogue.md`](docs/catalogue.md) is normative for what the Moon script contains and where
-  each sign comes from. Expose divergence among them; do not silently resolve it.
+  each sign comes from. Expose divergence among them. Do not silently resolve it.
 - Keep one canonical source for each rule. Secondary documents link to it instead of restating it.
 - Do not turn analysis, research, or a read-only audit into implementation without authorization.
 - Be direct and evidence-based. State assumptions, uncertainty, risks, tradeoffs, and blockers.
@@ -157,8 +156,8 @@ Create no empty artifact directories.
 - Update the smallest canonical documentation section when a durable contract changes.
 - Keep the README easy to scan: benefit, behavior, requirements, setup, usage, validation,
   limitations, license.
-- In documentation and interfaces: no rocket emoji; tables only for tabular reference; at most one alert
-  per section; plain international English; check widths across the whole page, not one viewport.
+- In documentation and interfaces, use no rocket emoji, tables only for tabular reference and at most
+  one alert per section. Write plain international English. Check widths across the whole page, not one viewport.
 - Use the recorded `Display name` as the README H1. Every fenced code block created or materially
   edited has an explicit language identifier.
 - Maintain `CHANGELOG.md`, since the project intends public releases.
@@ -167,10 +166,10 @@ Create no empty artifact directories.
 
 ## Artifacts and processes
 
-- Temporary is the default; retention is an explicit exception.
+- Temporary is the default. Retention is an explicit exception.
 - Remove only temporary files created by the current task. Preserve deliverables, failure evidence
   and anything under `docs/research/`.
-- Stop servers and processes started by the task; leave the user's own processes alone.
+- Stop servers and processes started by the task. Leave the user's own processes alone.
 
 ## Git and releases
 
@@ -179,7 +178,7 @@ Create no empty artifact directories.
 - Use Conventional Commits in English, one commit per concern.
 - Inspect the staged diff before committing and the outgoing range before pushing. Never commit
   caches, `.venv/`, generated SVGs or secrets.
-- Stop before the mutation when the payload holds a credential; report the file and category without
+- Stop before the mutation when the payload holds a credential. Report the file and category without
   printing the value.
 - Never force-push. If a commit or push fails, report the exact failure without claiming success.
 - For a release: bump `VERSION`, update `CHANGELOG.md`, rebuild every binary from a clean tree, run
@@ -187,15 +186,15 @@ Create no empty artifact directories.
 
 ## Output shape and asking the owner
 
-Shape every message and ask the owner as Workbench's global rules define (`global/AGENTS.md`); the four kinds of request are in the `bench-owner-questions` skill's `references/attention-cards.md`. Do every action your tools allow instead of handing it to the owner; hand over only what the owner alone can do, as those rules list.
+Shape every message and ask the owner as Workbench's global rules define (`global/AGENTS.md`). The four kinds of request are in the `bench-owner-questions` skill's `references/attention-cards.md`. Do every action your tools allow instead of handing it to the owner. Hand over only what the owner alone can do, as those rules list.
 
 ## Durable project learning
 
 At wrap-up, propose recording a learning only when it is verified, specific to this project, likely
-to recur, and not already recorded, as the `bench-project-standards` skill's `references/durable-learning.md` defines.
+to recur, and not already recorded. The `bench-project-standards` skill's `references/durable-learning.md` defines this.
 
 ## Completion report
 
-Lead with the outcome and include what changed and why, files touched, validation commands and their
-actual results, warnings and remaining risks, temporary artifacts kept or removed, commit and push
-status, and the final worktree status with any unrelated dirty files left untouched.
+Lead with the outcome. Include what changed and why, files touched, and validation commands with their
+actual results. Include warnings, remaining risks, temporary artifacts kept or removed, and commit and
+push status. End with the final worktree status, with any unrelated dirty files left untouched.

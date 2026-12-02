@@ -90,7 +90,7 @@ This repository holds no credentials, a local build reads none, and the workflow
 
 ## What it does
 
-- **Sets Moon from plain English.** Type `the thing that counts`; the font produces the shortened
+- **Sets Moon from plain English.** Type `the thing that counts`, and the font produces the shortened
   Moon a reader expects, through OpenType features. Nothing is transliterated by hand.
 - **Offers the levels Moon actually used.** Grade 2 by default, the level *The Moon Magazine*
   printed in 1927, Grade 1, and full spelling — each a switch, not a separate font.
@@ -101,9 +101,9 @@ This repository holds no credentials, a local build reads none, and the workflow
   the forms traced on a Possum Moonwriter, all as switchable alternates.
 - **Covers the adaptations Moon had.** Greek, Cyrillic, Armenian and Arabic, with what is attested
   kept apart from what is a guess.
-- **Produces what a transcriber needs.** Three weights, a dot-matrix variant for braille embossers,
-  a braille transport encoding, printable specimen sheets for swell paper, and a page composer for
-  the historical alternating-line layout.
+- **Produces what a transcriber needs.** Three weights and a dot-matrix variant for braille
+  embossers. A braille transport encoding and printable specimen sheets for swell paper. A page
+  composer for the historical alternating-line layout.
 
 On the web, load the WOFF2 and switch levels with feature settings:
 
@@ -149,10 +149,10 @@ Laid out the way font projects are, so anyone who has seen one knows where to lo
 | [`docs/`](docs/) | Catalogue, product definition, font manual, sources, figures |
 | `build/` | Generated proofs, sheets and the assembled site; never committed |
 
-Unusually for a font project, the true source in `sources/` is Python rather than Glyphs or UFO files:
-every outline is generated from primitives, which keeps the repertoire consistent and lets stroke
+Unusually for a font project, the true source in `sources/` is Python rather than Glyphs or UFO files.
+Every outline is generated from primitives, which keeps the repertoire consistent and lets stroke
 weight be a parameter. `make build` is the one-command build. It also writes one UFO per font and a
-designspace, read back from the fonts it compiles, so `gftools builder sources/config.yaml` builds
+designspace, read back from the fonts it compiles. So `gftools builder sources/config.yaml` builds
 the same families without this repository's Python. The UFOs are generated, never edited by hand.
 
 <br />
@@ -208,12 +208,12 @@ a copy, or work at one of these institutions, [get in touch](mailto:info@martonp
 
 - **First release.** Version 1.0 is the first public release, on the repository's Releases page:
   the shapes and the rules are settled and built from cited sources. The next step is a question to
-  Google Fonts; the copyright line and two name entries change only after its answer.
+  Google Fonts. The copyright line and two name entries change only after its answer.
 - **Not a certified transcription.** The complete RNIB Grade 2 has exceptions no font can express.
   For official transcription, use dedicated software. What this font does is documented, tested and
-  bounded; what it does not do is listed in the font manual.
-- **Character coverage is not language support.** The coverage check counts code points in the
-  cmap. It does not measure preserved distinctions: Vietnamese tone marks, for example, fall back to
+  bounded. What it does not do is listed in the font manual.
+- **Code point coverage is not language support.** The coverage check counts code points in the
+  cmap. It does not measure preserved distinctions. Vietnamese tone marks, for example, fall back to
   the base letter, which is a lossy decision rather than full support.
 - **Not validated by touch.** Stroke weights and cell sizes are typographic decisions. No Moon
   reader has tested them on paper, and no such test is planned. Braille norms are not Moon norms.
@@ -224,9 +224,9 @@ a copy, or work at one of these institutions, [get in touch](mailto:info@martonp
 - **Moon is not in Unicode.** The 2011 proposal was never approved, so exchanging text relies on
   Latin plus this font. The proposed code points are mapped for compatibility, not as an encoding to
   store text in.
-- **Rendering varies by browser.** Chrome (HarfBuzz) and Safari (CoreText) are verified on macOS. The specimen site sets its specimens as live text and falls back to
-  drawings made at build time wherever the browser does not apply the rules, and its browser-check
-  page measures what a given browser actually does.
+- **Rendering varies by browser.** Chrome (HarfBuzz) and Safari (CoreText) are verified on macOS. The specimen site sets its specimens as live text. Wherever the browser does
+  not apply the rules, it falls back to images made at build time. Its browser-check page measures
+  what a given browser actually does.
 
 <br />
 
@@ -238,6 +238,6 @@ The documentation and the research catalogue are under [CC BY 4.0](documentation
 
 Authorship is recorded in [`AUTHORS.txt`](AUTHORS.txt) and [`CONTRIBUTORS.txt`](CONTRIBUTORS.txt).
 
-This repository stores no third-party material; the charts, proposals, photographs and fonts behind the research are cited in [`docs/sources.md`](docs/sources.md) at the places they can be obtained.
+This repository stores no third-party material. The charts, proposals, photographs and fonts behind the research are cited in [`docs/sources.md`](docs/sources.md), at the places they can be obtained.
 
 Moon Uniform is an independent project, not affiliated with the RNIB, with Moon Literacy, or with any organisation that publishes in Moon.

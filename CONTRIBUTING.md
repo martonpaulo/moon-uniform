@@ -1,19 +1,19 @@
 # Contributing to Moon Uniform
 
-Everything is generated from three small files; edit them, rebuild, and run the tests.
+Everything is generated from three small files. Edit them, rebuild, and run the tests.
 
 ## Add or change a contraction
 
 1. `sources/tables.py`
-   - one-letter word sign: add to `WORDSIGNS` (`'word': 'moonX'`);
-   - multi-letter abbreviation: add to `ABBREVS` (`'necessary': 'nec'`) — the composite glyph is generated;
+   - one-letter word sign: add to `WORDSIGNS` (`'word': 'moonX'`).
+   - multi-letter abbreviation: add to `ABBREVS` (`'necessary': 'nec'`). The composite glyph is generated.
    - suffix: add to `SUFFIXES` (`'ing': 'g'`) and put it in the 1927 group or the RNIB group in `sources/gen_fea.py`
      (`SUFFIXES_1927` / `SUFFIXES_RNIB`).
 2. Regenerate and rebuild: `make build`.
 3. Add a case with its expected glyph sequence to `tests/regression.py`, then run
    `python3 tests/regression.py` and `python3 tests/compare_1927.py` (the 1927 page must stay at 0 mismatches).
-4. Record the source of the new sign in `docs/catalogue.md` (section 5) — nothing goes into the font
-   without a source; extensions that are not attested must be labelled as such.
+4. Record the source of the new sign in `docs/catalogue.md` (section 5). Nothing goes into the font
+   without a source. Label an extension that is not attested as such.
 
 ## Add a glyph
 
