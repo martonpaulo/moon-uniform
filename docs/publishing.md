@@ -145,7 +145,10 @@ So the first conflict is settled, and the second is an exception the request ask
 
 `googlefonts/moonuniform/` holds `METADATA.pb` and `DESCRIPTION.en_us.html`, the two files a family
 folder of `google/fonts` carries. `tools/google_fonts.py` writes both from `metadata.json` and the
-built TTFs. `make validate` writes them again and fails when the committed copy differs. Only the
+built TTFs. `METADATA.pb` gives the category `MONOSPACE` and the classifications `MONOSPACE` and
+`SYMBOLS`, since the font draws signs, not Latin text (owner, 2026-12-02,
+[#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
+`make validate` writes them again and fails when the committed copy differs. Only the
 Moon Uniform family is submitted. Moon Uniform Dotty is not part of the request.
 
 ### The gftools build

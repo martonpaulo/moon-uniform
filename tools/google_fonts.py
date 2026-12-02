@@ -41,6 +41,9 @@ TTF = os.path.join(ROOT, 'fonts', 'ttf')
 LICENSE = {'OFL-1.1': 'OFL'}
 # A monospaced font, whatever script it draws.
 CATEGORY = 'MONOSPACE'
+# The font draws signs on Latin code points, not Latin text: monospaced, and symbols (owner,
+# 2026-12-02, #54). FamilyProto field 25, written after minisite_url (field 20) in field order.
+CLASSIFICATIONS = ('MONOSPACE', 'SYMBOLS')
 # Every Google Fonts family carries "menu", the subset that draws the family's own name in a menu.
 MENU_SUBSET = 'menu'
 # The one record of the profile's remaining findings, each with its reason: a table whose rows open
@@ -92,6 +95,7 @@ def metadata_pb():
         '}',
         # Without the trailing slash, as googlefonts/metadata/minisite_url asks.
         f'minisite_url: {quoted(meta.SITE_URL.rstrip("/"))}',
+        *[f'classifications: {quoted(value)}' for value in CLASSIFICATIONS],
     ]
     return '\n'.join(lines) + '\n'
 

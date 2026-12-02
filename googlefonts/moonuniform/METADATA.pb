@@ -57,3 +57,5 @@ source {
   }
 }
 minisite_url: "https://moonuniform.martonpaulo.com"
+classifications: "MONOSPACE"
+classifications: "SYMBOLS"

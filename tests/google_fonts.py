@@ -44,6 +44,15 @@ def main():
     for checkid in sorted(excluded - set(table)):
         failures.append(f'{checkid}: excluded by a shorter id of the findings table, but not named in it')
 
+    # The owner's classification (#54): category MONOSPACE, classifications MONOSPACE and SYMBOLS.
+    with open(os.path.join(google_fonts.OUT, 'METADATA.pb'), encoding='utf-8') as handle:
+        pb = handle.read().splitlines()
+    if [l for l in pb if l.startswith('category: ')] != ['category: "MONOSPACE"']:
+        failures.append('METADATA.pb: the category is not MONOSPACE alone')
+    if [l for l in pb if l.startswith('classifications: ')] != ['classifications: "MONOSPACE"',
+                                                                 'classifications: "SYMBOLS"']:
+        failures.append('METADATA.pb: the classifications are not MONOSPACE and SYMBOLS')
+
     description = os.path.join(google_fonts.OUT, 'DESCRIPTION.en_us.html')
     size = os.path.getsize(description)
     if size <= DESCRIPTION_MIN_BYTES:
