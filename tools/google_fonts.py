@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Writes the two files a Google Fonts submission carries, from metadata.json and the built TTFs (#54).
+
+    google_fonts.py              write googlefonts/moonuniform/METADATA.pb and DESCRIPTION.en_us.html
+    google_fonts.py --stage DIR  also copy them, the TTFs and OFL.txt into DIR, laid out as a family
+                                 folder of google/fonts (ofl/moonuniform/), for fontbakery's
+                                 googlefonts profile, which reads METADATA.pb beside the fonts
+    google_fonts.py --stage DIR --check
+                                 then run that profile on the staged family, failing on a FAIL,
+                                 with each check of docs/publishing.md's findings table excluded
+
+Both files are generated, never edited: `make validate` rebuilds them and fails when the committed
+copy differs, so they cannot drift from metadata.json. Every value comes from metadata.json through
+sources/metadata.py, except each style's weight, which is read from the binary's OS/2 table so the
+file states what the font says. Only the Moon Uniform family is submitted; Moon Uniform Dotty is
+not part of the request.
+
+The format is the text form of Google Fonts' FamilyProto (google/fonts, `fonts_public.proto`), in
+the field order their own tooling writes. `date_added` is the date the request was prepared, from
+metadata.json; Google Fonts sets its own when the family is added.
+"""
+import argparse
+import html
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+from fontTools.ttLib import TTFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(ROOT, 'sources'))
+import metadata as meta  # noqa: E402
+
+FOLDER = meta.FAMILY.replace(' ', '').lower()
+OUT = os.path.join(ROOT, 'googlefonts', FOLDER)
+TTF = os.path.join(ROOT, 'fonts', 'ttf')
+# Google Fonts' licence folder for OFL families, and the licence id METADATA.pb uses for them.
+LICENSE = {'OFL-1.1': 'OFL'}
+# A monospaced font, whatever script it draws.
+CATEGORY = 'MONOSPACE'
+# Every Google Fonts family carries "menu", the subset that draws the family's own name in a menu.
+MENU_SUBSET = 'menu'
+# The one record of the profile's remaining findings, each with its reason: a table whose rows open
+# with a check id in backticks, under this heading of docs/publishing.md.
+FINDINGS_DOC = os.path.join(ROOT, 'docs', 'publishing.md')
+FINDINGS_HEADING = '### The googlefonts profile findings'
+FINDING_ROW = re.compile(r'^\| `(googlefonts/[A-Za-z0-9_/]+)` \|')
+
+
+def quoted(value):
+    return '"' + str(value).replace('\\', '\\\\').replace('"', '\\"') + '"'
+
+
+def font_entry(style):
+    filename = f'{meta.psname(style)}.ttf'
+    weight = TTFont(os.path.join(TTF, filename))['OS/2'].usWeightClass
+    return '\n'.join([
+        'fonts {',
+        f'  name: {quoted(meta.FAMILY)}',
+        '  style: "normal"',
+        f'  weight: {weight}',
+        f'  filename: {quoted(filename)}',
+        f'  post_script_name: {quoted(meta.psname(style))}',
+        f'  full_name: {quoted(meta.FAMILY + " " + style)}',
+        f'  copyright: {quoted(meta.COPYRIGHT)}',
+        '}',
+    ])
+
+
+def metadata_pb():
+    if meta.LICENSE_ID not in LICENSE:
+        raise SystemExit(f'google_fonts: no Google Fonts licence id for {meta.LICENSE_ID}')
+    subsets = sorted([MENU_SUBSET] + [script.lower() for script in meta.SCRIPTS])
+    files = [f'{meta.psname(style)}.ttf' for style in meta.STYLES]
+    lines = [
+        f'name: {quoted(meta.FAMILY)}',
+        f'designer: {quoted(meta.AUTHOR)}',
+        f'license: {quoted(LICENSE[meta.LICENSE_ID])}',
+        f'category: {quoted(CATEGORY)}',
+        f'date_added: {quoted(meta.GOOGLE_FONTS_DATE_ADDED)}',
+        *[font_entry(style) for style in meta.STYLES],
+        *[f'subsets: {quoted(subset)}' for subset in subsets],
+        'source {',
+        f'  repository_url: {quoted(meta.REPOSITORY)}',
+        '  branch: "main"',
+        *[f'  files {{\n    source_file: {quoted("fonts/ttf/" + name)}\n    dest_file: {quoted(name)}\n  }}'
+          for name in files],
+        '  files {\n    source_file: "OFL.txt"\n    dest_file: "OFL.txt"\n  }',
+        '}',
+        # Without the trailing slash, as googlefonts/metadata/minisite_url asks.
+        f'minisite_url: {quoted(meta.SITE_URL.rstrip("/"))}',
+    ]
+    return '\n'.join(lines) + '\n'
+
+
+def description_html():
+    repository = meta.REPOSITORY.removeprefix('https://')
+    return (f'<p>{html.escape(meta.DESCRIPTION, quote=False)}</p>\n'
+            f'<p>To contribute, see <a href="{html.escape(meta.REPOSITORY)}">{html.escape(repository)}</a>.</p>\n')
+
+
+def excluded_checks():
+    """The check ids of the findings table in docs/publishing.md, in its order."""
+    with open(FINDINGS_DOC, encoding='utf-8') as handle:
+        lines = handle.read().splitlines()
+    if FINDINGS_HEADING not in lines:
+        raise SystemExit(f'google_fonts: no "{FINDINGS_HEADING}" in {os.path.relpath(FINDINGS_DOC, ROOT)}')
+    ids = []
+    for line in lines[lines.index(FINDINGS_HEADING) + 1:]:
+        if line.startswith('#'):
+            break
+        found = FINDING_ROW.match(line)
+        if found:
+            ids.append(found.group(1))
+        elif line.startswith('| `'):
+            # A row the pattern cannot read would drop its check from the exclusions without a word.
+            raise SystemExit(f'google_fonts: unreadable findings row: {line[:80]}')
+    return ids
+
+
+def check(stage):
+    """fontbakery's googlefonts profile on the staged family; its exit status is the gate's."""
+    command = [sys.executable, '-m', 'fontbakery', 'check-googlefonts', '--no-progress', '--succinct',
+               '--error-code-on', 'FAIL']
+    # fontbakery excludes every check whose id contains the value; tests/google_fonts.py proves these
+    # ids exclude exactly the checks the table names.
+    command += [f'--exclude-checkid={checkid}' for checkid in excluded_checks()]
+    command += sorted(os.path.join(stage, name) for name in os.listdir(stage))
+    return subprocess.run(command).returncode
+
+
+def write(path, text):
+    with open(path, 'w', encoding='utf-8', newline='\n') as handle:
+        handle.write(text)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--stage', help='also lay the family out in this folder for fontbakery')
+    parser.add_argument('--check', action='store_true', help='run the googlefonts profile on the staged family')
+    args = parser.parse_args()
+    if args.check and not args.stage:
+        parser.error('--check needs --stage')
+    os.makedirs(OUT, exist_ok=True)
+    write(os.path.join(OUT, 'METADATA.pb'), metadata_pb())
+    write(os.path.join(OUT, 'DESCRIPTION.en_us.html'), description_html())
+    print(f'google-fonts: {os.path.relpath(OUT, ROOT)}/METADATA.pb, DESCRIPTION.en_us.html')
+    if args.stage:
+        stage = os.path.join(args.stage, FOLDER)
+        shutil.rmtree(stage, ignore_errors=True)
+        os.makedirs(stage)
+        for name in ('METADATA.pb', 'DESCRIPTION.en_us.html'):
+            shutil.copy(os.path.join(OUT, name), stage)
+        for style in meta.STYLES:
+            shutil.copy(os.path.join(TTF, f'{meta.psname(style)}.ttf'), stage)
+        shutil.copy(os.path.join(ROOT, 'OFL.txt'), stage)
+        print(f'google-fonts: staged in {os.path.relpath(stage, ROOT)}')
+        if args.check:
+            sys.exit(check(stage))
+
+
+if __name__ == '__main__':
+    main()

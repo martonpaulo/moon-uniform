@@ -48,6 +48,8 @@ VENDOR_URL = DATA['vendorUrl']
 REPOSITORY = DATA['repository']
 SITE_URL = DATA['siteUrl']          # where the specimen site is published, with a trailing slash
 DOWNLOAD_URL = DATA['downloadUrl']
+# METADATA.pb's date_added for the Google Fonts request (#54); Google Fonts sets its own when it adds the family.
+GOOGLE_FONTS_DATE_ADDED = DATA['googleFontsDateAdded']
 
 DESCRIPTION = DATA['description']
 DOTTY_DESCRIPTION = DATA['dottyDescription']

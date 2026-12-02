@@ -1,7 +1,7 @@
 # Moon Uniform build: features -> fonts -> dotty variant -> tests -> proofs
 PY ?= $(shell test -x .venv/bin/python && echo .venv/bin/python || echo python3)
 
-.PHONY: all validate check-generated font-checks build features fonts dotty test proof coverage specimen boustrophedon banner social-card wanted site selection clean
+.PHONY: all validate check-generated font-checks google-fonts build features fonts dotty test proof coverage specimen boustrophedon banner social-card wanted site selection clean
 
 all: build test
 
@@ -20,6 +20,7 @@ validate:
 	mkdir -p build
 	cp -R fonts $(COMMITTED_FONTS)
 	$(MAKE) build
+	$(MAKE) google-fonts
 	$(MAKE) check-generated
 	$(PY) tools/compare_fonts.py $(COMMITTED_FONTS) fonts
 	rm -rf $(COMMITTED_FONTS)
@@ -33,7 +34,7 @@ validate:
 	$(MAKE) baseline-checks
 
 check-generated:
-	git diff --exit-code --stat -- sources/moon.fea docs/braille-transport-table.md
+	git diff --exit-code --stat -- sources/moon.fea docs/braille-transport-table.md googlefonts/
 
 # One invocation per family: fontbakery treats everything in a run as one family, so checking
 # Moon Uniform and Moon Uniform Dotty together reports their deliberate differences as faults.
@@ -42,12 +43,19 @@ check-generated:
 # run: given several it checks the first and ignores the rest, or refuses outright, depending on
 # the version. A loop is the only form that checks all.
 font-checks:
+	$(PY) tools/google_fonts.py --stage build/google-fonts --check
 	$(PY) -m fontbakery check-universal --no-progress --error-code-on FAIL fonts/ttf/*.ttf
 	$(PY) -m fontbakery check-universal --no-progress --error-code-on FAIL --exclude-checkid=opentype/monospace fonts/otf/MoonUniform-*.otf
 	$(PY) -m fontbakery check-universal --no-progress --error-code-on FAIL --exclude-checkid=opentype/monospace fonts/otf/MoonUniformDotty-*.otf
 	for font in fonts/otf/*.otf fonts/ttf/*.ttf fonts/webfonts/*.woff2; do \
 		$(PY) -m ots "$$font" || exit 1; \
 	done
+
+# METADATA.pb and DESCRIPTION.en_us.html for the Google Fonts request, from metadata.json and the
+# TTFs (#54). font-checks stages them with the TTFs and runs the googlefonts profile, excluding the
+# findings docs/publishing.md records with their reasons.
+google-fonts:
+	$(PY) tools/google_fonts.py
 
 # 'build' is the one-command build every font repository is expected to have
 build: features fonts dotty
@@ -70,6 +78,7 @@ test:
 	$(PY) tests/layout.py
 	$(PY) tests/dot_matrix.py
 	$(PY) tests/metadata.py
+	$(PY) tests/google_fonts.py
 	$(PY) tests/wanted.py
 	$(PY) tests/measure.py
 	$(PY) tests/seo.py

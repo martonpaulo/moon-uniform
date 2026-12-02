@@ -6,6 +6,11 @@ Fixes for every finding of the independent audit of 0.7, a repository reorganise
 conventions of open font projects, and documentation that cites its sources instead of storing them.
 
 ### Changed
+- The Google Fonts submission is prepared: `tools/google_fonts.py` writes `METADATA.pb` and
+  `DESCRIPTION.en_us.html` into `googlefonts/moonuniform/` from `metadata.json`, `make validate`
+  runs fontbakery's `googlefonts` profile on the family, and `docs/publishing.md` records each
+  finding it still reports, with its reason, and the request text for the owner to send
+  ([#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
 - Every page of the site was reread against the repository: the pre-release sentence says what is
   true now (the built fonts are in `fonts/`, version 1.0 waits for a test on paper), the licence
   card drops the reserved-name clause, the wanted list records the 2026-12-01 replies from RNIB,

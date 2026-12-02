@@ -1,0 +1,59 @@
+name: "Moon Uniform"
+designer: "Marton Paulo"
+license: "OFL"
+category: "MONOSPACE"
+date_added: "2026-12-02"
+fonts {
+  name: "Moon Uniform"
+  style: "normal"
+  weight: 300
+  filename: "MoonUniform-Light.ttf"
+  post_script_name: "MoonUniform-Light"
+  full_name: "Moon Uniform Light"
+  copyright: "Copyright 2026 Marton Paulo (https://martonpaulo.com)"
+}
+fonts {
+  name: "Moon Uniform"
+  style: "normal"
+  weight: 400
+  filename: "MoonUniform-Regular.ttf"
+  post_script_name: "MoonUniform-Regular"
+  full_name: "Moon Uniform Regular"
+  copyright: "Copyright 2026 Marton Paulo (https://martonpaulo.com)"
+}
+fonts {
+  name: "Moon Uniform"
+  style: "normal"
+  weight: 700
+  filename: "MoonUniform-Bold.ttf"
+  post_script_name: "MoonUniform-Bold"
+  full_name: "Moon Uniform Bold"
+  copyright: "Copyright 2026 Marton Paulo (https://martonpaulo.com)"
+}
+subsets: "arabic"
+subsets: "armenian"
+subsets: "cyrillic"
+subsets: "greek"
+subsets: "latin"
+subsets: "menu"
+source {
+  repository_url: "https://github.com/martonpaulo/moon-uniform"
+  branch: "main"
+  files {
+    source_file: "fonts/ttf/MoonUniform-Light.ttf"
+    dest_file: "MoonUniform-Light.ttf"
+  }
+  files {
+    source_file: "fonts/ttf/MoonUniform-Regular.ttf"
+    dest_file: "MoonUniform-Regular.ttf"
+  }
+  files {
+    source_file: "fonts/ttf/MoonUniform-Bold.ttf"
+    dest_file: "MoonUniform-Bold.ttf"
+  }
+  files {
+    source_file: "OFL.txt"
+    dest_file: "OFL.txt"
+  }
+}
+minisite_url: "https://moonuniform.martonpaulo.com"

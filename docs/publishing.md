@@ -127,13 +127,46 @@ The rest is ordinary work this project is already close to:
 - sources in a font-editor format, or a build script when they are not — this project generates its
   outlines from Python, so the build script *is* the source, and that has to be explained rather
   than assumed acceptable;
-- passing **fontbakery's `googlefonts` profile**, which is stricter than the `universal` profile CI
-  runs today and has never been run here;
+- passing **fontbakery's `googlefonts` profile**, which is stricter than the `universal` profile;
+  `make validate` runs it since [#54](https://github.com/martonpaulo/moon-uniform/issues/54), with
+  the findings below excluded;
 - a Contributor Licence Agreement signed by every copyright holder.
 
 The owner decided to submit (D7 B in [#7](https://github.com/martonpaulo/moon-uniform/issues/7)),
 so the first conflict is settled and the second is a question the request asks.
 [#54](https://github.com/martonpaulo/moon-uniform/issues/54) tracks the remaining work.
+
+### The Google Fonts files
+
+`googlefonts/moonuniform/` holds `METADATA.pb` and `DESCRIPTION.en_us.html`, the two files a family
+folder of `google/fonts` carries. `tools/google_fonts.py` writes both from `metadata.json` and the
+built TTFs; `make validate` writes them again and fails when the committed copy differs. Only the
+Moon Uniform family is submitted; Moon Uniform Dotty is not part of the request.
+
+### The googlefonts profile findings
+
+`make font-checks` stages the family as a `google/fonts` folder in `build/google-fonts/moonuniform/`
+and runs `fontbakery check-googlefonts` on it, failing on any FAIL. The checks in this table are
+excluded from that run; `tools/google_fonts.py` reads their ids from this table, so this table is the
+only list. Each row says why the check cannot pass today, and what would close it.
+
+| Check | Kind | Why it is excluded |
+|---|---|---|
+| `googlefonts/font_copyright` | owner decision | Google Fonts wants `Copyright 2026 The Moon Uniform Project Authors (https://github.com/martonpaulo/moon-uniform)`. The font says `Copyright 2026 Marton Paulo (https://martonpaulo.com)`. Changing it changes every binary, `OFL.txt` and `metadata.json`. |
+| `googlefonts/license/OFL_copyright` | owner decision | The first line of `OFL.txt`; the same copyright line as the row above. |
+| `googlefonts/metadata/consistent_repo_urls` | owner decision | The copyright line names `martonpaulo.com`, not the repository; it passes when the copyright line changes. |
+| `googlefonts/name/version_format` | owner decision | Google Fonts wants version 1.000 or higher. This project keeps `0.x` until the tactile evaluation (`AGENTS.md`, Product versioning). |
+| `googlefonts/font_names` | owner decision | Google Fonts wants no typographic family and subfamily names (name IDs 16 and 17) in Regular and Bold, the two styles that style linking already names. Removing them changes the binaries. |
+| `googlefonts/glyph_coverage` | Moon design | GF Latin Core asks for spacing accents such as U+0060, U+00A8 and U+02C7, which have no Moon sign. Whether a Moon font must cover Latin at all is the question the request asks. |
+| `googlefonts/glyphsets/shape_languages` | Moon design | Moon's Arabic adaptation maps each Arabic letter to one Moon sign by the shape rule of the catalogue's §8, so the Arabic positional forms the check shapes do not exist, and the tatweel (U+0640) has no Moon sign. |
+| `googlefonts/description/min_length` | fontbakery defect | fontbakery 1.1.0 measures the label of its METADATA.pb type, not the file, so it fails for every family. `tests/google_fonts.py` checks the 200-byte floor on the real file. |
+| `googlefonts/metadata/includes_production_subsets` | network | Reads `fonts.google.com`, which the cloud network refuses; the gate must give the same answer on every machine. Run the profile without the exclusions on a network that reaches it before sending the request. |
+| `googlefonts/axes_match` | network | As the row above. |
+| `googlefonts/vertical_metrics` | network | As the row above. |
+| `googlefonts/vertical_metrics_regressions` | network | As the row above. |
+| `googlefonts/cjk_vertical_metrics` | network | As the row above. |
+| `googlefonts/cjk_vertical_metrics_regressions` | network | As the row above. |
+| `googlefonts/metadata/broken_links` | network | Opens every link of `METADATA.pb`; the cloud network refuses `martonpaulo.com`. |
 
 ## 8. Things that are explicitly not required
 
