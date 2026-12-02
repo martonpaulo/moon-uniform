@@ -3,6 +3,10 @@ __pycache__/
 .DS_Store
 .venv/
 build/
+# gftools builder's working files (make gftools)
+build.ninja
+.ninja_log
+sources/instance_ufos/
 .scratch/
 tests/.languages.json
 

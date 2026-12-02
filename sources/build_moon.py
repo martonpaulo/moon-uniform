@@ -21,6 +21,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.misc.timeTools import timestampSinceEpoch
 import pathops
+import ufo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS_DIR = os.path.join(ROOT, 'fonts')   # per-format subfolders: otf, ttf, webfonts
 from tables import (ABBREVS, SUFFIXES, WORDSIGNS, COMPOUNDABLE, L as LETTER,
@@ -641,14 +642,7 @@ def build(out_path, fea_path=None, ttf=False, style='Regular'):
     outlines, metrics = {}, {}
 
     def emit(name, path, adv):
-        if ttf:
-            tt = TTGlyphPen(None)
-            path.draw(Cu2QuPen(tt, max_err=1.0, reverse_direction=True))
-            outlines[name] = tt.glyph()
-        else:
-            pen = T2CharStringPen(adv, None)
-            path.draw(pen)
-            outlines[name] = pen.getCharString()
+        outlines[name] = compile_outline(path, adv, ttf)
         b = path.bounds
         metrics[name] = (adv, int(round(b[0])) if b else 0)
         if name == 'nothing':
@@ -709,25 +703,41 @@ def build(out_path, fea_path=None, ttf=False, style='Regular'):
         del fb.font['DSIG']
     fb.save(out_path)
     if ttf:
-        hinted = False
-        try:   # TrueType instructions from ttfautohint (optional; improves small sizes on screen)
-            import ttfautohint
-            ttfautohint.ttfautohint(in_file=out_path, out_file=out_path, no_info=True, symbol=True,
-                                    default_script='latn', fallback_script='latn')
-            hinted = True
-        except Exception as e:   # noqa: BLE001 - hinting is optional
-            print('ttfautohint skipped:', e)
-        if hinted:   # a hinted font must round ppem to integers, or the instructions see fractional sizes
-            from fontTools.ttLib import TTFont as _TTFont
-            # recalcTimestamp defaults to True on a plain TTFont, and then save() stamps the current
-            # time into head.modified. FontBuilder turns it off, which is why the OTFs are stable;
-            # turn it off here too, or the fixed epoch set two lines below is undone by the save.
-            f = _TTFont(out_path, recalcTimestamp=False)
-            f['head'].flags |= 1 << 3
-            # ttfautohint stamps its own build time into head; put the fixed one back.
-            f['head'].created = f['head'].modified = timestampSinceEpoch(BUILD_EPOCH)
-            f.save(out_path)
+        autohint(out_path)
     print('wrote', out_path, 'glyphs:', len(order))
+
+
+def compile_outline(path, adv, ttf):
+    """A CFF charstring (cubic) or, for ttf, a glyf glyph (quadratic, via cu2qu) of one path."""
+    if ttf:
+        tt = TTGlyphPen(None)
+        path.draw(Cu2QuPen(tt, max_err=1.0, reverse_direction=True))
+        return tt.glyph()
+    pen = T2CharStringPen(adv, None)
+    path.draw(pen)
+    return pen.getCharString()
+
+
+def autohint(out_path):
+    """Adds ttfautohint's TrueType instructions to a saved TTF, keeping the fixed build date."""
+    hinted = False
+    try:   # TrueType instructions from ttfautohint (optional; improves small sizes on screen)
+        import ttfautohint
+        ttfautohint.ttfautohint(in_file=out_path, out_file=out_path, no_info=True, symbol=True,
+                                default_script='latn', fallback_script='latn')
+        hinted = True
+    except Exception as e:   # noqa: BLE001 - hinting is optional
+        print('ttfautohint skipped:', e)
+    if hinted:   # a hinted font must round ppem to integers, or the instructions see fractional sizes
+        from fontTools.ttLib import TTFont as _TTFont
+        # recalcTimestamp defaults to True on a plain TTFont, and then save() stamps the current
+        # time into head.modified. FontBuilder turns it off, which is why the OTFs are stable;
+        # turn it off here too, or the fixed epoch set two lines below is undone by the save.
+        f = _TTFont(out_path, recalcTimestamp=False)
+        f['head'].flags |= 1 << 3
+        # ttfautohint stamps its own build time into head; put the fixed one back.
+        f['head'].created = f['head'].modified = timestampSinceEpoch(BUILD_EPOCH)
+        f.save(out_path)
 
 
 if __name__ == '__main__':
@@ -741,7 +751,12 @@ if __name__ == '__main__':
             os.makedirs(os.path.join(FONTS_DIR, folder), exist_ok=True)
         otf = font_path(style)
         build(otf, fea, ttf=False, style=style)
+        # The UFO source of this weight, read back from the font just compiled (#85)
+        ufo.write_ufo(os.path.join(here, ps_name(style) + '.ufo'), otf, open(fea, encoding='utf-8').read())
+        print('wrote', ps_name(style) + '.ufo')
         build(font_path(style, 'ttf'), fea, ttf=True, style=style)
         webfont = font_path(style, 'woff2')
         w = TTFont(otf, recalcTimestamp=False); w.flavor = 'woff2'; w.save(webfont)
         print('wrote', webfont)
+    ufo.write_designspace(os.path.join(here, PSNAME.split('-')[0] + '.designspace'), FAMILY,
+                          [(f'{ps_name(style)}.ufo', style, WEIGHTS[style][2]) for style in WEIGHTS])

@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="four.fig" format="2">
+  <advance width="1000"/>
+  <outline>
+    <contour>
+      <point x="315" y="700" type="line" smooth="yes"/>
+      <point x="315" y="719"/>
+      <point x="299" y="735"/>
+      <point x="280" y="735" type="curve" smooth="yes"/>
+      <point x="261" y="735"/>
+      <point x="245" y="719"/>
+      <point x="245" y="700" type="curve" smooth="yes"/>
+      <point x="245" y="250" type="line" smooth="yes"/>
+      <point x="245" y="231"/>
+      <point x="261" y="215"/>
+      <point x="280" y="215" type="curve" smooth="yes"/>
+      <point x="585" y="215" type="line"/>
+      <point x="585" y="0" type="line" smooth="yes"/>
+      <point x="585" y="-19"/>
+      <point x="601" y="-35"/>
+      <point x="620" y="-35" type="curve" smooth="yes"/>
+      <point x="639" y="-35"/>
+      <point x="655" y="-19"/>
+      <point x="655" y="0" type="curve" smooth="yes"/>
+      <point x="655" y="215" type="line"/>
+      <point x="760" y="215" type="line" smooth="yes"/>
+      <point x="779" y="215"/>
+      <point x="795" y="231"/>
+      <point x="795" y="250" type="curve" smooth="yes"/>
+      <point x="795" y="269"/>
+      <point x="779" y="285"/>
+      <point x="760" y="285" type="curve" smooth="yes"/>
+      <point x="655" y="285" type="line"/>
+      <point x="655" y="700" type="line" smooth="yes"/>
+      <point x="655" y="719"/>
+      <point x="639" y="735"/>
+      <point x="620" y="735" type="curve" smooth="yes"/>
+      <point x="601" y="735"/>
+      <point x="585" y="719"/>
+      <point x="585" y="700" type="curve" smooth="yes"/>
+      <point x="585" y="285" type="line"/>
+      <point x="315" y="285" type="line"/>
+    </contour>
+  </outline>
+</glyph>

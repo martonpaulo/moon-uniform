@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="wght" name="Weight" minimum="300" maximum="700" default="400"/>
+  </axes>
+  <sources>
+    <source filename="MoonUniform-Light.ufo" familyname="Moon Uniform" stylename="Light">
+      <location>
+        <dimension name="Weight" xvalue="300"/>
+      </location>
+    </source>
+    <source filename="MoonUniform-Regular.ufo" familyname="Moon Uniform" stylename="Regular">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </source>
+    <source filename="MoonUniform-Bold.ufo" familyname="Moon Uniform" stylename="Bold">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance familyname="Moon Uniform" stylename="Light" filename="instances/MoonUniform-Light.ufo" postscriptfontname="MoonUniform-Light">
+      <location>
+        <dimension name="Weight" xvalue="300"/>
+      </location>
+    </instance>
+    <instance familyname="Moon Uniform" stylename="Regular" filename="instances/MoonUniform-Regular.ufo" postscriptfontname="MoonUniform-Regular">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </instance>
+    <instance familyname="Moon Uniform" stylename="Bold" filename="instances/MoonUniform-Bold.ufo" postscriptfontname="MoonUniform-Bold">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </instance>
+  </instances>
+</designspace>

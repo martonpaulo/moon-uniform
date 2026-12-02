@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="moonE.dot" format="2">
+  <advance width="1000"/>
+  <unicode hex="1BEF1"/>
+  <outline>
+    <contour>
+      <point x="103" y="0" type="line" smooth="yes"/>
+      <point x="103" y="-26"/>
+      <point x="124" y="-47"/>
+      <point x="150" y="-47" type="curve" smooth="yes"/>
+      <point x="176" y="-47"/>
+      <point x="198" y="-26"/>
+      <point x="198" y="0" type="curve" smooth="yes"/>
+      <point x="198" y="620" type="line"/>
+      <point x="212" y="627"/>
+      <point x="223" y="638"/>
+      <point x="230" y="653" type="curve"/>
+      <point x="850" y="653" type="line" smooth="yes"/>
+      <point x="876" y="653"/>
+      <point x="898" y="674"/>
+      <point x="898" y="700" type="curve" smooth="yes"/>
+      <point x="898" y="726"/>
+      <point x="876" y="748"/>
+      <point x="850" y="748" type="curve" smooth="yes"/>
+      <point x="150" y="748" type="line" smooth="yes"/>
+      <point x="124" y="748"/>
+      <point x="103" y="726"/>
+      <point x="103" y="700" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

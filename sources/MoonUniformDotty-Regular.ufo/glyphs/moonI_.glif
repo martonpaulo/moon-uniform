@@ -1,0 +1,162 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="moonI" format="2">
+  <advance width="1000"/>
+  <unicode hex="0049"/>
+  <unicode hex="0069"/>
+  <unicode hex="00CC"/>
+  <unicode hex="00CD"/>
+  <unicode hex="00CE"/>
+  <unicode hex="00CF"/>
+  <unicode hex="00EC"/>
+  <unicode hex="00ED"/>
+  <unicode hex="00EE"/>
+  <unicode hex="00EF"/>
+  <unicode hex="0128"/>
+  <unicode hex="0129"/>
+  <unicode hex="012A"/>
+  <unicode hex="012B"/>
+  <unicode hex="012C"/>
+  <unicode hex="012D"/>
+  <unicode hex="012E"/>
+  <unicode hex="012F"/>
+  <unicode hex="0130"/>
+  <unicode hex="0131"/>
+  <unicode hex="01CF"/>
+  <unicode hex="01D0"/>
+  <unicode hex="0208"/>
+  <unicode hex="0209"/>
+  <unicode hex="020A"/>
+  <unicode hex="020B"/>
+  <unicode hex="038A"/>
+  <unicode hex="0390"/>
+  <unicode hex="0399"/>
+  <unicode hex="03AA"/>
+  <unicode hex="03AF"/>
+  <unicode hex="03B9"/>
+  <unicode hex="03CA"/>
+  <unicode hex="0406"/>
+  <unicode hex="0407"/>
+  <unicode hex="0418"/>
+  <unicode hex="0438"/>
+  <unicode hex="0456"/>
+  <unicode hex="0457"/>
+  <unicode hex="0474"/>
+  <unicode hex="0475"/>
+  <unicode hex="053B"/>
+  <unicode hex="056B"/>
+  <unicode hex="0621"/>
+  <unicode hex="0622"/>
+  <unicode hex="0623"/>
+  <unicode hex="0625"/>
+  <unicode hex="0627"/>
+  <unicode hex="1E2C"/>
+  <unicode hex="1E2D"/>
+  <unicode hex="1E2E"/>
+  <unicode hex="1E2F"/>
+  <unicode hex="1EC8"/>
+  <unicode hex="1EC9"/>
+  <unicode hex="1ECA"/>
+  <unicode hex="1ECB"/>
+  <unicode hex="1F30"/>
+  <unicode hex="1F31"/>
+  <unicode hex="1F32"/>
+  <unicode hex="1F33"/>
+  <unicode hex="1F34"/>
+  <unicode hex="1F35"/>
+  <unicode hex="1F36"/>
+  <unicode hex="1F37"/>
+  <unicode hex="1F38"/>
+  <unicode hex="1F39"/>
+  <unicode hex="1F3A"/>
+  <unicode hex="1F3B"/>
+  <unicode hex="1F3C"/>
+  <unicode hex="1F3D"/>
+  <unicode hex="1F3E"/>
+  <unicode hex="1F3F"/>
+  <unicode hex="1F76"/>
+  <unicode hex="1F77"/>
+  <unicode hex="1FBE"/>
+  <unicode hex="1FD0"/>
+  <unicode hex="1FD1"/>
+  <unicode hex="1FD2"/>
+  <unicode hex="1FD3"/>
+  <unicode hex="1FD6"/>
+  <unicode hex="1FD7"/>
+  <unicode hex="1FD8"/>
+  <unicode hex="1FD9"/>
+  <unicode hex="1FDA"/>
+  <unicode hex="1FDB"/>
+  <unicode hex="1BEA8"/>
+  <outline>
+    <contour>
+      <point x="562" y="350" type="curve" smooth="yes"/>
+      <point x="562" y="384"/>
+      <point x="534" y="412"/>
+      <point x="500" y="412" type="curve" smooth="yes"/>
+      <point x="466" y="412"/>
+      <point x="438" y="384"/>
+      <point x="438" y="350" type="curve" smooth="yes"/>
+      <point x="438" y="316"/>
+      <point x="466" y="288"/>
+      <point x="500" y="288" type="curve" smooth="yes"/>
+      <point x="534" y="288"/>
+      <point x="562" y="316"/>
+    </contour>
+    <contour>
+      <point x="562" y="490" type="curve" smooth="yes"/>
+      <point x="562" y="524"/>
+      <point x="534" y="552"/>
+      <point x="500" y="552" type="curve" smooth="yes"/>
+      <point x="466" y="552"/>
+      <point x="438" y="524"/>
+      <point x="438" y="490" type="curve" smooth="yes"/>
+      <point x="438" y="456"/>
+      <point x="466" y="428"/>
+      <point x="500" y="428" type="curve" smooth="yes"/>
+      <point x="534" y="428"/>
+      <point x="562" y="456"/>
+    </contour>
+    <contour>
+      <point x="562" y="70" type="curve" smooth="yes"/>
+      <point x="562" y="104"/>
+      <point x="534" y="132"/>
+      <point x="500" y="132" type="curve" smooth="yes"/>
+      <point x="466" y="132"/>
+      <point x="438" y="104"/>
+      <point x="438" y="70" type="curve" smooth="yes"/>
+      <point x="438" y="36"/>
+      <point x="466" y="8"/>
+      <point x="500" y="8" type="curve" smooth="yes"/>
+      <point x="534" y="8"/>
+      <point x="562" y="36"/>
+    </contour>
+    <contour>
+      <point x="562" y="210" type="curve" smooth="yes"/>
+      <point x="562" y="244"/>
+      <point x="534" y="272"/>
+      <point x="500" y="272" type="curve" smooth="yes"/>
+      <point x="466" y="272"/>
+      <point x="438" y="244"/>
+      <point x="438" y="210" type="curve" smooth="yes"/>
+      <point x="438" y="176"/>
+      <point x="466" y="148"/>
+      <point x="500" y="148" type="curve" smooth="yes"/>
+      <point x="534" y="148"/>
+      <point x="562" y="176"/>
+    </contour>
+    <contour>
+      <point x="562" y="630" type="curve" smooth="yes"/>
+      <point x="562" y="664"/>
+      <point x="534" y="692"/>
+      <point x="500" y="692" type="curve" smooth="yes"/>
+      <point x="466" y="692"/>
+      <point x="438" y="664"/>
+      <point x="438" y="630" type="curve" smooth="yes"/>
+      <point x="438" y="596"/>
+      <point x="466" y="568"/>
+      <point x="500" y="568" type="curve" smooth="yes"/>
+      <point x="534" y="568"/>
+      <point x="562" y="596"/>
+    </contour>
+  </outline>
+</glyph>

@@ -42,14 +42,13 @@ jobs:
       - name: Build from sources
         run: make build
       - name: Fail if the committed fonts are out of date
-        run: git diff --exit-code --stat -- fonts sources/moon.fea docs/braille-transport-table.md
+        run: git diff --exit-code --stat -- fonts sources/moon.fea sources/*.ufo sources/*.designspace docs/braille-transport-table.md
 
       - name: Tests
         run: make test
+      # One fontbakery run per family and one OTS run per file; the reasons are in the Makefile.
       - name: Font binary checks
-        run: |
-          fontbakery check-universal --no-progress --error-code-on FAIL fonts/ttf/*.ttf
-          python -m ots fonts/otf/*.otf fonts/ttf/*.ttf fonts/webfonts/*.woff2
+        run: make font-checks
 
       # The tag must match the version the sources declare, or the release would ship
       # binaries whose name table disagrees with its own filename. The version is read through

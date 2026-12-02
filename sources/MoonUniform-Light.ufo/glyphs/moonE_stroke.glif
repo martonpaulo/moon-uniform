@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="moonEstroke" format="2">
+  <advance width="1000"/>
+  <unicode hex="0389"/>
+  <unicode hex="0397"/>
+  <unicode hex="03AE"/>
+  <unicode hex="03B7"/>
+  <unicode hex="1F20"/>
+  <unicode hex="1F21"/>
+  <unicode hex="1F22"/>
+  <unicode hex="1F23"/>
+  <unicode hex="1F24"/>
+  <unicode hex="1F25"/>
+  <unicode hex="1F26"/>
+  <unicode hex="1F27"/>
+  <unicode hex="1F28"/>
+  <unicode hex="1F29"/>
+  <unicode hex="1F2A"/>
+  <unicode hex="1F2B"/>
+  <unicode hex="1F2C"/>
+  <unicode hex="1F2D"/>
+  <unicode hex="1F2E"/>
+  <unicode hex="1F2F"/>
+  <unicode hex="1F74"/>
+  <unicode hex="1F75"/>
+  <unicode hex="1F90"/>
+  <unicode hex="1F91"/>
+  <unicode hex="1F92"/>
+  <unicode hex="1F93"/>
+  <unicode hex="1F94"/>
+  <unicode hex="1F95"/>
+  <unicode hex="1F96"/>
+  <unicode hex="1F97"/>
+  <unicode hex="1F98"/>
+  <unicode hex="1F99"/>
+  <unicode hex="1F9A"/>
+  <unicode hex="1F9B"/>
+  <unicode hex="1F9C"/>
+  <unicode hex="1F9D"/>
+  <unicode hex="1F9E"/>
+  <unicode hex="1F9F"/>
+  <unicode hex="1FC2"/>
+  <unicode hex="1FC3"/>
+  <unicode hex="1FC4"/>
+  <unicode hex="1FC6"/>
+  <unicode hex="1FC7"/>
+  <unicode hex="1FCA"/>
+  <unicode hex="1FCB"/>
+  <unicode hex="1FCC"/>
+  <unicode hex="1BECA"/>
+  <outline>
+    <contour>
+      <point x="115" y="0" type="line" smooth="yes"/>
+      <point x="115" y="-19"/>
+      <point x="131" y="-35"/>
+      <point x="150" y="-35" type="curve" smooth="yes"/>
+      <point x="169" y="-35"/>
+      <point x="185" y="-19"/>
+      <point x="185" y="0" type="curve" smooth="yes"/>
+      <point x="185" y="605" type="line"/>
+      <point x="850" y="605" type="line" smooth="yes"/>
+      <point x="869" y="605"/>
+      <point x="885" y="621"/>
+      <point x="885" y="640" type="curve" smooth="yes"/>
+      <point x="885" y="770" type="line" smooth="yes"/>
+      <point x="885" y="789"/>
+      <point x="869" y="805"/>
+      <point x="850" y="805" type="curve" smooth="yes"/>
+      <point x="831" y="805"/>
+      <point x="815" y="789"/>
+      <point x="815" y="770" type="curve" smooth="yes"/>
+      <point x="815" y="675" type="line"/>
+      <point x="150" y="675" type="line" smooth="yes"/>
+      <point x="131" y="675"/>
+      <point x="115" y="659"/>
+      <point x="115" y="640" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

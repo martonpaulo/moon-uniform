@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="moonGuideTopLeft" format="2">
+  <advance width="1000"/>
+  <unicode hex="239B"/>
+  <unicode hex="1BEFC"/>
+  <outline>
+    <contour>
+      <point x="103" y="-200" type="line" smooth="yes"/>
+      <point x="103" y="-226"/>
+      <point x="124" y="-247"/>
+      <point x="150" y="-247" type="curve" smooth="yes"/>
+      <point x="176" y="-247"/>
+      <point x="198" y="-226"/>
+      <point x="198" y="-200" type="curve" smooth="yes"/>
+      <point x="198" y="500" type="line" smooth="yes"/>
+      <point x="198" y="639"/>
+      <point x="311" y="753"/>
+      <point x="450" y="753" type="curve" smooth="yes"/>
+      <point x="476" y="753"/>
+      <point x="498" y="774"/>
+      <point x="498" y="800" type="curve" smooth="yes"/>
+      <point x="498" y="826"/>
+      <point x="476" y="848"/>
+      <point x="450" y="848" type="curve" smooth="yes"/>
+      <point x="258" y="848"/>
+      <point x="103" y="692"/>
+      <point x="103" y="500" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

@@ -97,8 +97,8 @@ and the version never moves because a build ran.
 
 ## 6. What a release contains
 
-`.github/workflows/release.yml` assembles it: the OTF, TTF and WOFF2 files for all three weights and
-the Dotty variant, plus `OFL.txt`, `FONTLOG.txt`, `AUTHORS.txt`, `CONTRIBUTORS.txt`, the CC BY
+`.github/workflows/release.yml` assembles it: the OTF, TTF and WOFF2 files for all three weights, the
+OTF and TTF of the Dotty variant, plus `OFL.txt`, `FONTLOG.txt`, `AUTHORS.txt`, `CONTRIBUTORS.txt`, the CC BY
 licence, the README and the changelog. The fonts are unsigned, which is correct: fonts are data and
 carry no code signature.
 
@@ -126,9 +126,11 @@ The rest is ordinary work this project is already close to:
 - wholly OFL 1.1, and every current and future style in the family under it — true;
 - hosted in public version control — a decision, see §2;
 - TTF binaries — built already;
-- sources in a font-editor format, or a build script when they are not — this project generates its
-  outlines from Python, so the build script *is* the source, and that has to be explained rather
-  than assumed acceptable;
+- sources in a font-editor format, or a build script that converts its sources to UFO, with the UFOs
+  in the repository — this project generates its outlines from Python, so `make build` also writes
+  one UFO per font and a designspace, and `gftools builder sources/config.yaml` builds the families
+  from them ([#85](https://github.com/martonpaulo/moon-uniform/issues/85), see
+  [The gftools build](#the-gftools-build));
 - passing **fontbakery's `googlefonts` profile**, which is stricter than the `universal` profile;
   `make validate` runs it since [#54](https://github.com/martonpaulo/moon-uniform/issues/54), with
   the findings below excluded;
@@ -144,6 +146,42 @@ so the first conflict is settled and the second is a question the request asks.
 folder of `google/fonts` carries. `tools/google_fonts.py` writes both from `metadata.json` and the
 built TTFs; `make validate` writes them again and fails when the committed copy differs. Only the
 Moon Uniform family is submitted; Moon Uniform Dotty is not part of the request.
+
+### The gftools build
+
+Google Fonts builds a family with `gftools builder` and labels a submission without sources it can
+build "missing sources" ([google/fonts#11525](https://github.com/google/fonts/issues/11525)). So
+`make build` writes, beside the Python that stays the true source:
+
+- `sources/MoonUniform-Light.ufo`, `-Regular.ufo`, `-Bold.ufo` and `sources/MoonUniformDotty-Regular.ufo`,
+  each read back from the CFF font just compiled: its outlines (cubic, as Google Fonts reviewers ask,
+  [google/fonts#10635](https://github.com/google/fonts/issues/10635)), advances, characters, name
+  and metric values, and `moon.fea` as `features.fea`;
+- `sources/MoonUniform.designspace`, the three weights as masters and as static instances. The
+  weights are drawn separately and do not interpolate, so nothing is variable.
+
+`make validate` fails when the committed UFOs differ from what `make build` writes, and
+`tests/ufo_sources.py` proves each UFO matches its OTF glyph for glyph. `make gftools` runs
+`gftools builder sources/config.yaml`, which builds every family into `build/gftools/`. gftools is not
+in `requirements.txt`, because its pins conflict with fontbakery's; install it in an environment of
+its own.
+
+On the gftools TTFs, fontbakery's `googlefonts` profile, with the exclusions in the table below,
+reports no FAIL, as on `fonts/`. fontspector, the profile's successor that Google Fonts now runs, has
+not been run on them yet: it builds only with network access to `learn.microsoft.com`.
+
+Compared table by table with `fonts/` (gftools 0.10.8), the `GSUB`, `GDEF`, `OS/2`, `post` tables
+and the character map match, and the CFF outlines match point for point. The differences, each
+from gftools or fontmake rather than from the sources:
+
+| Table | Difference | Why |
+|---|---|---|
+| `name` | ID 3 is `0.7;????;MoonUniform-Regular`; IDs 16 and 17 are dropped in Regular and Bold; the TTFs' ID 5 ends in `; ttfautohint (v1.8.4.16-eb64)` | gftools rewrites ID 3 and drops 16 and 17 by Google Fonts' rules (the `googlefonts/font_names` finding below); its autohint step keeps ttfautohint's version note, which the Python build turns off |
+| `cmap` | an extra format 12 subtable under platform 0, encoding 4 | ufo2ft writes it when a font maps characters beyond the Basic Multilingual Plane; the mappings are the same |
+| `hhea` | `caretSlopeRise` is 1000, not 1; `minLeftSideBearing`, `minRightSideBearing` and `xMaxExtent` move by 1 to 3 units | The same upright caret, scaled to the em; the extents follow the side bearings in the next row |
+| `hmtx` | left side bearings differ by 1 unit in the OTFs and up to 3 units in the TTFs | fontmake sets each bearing to the glyph's own bounding box; the Python build takes it from the unconverted outline |
+| `glyf` | TrueType outlines differ by under 1 % of a glyph's area | fontmake converts the UFO's whole-unit cubics to quadratics; the Python build converts the unrounded curves |
+| `CFF ` | `.notdef` is drawn in the opposite direction; the top and private dictionaries differ in `Weight`, `Copyright`, `isFixedPitch`, the underline values and the width defaults | fontmake corrects the direction of the `.notdef` box, which the Python build draws clockwise; the dictionary entries are fontmake's defaults and storage choices, not drawn differences |
 
 ### The googlefonts profile findings
 
@@ -213,8 +251,9 @@ are written:
    to type it. Can a font for this script qualify, and if so, which glyph set applies?
 2. Sources. The outlines are generated by a Python build script (sources/build_moon.py) from a
    small set of drawing primitives, not drawn in a font editor. `make build` rebuilds every binary
-   from a clean clone, and CI proves that the committed fonts match the sources. Is a build script
-   accepted as the source?
+   from a clean clone and also writes one UFO per font and a designspace into sources/, and
+   `gftools builder sources/config.yaml` builds the family from those UFOs. CI proves that the
+   committed fonts and UFOs match the Python. Are UFOs generated this way accepted as the sources?
 3. Font files. fontbakery's googlefonts profile runs in our CI. It still asks for version 1.000 or
    higher, the copyright line "Copyright 2026 The Moon Uniform Project Authors
    (https://github.com/martonpaulo/moon-uniform)", and no name IDs 16 and 17 in Regular and Bold.
@@ -232,14 +271,15 @@ the author's direction and review.
 
 - [x] The entire font project is available in a Github repository (repo) and licensed under the OFL
 - [x] No "plus" or "pro" or other larger version of the project exists as a retail font anywhere
-- [ ] The source files are available in the repo: yes, as a build script; see point 2
+- [x] The source files are available in the repo: UFOs and a designspace in sources/, generated by the build script; see point 2
 - [x] I am the sole copyright author of the entire project, and I disclose above that AI tools were used
 - [x] There are no "Reserved Font Names" in the OFL license information
 - [x] The family name is unique according to namecheck.fontdata.com
 - [x] The name of the font family on app menus is "Moon Uniform"
 - [ ] The font supports at least the Google Fonts 'Latin Core' glyphset: see point 1
 - [ ] The repo has the Google Fonts preferred upstream repo structure: the METADATA.pb and
-      DESCRIPTION.en_us.html files are in googlefonts/moonuniform/; for the sources, see point 2
+      DESCRIPTION.en_us.html files are in googlefonts/moonuniform/, and sources/config.yaml builds
+      the family; for the sources, see point 2
 - [ ] I comply with the full Google Fonts contributing requirements: not yet, see points 1 to 3
 - [x] I will maintain the repository and participate in the onboarding process
 

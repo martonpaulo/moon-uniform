@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="moonQuestion" format="2">
+  <advance width="1000"/>
+  <unicode hex="003F"/>
+  <unicode hex="00BF"/>
+  <unicode hex="037E"/>
+  <unicode hex="061F"/>
+  <unicode hex="1BEC4"/>
+  <outline>
+    <contour>
+      <point x="150" y="525" type="line" smooth="yes"/>
+      <point x="131" y="525"/>
+      <point x="115" y="509"/>
+      <point x="115" y="490" type="curve" smooth="yes"/>
+      <point x="115" y="471"/>
+      <point x="131" y="455"/>
+      <point x="150" y="455" type="curve" smooth="yes"/>
+      <point x="772" y="455" type="line"/>
+      <point x="574" y="233" type="line" smooth="yes"/>
+      <point x="561" y="219"/>
+      <point x="562" y="197"/>
+      <point x="577" y="184" type="curve" smooth="yes"/>
+      <point x="591" y="171"/>
+      <point x="613" y="172"/>
+      <point x="626" y="187" type="curve" smooth="yes"/>
+      <point x="876" y="467" type="line"/>
+      <point x="882" y="473"/>
+      <point x="885" y="481"/>
+      <point x="885" y="490" type="curve" smooth="yes"/>
+      <point x="885" y="509"/>
+      <point x="869" y="525"/>
+      <point x="850" y="525" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

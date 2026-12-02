@@ -6,6 +6,12 @@ Fixes for every finding of the independent audit of 0.7, a repository reorganise
 conventions of open font projects, and documentation that cites its sources instead of storing them.
 
 ### Changed
+- The repository carries UFO sources: `make build` writes one UFO per font and a designspace into
+  `sources/`, read back from the compiled CFF fonts, and `gftools builder sources/config.yaml`
+  (`make gftools`) builds every family from them, as Google Fonts builds. `make validate` fails when
+  the committed UFOs differ from the build, and `tests/ufo_sources.py` proves each matches its OTF.
+  Moon Uniform Dotty now ships a TTF too. `docs/publishing.md` names how the gftools build differs
+  from `fonts/` ([#85](https://github.com/martonpaulo/moon-uniform/issues/85)).
 - No release, version or page waits for a tactile test any more: that test will not take place.
   The home page, the README, the product definition and `docs/publishing.md` say the fonts are
   built from cited sources and untested by touch, and that the next step is a question to Google

@@ -1,7 +1,7 @@
 # Moon Uniform build: features -> fonts -> dotty variant -> tests -> proofs
 PY ?= $(shell test -x .venv/bin/python && echo .venv/bin/python || echo python3)
 
-.PHONY: all validate check-generated font-checks google-fonts build features fonts dotty test proof coverage specimen boustrophedon banner social-card wanted site selection specimens clean
+.PHONY: all validate check-generated font-checks google-fonts build gftools features fonts dotty test proof coverage specimen boustrophedon banner social-card wanted site selection specimens clean
 
 all: build test
 
@@ -35,8 +35,14 @@ validate:
 	$(PY) tests/specimen_text.py
 	$(MAKE) baseline-checks
 
+# The UFO and designspace sources are written by make build (#85). A glyph added since the last
+# commit is a new, untracked file, which git diff does not see, so git ls-files lists those.
+GENERATED := sources/moon.fea docs/braille-transport-table.md googlefonts/ sources/*.ufo sources/*.designspace
+
 check-generated:
-	git diff --exit-code --stat -- sources/moon.fea docs/braille-transport-table.md googlefonts/
+	git diff --exit-code --stat -- $(GENERATED)
+	@untracked="$$(git ls-files --others --exclude-standard -- $(GENERATED))"; \
+		if [ -n "$$untracked" ]; then echo "$$untracked"; echo "generated files not tracked"; exit 1; fi
 
 # One invocation per family: fontbakery treats everything in a run as one family, so checking
 # Moon Uniform and Moon Uniform Dotty together reports their deliberate differences as faults.
@@ -47,7 +53,8 @@ check-generated:
 # the same results in less than half the time (#91).
 font-checks:
 	$(PY) tools/google_fonts.py --stage build/google-fonts --check
-	$(PY) -m fontbakery check-universal --auto-jobs --no-progress --error-code-on FAIL fonts/ttf/*.ttf
+	$(PY) -m fontbakery check-universal --auto-jobs --no-progress --error-code-on FAIL fonts/ttf/MoonUniform-*.ttf
+	$(PY) -m fontbakery check-universal --auto-jobs --no-progress --error-code-on FAIL fonts/ttf/MoonUniformDotty-*.ttf
 	$(PY) -m fontbakery check-universal --auto-jobs --no-progress --error-code-on FAIL --exclude-checkid=opentype/monospace fonts/otf/MoonUniform-*.otf
 	$(PY) -m fontbakery check-universal --auto-jobs --no-progress --error-code-on FAIL --exclude-checkid=opentype/monospace fonts/otf/MoonUniformDotty-*.otf
 	for font in fonts/otf/*.otf fonts/ttf/*.ttf fonts/webfonts/*.woff2; do \
@@ -60,8 +67,16 @@ font-checks:
 google-fonts:
 	$(PY) tools/google_fonts.py
 
-# 'build' is the one-command build every font repository is expected to have
+# 'build' is the one-command build every font repository is expected to have. It also writes the
+# UFO and designspace sources under sources/ that gftools reads (#85).
 build: features fonts dotty
+
+# The Google Fonts build: gftools builder (fontmake underneath) compiles every family from the
+# committed UFOs into build/gftools/, without this repository's Python. gftools is not in
+# requirements.txt, because its pins conflict with fontbakery's: install it in an environment of its
+# own. docs/publishing.md names how its output differs from fonts/.
+gftools:
+	gftools builder sources/config.yaml
 
 features:
 	$(PY) sources/gen_fea.py
@@ -81,6 +96,7 @@ test:
 	$(PY) tests/layout.py
 	$(PY) tests/dot_matrix.py
 	$(PY) tests/metadata.py
+	$(PY) tests/ufo_sources.py
 	$(PY) tests/google_fonts.py
 	$(PY) tests/wanted.py
 	$(PY) tests/seo.py

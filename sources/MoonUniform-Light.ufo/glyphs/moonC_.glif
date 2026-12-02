@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="moonC" format="2">
+  <advance width="1000"/>
+  <unicode hex="0043"/>
+  <unicode hex="0063"/>
+  <unicode hex="00C7"/>
+  <unicode hex="00E7"/>
+  <unicode hex="0106"/>
+  <unicode hex="0107"/>
+  <unicode hex="010A"/>
+  <unicode hex="010B"/>
+  <unicode hex="010C"/>
+  <unicode hex="010D"/>
+  <unicode hex="03A7"/>
+  <unicode hex="03C7"/>
+  <unicode hex="0421"/>
+  <unicode hex="0441"/>
+  <unicode hex="062C"/>
+  <unicode hex="0686"/>
+  <unicode hex="1E08"/>
+  <unicode hex="1E09"/>
+  <unicode hex="1BEA2"/>
+  <outline>
+    <contour>
+      <point x="500" y="735" type="curve" smooth="yes"/>
+      <point x="287" y="735"/>
+      <point x="115" y="563"/>
+      <point x="115" y="350" type="curve" smooth="yes"/>
+      <point x="115" y="137"/>
+      <point x="287" y="-35"/>
+      <point x="500" y="-35" type="curve" smooth="yes"/>
+      <point x="519" y="-35"/>
+      <point x="535" y="-19"/>
+      <point x="535" y="0" type="curve" smooth="yes"/>
+      <point x="535" y="19"/>
+      <point x="519" y="35"/>
+      <point x="500" y="35" type="curve" smooth="yes"/>
+      <point x="326" y="35"/>
+      <point x="185" y="176"/>
+      <point x="185" y="350" type="curve" smooth="yes"/>
+      <point x="185" y="524"/>
+      <point x="326" y="665"/>
+      <point x="500" y="665" type="curve" smooth="yes"/>
+      <point x="519" y="665"/>
+      <point x="535" y="681"/>
+      <point x="535" y="700" type="curve" smooth="yes"/>
+      <point x="535" y="719"/>
+      <point x="519" y="735"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="moonEquals" format="2">
+  <advance width="1000"/>
+  <unicode hex="003D"/>
+  <unicode hex="1BEEE"/>
+  <outline>
+    <contour>
+      <point x="720" y="600" type="curve" smooth="yes"/>
+      <point x="720" y="628"/>
+      <point x="698" y="650"/>
+      <point x="670" y="650" type="curve" smooth="yes"/>
+      <point x="642" y="650"/>
+      <point x="620" y="628"/>
+      <point x="620" y="600" type="curve" smooth="yes"/>
+      <point x="620" y="572"/>
+      <point x="642" y="550"/>
+      <point x="670" y="550" type="curve" smooth="yes"/>
+      <point x="698" y="550"/>
+      <point x="720" y="572"/>
+    </contour>
+    <contour>
+      <point x="650" y="150" type="curve" smooth="yes"/>
+      <point x="650" y="178"/>
+      <point x="628" y="200"/>
+      <point x="600" y="200" type="curve" smooth="yes"/>
+      <point x="572" y="200"/>
+      <point x="550" y="178"/>
+      <point x="550" y="150" type="curve" smooth="yes"/>
+      <point x="550" y="122"/>
+      <point x="572" y="100"/>
+      <point x="600" y="100" type="curve" smooth="yes"/>
+      <point x="628" y="100"/>
+      <point x="650" y="122"/>
+    </contour>
+    <contour>
+      <point x="380" y="600" type="curve" smooth="yes"/>
+      <point x="380" y="628"/>
+      <point x="358" y="650"/>
+      <point x="330" y="650" type="curve" smooth="yes"/>
+      <point x="302" y="650"/>
+      <point x="280" y="628"/>
+      <point x="280" y="600" type="curve" smooth="yes"/>
+      <point x="280" y="572"/>
+      <point x="302" y="550"/>
+      <point x="330" y="550" type="curve" smooth="yes"/>
+      <point x="358" y="550"/>
+      <point x="380" y="572"/>
+    </contour>
+  </outline>
+</glyph>

@@ -21,8 +21,8 @@ Usage: build_dotty.py               build the Dotty font into ../fonts/ and writ
 import math, os, sys
 import pathops
 from fontTools.fontBuilder import FontBuilder
-from fontTools.pens.t2CharStringPen import T2CharStringPen
 import build_moon as bm
+import ufo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -96,29 +96,39 @@ def dotty_path(name, path, cells, n=GRID):
     return shape.build()
 
 
-def build_dotty(fea_path=None):
-    order = ['.notdef', 'space'] + list(bm.G.keys()) + list(bm.COMPOSITES.keys()) + list(bm.DOTTED.keys())
-    fb = FontBuilder(bm.UPM, isTTF=False)
-    fb.setupGlyphOrder(order)
-    fb.setupCharacterMap(bm.build_cmap())
-    outlines, metrics, drawings = {}, {}, []
+def dotty_glyphs():
+    """{glyph name: (dot outline, advance)} in glyph order, sampled from the Bold outlines."""
     stroke, dot_radius, _ = bm.WEIGHTS['Bold']
+    glyphs = {}
     for name, path, advance in ([('.notdef', bm.notdef_path(), bm.ADV), ('space', pathops.Path(), bm.ADV)]
                                 + bm.all_paths(stroke, dot_radius)):
         drawn = path if name in ('.notdef', 'space') else dotty_path(name, path, advance // bm.ADV)
-        drawings.append(drawn)
-        pen = T2CharStringPen(advance, None); drawn.draw(pen)
-        outlines[name] = pen.getCharString()
+        glyphs[name] = (drawn, advance)
+    return glyphs
+
+
+def build_dotty(fea_path=None, glyphs=None, ttf=False):
+    """Compiles Dotty as CFF (ttf=False) or as hinted TrueType, like the main family's weights."""
+    glyphs = glyphs or dotty_glyphs()
+    fb = FontBuilder(bm.UPM, isTTF=ttf)
+    fb.setupGlyphOrder(list(glyphs))
+    fb.setupCharacterMap(bm.build_cmap())
+    outlines, metrics = {}, {}
+    for name, (drawn, advance) in glyphs.items():
+        outlines[name] = bm.compile_outline(drawn, advance, ttf)
         bounds = drawn.bounds
         metrics[name] = (0, 0) if name == 'nothing' else (advance, int(round(bounds[0])) if bounds else 0)
-    fb.setupCFF(PSNAME, {'FullName': f'{FAMILY} Regular', 'FamilyName': FAMILY, 'Weight': 'Regular',
-                         'version': bm.VERSION}, outlines, {})
+    if ttf:
+        fb.setupGlyf(outlines)
+    else:
+        fb.setupCFF(PSNAME, {'FullName': f'{FAMILY} Regular', 'FamilyName': FAMILY, 'Weight': 'Regular',
+                             'version': bm.VERSION}, outlines, {})
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=800, descent=-200)
     # Windows records only; Macintosh records are obsolete.
     fb.setupNameTable(mac=False, nameStrings=dict(
         name_table('Regular', FAMILY, DOTTY_DESCRIPTION), familyName=FAMILY, styleName='Regular'))
-    ink = [g.bounds for g in drawings if g.bounds]
+    ink = [drawn.bounds for drawn, _ in glyphs.values() if drawn.bounds]
     fb.setupOS2(sTypoAscender=800, sTypoDescender=-200, sTypoLineGap=0,
                 usWinAscent=max(900, int(math.ceil(max(b[3] for b in ink)))),
                 usWinDescent=max(200, int(math.ceil(-min(b[1] for b in ink)))),
@@ -131,12 +141,19 @@ def build_dotty(fea_path=None):
     fb.font['head'].fontRevision = float(bm.VERSION)
     fb.font['head'].created = fb.font['head'].modified = timestampSinceEpoch(BUILD_EPOCH)
     fb.setupPost(isFixedPitch=1)
+    if ttf:
+        fb.setupDummyDSIG()
     if fea_path and os.path.exists(fea_path):
         from fontTools.feaLib.builder import addOpenTypeFeatures
         addOpenTypeFeatures(fb.font, fea_path)
-    out = bm.font_path(family=FAMILY)
+    if ttf and 'DSIG' in fb.font:
+        del fb.font['DSIG']
+    out = bm.font_path(fmt='ttf' if ttf else 'otf', family=FAMILY)
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    fb.save(out); print('wrote', out)
+    fb.save(out)
+    if ttf:
+        bm.autohint(out)
+    print('wrote', out)
     return out
 
 
@@ -223,7 +240,13 @@ def text_to_braille(text, font_path=None, lang='en', features=None, strict=True)
 if __name__ == '__main__':
     if len(sys.argv) > 2 and sys.argv[1] == '--text':
         print(text_to_braille(sys.argv[2])); sys.exit()
-    build_dotty(os.path.join(HERE, 'moon.fea'))
+    fea = os.path.join(HERE, 'moon.fea')
+    glyphs = dotty_glyphs()
+    otf = build_dotty(fea, glyphs)
+    build_dotty(fea, glyphs, ttf=True)
+    # Dotty's UFO source, read back from the CFF font just compiled (#85)
+    ufo.write_ufo(os.path.join(HERE, PSNAME + '.ufo'), otf, open(fea, encoding='utf-8').read())
+    print('wrote', PSNAME + '.ufo')
     rows = transport_table()
     lines = ['# Moon Uniform 3x3 braille transport', '',
              'Two 8-dot braille cells per Moon cell. This is an explicit code table, unique by',

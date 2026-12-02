@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="moonE" format="2">
+  <advance width="1000"/>
+  <unicode hex="0045"/>
+  <unicode hex="0065"/>
+  <unicode hex="00C8"/>
+  <unicode hex="00C9"/>
+  <unicode hex="00CA"/>
+  <unicode hex="00CB"/>
+  <unicode hex="00E8"/>
+  <unicode hex="00E9"/>
+  <unicode hex="00EA"/>
+  <unicode hex="00EB"/>
+  <unicode hex="0112"/>
+  <unicode hex="0113"/>
+  <unicode hex="0114"/>
+  <unicode hex="0115"/>
+  <unicode hex="0116"/>
+  <unicode hex="0117"/>
+  <unicode hex="0118"/>
+  <unicode hex="0119"/>
+  <unicode hex="011A"/>
+  <unicode hex="011B"/>
+  <unicode hex="0204"/>
+  <unicode hex="0205"/>
+  <unicode hex="0206"/>
+  <unicode hex="0207"/>
+  <unicode hex="0228"/>
+  <unicode hex="0229"/>
+  <unicode hex="0388"/>
+  <unicode hex="0395"/>
+  <unicode hex="03AD"/>
+  <unicode hex="03B5"/>
+  <unicode hex="0413"/>
+  <unicode hex="0433"/>
+  <unicode hex="0490"/>
+  <unicode hex="0491"/>
+  <unicode hex="062F"/>
+  <unicode hex="1E14"/>
+  <unicode hex="1E15"/>
+  <unicode hex="1E16"/>
+  <unicode hex="1E17"/>
+  <unicode hex="1E18"/>
+  <unicode hex="1E19"/>
+  <unicode hex="1E1A"/>
+  <unicode hex="1E1B"/>
+  <unicode hex="1E1C"/>
+  <unicode hex="1E1D"/>
+  <unicode hex="1EB8"/>
+  <unicode hex="1EB9"/>
+  <unicode hex="1EBA"/>
+  <unicode hex="1EBB"/>
+  <unicode hex="1EBC"/>
+  <unicode hex="1EBD"/>
+  <unicode hex="1EBE"/>
+  <unicode hex="1EBF"/>
+  <unicode hex="1EC0"/>
+  <unicode hex="1EC1"/>
+  <unicode hex="1EC2"/>
+  <unicode hex="1EC3"/>
+  <unicode hex="1EC4"/>
+  <unicode hex="1EC5"/>
+  <unicode hex="1EC6"/>
+  <unicode hex="1EC7"/>
+  <unicode hex="1F10"/>
+  <unicode hex="1F11"/>
+  <unicode hex="1F12"/>
+  <unicode hex="1F13"/>
+  <unicode hex="1F14"/>
+  <unicode hex="1F15"/>
+  <unicode hex="1F18"/>
+  <unicode hex="1F19"/>
+  <unicode hex="1F1A"/>
+  <unicode hex="1F1B"/>
+  <unicode hex="1F1C"/>
+  <unicode hex="1F1D"/>
+  <unicode hex="1F72"/>
+  <unicode hex="1F73"/>
+  <unicode hex="1FC8"/>
+  <unicode hex="1FC9"/>
+  <unicode hex="1BEA4"/>
+  <outline>
+    <contour>
+      <point x="103" y="0" type="line" smooth="yes"/>
+      <point x="103" y="-26"/>
+      <point x="124" y="-47"/>
+      <point x="150" y="-47" type="curve" smooth="yes"/>
+      <point x="176" y="-47"/>
+      <point x="198" y="-26"/>
+      <point x="198" y="0" type="curve" smooth="yes"/>
+      <point x="198" y="653" type="line"/>
+      <point x="850" y="653" type="line" smooth="yes"/>
+      <point x="876" y="653"/>
+      <point x="898" y="674"/>
+      <point x="898" y="700" type="curve" smooth="yes"/>
+      <point x="898" y="726"/>
+      <point x="876" y="748"/>
+      <point x="850" y="748" type="curve" smooth="yes"/>
+      <point x="150" y="748" type="line" smooth="yes"/>
+      <point x="124" y="748"/>
+      <point x="103" y="726"/>
+      <point x="103" y="700" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

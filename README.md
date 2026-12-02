@@ -51,7 +51,8 @@ embossing, and type ordinary English.
 | :--- | :--- |
 | `make validate` | Runs the full gate continuous integration runs: rebuilds and compares the committed fonts and generated files, runs the test suite, the fontbakery and OTS checks, and builds the proofs, specimens and site |
 | `make all` | Builds and tests: builds every binary into `fonts/`, then the whole test suite |
-| `make build` | Builds the feature file, three weights in OTF, TTF and WOFF2, and the Dotty variant. Run it after changing anything in `sources/` |
+| `make build` | Builds the feature file, three weights in OTF, TTF and WOFF2, the Dotty variant in OTF and TTF, and the UFO and designspace sources. Run it after changing anything in `sources/` |
+| `make gftools` | Builds every family from the UFOs with `gftools builder sources/config.yaml` into `build/gftools/`, the way Google Fonts builds; needs `gftools` in its own environment |
 | `make test` | Runs the regression, 1927-page, layout, dot-matrix, metadata, Google Fonts file, wanted-list, SEO and repository-link contracts |
 | `make coverage` | Confirms that every target language still reaches full character coverage. Run it before a release |
 | `make site` | Assembles the specimen site into `build/site/`, with its sitemap and `robots.txt` |
@@ -64,7 +65,7 @@ embossing, and type ordinary English.
 | `make wanted` | Rewrites this README's copy of the wanted list from `docs/materials.md` |
 | `make features`, `make fonts`, `make dotty` | Build one stage of `make build` on its own |
 | `make clean` | Deletes `build/`, with the generated proofs, sheets and assembled site, and the Python caches |
-| `fontbakery check-universal fonts/ttf/*.ttf` | Checks the TrueType binaries before a release |
+| `fontbakery check-universal fonts/ttf/MoonUniform-*.ttf` | Checks the TrueType binaries of one family before a release; Dotty's run is `fonts/ttf/MoonUniformDotty-*.ttf` |
 | `fontbakery check-universal --exclude-checkid=opentype/monospace fonts/otf/MoonUniform-*.otf` | Checks the CFF binaries, one family per run, because fontbakery reads a whole run as one family and reports Dotty's deliberate differences as faults; `opentype/monospace` crashes on CFF ([fontbakery issue 4829](https://github.com/fonttools/fontbakery/issues/4829)) and the TrueType run covers the same ground |
 | `make font-checks` | Runs fontbakery's `googlefonts` profile on the family staged for Google Fonts, the `universal` profile once per family and format as above, and OTS over every binary, one file per run |
 | `python -m ots fonts/otf/MoonUniform-Regular.otf` | Sanitises one binary per run, so loop over the files rather than passing several |
@@ -140,7 +141,7 @@ Laid out the way font projects are, so anyone who has seen one knows where to lo
 | Path | What is in it |
 | :--- | :--- |
 | [`metadata.json`](metadata.json) | Every fact the project states about itself |
-| [`sources/`](sources/) | Glyph generator, data tables, feature generator, metadata loader, generated `moon.fea` |
+| [`sources/`](sources/) | Glyph generator, data tables, feature generator, metadata loader, generated `moon.fea`, the generated UFO and designspace sources and the `gftools` recipe |
 | [`fonts/otf/`](fonts/otf/), [`fonts/ttf/`](fonts/ttf/), [`fonts/webfonts/`](fonts/webfonts/) | The compiled fonts, one folder per format |
 | [`tools/`](tools/) | Proof sheet, specimen sheets, page composer, site builder, font comparison |
 | [`tests/`](tests/) | Regression, the 1927 comparison, layout, dot-matrix, metadata and coverage |
@@ -148,9 +149,11 @@ Laid out the way font projects are, so anyone who has seen one knows where to lo
 | [`docs/`](docs/) | Catalogue, product definition, font manual, sources, figures |
 | `build/` | Generated proofs, sheets and the assembled site; never committed |
 
-Unusually for a font project, `sources/` holds Python rather than Glyphs or UFO files: every outline
-is generated from primitives, which keeps the repertoire consistent and lets stroke weight be a
-parameter. So `gftools builder` does not apply here; `make build` is the one-command build.
+Unusually for a font project, the true source in `sources/` is Python rather than Glyphs or UFO files:
+every outline is generated from primitives, which keeps the repertoire consistent and lets stroke
+weight be a parameter. `make build` is the one-command build. It also writes one UFO per font and a
+designspace, read back from the fonts it compiles, so `gftools builder sources/config.yaml` builds
+the same families without this repository's Python. The UFOs are generated, never edited by hand.
 
 <br />
 

@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="moonV" format="2">
+  <advance width="1000"/>
+  <unicode hex="0056"/>
+  <unicode hex="0076"/>
+  <unicode hex="042F"/>
+  <unicode hex="044F"/>
+  <unicode hex="0544"/>
+  <unicode hex="0574"/>
+  <unicode hex="0634"/>
+  <unicode hex="1E7C"/>
+  <unicode hex="1E7D"/>
+  <unicode hex="1E7E"/>
+  <unicode hex="1E7F"/>
+  <unicode hex="1BEB5"/>
+  <outline>
+    <contour>
+      <point x="192" y="721" type="line" smooth="yes"/>
+      <point x="181" y="745"/>
+      <point x="152" y="754"/>
+      <point x="129" y="742" type="curve"/>
+      <point x="105" y="731"/>
+      <point x="96" y="702"/>
+      <point x="108" y="679" type="curve" smooth="yes"/>
+      <point x="457" y="-20" type="line" smooth="yes"/>
+      <point x="465" y="-36"/>
+      <point x="481" y="-47"/>
+      <point x="500" y="-47" type="curve" smooth="yes"/>
+      <point x="519" y="-47"/>
+      <point x="535" y="-36"/>
+      <point x="543" y="-20" type="curve" smooth="yes"/>
+      <point x="892" y="679" type="line" smooth="yes"/>
+      <point x="904" y="702"/>
+      <point x="895" y="731"/>
+      <point x="871" y="742" type="curve"/>
+      <point x="848" y="754"/>
+      <point x="819" y="745"/>
+      <point x="808" y="721" type="curve" smooth="yes"/>
+      <point x="500" y="106" type="line"/>
+    </contour>
+  </outline>
+</glyph>
