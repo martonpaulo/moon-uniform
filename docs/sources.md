@@ -132,6 +132,12 @@ Historical works listed but **still** not read in full:
 Rutherfurd (1898), Wait (1916), the Perkins list (1910) and the Pennsylvania catalogues (1914, 1924)
 have since been read. What each established is in §2c, and Wait established nothing.
 
+Linked from the History page as a place to see real Moon, not read for the catalogue: the
+Letterform Archive's [*Moon Type* by William Moon](https://oa.letterformarchive.org/item?workID=lfa_uk_0040),
+a staple-bound booklet of 12 embossed pages on brown paper, 28 × 36 cm, undated, with 15
+photographs. Its curator asked for the listing on 2026-12-03. The photographs are © Letterform
+Archive and are not redistributed ([#115](https://github.com/martonpaulo/moon-uniform/issues/115)).
+
 ### Received material-priority report
 
 The owner supplied `moon-uniform-source-material-priorities.md` on 2026-09-06. It is archived
