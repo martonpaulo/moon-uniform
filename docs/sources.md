@@ -108,6 +108,12 @@ Read: `code-knacker.de` (a German table), `github.com/letterly/letterly.github.i
 the RNIB font, which maps `-ment` wrongly), the Wellcome record for the 1877 edition, the Commons file
 pages for the chart images.
 
+Read from photographs: Letterform Archive's *Moon Type* booklet,
+[Online Archive record `lfa_uk_0040`](https://oa.letterformarchive.org/item?workID=lfa_uk_0040),
+a Moon retelling of Trollope's *The Warden*. The photographs are © Letterform Archive and are not
+redistributed. Only this project's transcription is kept, in
+[`research/letterform-archive-moon-type.md`](research/letterform-archive-moon-type.md).
+
 Seen only as search results, and used only where the snippet was enough:
 
 - Britannica, Atlas Obscura, TES Magazine and Second Sense (2018).
