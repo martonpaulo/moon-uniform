@@ -42,8 +42,12 @@ ChangeLog
 
 The full history is in CHANGELOG.md, which this section summarises.
 
-2 December 2026 (Marton Paulo) Moon Uniform (unreleased)
+5 December 2026 (Marton Paulo) Moon Uniform 2.0
+- Changes that meet the Google Fonts requirements: the Latin Core set,
+  cleaner outlines, a line of 1.2 UPM, the vendor ID MART.
 - Moon Uniform Dotty, the 5x5 dot-matrix family, is removed from the project.
+- The proposed Unicode block U+1BEA0 to U+1BEFF and the soft hyphen leave
+  the cmap.
 
 1 December 2026 (Marton Paulo) Moon Uniform (unreleased)
 - The licence no longer reserves the font name "Moon Uniform": Google Fonts

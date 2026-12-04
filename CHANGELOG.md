@@ -1,6 +1,6 @@
 # Changelog — Moon Uniform
 
-## Unreleased
+## 2.0 — 2026-12-05
 
 Changes that meet the Google Fonts requirements
 ([#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
@@ -36,6 +36,10 @@ Changes that meet the Google Fonts requirements
 ### Changed
 - The OS/2 vendor ID is `MART` in every weight, from `metadata.json`. The owner is registering it
   with Microsoft.
+- PANOSE gives family type 5, Latin Pictorial, with the spacing digit 3, monospaced, in every
+  weight, since the font draws signs, not Latin text.
+- `METADATA.pb` classifies the family as `MONOSPACE` and `SYMBOLS`, and keeps the category
+  `MONOSPACE`.
 - Cleaner outlines, as Google Fonts' outline checks ask: every arc has an on-curve point at its
   horizontal and vertical extremes, a second round cap is not drawn where a stroke end is already
   round, and each glyph's outline loses its straight curves, slivers and collinear lines. On-curve

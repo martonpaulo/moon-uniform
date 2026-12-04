@@ -210,7 +210,7 @@ a copy, or work at one of these institutions, [get in touch](mailto:info@martonp
 
 ## Limitations
 
-- **First release.** Version 1.0 is the first public release, on the repository's Releases page:
+- **Released.** Version 2.0 is the current release, on the repository's Releases page:
   the shapes and the rules are settled and built from cited sources. The next step is a request to
   Google Fonts.
 - **Not a certified transcription.** The complete RNIB Grade 2 has exceptions no font can express.

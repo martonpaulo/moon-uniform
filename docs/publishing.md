@@ -223,7 +223,7 @@ circumstances, you can request an exception to these requirements on your issue"
 public. The owner approves this text first. Opening it is then the owner's step, or an agent's on
 his yes. Before opening it:
 
-1. Release 1.100 ([#99](https://github.com/martonpaulo/moon-uniform/issues/99)), so the release
+1. Release 2.0 ([#99](https://github.com/martonpaulo/moon-uniform/issues/99)), so the release
    link below exists.
 2. Run `make font-checks`, then `.venv/bin/python -m fontbakery check-googlefonts
    build/google-fonts/moonuniform/*` with no exclusions, on a network that reaches
@@ -301,7 +301,7 @@ A family name that names a script. The guide asks for no reference to a language
 
 **Release and sources**
 
-- Release: https://github.com/martonpaulo/moon-uniform/releases/tag/v1.100 with the OTF, TTF and WOFF2 files of each style.
+- Release: https://github.com/martonpaulo/moon-uniform/releases/tag/v2.0 with the OTF, TTF and WOFF2 files of each style.
 - Sources: the Python build script (sources/build_moon.py) is the true source. It writes one UFO per style and a designspace in sources/. Then `gftools builder sources/config.yaml` builds the family from them, and METADATA.pb names that recipe. The onboarding guide accepts a build script that converts its sources to UFO, with the UFOs in the repository. CI fails when the committed UFOs or fonts differ from what the script produces.
 - Repository structure: METADATA.pb is in googlefonts/moonuniform/. The article and its images are in documentation/article/, as the upstream structure asks.
 - I am the one copyright holder, and I signed the Google Contributor License Agreement.
