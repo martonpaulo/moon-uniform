@@ -2,8 +2,7 @@
 
 **Research date:** 2026-12-04
 **Issue:** [#116](https://github.com/martonpaulo/moon-uniform/issues/116)
-**Status:** pages 1 to 6 of 12 transcribed. Pages 7 to 12 are not yet read
-([what is left](#what-is-left)).
+**Status:** all 12 pages transcribed. Uncertain readings are marked `[?]`.
 
 ## The item
 
@@ -25,7 +24,7 @@ Anthony Trollope's novel *The Warden* (1855), not the novel's own words. Its sen
 searched for in the Project Gutenberg text of the novel (ebook 619), and none of them is there. It
 is not scripture.
 
-Pages 1 to 6 follow the novel's plot in order:
+The pages follow the novel's plot in order:
 
 1. Septimus Harding, warden of Hiram's Hospital in Barchester, learns that his income belongs to the
    twelve old men of the almshouse (pages 1 and 2).
@@ -33,6 +32,22 @@ Pages 1 to 6 follow the novel's plot in order:
    hospital (pages 3 and 4).
 3. Archdeacon Grantly, Harding's son-in-law, gets Sir Abraham Haphazard's opinion for the warden's
    side, and Harding cannot rest (pages 5 and 6).
+4. Eleanor goes to Bold to ask him to drop the case. He promises, and tells her that he loves her
+   (pages 6 to 9).
+5. Too late: a newspaper has exposed the archdeacon's legal quibble. Harding goes alone to London,
+   tells Sir Abraham that he will resign, and does (pages 9 to 11).
+6. The bishop never fills the wardenship, the old men gain nothing, Eleanor marries Bold, and
+   Harding lives on as precentor of a small parish. The story ends: «It had all been about
+   nothing» (pages 11 and 12).
+
+Page 12 then gives a short note on Trollope and the colophon: «Printed and published by the Moon
+Society, a branch of the National Institute for the Blind, Great Portland Street, London, W.1,
+England.» The record gives no date. Two facts in the colophon bear on one. The 1 of «W.1» is
+written with the numeral sign and the letter A, the standard digit system that
+[`../catalogue.md`](../catalogue.md) §3a dates to 1937. The publisher is named the National
+Institute for the Blind, the name the institute had before it was called the Royal National
+Institute for the Blind. This note does not check either fact against a dated source, so the date
+stays unknown.
 
 ## Method
 
@@ -61,15 +76,22 @@ Pages 1 to 6 follow the novel's plot in order:
   `:T` (‑ment), `:N` (‑tion) and `:S` (‑ness) all occur, with the values catalogue §5 gives. The
   small ring is H and the large ring is O, as in §2.
 - **Punctuation:** one dot on the line for a comma, two dots side by side for a full stop, three
-  dots for the brackets around «his old friend» (page 1), and a high dot for the apostrophe.
+  dots for the brackets around «his old friend» (page 1) and «no longer warden now, he would say,
+  only precentor» (page 11), and a high dot for the apostrophe. Page 8, line 6 ends with a sign
+  read as the exclamation mark, a stem with a dot below.
+- **Page 12** is not full. The story ends on its line 4. After a blank line, four lines give a note
+  on Trollope, and after another blank line, four lines give the colophon. The rest of the page is
+  blank.
 
 ## Signs the catalogue does not account for
 
 - `[new sign: the question-mark shape placed before the question]`. The bar with a hook down at its
   right end, the catalogue's question mark, stands **before** a question, not after it. Page 6,
   lines 8 and 9: «THE QUESTION WAS, ? COULD HE KEEP IT ON A POINT OF MORALS.», ending with a full
-  stop. Page 3, line 7 has the same sign before «WHAT DID IT MATTER…». Catalogue §4 gives the shape
-  but not its position. Filed as its own issue (see the issue's State comment).
+  stop. The same sign stands before «WHAT DID IT MATTER…» (page 3, line 7), «HOW COULD JOHN…»
+  (page 7, line 7) and «WHAT HAD HIS PUBLIC DUTY…» (page 8, line 9). Catalogue §4 gives the shape
+  but not its position. Filed as its own issue,
+  [#117](https://github.com/martonpaulo/moon-uniform/issues/117).
 - `[new sign: a stem with a bar at the top and a foot]`, page 4, line 26, between «HAS,» and
   «DOING NOTHING FOR IT». It may be a worn AND sign. One occurrence, so far unexplained.
 
@@ -250,13 +272,179 @@ and the second line starts after it. Line 1 of each page reads left to right.
 23. not be sure what was his immediate →
 24. duty. And meanwhile, Eleanor, `[?]` ←
 25. who had known John Bold for so long, →
-26. Not yet read. ←
+26. and who loved him, saw tragedy coming ←
 
-## What is left
+### Page 7 (photograph 008)
 
-Pages 7 to 12 (photographs 008 to 013) and the last line of page 6 are not yet transcribed. The
-reading stopped there when the session's budget ran out. The next reading starts at page 6, line 26.
-The method above stays the same.
+1. upon her father, and knew that its source →
+2. was the man she loved. She did not ←
+3. fully understand the case. It was all →
+4. too bewildering and complicated. But ←
+5. one thing she was sure about. Her father, →
+6. who was incapable of doing wrong `[?]`, ←
+7. was being attacked. ? How could John →
+8. have done such a thing. She asked herself ←
+9. and, finding no answer, she determined →
+10. this at least, that her father should ←
+11. not suffer any longer. She would →
+12. sacrifice her love and her pride. She ←
+13. would go to John, and, somehow, force →
+14. him to stop this cruel `[?]` madness. She would ←
+15. sacrifice her love in this way. She →
+16. would not offer herself as a bribe. ←
+17. She would not say to John, give up →
+18. this action against my father and I will marry ←
+19. you. What she asked him to do, that →
+20. she would ask him of himself. She ←
+21. could not stoop to make herself the bait →
+22. of her own wishes. Bold must relent ←
+23. because she would make him see →
+24. that he was killing her father, and not because ←
+25. she would be the prize. The interview →
+26. was wild and passionate, all the ←
+
+### Page 8 (photograph 009)
+
+1. reserve and dignity that the girl had planned →
+2. collapsed. My father will ←
+3. break his heart and die if this goes on. →
+4. Protect him from the evil you have brought ←
+5. upon him. Promise me. Promise me, →
+6. I will not leave you till you do! `[?]` ←
+7. Her words came flying, without order or →
+8. design. Bold began to feel not only ←
+9. a fool, but a knave. ? What had his →
+10. public duty, his reforming, come to. It ←
+11. had injured an honourable and innocent →
+12. man, and lost him, Bold, the woman he ←
+13. loved. And the mischief now was beyond →
+14. his control. Even if he dropped the action ←
+15. the damage was done. He turned to →
+16. Eleanor. I promise you that I will do ←
+17. everything I can to put matters right, →
+18. he said, and then, suddenly, told her that ←
+19. he loved her. She remembered her →
+20. heroic resolve, but, somehow, now that ←
+21. she had gained her point, heroics seemed →
+22. a remote and difficult business. She ←
+23. had been angry and hurt at Bold's conduct, →
+24. but she loved him, and now that ←
+25. he had repented, now that he had told →
+26. her of his love, the barriers of ←
+
+### Page 9 (photograph 010)
+
+1. reserve went down, the heroine collapsed →
+2. into the human. She had gone ←
+3. as a tragic suppliant. She came away →
+4. as a promised wife. But the business was ←
+5. not yet over. She returned with her good →
+6. news to her father, to find that it ←
+7. was useless. Too late. He was glad →
+8. that she was to marry Bold, he had always ←
+9. liked Bold, bore him no grudge, →
+10. believed that he had acted in good faith. ←
+11. But look at this. No dropping of an →
+12. action could wipe that out. There had ←
+13. been another paper's attack. A leading article →
+14. that left him with hardly a rag ←
+15. of doubt with which to cover the shameful →
+16. knowledge that for years he had unconsciously ←
+17. lived on nearly the whole →
+18. of the money left for the benefit of ←
+19. the old men in his charge. Worse than that, →
+20. there was exposed the cheap, dishonourable ←
+21. quibble by which, in his name, →
+22. the action was to have been defended in ←
+23. court. There are some things which a man →
+24. cannot bear, he said. I am going to London. ←
+25. I shall see Sir Abraham, and once →
+26. and for all make my position clear. If ←
+
+### Page 10 (photograph 011)
+
+1. things are as I fear they are, I shall →
+2. resign the wardenship. He knew that ←
+3. if he did so he would have nothing left →
+4. but seventy-five pounds a year, he ←
+5. knew that it would bring down on him →
+6. the fury `[?]` and bullying of that incredible son-in-law, ←
+7. the archdeacon, whose anger →
+8. it `[?]` seemed always so powerful and unanswerable, ←
+9. yet somehow always wrong. →
+10. But the poor old man, for once, intended ←
+11. to act without the archdeacon. He →
+12. would go to his professional death ←
+13. alone. And after that painful and lonely →
+14. expedition in London, after that interview ←
+15. with the astonished Sir Abraham, →
+16. who thought that a clergyman who would ←
+17. needlessly give up eight hundred →
+18. a year on a point of conscience must ←
+19. be slightly unbalanced, the archdeacon, →
+20. who had arrived in pursuit, met ←
+21. for the first time in his life something →
+22. that is very weak, and yet stronger than ←
+23. all common sense and expediency, and →
+24. pride `[?]`, and fat benefices. He `[?]` was before ←
+25. him in the person of the old man, his father-in-law, →
+26. that living spirit which he ←
+
+Page 10, line 24: the signs read «HE WAS BEFORE HIM». The sense asks for «It», the «something» of
+line 21, but the signs do not show it.
+
+### Page 11 (photograph 012)
+
+1. preached with such unction from his →
+2. pulpit. He stood dumbfounded before ←
+3. Christian honour, and groaned at →
+4. last how terrible are the meek. For the ←
+5. old warden had listened quietly to →
+6. all the high-handed remonstrance, all ←
+7. the pompous verbiage of material wisdom, →
+8. and had replied very simply to everything: ←
+9. I intend to resign. And he did →
+10. resign. He was found a small living in ←
+11. Barchester, and found for himself some →
+12. small lodgings nearby. The old house ←
+13. where he had been happy with his children →
+14. went to ruin, for nothing would induce ←
+15. the bishop to fill the vacant wardenship, →
+16. and the old men got no more money ←
+17. than they had ever had. Though they had →
+18. worked themselves into a fever at ←
+19. the expectation of the victory that were `[?]` to →
+20. become theirs. When the case had been ←
+21. decided, Eleanor married, and the warden →
+22. (no longer warden now, he would say, ←
+23. only precentor) dined often with →
+24. his old friend the bishop, and dawdled ←
+25. over his little duties in his little →
+26. parish. It had all been about nothing. ←
+
+### Page 12 (photograph 013)
+
+1. You might say. And, indeed, nothing much →
+2. had happened. Only that a mild ←
+3. old man had had his moment, and made his →
+4. gesture. ←
+
+The note on the author:
+
+5. The author Trollope was one of the most →
+6. famous of Victorian novelists. The ←
+7. book which first won him fame was →
+8. The Warden. ←
+
+Line 8 ends with the three dots of a closing bracket or quotation, with no opening sign before
+«The Warden».
+
+The colophon:
+
+9. Printed and published by the Moon Society, →
+10. a branch of the National Institute ←
+11. for the Blind, Great Portland Street, →
+12. London, W.1, England. ←
 
 ## Sources
 
