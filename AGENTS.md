@@ -39,13 +39,17 @@
 - Commit policy: commit at the end of every task, one commit per concern.
 - Push policy: push at the end of every task, to `main`, once a remote exists. A cloud session pushes `main` too, only for a `runs: cloud` issue whose gates all ran there (owner, 2026-11-27). Cloud setup command: `bash scripts/cloud-setup.sh`.
 - Cloud hand-off: on (owner, 2026-11-28): a cloud session also delivers the `[cloud]` Tasks of a split issue, on `cloud/<issue>` when it cannot push `main`.
-- Product versioning: SemVer, currently `0.x`, with its canonical source in `version` in
+- Product versioning: `MAJOR.MINOR`, the two-part form a font's version string carries, with
+  its canonical source in `version` in
   [`metadata.json`](metadata.json). That file also holds every other fact the project states about
   itself: family names, copyright, contact, the specimen page's information table.
   [`sources/metadata.py`](sources/metadata.py) only loads that file for the builders and the site.
   The version is mirrored into the font `name` and `head` tables and checked by `tests/metadata.py`.
   Versions increment only during an explicitly requested release, which updates `metadata.json`, adds
-  a `CHANGELOG.md` entry, rebuilds every binary and tags the commit. No version waits for a
+  a `CHANGELOG.md` entry, rebuilds every binary and tags the commit `vMAJOR.MINOR`. A release that
+  removes a family, a style or code points a user relied on raises MAJOR; any other release raises
+  MINOR (owner, 2026-12-04: 2.0, not 1.1, for the release that removed Dotty, the proposed
+  Unicode block and the soft hyphen). No version waits for a
   tactile evaluation, which will not take place (owner, 2026-12-02, [#54](https://github.com/martonpaulo/moon-uniform/issues/54)).
 - Merge policy: merge commits only, every commit of the branch preserved. Never squash.
 - Commit subject: a commit made for an issue ends with `(#<issue number>)`.
