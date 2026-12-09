@@ -1052,9 +1052,14 @@ def widest(cards):
     at which the wider still fits its card, so the short forms' saving is seen at one scale (#86)."""
     return max(cells(text, features=features) for _label, text, features in cards)
 
+# Every file a reader downloads lives under /downloads/, the site path template's one folder for
+# them (workbench url-standard.md section 2, #121). The addresses they had before still answer: GitHub
+# Pages cannot send a 301, so the same bytes are also written there, unlinked (OLD_DOWNLOADS).
+DOWNLOADS = 'downloads'
+
 # The printable A4 sheets tools/specimen.py draws into build/ (make specimen), in the Bold weight
 # with a ruler for the print scale, published beside the pages (#94).
-SHEETS = 'sheets'
+SHEETS = DOWNLOADS
 SHEET_NAME = re.compile(r'specimen-(\d+(?:\.\d+)?)mm-p(\d+)\.pdf$')
 
 
@@ -1100,7 +1105,11 @@ LIMITS = [
 # Until a release exists, the primary download is the OTF set the site already serves, packed
 # with the licence. The file is written into the built site with fixed dates, so the same fonts
 # give the same bytes and the same ?v= on every build.
-FONT_SET = 'fonts/MoonUniform-OTF.zip'
+FONT_SET = f'{DOWNLOADS}/moon-uniform-otf.zip'
+
+# The address each download had before #121, and the file now served at the new one.
+OLD_DOWNLOADS = {'fonts/MoonUniform-OTF.zip': FONT_SET}
+OLD_SHEETS = 'sheets'
 
 
 @pass_context
@@ -1252,6 +1261,43 @@ def write_sitemap(out_dir):
     print(f'wrote {path} ({len(PAGES)} pages)')
 
 
+def write_old_downloads(out_dir):
+    """Writes each download again at the address it had before #121, so an old link still works.
+    GitHub Pages cannot answer a 301, and a PDF or a zip cannot carry a refresh as a page can."""
+    for old, new in OLD_DOWNLOADS.items():
+        os.makedirs(os.path.dirname(os.path.join(out_dir, old)), exist_ok=True)
+        shutil.copyfile(os.path.join(out_dir, new), os.path.join(out_dir, old))
+    sheets_dir = os.path.join(out_dir, SHEETS)
+    names = [n for n in sorted(os.listdir(sheets_dir)) if SHEET_NAME.match(n)]
+    os.makedirs(os.path.join(out_dir, OLD_SHEETS), exist_ok=True)
+    for name in names:
+        shutil.copyfile(os.path.join(sheets_dir, name), os.path.join(out_dir, OLD_SHEETS, name))
+    print(f'wrote {len(OLD_DOWNLOADS) + len(names)} downloads at their old addresses')
+
+
+# RFC 9116: how to report a security problem, at the path the site path template names (#121).
+# Expires stays under the RFC's one year, and every deploy writes it again.
+SECURITY_TXT = '.well-known/security.txt'
+SECURITY_DAYS = 364
+
+
+def security_txt(now):
+    expires = (now + datetime.timedelta(days=SECURITY_DAYS)).replace(microsecond=0)
+    return (f'Contact: mailto:{md.EMAIL}\n'
+            f'Expires: {expires.strftime("%Y-%m-%dT%H:%M:%SZ")}\n'
+            f'Policy: {md.REPOSITORY}/security/policy\n'
+            'Preferred-Languages: en\n'
+            f'Canonical: {md.SITE_URL}{SECURITY_TXT}\n')
+
+
+def write_security_txt(out_dir):
+    path = os.path.join(out_dir, SECURITY_TXT)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(security_txt(datetime.datetime.now(datetime.timezone.utc)))
+    print(f'wrote {path}')
+
+
 def write_robots(out_dir):
     """Everything is public and indexable; the file exists to point at the sitemap and to stop a
     crawler guessing that something here is off limits."""
@@ -1364,6 +1410,8 @@ def main():
     copy_assets(template_dir, out_dir)
     write_sitemap(out_dir)
     write_robots(out_dir)
+    write_security_txt(out_dir)
+    write_old_downloads(out_dir)
 
 
 if __name__ == '__main__':
