@@ -31,4 +31,9 @@ jobs:
           # A venv, so the audit tool stays out of the runner's system Python.
           python3 -m venv "$RUNNER_TEMP/pip-audit"
           "$RUNNER_TEMP/pip-audit/bin/pip" install --quiet pip-audit==2.9.0
-          "$RUNNER_TEMP/pip-audit/bin/python" -m pip_audit --strict -r requirements.txt
+          # The two ignored advisories are in protobuf 3.20.3. fontbakery[googlefonts] 1.1.0, the
+          # newest release, requires protobuf<4, and the fixes start at 4.25.8, so no update exists.
+          # protobuf runs only in the build chain, never in a font or the site. Remove both flags
+          # when fontbakery accepts a fixed protobuf (owner, 2026-12-09, #120).
+          "$RUNNER_TEMP/pip-audit/bin/python" -m pip_audit --strict -r requirements.txt \
+            --ignore-vuln PYSEC-2026-1805 --ignore-vuln PYSEC-2026-1806
