@@ -559,24 +559,22 @@ def _figure(calls):
 for _digit, _calls in FIGURES_1880.items():
     glyph(f'{_digit}.fig')(_figure(_calls))
 
-# ss05: Moonwriter forms (fakoo Img04): letters traced in the writing square of the Possum Moonwriter,
-# so angles become "diagonal + one straight side" and C/D become three-quarter circles.
+# ss05: Moonwriter forms, from the Possum Moon-Writer User's Handbook (draft, #119): letters traced in the
+# writing square, so angles become "diagonal + one straight side" and C/D become three-quarter circles.
+# B, J, F and G have no entry: the handbook draws them as the default glyphs.
+MOONWRITER_LETTERS = 'ACDKPQUVWX'
 @glyph('moonA.mw')
-def _(s): s.poly([(X0, Y0), (X1, Y1), (X1, 450)])
-@glyph('moonB.mw')
-def _(s): s.seg((X0, Y1), (X0, YM), cap2=False); s.arc((XM, YM), 350, 180, 360, cap0=False, cap1=False); s.joint((X0, YM)); s.seg((X1, YM), (X1, 480), cap1=False); s.joint((X1, YM))
+def _(s): s.poly([(X0, Y0), (X1, Y1), (X1, Y0)])
 @glyph('moonC.mw')
 def _(s): s.arc((XM, YM), 350, 45, 315)
 @glyph('moonD.mw')
 def _(s): s.arc((XM, YM), 350, -135, 135)
-@glyph('moonF.mw')
-def _(s): s.seg((X0, Y0), (X0, YM), cap2=False); s.arc((XM, YM), 350, 0, 180, cap0=False, cap1=False); s.joint((X0, YM)); s.seg((X1, YM), (X1, 250), cap1=False); s.joint((X1, YM))
-@glyph('moonG.mw')
-def _(s): s.seg((X1, Y0), (X1, YM), cap2=False); s.arc((XM, YM), 350, 0, 180, cap0=False, cap1=False); s.joint((X1, YM)); s.seg((X0, YM), (X0, 250), cap1=False); s.joint((X0, YM))
-@glyph('moonJ.mw')
-def _(s): s.seg((X1, Y1), (X1, YM), cap2=False); s.arc((XM, YM), 350, 180, 360, cap0=False, cap1=False); s.joint((X1, YM)); s.seg((X0, YM), (X0, 480), cap1=False); s.joint((X0, YM))
 @glyph('moonK.mw')
 def _(s): s.seg((X0, Y1), (X1, Y1), cap1=False); s.seg((X0, Y1), (X1, Y0), cap1=False); s.joint((X0, Y1))
+@glyph('moonP.mw')                          # centre, bottom left corner, bottom right corner
+def _(s): s.poly([(XM, YM), (X0, Y0), (X1, Y0)])
+@glyph('moonQ.mw')                          # the reverse of P
+def _(s): s.poly([(XM, YM), (X1, Y0), (X0, Y0)])
 @glyph('moonU.mw')
 def _(s): s.seg((X0, Y1), (X0, YM), cap2=False); s.arc((XM, YM), 350, 180, 360, cap0=False, cap1=False); s.seg((X1, YM), (X1, Y1), cap1=False); s.joint((X0, YM)); s.joint((X1, YM))
 @glyph('moonV.mw')
@@ -650,7 +648,7 @@ for _w in COMPOUNDABLE:                                             # know + suf
 # change "A" but not the A inside "about" (review F10), so every composite containing an affected
 # letter gets its own variant and the feature substitutes the composite as a whole.
 SS_VARIANTS = {
-    '.mw': {f'moon{c}': f'moon{c}.mw' for c in 'ABCDFGJKUVWX'} | {'moonH': 'moonH.ring'},
+    '.mw': {f'moon{c}': f'moon{c}.mw' for c in MOONWRITER_LETTERS} | {'moonH': 'moonH.ring'},
     '.h1877': {'moonH': 'moonH.dot1877'},
 }
 

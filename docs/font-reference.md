@@ -171,7 +171,7 @@ describe pictorial features and are 0, "any" (owner, 2026-12-02,
 
 | `ss03` | H as a plain ring (fakoo, 1927 key, old poster), also in digit 8 | alternate |
 | `ss04` | Quotation marks as two high dots (Everson 1BEEA, conjectured) | alternate |
-| `ss05` | Moonwriter forms: letters as traced in the Possum Moonwriter writing square (A/V/K/X with one straight side, C/D as three-quarter circles, arcs with straight legs). Two layers of certainty — see below | alternate |
+| `ss05` | Moonwriter forms: letters as traced in the Possum Moonwriter writing square, from the machine's handbook (A/V/K/X with one straight side, C/D as three-quarter circles, P/Q from the centre to a bottom corner, U/W with straight legs) — see below | alternate |
 | `ss06` | H as a solid dot, the form of the 1877 "Specimens" sheet (historical use only: at this size a solid dot is hard to tell from the comma) | alternate |
 | `ss07` | Arabic figures, used 1880–1937 (*The Moon System*, 1962, p. 8): embossed line forms with an open-topped 4, a 7 without a crossbar and a plain circle for 0. Reconstructed from the photographed plate, not traced. The numeral sign is kept on the first digit of a run — see below | alternate |
 
@@ -187,19 +187,21 @@ Each stylistic set reaches the letters **inside** composites too, not only isola
 example, under `ss05` the A in `about` is a Moonwriter A, and under `ss06` the H inside digit 8 is the
 1877 H.
 
-**`ss05` carries two different levels of confidence, and they must not be conflated.** The
-*principle* is attested: the Moonwriter was a machine on which the user traced each letter freehand
-inside a writing square. RNIB's 2008 review confirms it "required drawing the Moon letters freehand
-onto a plate" (McCall and Stone, 1992). Letters constrained by that square are geometrically
-different from printed Moon, which is why the set exists.
+**`ss05` follows the machine's handbook.** The Moonwriter was a machine on which the user traced
+each letter freehand inside a writing square. RNIB's 2008 review confirms it "required drawing the
+Moon letters freehand onto a plate" (McCall and Stone, 1992). Letters constrained by that square are
+geometrically different from printed Moon, which is why the set exists.
 
-The *exact outlines* are reconstructions from secondary diagrams and descriptions. They stay unverified until the Possum handbook is read
-([#6](https://github.com/martonpaulo/moon-uniform/issues/6)). The open points are whether A/V/K/X
-really use one orthogonal side plus a diagonal, and how far C and D close. The arc-plus-leg
-treatment of B/J/F/G/U/W is open too.
+The draft *User's Handbook* (Hill and Tobin, Possum Controls Limited with the RNIB; courtesy of The
+Dot Experience at the American Printing House for the Blind, accession 1992.359), read on
+2026-12-08, gives the stroke order of every letter and the letters on embossed sheets
+([#119](https://github.com/martonpaulo/moon-uniform/issues/119)). It confirms C, D, K, V, X, U, W
+and H as the first reconstruction drew them. It corrects A, whose right side reaches the baseline.
+It draws B, J, F and G as the default glyphs, so `ss05` leaves them alone. It adds P and Q, from the
+centre down a diagonal and along the bottom edge. The handbook says its shapes differ slightly from
+RNIB's printed Moon; [`catalogue.md`](catalogue.md) §2b lists each letter.
 
-`tests/regression.py` freezes the current sequence so it cannot drift by accident. That is a guard,
-not evidence.
+`tests/regression.py` freezes the sequence so it cannot drift by accident.
 
 **What the machine's pad shows (direct evidence, 2026-12-01).** APH's video of the surviving machine
 (accession 1992.359, [YouTube `Vz7FKBDCEQI`](https://www.youtube.com/watch?v=Vz7FKBDCEQI), 1:36–1:50)
@@ -209,10 +211,9 @@ circle. The director calls them dots the writer memorised and moved the finger r
 patent (US 4,559,706) says the grooves guide "vertical, horizontal or diagonal strokes, or arcuate
 curves".
 
-So the pad holds every part the reconstruction uses: one circle for the arcs, the diagonals, and
+So the pad holds every part `ss05` uses: one circle for the arcs, the diagonals, and
 the square's sides for any orthogonal stroke. That last point is an inference: the
-video shows no orthogonal groove. Neither source shows a single letter traced, so this confirms the
-geometry `ss05` draws from and no individual outline.
+video shows no orthogonal groove. Neither source shows a single letter traced; the handbook does.
 
 Levels, from the most contracted: **Grade 2** (default) → **1927 style** (`"calt" 0`; what *The Moon Magazine* of 1927
 actually used: digraphs, THE, AND and four suffix signs, no word signs) → **Grade 1** (`"calt" 0, "clig" 0`) →

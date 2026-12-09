@@ -82,7 +82,8 @@ was read and what it settled is recorded in [`sources.md`](sources.md).
 | **Moon, *Light for the Blind*** (1873, 1877; public domain) | The origin of the system, the 1877 chart and the language specimens | The count of basic shapes (§2), the language adaptations (§8) |
 | **Moon, *A Simplified Alphabet for the use of the Blind*** (embossed sheet, 104 Queen's Road, Brighton; copy at the Library Company of Philadelphia, photographed in Fulas 2021) | The letters, the classified alphabet in eight groups, the even/odd numerals, and a block of printed instructions | The reading direction and guide brackets (§4), the suffix rule (§5b), the Holy-name initials (§5c), the full stop and short stop (§4) |
 | ***The Moon System*** (Regency Press, Brighton, 1962; RNIB manual page and numeral plate, photographed in Fulas 2021) | The eight base signs with their names, and the three dated numeral systems | The base-sign names of §2 and the whole of §3 |
-| **fakoo.de** (chart, verbal description, Moonwriter guide) | A German reading of every sign, and the letters as traced on a Moonwriter | The shape descriptions of §2, the Moonwriter forms of §2b, and the `;` decision (§11b) |
+| **fakoo.de** (chart, verbal description, Moonwriter guide) | A German reading of every sign, and the letters as traced on a Moonwriter | The shape descriptions of §2, the first reconstruction of the Moonwriter forms of §2b, and the `;` decision (§11b) |
+| **Hill and Tobin, Possum Moon-Writer *User's Handbook*** (draft, Possum Controls Limited with the RNIB, c. 1986; courtesy of The Dot Experience at the American Printing House for the Blind, accession 1992.359) | The stroke order of every letter in words, each letter enlarged in the writing square, and each letter as the machine produces it | The Moonwriter forms of §2b ([#119](https://github.com/martonpaulo/moon-uniform/issues/119)) |
 | **Wikimedia Commons** and **Wikipedia** | A vector chart, the punctuation category, numeral tables | The variant punctuation of §11b and a second reading of the numerals (§3) |
 | **RNIB MOON font** (1998, freeware non-commercial) | 84 glyphs and a keyboard convention | The key map of §6. Its outlines were never used |
 | **Duxbury**, **TSBVI**, **Newcastle Vision Support** | How Moon is transcribed and produced today | §5f, §9 and the production notes |
@@ -163,24 +164,31 @@ Counts of the basic shapes disagree, and each count belongs to its source:
   `[caplv3]` (indicate). The bundled help refers those exceptional cases to §3.4 of the RNIB
   manual. No source in this project shows the indicator's **shape**, so the font has no capital sign.
 
-### 2b. The Moonwriter shapes (the Moonwriter guide) differ from the charts
+### 2b. The Moonwriter shapes (the Possum handbook) differ from the charts
 
 On the Moonwriter (Possum machine, 1986) the user traces the letter with a finger inside a **writing
-square**. Its four edges, two diagonals and inscribed circle are guides, so the shapes in the
-Moonwriter guide depart from the printed charts:
+square**. Its four edges, two diagonals and inscribed circle are guides, so the Moonwriter shapes
+depart from the printed charts. The source is the machine's draft *User's Handbook* (Eileen Hill and
+Michael J. Tobin, Possum Controls Limited with the RNIB), which gives the stroke order of each letter
+in words (pages 5 to 13) and the letter on embossed sheets. It replaces the first reconstruction
+from the fakoo.de guide ([#119](https://github.com/martonpaulo/moon-uniform/issues/119)). The machine
+writes left to right only, 20 characters to a line, and the handbook itself says its shapes differ
+slightly from RNIB's printed Moon. Its four Grade 1 contractions (two dots, then G, T, N or S) agree
+with §5.
 
-| Letter | Printed charts | Moonwriter (the Moonwriter guide) |
+| Letter | Printed charts | Moonwriter (the Possum handbook) |
 |---|---|---|
-| A | symmetric Λ | **diagonal** from bottom-left to top-right + short leg down at the right |
+| A | symmetric Λ | **diagonal** from bottom-left to top-right + the **right side** down to the bottom-right corner |
 | V | symmetric V | **left side vertical** + diagonal from bottom-left to top-right |
 | K | symmetric < | **top edge** + diagonal from top-left to bottom-right |
 | X | symmetric > | diagonal from top-left to bottom-right + **bottom edge** |
 | C, D | semicircles | **three-quarter circles** |
-| B, J | curved hook | **U** with the vertical side (B right, J left) |
-| F, G | curved stick | top arc + **vertical side** (F left, G right) |
+| P | bar with a short hook | from the **centre** down the diagonal to the bottom-left corner + the **bottom edge** |
+| Q | bar with a short hook | the reverse of P: centre, bottom-right corner, bottom edge |
 | U, W | semicircles | arc + **two straight legs** |
 | H | ring / ◐ | small ring |
-| P, Q, E, L, M, Y, N, O, R, S, T, I, Z | same | same |
+| B, J, F, G | curved hook | same: one side to the dot and a half circle (B straight side on the left, J on the right), or a half circle and a side (F, G) |
+| E, L, M, Y, N, O, R, S, T, I, Z | same | same |
 
 The identity of a Moon letter lies in its **topology** (how many strokes and where they meet), not in exact symmetry.
 
@@ -650,7 +658,7 @@ and W into WH.
 | Fonts named "Moon Type"/"Moon Typeface" (Befonts, dafont…) | — | — | **unrelated** decorative fonts |
 
 ### Hardware / production
-- Moon Writer (Possum, 1986, see the Moonwriter guide)
+- Moon Writer (Possum, 1986, see §2b and its handbook)
 - Moon Frame (stylus on plastic)
 - lead type (from 1923; 14 + 12 types)
 - braille embossers in "Dotty Moon": Enabling Technologies, ViewPlus Tiger, Index + Braille Maker
@@ -735,8 +743,9 @@ Sept 2026. Use the Wayback Machine. bsblind.co.uk and scip.org.uk are dead.
 |---|---|---|---|
 | **H** | solid dot (1877 Fig. 2) | thick ring (1877 Fig. 1, 1927, the poster, fakoo, Newcastle) | half-filled circle ◐ (RNIB, font, the unattributed list, Everson) |
 | **A V K X** | symmetric angles (all charts) | diagonal + one straight side (Moonwriter) | — |
+| **P Q** | bar with a short hook (all charts) | centre to a bottom corner + bottom edge (Moonwriter) | — |
 | **C D** | semicircles | three-quarter circles (Moonwriter) | — |
-| **B J F G** | curved hook | arc + straight side (Moonwriter) | shorter, more angular hook in the 1877 embossed types |
+| **B J F G** | curved hook (all charts, and the Moonwriter) | — | shorter, more angular hook in the 1877 embossed types |
 | **U W** | semicircles | arc + straight legs (Moonwriter) | — |
 | **and** | angular Ƨ, long bars (RNIB font, Newcastle) | Ƨ with short bars / steep diagonal (1877, 1927) | pixelated Ƨ (Commons PNG) |
 | **the** | ∸ dot above bar (all) | 1927 labelled "TH, THE"; fakoo "TH(E)" | — |
@@ -930,8 +939,9 @@ Recorded here so they are not lost, and marked for what they are: leads, not fin
   direct route to a complete Armenian alphabet than inferring one from shapes.
 - The 1877 specimens include **Ningbo and Hindustani**, so "no Moon source covers those scripts" is
   too broad a statement: there are romanised adaptations whose conventions would have to be studied.
-- The APH Museum holds a **Possum Moonwriter with a draft user handbook**, which would validate the
-  `ss05` forms and the stroke order behind them.
+- ~~The APH Museum holds a **Possum Moonwriter with a draft user handbook**, which would validate the
+  `ss05` forms~~. **Obtained 2026-12-08 and read**: `ss05` follows it (§2b,
+  [#119](https://github.com/martonpaulo/moon-uniform/issues/119)).
 - A dedicated **Moon type generator** exists on GitHub (`bloo-berries/Moon-Type-Generator`), which
   corrects this catalogue's earlier claim that none did. It uses approximate Unicode characters
   rather than a font.

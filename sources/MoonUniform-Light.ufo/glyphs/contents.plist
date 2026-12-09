@@ -32,8 +32,6 @@
     <string>at.mw.glif</string>
     <key>but.hy</key>
     <string>but.hy.glif</string>
-    <key>but.hy.mw</key>
-    <string>but.hy.mw.glif</string>
     <key>can.hy</key>
     <string>can.hy.glif</string>
     <key>can.hy.mw</key>
@@ -106,6 +104,8 @@
     <string>five.old.glif</string>
     <key>five.pence</key>
     <string>five.pence.glif</string>
+    <key>five.pence.mw</key>
+    <string>five.pence.mw.glif</string>
     <key>five.sm</key>
     <string>five.sm.glif</string>
     <key>four</key>
@@ -130,12 +130,8 @@
     <string>four.sm.glif</string>
     <key>from.hy</key>
     <string>from.hy.glif</string>
-    <key>from.hy.mw</key>
-    <string>from.hy.mw.glif</string>
     <key>go.hy</key>
     <string>go.hy.glif</string>
-    <key>go.hy.mw</key>
-    <string>go.hy.mw.glif</string>
     <key>good</key>
     <string>good.glif</string>
     <key>good.mw</key>
@@ -148,16 +144,12 @@
     <string>have.hy.mw.glif</string>
     <key>ij</key>
     <string>ij.glif</string>
-    <key>ij.mw</key>
-    <string>ij.mw.glif</string>
     <key>it.hy</key>
     <string>it.hy.glif</string>
     <key>it.hy.mw</key>
     <string>it.hy.mw.glif</string>
     <key>just.hy</key>
     <string>just.hy.glif</string>
-    <key>just.hy.mw</key>
-    <string>just.hy.mw.glif</string>
     <key>know.hy</key>
     <string>know.hy.glif</string>
     <key>know.hy.mw</key>
@@ -202,18 +194,10 @@
     <string>moonB_.glif</string>
     <key>moonB.fina</key>
     <string>moonB_.fina.glif</string>
-    <key>moonB.fina.mw</key>
-    <string>moonB_.fina.mw.glif</string>
     <key>moonB.init</key>
     <string>moonB_.init.glif</string>
-    <key>moonB.init.mw</key>
-    <string>moonB_.init.mw.glif</string>
     <key>moonB.medi</key>
     <string>moonB_.medi.glif</string>
-    <key>moonB.medi.mw</key>
-    <string>moonB_.medi.mw.glif</string>
-    <key>moonB.mw</key>
-    <string>moonB_.mw.glif</string>
     <key>moonC</key>
     <string>moonC_.glif</string>
     <key>moonC.fina</key>
@@ -274,36 +258,20 @@
     <string>moonF_.glif</string>
     <key>moonF.fina</key>
     <string>moonF_.fina.glif</string>
-    <key>moonF.fina.mw</key>
-    <string>moonF_.fina.mw.glif</string>
     <key>moonF.init</key>
     <string>moonF_.init.glif</string>
-    <key>moonF.init.mw</key>
-    <string>moonF_.init.mw.glif</string>
     <key>moonF.medi</key>
     <string>moonF_.medi.glif</string>
-    <key>moonF.medi.mw</key>
-    <string>moonF_.medi.mw.glif</string>
-    <key>moonF.mw</key>
-    <string>moonF_.mw.glif</string>
     <key>moonFullStop</key>
     <string>moonF_ullS_top.glif</string>
     <key>moonG</key>
     <string>moonG_.glif</string>
     <key>moonG.fina</key>
     <string>moonG_.fina.glif</string>
-    <key>moonG.fina.mw</key>
-    <string>moonG_.fina.mw.glif</string>
     <key>moonG.init</key>
     <string>moonG_.init.glif</string>
-    <key>moonG.init.mw</key>
-    <string>moonG_.init.mw.glif</string>
     <key>moonG.medi</key>
     <string>moonG_.medi.glif</string>
-    <key>moonG.medi.mw</key>
-    <string>moonG_.medi.mw.glif</string>
-    <key>moonG.mw</key>
-    <string>moonG_.mw.glif</string>
     <key>moonGcircumflex</key>
     <string>moonG_circumflex.glif</string>
     <key>moonGuideBottomLeft</key>
@@ -354,18 +322,10 @@
     <string>moonJ_.glif</string>
     <key>moonJ.fina</key>
     <string>moonJ_.fina.glif</string>
-    <key>moonJ.fina.mw</key>
-    <string>moonJ_.fina.mw.glif</string>
     <key>moonJ.init</key>
     <string>moonJ_.init.glif</string>
-    <key>moonJ.init.mw</key>
-    <string>moonJ_.init.mw.glif</string>
     <key>moonJ.medi</key>
     <string>moonJ_.medi.glif</string>
-    <key>moonJ.medi.mw</key>
-    <string>moonJ_.medi.mw.glif</string>
-    <key>moonJ.mw</key>
-    <string>moonJ_.mw.glif</string>
     <key>moonJcircumflex</key>
     <string>moonJ_circumflex.glif</string>
     <key>moonK</key>
@@ -424,10 +384,18 @@
     <string>moonP_.glif</string>
     <key>moonP.fina</key>
     <string>moonP_.fina.glif</string>
+    <key>moonP.fina.mw</key>
+    <string>moonP_.fina.mw.glif</string>
     <key>moonP.init</key>
     <string>moonP_.init.glif</string>
+    <key>moonP.init.mw</key>
+    <string>moonP_.init.mw.glif</string>
     <key>moonP.medi</key>
     <string>moonP_.medi.glif</string>
+    <key>moonP.medi.mw</key>
+    <string>moonP_.medi.mw.glif</string>
+    <key>moonP.mw</key>
+    <string>moonP_.mw.glif</string>
     <key>moonParenLeft</key>
     <string>moonP_arenL_eft.glif</string>
     <key>moonParenRight</key>
@@ -438,10 +406,18 @@
     <string>moonQ_.glif</string>
     <key>moonQ.fina</key>
     <string>moonQ_.fina.glif</string>
+    <key>moonQ.fina.mw</key>
+    <string>moonQ_.fina.mw.glif</string>
     <key>moonQ.init</key>
     <string>moonQ_.init.glif</string>
+    <key>moonQ.init.mw</key>
+    <string>moonQ_.init.mw.glif</string>
     <key>moonQ.medi</key>
     <string>moonQ_.medi.glif</string>
+    <key>moonQ.medi.mw</key>
+    <string>moonQ_.medi.mw.glif</string>
+    <key>moonQ.mw</key>
+    <string>moonQ_.mw.glif</string>
     <key>moonQuestion</key>
     <string>moonQ_uestion.glif</string>
     <key>moonQuotation</key>
@@ -574,8 +550,6 @@
     <string>necessary.mw.glif</string>
     <key>ng</key>
     <string>ng.glif</string>
-    <key>ng.mw</key>
-    <string>ng.mw.glif</string>
     <key>nine</key>
     <string>nine.glif</string>
     <key>nine.fig</key>
@@ -588,6 +562,8 @@
     <string>nine.old.glif</string>
     <key>nine.pence</key>
     <string>nine.pence.glif</string>
+    <key>nine.pence.mw</key>
+    <string>nine.pence.mw.glif</string>
     <key>nine.sm</key>
     <string>nine.sm.glif</string>
     <key>not.hy</key>
@@ -626,10 +602,14 @@
     <string>onequarter.mw.glif</string>
     <key>people.hy</key>
     <string>people.hy.glif</string>
+    <key>people.hy.mw</key>
+    <string>people.hy.mw.glif</string>
     <key>plusminus</key>
     <string>plusminus.glif</string>
     <key>quite.hy</key>
     <string>quite.hy.glif</string>
+    <key>quite.hy.mw</key>
+    <string>quite.hy.mw.glif</string>
     <key>quotedbl</key>
     <string>quotedbl.glif</string>
     <key>quotedbl.close</key>
@@ -646,14 +626,10 @@
     <string>seven.glif</string>
     <key>seven.fig</key>
     <string>seven.fig.glif</string>
-    <key>seven.mw</key>
-    <string>seven.mw.glif</string>
     <key>seven.num</key>
     <string>seven.num.glif</string>
     <key>seven.num.fig</key>
     <string>seven.num.fig.glif</string>
-    <key>seven.num.mw</key>
-    <string>seven.num.mw.glif</string>
     <key>seven.old</key>
     <string>seven.old.glif</string>
     <key>seven.pence</key>
@@ -672,14 +648,10 @@
     <string>six.glif</string>
     <key>six.fig</key>
     <string>six.fig.glif</string>
-    <key>six.mw</key>
-    <string>six.mw.glif</string>
     <key>six.num</key>
     <string>six.num.glif</string>
     <key>six.num.fig</key>
     <string>six.num.fig.glif</string>
-    <key>six.num.mw</key>
-    <string>six.num.mw.glif</string>
     <key>six.old</key>
     <string>six.old.glif</string>
     <key>six.pence</key>
@@ -702,8 +674,6 @@
     <string>suf_ful.glif</string>
     <key>suf_ing</key>
     <string>suf_ing.glif</string>
-    <key>suf_ing.mw</key>
-    <string>suf_ing.mw.glif</string>
     <key>suf_ity</key>
     <string>suf_ity.glif</string>
     <key>suf_ment</key>
@@ -748,14 +718,10 @@
     <string>two.glif</string>
     <key>two.fig</key>
     <string>two.fig.glif</string>
-    <key>two.mw</key>
-    <string>two.mw.glif</string>
     <key>two.num</key>
     <string>two.num.glif</string>
     <key>two.num.fig</key>
     <string>two.num.fig.glif</string>
-    <key>two.num.mw</key>
-    <string>two.num.mw.glif</string>
     <key>two.old</key>
     <string>two.old.glif</string>
     <key>two.pence</key>
@@ -792,14 +758,10 @@
     <string>zero.glif</string>
     <key>zero.fig</key>
     <string>zero.fig.glif</string>
-    <key>zero.mw</key>
-    <string>zero.mw.glif</string>
     <key>zero.num</key>
     <string>zero.num.glif</string>
     <key>zero.num.fig</key>
     <string>zero.num.fig.glif</string>
-    <key>zero.num.mw</key>
-    <string>zero.num.mw.glif</string>
     <key>zero.old</key>
     <string>zero.old.glif</string>
     <key>zero.pence</key>

@@ -266,7 +266,7 @@ def main(out_path):
     A("} SS04_QUOTES;")
     A("")
     A("lookup SS05_MOONWRITER {")
-    for l in 'ABCDFGJKUVWX':
+    for l in bm.MOONWRITER_LETTERS:
         A(f"    sub moon{l} by moon{l}.mw;")
     A("    sub moonH by moonH.ring;")
     A("    # composites carry their letters inside one outline, so they are substituted as a whole")

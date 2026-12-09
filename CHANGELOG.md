@@ -1,5 +1,21 @@
 # Changelog — Moon Uniform
 
+## Unreleased
+
+The `ss05` Moonwriter forms follow the Possum Moon-Writer *User's Handbook*, the first primary
+source for them ([#119](https://github.com/martonpaulo/moon-uniform/issues/119)).
+
+### Added
+- `ss05` draws P and Q as the handbook does: from the centre down a diagonal to a bottom corner,
+  then along the bottom edge. Composites that hold P or Q get their `ss05` variant too.
+
+### Changed
+- `ss05` A: the right side now reaches the baseline.
+- `ss05` no longer changes B, J, F or G: the handbook draws them as the default glyphs. Their four
+  `.mw` glyphs and the composite variants that existed only for them are gone.
+- The documentation cites the handbook (courtesy of The Dot Experience at the American Printing
+  House for the Blind, accession 1992.359), and the specimen site's `ss05` sample shows P and Q.
+
 ## 2.0 — 2026-12-05
 
 Changes that meet the Google Fonts requirements

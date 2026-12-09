@@ -89,6 +89,8 @@ CASES = [
      "moonK moonN moonO moonW moonL moonE moonD moonG moonE moonA moonB moonL moonE"),
     # --- F10: a stylistic set reaches the letters inside a composite, not only isolated ones
     ("about A", "en", {"ss05": True}, "about.mw space moonA.mw"),
+    # --- #119: the Possum handbook's forms: P and Q gain one, B J F G keep the default glyph
+    ("PQ BJFG", "en", {"ss05": True}, "moonP.mw moonQ.mw space moonB moonJ moonF moonG"),
     ("8 have", "en", {"ss06": True}, "eight.num.h1877 space moonH.dot1877"),
     # --- stylistic sets
     ("8 hats", "en", {"ss03": True}, "eight.num.ring space moonH.ring moonA moonT moonS"),

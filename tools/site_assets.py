@@ -1014,9 +1014,9 @@ STYLISTIC_SETS = [
      'The 1927 key, fakoo and an old poster draw H as a ring'),
     ('ss04', 'Quotation marks as two high dots', 'he said "hello"',
      'Everson\'s proposed sign, a guess that no printed page confirms'),
-    ('ss05', 'Moonwriter letter forms', 'ACDKVX',
-     'Rebuilt from descriptions of the Moonwriter writing square. The outlines are not yet checked '
-     'against the machine\'s handbook'),
+    ('ss05', 'Moonwriter letter forms', 'ACDKPQ',
+     'Drawn from the Possum Moon-Writer User\'s Handbook, which shows each letter as the machine '
+     'writes it in its square'),
     ('ss06', 'H as a solid dot, from the 1877 sheet', 'HEAVEN',
      'From the 1877 Specimens sheet. For historical use only: a solid dot is hard to tell from the comma'),
     ('ss07', 'Arabic figures, used 1880–1937', '1847',
@@ -1043,7 +1043,7 @@ SPECIMEN_CARDS = [
     ('Letter by letter', COMPARE_TEXT, PLAIN),
     ('Grade 2 short forms', COMPARE_TEXT, ''),
     ('ss01: star numerals', '1847', 'ss01'),
-    ('ss05: Moonwriter forms', 'ACDKVX', 'ss05'),
+    ('ss05: Moonwriter forms', 'ACDKPQ', 'ss05'),
 ]
 
 
@@ -1195,7 +1195,7 @@ CASES = [
     ('ss03 H as a ring', 'have 8 hats', 'en', 'ss03'),
     ('ss04 quotes as high dots', 'he said "hello"', 'en', 'ss04'),
     # Moonwriter forms reach the letters inside a short form too: the A of "about" (#98).
-    ('ss05 Moonwriter forms', 'ACDKVX about', 'en', 'ss05'),
+    ('ss05 Moonwriter forms', 'ACDKPQ about', 'en', 'ss05'),
     ('ss06 H as the 1877 dot', 'HEAVEN heather', 'en', 'ss06'),
     ('ss07 Arabic figures, 1880-1937', '1234567890', 'en', 'ss07'),
 ]
