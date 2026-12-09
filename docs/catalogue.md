@@ -287,6 +287,14 @@ of the period did ([`font-reference.md`](font-reference.md#features)).
 | Equals (conjectured) | 3 dots (2 above, 1 below right) | Everson p. 7 | U+1BEEE | `=` |
 | Guide brackets (boustrophedon) | top/bottom halves of large parentheses joining the end of a line to the next | Everson pp. 6–7 and fig. 4; **Moon's own sheet**: "the brackets guide the finger from line to line" | U+1BEFC–1BEFF | — |
 
+Position of the question sign: the sources above give its shape only. In Letterform Archive's
+*Moon Type* booklet ([its text](letterform-archive-moon-type.md)) the sign stands **before** the
+question, and the sentence ends with a full stop. It does so four times, at the question's first
+word: page 3, line 7 («What did it matter…»); page 6, line 8 («could he keep it on a point of
+morals»); page 7, line 7 («How could John…»); page 8, line 9 («What had his public duty…»). Pages 9
+to 12 hold no other question. This is the practice of one source, not a general rule, and the font
+does not change ([#117](https://github.com/martonpaulo/moon-uniform/issues/117)).
+
 Reading direction: until c. 1990 books were boustrophedon (line 1 left→right, line 2 right→left, glyphs not
 mirrored, guide brackets at the ends). The RNIB standardised left→right in 1990. Moon states the rule
 and its reason on his own alphabet sheet: "The first line of reading is read from left to right, and
