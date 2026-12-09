@@ -2,7 +2,9 @@
 
 **Research date:** 2026-12-04
 **Issue:** [#116](https://github.com/martonpaulo/moon-uniform/issues/116)
-**Status:** all 12 pages transcribed. Uncertain readings are marked `[?]`.
+**Status:** superseded on 2026-12-09. This note keeps the first reading, which has known errors.
+The corrected text, read a second time from the photographs, is in
+[`../letterform-archive-moon-type.md`](../letterform-archive-moon-type.md).
 
 ## The item
 
@@ -11,8 +13,6 @@
   <https://oa.letterformarchive.org/item?workID=lfa_uk_0040>.
 - **Physical facts, from the record:** staple-bound, 12 deeply embossed pages on brown paper,
   28 × 36 cm, date unknown, 15 photographs.
-- **Why it was read:** the archive's curator asked whether the project could give the English text.
-  The owner agreed on 2026-12-03.
 - **Rights:** the photographs are © Letterform Archive. None of them, and no crop of them, is in
   this repository. This note holds only the project's own reading. Each page is cited by its
   photograph number in the record (`lfa_uk_0040_002` and so on).

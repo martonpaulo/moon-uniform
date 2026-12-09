@@ -111,7 +111,8 @@ pages for the chart images.
 Read from photographs: Letterform Archive's *Moon Type* booklet,
 [Online Archive record `lfa_uk_0040`](https://oa.letterformarchive.org/item?workID=lfa_uk_0040),
 a Moon retelling of Trollope's *The Warden*. The photographs are © Letterform Archive and are not
-redistributed. Only this project's transcription is kept, in
+redistributed. Only this project's transcription is kept: the corrected text in
+[`letterform-archive-moon-type.md`](letterform-archive-moon-type.md), and the first reading in
 [`research/letterform-archive-moon-type.md`](research/letterform-archive-moon-type.md).
 
 Seen only as search results, and used only where the snippet was enough:
