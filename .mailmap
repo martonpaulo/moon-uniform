@@ -1,0 +1,4 @@
+# Commits made before #112 carry the account's personal address. The owner kept that history
+# (no rewrite, Inbox D19 A, 2026-12-03), so git log and git shortlog show the contact address instead.
+# tests/commit_addresses.py refuses a new commit whose own address is not an allowed one.
+<info@martonpaulo.com> <martonpss@gmail.com>

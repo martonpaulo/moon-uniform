@@ -29,7 +29,8 @@
 - Copyright: 2026 Marton Paulo
 - Contact address: `info@martonpaulo.com`. It is the only address this repository may carry — in
   `AUTHORS.txt`, `CONTRIBUTORS.txt`, font metadata, commit authorship and anywhere else. The personal
-  address of the account belongs nowhere in the tree or the history.
+  address of the account belongs nowhere else: `.mailmap` maps the older commits that carry it to the
+  contact address, and `tests/commit_addresses.py` refuses a new one ([#112](https://github.com/martonpaulo/moon-uniform/issues/112)).
 - Development language: English. Code, comments, commits, filenames, tests, configuration and
   documentation are written in English, including the research catalogue.
 - Product copy: English only. The font has no user interface and no localizable strings. The
