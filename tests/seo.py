@@ -157,6 +157,55 @@ def check_built(fail):
         if f'Sitemap: {md.SITE_URL}sitemap.xml' not in robots:
             fail('robots.txt does not point at the sitemap')
 
+    check_security_txt(fail)
+    check_downloads(fail)
+
+
+def check_security_txt(fail):
+    """/.well-known/security.txt names a contact, a policy and an expiry under a year away (RFC 9116),
+    and the deploy uploads it: the Pages upload leaves out a folder whose name starts with a dot
+    unless it is told otherwise (#121)."""
+    import datetime
+    path = os.path.join(BUILD, site.SECURITY_TXT)
+    if not os.path.exists(path):
+        fail(f'no {site.SECURITY_TXT}')
+        return
+    with open(path, encoding='utf-8') as f:
+        fields = dict(line.split(': ', 1) for line in f.read().splitlines() if ': ' in line)
+    for name in ('Contact', 'Expires', 'Policy'):
+        if name not in fields:
+            fail(f'{site.SECURITY_TXT} has no {name}')
+    if fields.get('Contact') != f'mailto:{md.EMAIL}':
+        fail(f'{site.SECURITY_TXT}: Contact is not the contact address')
+    if 'Expires' in fields:
+        expires = datetime.datetime.strptime(fields['Expires'], '%Y-%m-%dT%H:%M:%SZ').replace(
+            tzinfo=datetime.timezone.utc)
+        left = expires - datetime.datetime.now(datetime.timezone.utc)
+        if not datetime.timedelta(0) < left < datetime.timedelta(days=365):
+            fail(f'{site.SECURITY_TXT}: Expires {fields["Expires"]} is not within the next year')
+    with open(os.path.join(ROOT, '.github', 'workflows', 'deploy.yml'), encoding='utf-8') as f:
+        if 'include-hidden-files: true' not in f.read():
+            fail(f'deploy.yml uploads the site without include-hidden-files, so {site.SECURITY_TXT} is left out')
+
+
+def check_downloads(fail):
+    """Each download sits under /downloads/, and its old address still serves the same bytes (#121)."""
+    old = dict(site.OLD_DOWNLOADS)
+    sheets = os.path.join(BUILD, site.SHEETS)
+    for name in sorted(os.listdir(sheets)) if os.path.isdir(sheets) else []:
+        if site.SHEET_NAME.match(name):
+            old[f'{site.OLD_SHEETS}/{name}'] = f'{site.SHEETS}/{name}'
+    for before, now in sorted(old.items()):
+        if not now.startswith(f'{site.DOWNLOADS}/'):
+            fail(f'{now} is a download outside /{site.DOWNLOADS}/')
+        paths = [os.path.join(BUILD, before), os.path.join(BUILD, now)]
+        if not all(os.path.exists(p) for p in paths):
+            fail(f'{before} or {now} is missing from the build')
+            continue
+        with open(paths[0], 'rb') as a, open(paths[1], 'rb') as b:
+            if a.read() != b.read():
+                fail(f'the old address {before} does not serve the same file as {now}')
+
 
 def check_addresses(fail):
     """Every page lives at a folder address. The old .html address survives only as a redirect page,

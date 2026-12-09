@@ -120,7 +120,7 @@ def check_home(site, css, problems):
     # A format that comes only with the release is said so, never a disabled control (#62).
     if 'aria-disabled="true"' in home:
         problems.append('index.html: a disabled control (#62)')
-    if not re.search(r'class="cta" href="(?:fonts/[^"]+\.zip\?v=[0-9a-f]{8}|https?://[^"]+)"', home):
+    if not re.search(r'class="cta" href="(?:downloads/[^"]+\.zip\?v=[0-9a-f]{8}|https?://[^"]+)"', home):
         problems.append('index.html: the download has no primary link to the font set or a release (#62, #86)')
     footer = re.search(r'<footer>(.*?)</footer>', home, flags=re.S)
     for address in re.findall(r'href="([^"]*)"', footer.group(1) if footer else ''):

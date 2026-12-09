@@ -118,7 +118,7 @@ def alphabet_problems(page):
             problems.append(f'alphabet: the {tag} row does not set "{sample}" with and without the set')
     if not re.search(r'class="mn__text[^"]*" lang="ar"', page):
         problems.append('alphabet: no Arabic sample')
-    sheets = re.findall(r'href="((?:\.\./)*sheets/([^"?]+\.pdf))\?v=', page)
+    sheets = re.findall(rf'href="((?:\.\./)*{sa.SHEETS}/([^"?]+\.pdf))\?v=', page)
     if not sheets:
         problems.append('alphabet: no link to a printable sheet')
     for _href, name in sheets:
