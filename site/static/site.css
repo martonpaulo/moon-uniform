@@ -1411,20 +1411,28 @@ kbd {
   font-family: var(--font-mono);
 }
 
-/* The Alphabet page's keyboard map (#94): a key label may wrap, so the sign keeps its size on a
-   phone. */
+/* The Alphabet page's keyboard map (#94): a range of keys («A to Z, a to z») may wrap, so the sign
+   keeps its size on a phone; a list of keys («⎛ ⎝ ⎞ ⎠») stays on one line (#113). */
 .tbl--keys .k {
   min-width: 7ch;
   white-space: normal;
 }
 
-/* On a phone every table fits the screen (#113). A row name wraps between its words. In the
-   keyboard map, the Gives column breaks a long word with a hyphen, and the In Moon column gives way
+.tbl--keys kbd:not(.range) {
+  white-space: nowrap;
+}
+
+/* On a phone every table fits the screen (#113). A row name wraps between its words, and the
+   keyboard map's key column drops its minimum width. In the keyboard map, the Gives column breaks a long word with a hyphen, and the In Moon column gives way
    like any `.tbl .s` sign, down to two signs at the 32 px step, so only the four guide brackets get
    smaller. The rows stay a table, so a screen reader still reads them as one. */
 @media (max-width: 30rem) {
   .tbl .k {
     white-space: normal;
+  }
+
+  .tbl--keys .k {
+    min-width: 0;
   }
 
   .tbl--keys td:not(.fit) {

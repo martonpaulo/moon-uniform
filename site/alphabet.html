@@ -90,7 +90,7 @@
     <tbody>
       {% for keys, text, what, features in KEY_MAP %}
       <tr>
-        <th scope="row" class="k"><kbd>{{ keys }}</kbd></th>
+        <th scope="row" class="k"><kbd{% if ' to ' in keys %} class="range"{% endif %}>{{ keys }}</kbd></th>
         <td>{{ what }}</td>
         <td class="fit">{{ moon(text, features=features) }}</td>
       </tr>

@@ -101,8 +101,8 @@ def labels(page):
 def alphabet_problems(page):
     problems = []
     names = labels(page)
-    if page.count('<kbd>') != len(sa.KEY_MAP):
-        problems.append(f'alphabet: {page.count("<kbd>")} keys shown, KEY_MAP has {len(sa.KEY_MAP)}')
+    if page.count('<kbd') != len(sa.KEY_MAP):
+        problems.append(f'alphabet: {page.count("<kbd")} keys shown, KEY_MAP has {len(sa.KEY_MAP)}')
     for sign in sa.EXTENSIONS:
         if sign not in names:
             problems.append(f'alphabet: the extension {sign!r} has no cell')
