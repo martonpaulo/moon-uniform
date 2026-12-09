@@ -4,7 +4,7 @@ PY ?= $(shell test -x .venv/bin/python && echo .venv/bin/python || echo python3)
 # requirements-gftools.txt; its folder goes first on PATH, since gftools calls fontmake by name.
 GFTOOLS_ENV ?= .venv-gftools
 
-.PHONY: all validate check-generated font-checks google-fonts build features ufos fonts transport test proof coverage specimen boustrophedon banner article social-card wanted site selection specimens try-page clean
+.PHONY: all validate check-generated font-checks google-fonts build features ufos fonts transport test proof coverage specimen boustrophedon banner article social-card wanted site selection specimens try-page overflow clean
 
 all: build test
 
@@ -176,6 +176,11 @@ specimens: site
 # runs beside make validate like selection.
 try-page: site
 	node tests/try_page.js build/site
+
+# No page scrolls sideways on a phone, at 320, 375 and 390 px (#113). A real browser, so it runs
+# beside make validate like selection.
+overflow: site
+	node tests/overflow.js build/site
 
 # build/ is disposable output: proofs, sheets, the staged Google Fonts family and the site.
 clean:

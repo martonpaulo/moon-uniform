@@ -1418,6 +1418,29 @@ kbd {
   white-space: normal;
 }
 
+/* On a phone every table fits the screen (#113). A row name wraps between its words. In the
+   keyboard map, the Gives column breaks a long word with a hyphen, and the In Moon column gives way
+   like any `.tbl .s` sign, down to two signs at the 32 px step, so only the four guide brackets get
+   smaller. The rows stay a table, so a screen reader still reads them as one. */
+@media (max-width: 30rem) {
+  .tbl .k {
+    white-space: normal;
+  }
+
+  .tbl--keys td:not(.fit) {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .tbl--keys td.fit {
+    min-width: calc(2 * var(--sign-md));
+  }
+
+  .tbl--keys td.fit .mn {
+    width: min(100%, calc(var(--w, 4) * var(--sign, var(--sign-sm))));
+  }
+}
+
 /* The Alphabet page's alternates (#94): each set is its name, its source, and the same text without
    and with the set, side by side where they fit and one above the other where they do not. */
 .alts {

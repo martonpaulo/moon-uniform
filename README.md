@@ -57,6 +57,7 @@ embossing, and type ordinary English.
 | `make coverage` | Confirms that every target language still reaches full character coverage. Run it before a release |
 | `make site` | Assembles the specimen site into `build/site/`, with its sitemap and `robots.txt` |
 | `make specimens` | Checks in Chromium and WebKit that each page shows its specimens as live text, and as drawings where the browser does not apply the rules; needs Node and Playwright |
+| `make overflow` | Checks in Chromium and WebKit that no page scrolls sideways at phone widths, 320 to 390 px; needs Node and Playwright |
 | `make proof` | Writes the feature proof sheet, shaped with HarfBuzz, to `build/` |
 | `make specimen` | Writes printable A4 tactile sheets at 8, 12, 16 and 20 mm; 8 mm is the size RNIB states Moon is produced at |
 | `make boustrophedon` | Sets the 1927 page in the historical alternating layout |
