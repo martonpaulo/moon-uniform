@@ -2,6 +2,16 @@
 
 Letterform Archive in San Francisco holds a booklet catalogued as [*Moon Type*, by William Moon](https://oa.letterformarchive.org/item?workID=lfa_uk_0040). Its 12 pages are embossed in Moon, the raised alphabet that blind people read with a fingertip. This page gives the English text of all 12 pages, read from the archive's photographs.
 
+## Contents
+
+- [What the booklet is](#what-the-booklet-is)
+- [The story in short](#the-story-in-short)
+- [When was it made?](#when-was-it-made)
+- [How the pages work](#how-the-pages-work)
+- [The text](#the-text)
+- [Notes on the reading](#notes-on-the-reading)
+- [About this reading](#about-this-reading)
+
 ## What the booklet is
 
 The first line reads **THE WARDEN. BY TROLLOPE.** The booklet tells, in about 2,000 words, the story of Anthony Trollope's novel *The Warden* (1855). It is a retelling written for Moon readers, not the novel's own words: none of its sentences is in the novel.
