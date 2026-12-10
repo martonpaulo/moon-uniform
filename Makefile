@@ -23,6 +23,7 @@ all: build test
 # research_content.py that the Research page's excerpt, transport and citation match their files (#97).
 # feature_notes.py that Short forms names the levels' tags and Browser check covers every set (#98).
 # commit_addresses.py that new commits carry only the contact or a no-reply address (#112).
+# workflow_proof.py that each dispatched proof run of Validate gets its own concurrency group (#122).
 COMMITTED_FONTS := build/committed-fonts
 
 validate:
@@ -48,6 +49,7 @@ validate:
 	$(PY) tests/research_content.py
 	$(PY) tests/feature_notes.py
 	$(PY) tests/commit_addresses.py
+	$(PY) tests/workflow_proof.py
 	$(MAKE) baseline-checks
 
 # The UFO and designspace sources are written by make build (#85). A glyph added since the last

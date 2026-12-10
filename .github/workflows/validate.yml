@@ -5,12 +5,20 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      # A run dispatched with a proof value gets its own concurrency group, so several proof runs
+      # of one ref all finish instead of cancelling each other (#122, workbench#2747). A push or a
+      # plain dispatch leaves it empty and keeps the shared group.
+      proof:
+        description: Proof run label; each value runs in its own concurrency group
+        type: string
+        default: ''
 
 permissions:
   contents: read
 
 concurrency:
-  group: validate-${{ github.ref }}
+  group: validate-${{ github.ref }}${{ inputs.proof }}
   cancel-in-progress: true
 
 jobs:
