@@ -33,6 +33,11 @@ NOREPLY = ('noreply@github.com', 'noreply@anthropic.com')
 NOREPLY_DOMAIN = '@users.noreply.github.com'
 # A bot that committed before BASELINE with its service's own address, not a person's.
 LEGACY_NAMES = ('ImgBotApp',)
+# Commits on main after BASELINE that carry another address and cannot be rewritten, as main is never
+# rebased: each is listed by full SHA, so a new commit is never exempt, and .mailmap still has to map it (#124).
+PUSHED = {
+    '7bd877b5335fa9d047921bee1202403feee397dd',   # a Dependabot pull request merged on github.com
+}
 
 
 def allowed(address, name=None):
@@ -49,14 +54,16 @@ def has_commit(root, sha):
                           capture_output=True).returncode == 0
 
 
-def problems(root, baseline=BASELINE):
+def problems(root, baseline=BASELINE, pushed=PUSHED):
     found = []
     span = f'{baseline}..HEAD' if has_commit(root, baseline) else 'HEAD'
-    for line in git(root, 'log', '--format=%h %ae %ce', span).splitlines():
+    for line in git(root, 'log', '--format=%H %ae %ce', span).splitlines():
         sha, author, committer = line.split(' ')
+        if sha in pushed:
+            continue
         for role, address in (('author', author), ('committer', committer)):
             if not allowed(address):
-                found.append(f'{sha}: {role} address is not the contact address or a no-reply one')
+                found.append(f'{sha[:7]}: {role} address is not the contact address or a no-reply one')
     for line in git(root, 'log', '--format=%h%x09%aE%x09%aN%x09%cE%x09%cN').splitlines():
         sha, author, author_name, committer, committer_name = line.split('\t')
         for role, address, name in (('author', author, author_name),
@@ -85,6 +92,10 @@ def self_test():
         commit('old@example.com', 'new')
         assert len(problems(root, baseline)) == 2, 'a new commit with a mapped address must fail'
         assert len(problems(root, 'f' * 40)) == 4, 'without the baseline every commit is read raw'
+        new = git(root, 'rev-parse', 'HEAD').strip()
+        assert problems(root, baseline, {new}) == [], 'a listed pushed commit is exempt from the raw read'
+        commit('old@example.com', 'newer')
+        assert len(problems(root, baseline, {new})) == 2, 'the list never exempts another commit'
 
 
 def main(argv):
