@@ -1,7 +1,7 @@
 {
   "id": "moonuniform",
   "form": "public-site",
-  "paths": ["/", "/privacy/", "/404.html", "/robots.txt", "/sitemap.xml", "/.well-known/security.txt"],
+  "paths": ["/", "/privacy/", "/release-notes/", "/404.html", "/robots.txt", "/sitemap.xml", "/.well-known/security.txt"],
   "report_bug": "https://github.com/martonpaulo/moon-uniform/issues",
   "privacy": {
     "summary": "Moon Uniform's site sets no cookies, runs no analytics and asks for no account. The Try it page sets your text in your browser.",

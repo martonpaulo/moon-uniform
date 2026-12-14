@@ -1,0 +1,27 @@
+{#
+  The release notes of the shared address standard (#121): every version of CHANGELOG.md, newest
+  first, one section each. Each version's own page is _release.html.
+#}
+{% extends "_base.html" %}
+{% import "partials/macros.html" as ui with context %}
+{% from "partials/release.html" import release_notes with context %}
+{% set PAGE = 'release-notes' %}
+{% set rail = namespace(n = 0) %}
+
+{% block content %}
+
+{% call ui.section(rail, 'Release notes', 'release-notes') %}
+  <div class="flow">
+    <h1>Release notes</h1>
+    <p>What changed in each version of {{ meta.FAMILY }}, newest first. The full record is the
+      changelog in the repository.</p>
+  </div>
+{% endcall %}
+
+{% for release in RELEASES %}
+{% call ui.section(rail, release.version, 'version-' ~ release.version | replace('.', '-')) %}
+  {{ release_notes(release, 2, True) }}
+{% endcall %}
+{% endfor %}
+
+{% endblock %}

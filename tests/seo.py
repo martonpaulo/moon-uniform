@@ -179,7 +179,7 @@ def shared_markup(text):
     if not all(parts):
         return None
     joined = '\n'.join(part.group(0) for part in parts).replace(' aria-current="page"', '')
-    return re.sub(r'(href|src)="(?:\.\./|/|\./)?', r'\1="', joined)
+    return re.sub(r'(href|src)="(?:(?:\.\./)+|/|\./)?', r'\1="', joined)
 
 
 def check_template_pages(fail):
@@ -208,6 +208,32 @@ def check_template_pages(fail):
         if 'noindex' not in text or 'rel="canonical"' in text:
             fail(f'{rel} must carry noindex and no canonical')
     check_privacy_text(fail, read_built(site.built_path('privacy.html')) or '')
+    check_release_notes(fail)
+
+
+def check_release_notes(fail):
+    """Every version of CHANGELOG.md is on the release notes page and has a page of its own, with its
+    canonical address and the site bar, and no version page is in the sitemap (#121)."""
+    if not site.RELEASES:
+        fail('CHANGELOG.md has no released version')
+    listing = read_built(site.built_path('release-notes.html')) or ''
+    sitemap = read_built('sitemap.xml') or ''
+    home = read_built('index.html')
+    reference = shared_markup(home) if home else None
+    for release in site.RELEASES:
+        rel = site.built_path(release['file'])
+        page = read_built(rel)
+        if page is None:
+            fail(f'{rel} was not built')
+            continue
+        if f'id="v{release["version"]}"' not in listing:
+            fail(f'the release notes page lacks version {release["version"]}')
+        if f'<link rel="canonical" href="{site.page_url(release["file"])}">' not in page:
+            fail(f'{rel}: its canonical is not {site.page_url(release["file"])}')
+        if reference is None or shared_markup(page) != reference:
+            fail(f'{rel}: its site bar or footer differs from the home page')
+        if site.page_url(release['file']) in sitemap:
+            fail(f'the sitemap lists {rel}, a version page')
 
 
 def check_privacy_text(fail, page):
@@ -223,7 +249,7 @@ def check_privacy_text(fail, page):
 
 
 # The template pages of the address standard, as the build writes them (#125).
-TEMPLATE_PAGES = ('privacy/index.html', '404.html', '410.html')
+TEMPLATE_PAGES = ('privacy/index.html', 'release-notes/index.html', '404.html', '410.html')
 
 
 # The template paths (Workbench url-standard.md section 9) and the file each one is in the build.

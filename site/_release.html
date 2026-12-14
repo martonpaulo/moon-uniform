@@ -1,0 +1,17 @@
+{#
+  One version's release notes, at release-notes/<version>/ (#121). render_pages fills it once per
+  entry of RELEASES, with PAGE set to that version's row of PAGE_BY_ID.
+#}
+{% extends "_base.html" %}
+{% import "partials/macros.html" as ui with context %}
+{% from "partials/release.html" import release_notes with context %}
+{% set rail = namespace(n = 0) %}
+
+{% block content %}
+
+{% call ui.section(rail, 'Release notes', 'release') %}
+  {{ release_notes(release, 1, False) }}
+  <p class="stack-top"><a href="{{ page_href('release-notes.html') }}">Every version</a></p>
+{% endcall %}
+
+{% endblock %}

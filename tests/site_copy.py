@@ -46,8 +46,15 @@ def visible(page):
     return html.unescape(text + ' ' + ' '.join(meta))
 
 
+# The release notes reproduce CHANGELOG.md word for word, a dated record that is not rewritten to a
+# later house style, so its old wording stays as it was written (#121).
+RECORD_PAGES = {'release-notes.html'}
+
+
 def built_pages():
     for page in sa.PAGES:
+        if page['file'] in RECORD_PAGES:
+            continue
         path = os.path.join(BUILD, sa.built_path(page['file']))
         with open(path, encoding='utf-8') as f:
             yield page, f.read()

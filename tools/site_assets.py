@@ -507,6 +507,18 @@ PAGES = [
         'description': PRODUCT['privacy']['summary'],
         'priority': '0.1',
     },
+    # The release notes of the address standard (#121), read from CHANGELOG.md. Each version also
+    # has a page of its own (RELEASES below), which is not in PAGES, so not in the sitemap.
+    {
+        'id': 'release-notes',
+        'file': 'release-notes.html',
+        'nav': 'Release notes',
+        'bar': False,
+        'title': f'Release notes | {md.FAMILY}',
+        'description': f'What changed in each version of {md.FAMILY}, newest first, with the '
+                       f'date and the download of each release.',
+        'priority': '0.3',
+    },
 ]
 
 PAGE_BY_ID = {page['id']: page for page in PAGES}
@@ -641,8 +653,9 @@ def built_path(file):
 
 
 def root_of(file):
-    """The path from a page back to the site root, for relative links to shared files."""
-    return '' if file == 'index.html' else '../'
+    """The path from a page back to the site root, for relative links to shared files: one step
+    per folder, so a version's release notes at release-notes/2.0/ climb two (#121)."""
+    return '../' * page_folder(file).count('/')
 
 
 @pass_context
@@ -710,6 +723,7 @@ DOWNLOAD_URL = (md.DOWNLOAD_URL
 # A document in the repository, read on the code host rather than downloaded.
 DOC_BASE = f'{md.REPOSITORY.rstrip("/")}/blob/main/'
 
+
 # What a refused pointer says. Written once: the same sentence explains the held links and
 # the download button, because it is the same reason in both places.
 TIP_PRIVATE = 'The repository is still private, so this page cannot be opened yet.'
@@ -744,6 +758,76 @@ def repo_link(url, text):
 def doc(path, text):
     """Points a phrase at a file in the repository."""
     return repo_link(DOC_BASE + path if path else md.REPOSITORY, text)
+
+
+# ------------------------------------------------------------------------------ release notes
+# CHANGELOG.md is the one record of what changed; the GitHub Releases only point at it, so the
+# release notes pages read it (#121). A section "## X.Y — YYYY-MM-DD" is a version; Unreleased is not.
+# The address standard names the groups New, Improved and Fixed; the changelog's Removed keeps its
+# own name, because a removal is what raises the major version and folding it into Improved would
+# hide it. Any other heading, such as 1.0's Research, keeps its text.
+RELEASE_GROUPS = {'Added': 'New', 'Changed': 'Improved', 'Fixed': 'Fixed', 'Removed': 'Removed'}
+RELEASE_HEADING = re.compile(r'^## (\d+\.\d+) — (\d{4}-\d{2}-\d{2})\s*$')
+
+
+def changelog_html(text):
+    """One changelog fragment as HTML. A relative link names a file of the repository, so it points
+    at the code host, as the site is not the repository."""
+    from markdown_it import MarkdownIt
+    rendered = MarkdownIt('commonmark').render(text)
+    rendered = re.sub(r'href="(?![a-z]+:|#)', f'href="{DOC_BASE}', rendered)
+    # an address into the repository is held back while it is private, as every other one is
+    into_repo = re.compile(r'<a href="(' + re.escape(md.REPOSITORY.rstrip('/')) + r'[^"]*)">(.*?)</a>', re.S)
+    return Markup(into_repo.sub(lambda m: repo_link(m.group(1), Markup(m.group(2))), rendered))
+
+
+def parse_changelog(text):
+    """The versions of a changelog, newest first as it writes them: version, date, the text before
+    the first group, and the groups as (name, HTML)."""
+    releases, current, group = [], None, None
+    for line in text.splitlines():
+        heading = RELEASE_HEADING.match(line)
+        if heading or line.startswith('## '):
+            current = None
+            if heading:
+                current = {'version': heading.group(1), 'date': heading.group(2),
+                           'intro': [], 'groups': []}
+                releases.append(current)
+            group = None
+        elif current is None:
+            continue
+        elif line.startswith('### '):
+            name = line[4:].strip()
+            group = [RELEASE_GROUPS.get(name, name), []]
+            current['groups'].append(group)
+        else:
+            (group[1] if group else current['intro']).append(line)
+    for release in releases:
+        release['intro'] = changelog_html('\n'.join(release['intro']).strip())
+        release['groups'] = [(name, changelog_html('\n'.join(lines).strip()))
+                             for name, lines in release['groups']]
+        major = int(release['version'].split('.')[0])
+        # 1.0 was the first public release; 0.x existed only in the repository, with no download.
+        release['badge'] = 'Pre-release' if major == 0 else ''
+        release['download'] = (f'{md.REPOSITORY.rstrip("/")}/releases/tag/v{release["version"]}'
+                               if major >= 1 and md.REPOSITORY_PUBLIC else '')
+        release['file'] = f'release-notes/{release["version"]}.html'
+    if releases:
+        releases[0]['badge'] = 'Latest'
+    return releases
+
+
+with open(os.path.join(ROOT, 'CHANGELOG.md'), encoding='utf-8') as _f:
+    RELEASES = parse_changelog(_f.read())
+
+# Each version's page describes itself like any page, so the shell can find its title and address.
+for _release in RELEASES:
+    PAGE_BY_ID[_release['file']] = {
+        'id': _release['file'], 'file': _release['file'], 'nav': 'Release notes', 'bar': False,
+        'title': f'Release notes for {_release["version"]} | {md.FAMILY}',
+        'description': f'What changed in {md.FAMILY} {_release["version"]}, released on '
+                       f'{_release["date"]}.',
+    }
 
 
 # The report shortcut (#60): the bug form, prefilled with what the build knows, as bench-setup's
@@ -1383,6 +1467,14 @@ def render_pages(env, template_dir, out_dir):
             f.write(page)
         written += 1
         print(f'wrote {os.path.join(out_dir, target)}')
+    # one page per version, from the shell _release.html, at release-notes/<version>/ (#121)
+    for release in RELEASES:
+        target = built_path(release['file'])
+        os.makedirs(os.path.join(out_dir, os.path.dirname(target)), exist_ok=True)
+        with open(os.path.join(out_dir, target), 'w', encoding='utf-8') as f:
+            f.write(open_external(env.get_template('_release.html').render(
+                TO_ROOT=root_of(release['file']), PAGE=release['file'], release=release)))
+        print(f'wrote {os.path.join(out_dir, target)}')
     for page in PAGES:
         if page['file'] != 'index.html' and page.get('bar', True):
             with open(os.path.join(out_dir, page['file']), 'w', encoding='utf-8') as f:
@@ -1398,7 +1490,7 @@ def main():
     env.globals.update(moon=moon, drawn=drawn, cells=cells, grid=grid, spec=spec, figure=figure, code=code,
                        src=src, doc=doc, report_bug=report_bug, asset=asset, photo=photo, meta=md, font_facts=font_facts(),
                        PAGES=PAGES, PAGE_BY_ID=PAGE_BY_ID, page_url=page_url, PRODUCT=PRODUCT,
-                       ERROR_PAGES=ERROR_PAGES, changed_on=changed_on,
+                       ERROR_PAGES=ERROR_PAGES, changed_on=changed_on, RELEASES=RELEASES,
                        page_href=page_href, json_ld=json_ld,
                        PLAIN=PLAIN, LEVELS=LEVELS, SAMPLES=SAMPLES,
                        WATERFALL_ROWS=WATERFALL_ROWS, WEIGHT_ROWS=WEIGHT_ROWS,

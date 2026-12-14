@@ -9,6 +9,9 @@ source for them ([#119](https://github.com/martonpaulo/moon-uniform/issues/119))
 - `ss05` draws P and Q as the handbook does: from the centre down a diagonal to a bottom corner,
   then along the bottom edge. Composites that hold P or Q get their `ss05` variant too.
 
+- The specimen site publishes `/release-notes/`, every version of this changelog newest first,
+  and a page for each version at `/release-notes/<version>/`
+  ([#121](https://github.com/martonpaulo/moon-uniform/issues/121)).
 - The specimen site publishes `/.well-known/security.txt`, and `SECURITY.md` says how to report a
   security problem ([#121](https://github.com/martonpaulo/moon-uniform/issues/121)).
 
