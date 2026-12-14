@@ -797,7 +797,7 @@ def parse_changelog(text):
         elif current is None:
             continue
         elif line.startswith('### '):
-            name = line[4:].strip()
+            name = line[len('### '):].strip()
             group = [RELEASE_GROUPS.get(name, name), []]
             current['groups'].append(group)
         else:
