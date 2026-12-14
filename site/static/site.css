@@ -2279,6 +2279,12 @@ a[href^="http"]::after {
   white-space: nowrap;
 }
 
+/* The release notes name long file paths; on a phone a path breaks rather than running past the
+   edge of the page (#121). */
+.notes code {
+  overflow-wrap: anywhere;
+}
+
 .cite {
   margin-block: 0;
   padding: var(--space-3) var(--space-4);

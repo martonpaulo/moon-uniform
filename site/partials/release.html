@@ -5,6 +5,7 @@
   h1 on its own page, with the groups one level below.
 #}
 {% macro release_notes(release, level, link) %}
+<div class="notes">
 <div class="flow">
   <h{{ level }} id="v{{ release.version }}">{% if link %}<a href="{{ page_href(release.file) }}">{{ meta.FAMILY }} {{ release.version }}</a>{% else %}{{ meta.FAMILY }} {{ release.version }}{% endif %}</h{{ level }}>
   <p><time datetime="{{ release.date }}">{{ changed_on(release.date) }}</time>{% if release.badge %} · <strong>{{ release.badge }}</strong>{% endif %}</p>
@@ -19,4 +20,5 @@
 {% if release.download %}
 <p class="stack-top"><a href="{{ release.download }}">Download {{ meta.FAMILY }} {{ release.version }}</a></p>
 {% endif %}
+</div>
 {% endmacro %}
