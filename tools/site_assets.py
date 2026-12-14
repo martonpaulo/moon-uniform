@@ -423,6 +423,9 @@ SOURCES = {
 # thing being looked for, so the name comes first and then what the site offers. Titles stay under
 # about 60 characters and descriptions under about 160, which is roughly what a result listing
 # shows before it truncates.
+with open(os.path.join(ROOT, 'product.json'), encoding='utf-8') as _f:
+    PRODUCT = json.load(_f)   # the record of the shared address standard (#121)
+
 PAGES = [
     {
         'id': 'home',
@@ -493,6 +496,17 @@ PAGES = [
                        'rule.',
         'priority': '0.5',
     },
+    # The template page of the shared address standard (#121). Its text is product.json's, so the
+    # record and the page cannot differ; it has no place in the bar and no old address (#125).
+    {
+        'id': 'privacy',
+        'file': 'privacy.html',
+        'nav': 'Privacy policy',
+        'bar': False,
+        'title': f'Privacy policy | {md.FAMILY}',
+        'description': PRODUCT['privacy']['summary'],
+        'priority': '0.1',
+    },
 ]
 
 PAGE_BY_ID = {page['id']: page for page in PAGES}
@@ -504,7 +518,7 @@ PAGE_BY_FILE = {page['file']: page for page in PAGES}
 # (label, page id it belongs to, file, fragment)
 NAV = []
 for _page in PAGES:
-    if _page['id'] != 'home':
+    if _page['id'] != 'home' and _page.get('bar', True):
         NAV.append((_page['nav'], _page['id'], _page['file'], ''))
     if _page['id'] == 'shortforms':
         NAV.append(('Download', 'download', 'index.html', 'download'))
@@ -1238,11 +1252,6 @@ WEIGHT_OPTIONS = [(style, str(css_weight), style == 'Bold')
                   for style, (_stroke, _dot, css_weight) in bm.WEIGHTS.items()]
 
 
-# The kit's indexable pages, which make kit-pages merges into the build (#121): in the sitemap, out
-# of PAGES, as their title, navigation and head come from the kit, not from this table.
-KIT_PAGES = ['privacy/']
-
-
 def write_sitemap(out_dir):
     """A sitemap listing every page, so a crawler does not have to discover them by following links.
 
@@ -1259,9 +1268,6 @@ def write_sitemap(out_dir):
                   f'    <lastmod>{day}</lastmod>',
                   f'    <priority>{page["priority"]}</priority>',
                   '  </url>']
-    for folder in KIT_PAGES:
-        lines += ['  <url>', f'    <loc>{html.escape(md.SITE_URL + folder)}</loc>',
-                  f'    <lastmod>{day}</lastmod>', '    <priority>0.1</priority>', '  </url>']
     lines.append('</urlset>')
     path = os.path.join(out_dir, 'sitemap.xml')
     with open(path, 'w', encoding='utf-8') as f:
@@ -1349,15 +1355,28 @@ def redirect_page(file):
             f'{html.escape(target)}</a>.</p>\n</body>\n</html>\n')
 
 
+def changed_on(day):
+    """An ISO date as the privacy page writes it: December 14, 2026."""
+    date = datetime.date.fromisoformat(day)
+    return f'{date:%B} {date.day}, {date.year}'
+
+
+# The pages GitHub Pages serves for an address it has no page for: not in PAGES, never indexed.
+ERROR_PAGES = {'404.html': 'Page not found', '410.html': 'This page was removed'}
+
+
 def render_pages(env, template_dir, out_dir):
     """Renders every page template into its folder, and one redirect page per old address. A name
-    starting with _ is a shell and partials/ is not a page. The 404 page comes from the kit
-    (`make kit-pages`, #121)."""
+    starting with _ is a shell and partials/ is not a page. An error page stays at the root, where
+    GitHub Pages looks for it, and links from the site root, as it is served at any depth (#125)."""
     written = 0
     for name in sorted(os.listdir(template_dir)):
         if not name.endswith('.html') or name.startswith('_'):
             continue
-        target, root = built_path(name), root_of(name)
+        if name in ERROR_PAGES:
+            target, root = name, '/'
+        else:
+            target, root = built_path(name), root_of(name)
         page = open_external(env.get_template(name).render(TO_ROOT=root))
         os.makedirs(os.path.dirname(os.path.join(out_dir, target)), exist_ok=True)
         with open(os.path.join(out_dir, target), 'w', encoding='utf-8') as f:
@@ -1365,7 +1384,7 @@ def render_pages(env, template_dir, out_dir):
         written += 1
         print(f'wrote {os.path.join(out_dir, target)}')
     for page in PAGES:
-        if page['file'] != 'index.html':
+        if page['file'] != 'index.html' and page.get('bar', True):
             with open(os.path.join(out_dir, page['file']), 'w', encoding='utf-8') as f:
                 f.write(redirect_page(page['file']))
     if not written:
@@ -1378,7 +1397,8 @@ def main():
                       autoescape=True, trim_blocks=False)
     env.globals.update(moon=moon, drawn=drawn, cells=cells, grid=grid, spec=spec, figure=figure, code=code,
                        src=src, doc=doc, report_bug=report_bug, asset=asset, photo=photo, meta=md, font_facts=font_facts(),
-                       PAGES=PAGES, PAGE_BY_ID=PAGE_BY_ID, page_url=page_url,
+                       PAGES=PAGES, PAGE_BY_ID=PAGE_BY_ID, page_url=page_url, PRODUCT=PRODUCT,
+                       ERROR_PAGES=ERROR_PAGES, changed_on=changed_on,
                        page_href=page_href, json_ld=json_ld,
                        PLAIN=PLAIN, LEVELS=LEVELS, SAMPLES=SAMPLES,
                        WATERFALL_ROWS=WATERFALL_ROWS, WEIGHT_ROWS=WEIGHT_ROWS,

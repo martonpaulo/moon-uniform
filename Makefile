@@ -4,7 +4,7 @@ PY ?= $(shell test -x .venv/bin/python && echo .venv/bin/python || echo python3)
 # requirements-gftools.txt; its folder goes first on PATH, since gftools calls fontmake by name.
 GFTOOLS_ENV ?= .venv-gftools
 
-.PHONY: kit-pages all validate check-generated font-checks google-fonts build features ufos fonts transport test proof coverage specimen boustrophedon banner article social-card wanted site selection specimens try-page overflow clean
+.PHONY: all validate check-generated font-checks google-fonts build features ufos fonts transport test proof coverage specimen boustrophedon banner article social-card wanted site selection specimens try-page overflow clean
 
 all: build test
 
@@ -161,18 +161,7 @@ site: boustrophedon specimen
 	$(PY) tools/site_assets.py site build/site
 	cp fonts/webfonts/*.woff2 build/site/fonts/webfonts/
 	cp fonts/otf/*.otf build/site/fonts/otf/
-	$(MAKE) kit-pages
 	@echo "site assembled in build/site"
-
-# The template pages (privacy, 404 and 410) come from Workbench's kit, vendored in tools/kit/ with
-# its revision in tools/kit/SOURCE, built from site-source/site.json and product.json into
-# build/kit and merged here; the kit's own placeholder home page and manifest are left out (owner D25 A, #121).
-
-kit-pages:
-	rm -rf build/kit
-	node tools/kit/scripts/site.mjs build --source site-source --out build/kit --product product.json
-	rm build/kit/index.html build/kit/.site-library.json
-	cp -R build/kit/. build/site/
 
 # A selection in the live tester never ends inside a Moon sign (#50). It drives a real browser, so
 # it needs Node and Playwright with Chromium (WebKit too when Playwright has it), which the CI

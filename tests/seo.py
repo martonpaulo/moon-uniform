@@ -54,7 +54,7 @@ def check_table(fail):
     """The page table against the templates it names, and against itself."""
     named = {page['file'] for page in site.PAGES}
     on_disk = {name for name in os.listdir(TEMPLATES)
-               if name.endswith('.html') and not name.startswith('_') and name != '404.html'}
+               if name.endswith('.html') and not name.startswith('_') and name not in site.ERROR_PAGES}
 
     for missing in sorted(named - on_disk):
         fail(f'PAGES names {missing}, which has no template')
@@ -160,45 +160,73 @@ def check_built(fail):
     check_security_txt(fail)
     check_downloads(fail)
     check_product(fail)
-    check_kit(fail)
+    check_template_pages(fail)
 
 
-def check_kit(fail):
-    """The kit's template pages are merged into the build unchanged: each page and style the kit wrote
-    is in build/site byte for byte, the not-found and removed pages carry noindex, and each indexable
-    kit page is in the sitemap (owner D25 A, #121)."""
-    kit = os.path.join(ROOT, 'build', 'kit')
-    if not os.path.isdir(kit):
-        fail('no build/kit: make site did not run the kit')
-        return
-    for folder, _dirs, files in os.walk(kit):
+def read_built(rel):
+    path = os.path.join(BUILD, rel)
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding='utf-8') as f:
+        return f.read()
+
+
+def shared_markup(text):
+    """The site bar and the footer of a built page, with the current-page state and the relative or
+    root-absolute form of each address taken out, so two pages compare by their markup alone."""
+    parts = [re.search(r'<header class="bar">.*?</header>', text, re.S),
+             re.search(r'<footer>.*?</footer>', text, re.S)]
+    if not all(parts):
+        return None
+    joined = '\n'.join(part.group(0) for part in parts).replace(' aria-current="page"', '')
+    return re.sub(r'(href|src)="(?:\.\./|/|\./)?', r'\1="', joined)
+
+
+def check_template_pages(fail):
+    """One generator builds the whole site (#125): the template pages extend the specimen site's
+    shell, so they carry its site bar, footer and style sheets; the error pages carry noindex and no
+    canonical; and the privacy page shows each text of the record in product.json."""
+    home = read_built('index.html')
+    reference = shared_markup(home) if home else None
+    for rel in TEMPLATE_PAGES:
+        text = read_built(rel)
+        if text is None:
+            fail(f'{rel} was not built')
+            continue
+        if reference is None or shared_markup(text) != reference:
+            fail(f'{rel}: its site bar or footer differs from the home page')
+        if 'static/site.css' not in text:
+            fail(f'{rel} does not link static/site.css')
+    for root, _dirs, files in os.walk(BUILD):
         for name in files:
-            rel = os.path.relpath(os.path.join(folder, name), kit)
-            built = os.path.join(BUILD, rel)
-            with open(os.path.join(kit, rel), 'rb') as a:
-                if not os.path.exists(built) or open(built, 'rb').read() != a.read():
-                    fail(f'{rel}: the build does not serve the kit page unchanged')
-    for rel in ('404.html', '410.html'):
-        path = os.path.join(BUILD, rel)
-        if not os.path.exists(path) or 'noindex' not in open(path, encoding='utf-8').read():
-            fail(f'{rel} is missing or does not carry noindex')
-    # The kit's header lists the site bar's pages in the site bar's order, so an error page reaches
-    # every page the old one listed (#121).
-    import json
-    with open(os.path.join(ROOT, 'site-source', 'site.json'), encoding='utf-8') as f:
-        kit_nav = [(link['label'], link['href']) for link in json.load(f)['nav']]
-    bar = [(label, '/' + site.page_folder(file) + (f'#{anchor}' if anchor else ''))
-           for label, _id, file, anchor in site.NAV]
-    if kit_nav != bar:
-        fail(f'site-source/site.json nav is {kit_nav}, expected the site bar {bar}')
-    sitemap_path = os.path.join(BUILD, 'sitemap.xml')
-    sitemap = open(sitemap_path, encoding='utf-8').read() if os.path.exists(sitemap_path) else ''
-    for folder in site.KIT_PAGES:
-        if f'<loc>{md.SITE_URL}{folder}</loc>' not in sitemap:
-            fail(f'{folder} is a kit page and is not in the sitemap')
+            if name.endswith('.html'):
+                rel = os.path.relpath(os.path.join(root, name), BUILD)
+                if re.search(r'/styles/(?:main|accent)\.css', read_built(rel)):
+                    fail(f'{rel} links the template kit\'s style sheets')
+    for rel in site.ERROR_PAGES:
+        text = read_built(rel) or ''
+        if 'noindex' not in text or 'rel="canonical"' in text:
+            fail(f'{rel} must carry noindex and no canonical')
+    check_privacy_text(fail, read_built(site.built_path('privacy.html')) or '')
 
 
-# The kit's template paths (Workbench url-standard.md section 9) and the file each one is in the build.
+def check_privacy_text(fail, page):
+    """Each sentence of the privacy record is on the privacy page, so the two cannot differ (#125)."""
+    import html
+    record = site.PRODUCT['privacy']
+    texts = [record['summary'], record['kept'], record['retention'], record['rights'], record['contact'],
+             site.changed_on(record['changed'])] + record['services'] + record['collected']
+    shown = html.unescape(page)
+    for text in texts:
+        if text not in shown:
+            fail(f'privacy page lacks the product.json text "{text[:60]}"')
+
+
+# The template pages of the address standard, as the build writes them (#125).
+TEMPLATE_PAGES = ('privacy/index.html', '404.html', '410.html')
+
+
+# The template paths (Workbench url-standard.md section 9) and the file each one is in the build.
 PRODUCT_PATHS = {'/': 'index.html', '/privacy/': 'privacy/index.html', '/help/': 'help/index.html',
                  '/release-notes/': 'release-notes/index.html', '/404.html': '404.html',
                  '/robots.txt': 'robots.txt', '/sitemap.xml': 'sitemap.xml',
@@ -280,8 +308,8 @@ def check_addresses(fail):
     for page in site.PAGES:
         file = page['file']
         old = os.path.join(BUILD, file)
-        if file == 'index.html':
-            continue
+        if file == 'index.html' or not page.get('bar', True):
+            continue   # the front page, and a page with no old address (#125)
         if not os.path.exists(old):
             fail(f'{file} has no redirect page')
         else:
@@ -301,7 +329,7 @@ def check_addresses(fail):
                 continue
             path = os.path.join(root, name)
             shown = os.path.relpath(path, BUILD)
-            if shown in redirects or shown == '404.html':
+            if shown in redirects:
                 continue
             with open(path, encoding='utf-8') as f:
                 text = f.read()
@@ -310,7 +338,7 @@ def check_addresses(fail):
                     continue
                 if target.endswith('.html'):
                     fail(f'{shown}: links to {target}, an address that ends in .html')
-                # A root-absolute address, as the kit's pages write (#121), starts at the site root.
+                # A root-absolute address, as the error pages write (#125), starts at the site root.
                 base = BUILD if target.startswith('/') else root
                 resolved = os.path.normpath(os.path.join(base, target.lstrip('/') if base == BUILD else target))
                 if not resolved.startswith(BUILD):

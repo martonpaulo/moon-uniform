@@ -1,0 +1,68 @@
+{#
+  The privacy page of the shared address standard (#121). Every sentence comes from the privacy
+  record in product.json, so the record and the page cannot differ; tests/seo.py checks it (#125).
+  It is a short text page: one section, its parts as headings smaller than the title.
+#}
+{% extends "_base.html" %}
+{% import "partials/macros.html" as ui with context %}
+{% set PAGE = 'privacy' %}
+{% set rail = namespace(n = 0) %}
+{% set record = PRODUCT.privacy %}
+
+{% block content %}
+
+{% call ui.section(rail, 'Privacy', 'privacy') %}
+
+  <div class="flow">
+    <h1>Privacy policy</h1>
+    <p>{{ record.summary }}</p>
+  </div>
+
+  <div class="flow stack-top" id="collected">
+    <h2>What it collects</h2>
+    {% if record.collected %}
+    <ul>{% for item in record.collected %}<li>{{ item }}</li>{% endfor %}</ul>
+    {% else %}
+    <p>Nothing.</p>
+    {% endif %}
+  </div>
+
+  <div class="flow stack-top" id="kept">
+    <h2>Where it is kept</h2>
+    <p>{{ record.kept }}</p>
+  </div>
+
+  <div class="flow stack-top" id="shared">
+    <h2>Shared with</h2>
+    {% for service in record.services %}<p>{{ service }}</p>{% endfor %}
+  </div>
+
+  <div class="flow stack-top" id="sign-in">
+    <h2>Sign-in services</h2>
+    <p>It signs in to no service.</p>
+  </div>
+
+  <div class="flow stack-top" id="retention">
+    <h2>How long</h2>
+    <p>{{ record.retention }}</p>
+  </div>
+
+  <div class="flow stack-top" id="rights">
+    <h2>Your rights</h2>
+    <p>{{ record.rights }}</p>
+  </div>
+
+  <div class="flow stack-top" id="contact">
+    <h2>Contact</h2>
+    <p>For a question about your data, write to <a href="mailto:{{ record.contact }}">{{ record.contact }}</a>.
+      {{ report_bug('Report a bug') }}.</p>
+  </div>
+
+  <div class="flow stack-top" id="changed">
+    <h2>Last changed</h2>
+    <p>{{ changed_on(record.changed) }}.</p>
+  </div>
+
+{% endcall %}
+
+{% endblock %}

@@ -51,11 +51,8 @@ def main():
         sys.exit(f'site_assets: {site} is not built; run make site first')
     problems = []
     checked = 0
-    kit = os.path.join(ROOT, 'build', 'kit')
     for page in sorted(glob.glob(os.path.join(site, '**', '*.html'), recursive=True)):
         name = os.path.relpath(page, site)
-        if os.path.exists(os.path.join(kit, name)):
-            continue   # a kit page (#121): the kit writes its own asset addresses; tests/seo.py checks it
         text = open(page, encoding='utf-8').read()
         if 'class="external-icon"' in text:
             problems.append(f'{name}: carries an external-link SVG; the arrow is the CSS rule')
@@ -63,7 +60,9 @@ def main():
             addresses = [c.strip().split(' ')[0] for c in value.split(',')] if attr == 'srcset' \
                 else [value]
             for address in filter(local, addresses):
-                check_version(os.path.dirname(page), address, name, problems)
+                # a root-absolute address, as an error page writes (#125), starts at the site root
+                base = site if address.startswith('/') else os.path.dirname(page)
+                check_version(base, address.lstrip('/'), name, problems)
                 checked += 1
     for sheet in sorted(glob.glob(os.path.join(site, 'static', '*.css'))):
         text = open(sheet, encoding='utf-8').read()

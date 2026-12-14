@@ -1,0 +1,20 @@
+{#
+  The page for an address this site served once and removed on purpose. Like the 404 page it is in
+  ERROR_PAGES, not in PAGES, and is never indexed (#125).
+#}
+{% extends "_base.html" %}
+{% set PAGE = '410.html' %}
+
+{% block content %}
+  <section class="block" id="removed">
+    <div class="wrap grid">
+      <p class="label"><span class="n" aria-hidden="true">410</span> Removed</p>
+      <div class="field">
+        <div class="flow">
+          <h1>This page was removed</h1>
+          <p>This page is no longer here. Start from the <a href="{{ page_href('index.html') }}">home page</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

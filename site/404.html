@@ -1,0 +1,29 @@
+{#
+  The page GitHub Pages serves when an address does not exist. It is in ERROR_PAGES, not in PAGES:
+  it has no canonical address, stays out of the sitemap and is never indexed (#125).
+#}
+{% extends "_base.html" %}
+{% import "partials/macros.html" as ui with context %}
+{% set PAGE = '404.html' %}
+
+{% block content %}
+  <section class="block" id="gone">
+    <div class="wrap grid">
+      <p class="label"><span class="n" aria-hidden="true">404</span> Not found</p>
+      <div class="field">
+        <div class="flow">
+          <h1>There is nothing at this address</h1>
+          <p>The page you asked for does not exist here. It may have been renamed, or the link that
+            brought you may be out of date. Every page on this site is listed below.</p>
+        </div>
+
+        <ul class="claims stack-top">
+          {% for page in PAGES %}
+          <li class="hoverable"><strong><a href="{{ page_href(page.file) }}">{{ page.nav }}</a></strong>
+            {{ page.description }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </section>
+{% endblock %}

@@ -50,7 +50,7 @@ Licensed under the SIL Open Font License 1.1 (see `LICENSE`).
 | `tests/wanted.py` | Proves the README's copy of the wanted list still agrees with `docs/materials.md` |
 | `tests/seo.py` | Proves every page has one title, one description and one canonical address, and that the sitemap lists them all |
 | `tests/coverage_fontvs.py` | Reproduces the fontvs.com language-support figures (downloads its `languages.msgpack` at run time) |
-| `site/` | The specimen site: one Jinja template per page (home, try, alphabet, short forms, history, research, browser check), a 404 page, the shared `_base.html`, and the macros in `site/partials/`. `PAGES` in `tools/site_assets.py` owns each page's title, description and address |
+| `site/` | The specimen site: one Jinja template per page (home, try, alphabet, short forms, history, research, browser check, privacy), the 404 and 410 pages, the shared `_base.html`, and the macros in `site/partials/`. `PAGES` in `tools/site_assets.py` owns each page's title, description and address |
 | `OFL.txt` | SIL Open Font License 1.1 |
 
 Rebuild and check:
