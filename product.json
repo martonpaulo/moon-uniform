@@ -1,6 +1,16 @@
 {
   "id": "moonuniform",
   "form": "public-site",
-  "paths": ["/", "/404.html", "/robots.txt", "/sitemap.xml", "/.well-known/security.txt"],
-  "report_bug": "https://github.com/martonpaulo/moon-uniform/issues"
+  "paths": ["/", "/privacy/", "/404.html", "/robots.txt", "/sitemap.xml", "/.well-known/security.txt"],
+  "report_bug": "https://github.com/martonpaulo/moon-uniform/issues",
+  "privacy": {
+    "summary": "Moon Uniform's site sets no cookies, runs no analytics and asks for no account. The Try it page sets your text in your browser.",
+    "collected": [],
+    "kept": "Nothing is kept by this site. Text you type on the Try it page stays in your browser and is gone when you close the page.",
+    "services": ["GitHub Pages serves the site. GitHub receives each request, with your IP address, as GitHub's privacy statement describes."],
+    "retention": "This site keeps no data, so it deletes none. GitHub keeps its own request logs for the time its privacy statement gives.",
+    "rights": "This site holds no data about you, so there is nothing to see, correct or delete here. For GitHub's request logs, use the rights GitHub's privacy statement gives you.",
+    "contact": "info@martonpaulo.com",
+    "changed": "2026-12-14"
+  }
 }

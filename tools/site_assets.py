@@ -1240,7 +1240,7 @@ WEIGHT_OPTIONS = [(style, str(css_weight), style == 'Bold')
 
 # The kit's indexable pages, which make kit-pages merges into the build (#121): in the sitemap, out
 # of PAGES, as their title, navigation and head come from the kit, not from this table.
-KIT_PAGES = []   # privacy/ joins once product.json carries its privacy data (#121)
+KIT_PAGES = ['privacy/']
 
 
 def write_sitemap(out_dir):

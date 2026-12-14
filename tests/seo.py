@@ -221,6 +221,10 @@ def check_product(fail):
             fail(f'the build serves {path}, which product.json does not list')
     for path in sorted(listed - set(PRODUCT_PATHS)):
         fail(f'product.json lists {path}, which this check does not know')
+    # The privacy page's contact is the one address this repository may carry (AGENTS.md, owner D26, #121).
+    contact = product.get('privacy', {}).get('contact')
+    if contact is not None and contact != md.EMAIL:
+        fail(f'product.json privacy.contact is {contact}, not the contact address in metadata.json')
 
 
 def check_security_txt(fail):
