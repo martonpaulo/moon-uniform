@@ -159,6 +159,32 @@ def check_built(fail):
 
     check_security_txt(fail)
     check_downloads(fail)
+    check_product(fail)
+
+
+# The kit's template paths (Workbench url-standard.md section 9) and the file each one is in the build.
+PRODUCT_PATHS = {'/': 'index.html', '/privacy/': 'privacy/index.html', '/help/': 'help/index.html',
+                 '/release-notes/': 'release-notes/index.html', '/404.html': '404.html',
+                 '/robots.txt': 'robots.txt', '/sitemap.xml': 'sitemap.xml',
+                 '/.well-known/security.txt': site.SECURITY_TXT, '/llms.txt': 'llms.txt',
+                 '/manifest.webmanifest': 'manifest.webmanifest', '/build.txt': 'build.txt'}
+
+
+def check_product(fail):
+    """product.json lists exactly the template paths the build serves, so the record every address copy
+    is generated from cannot claim a page the site lacks or miss one it has (#121)."""
+    import json
+    with open(os.path.join(ROOT, 'product.json'), encoding='utf-8') as f:
+        product = json.load(f)
+    listed = set(product.get('paths', []))
+    for path, file in sorted(PRODUCT_PATHS.items()):
+        served = os.path.exists(os.path.join(BUILD, file))
+        if path in listed and not served:
+            fail(f'product.json lists {path}, which the build does not serve')
+        elif served and path not in listed:
+            fail(f'the build serves {path}, which product.json does not list')
+    for path in sorted(listed - set(PRODUCT_PATHS)):
+        fail(f'product.json lists {path}, which this check does not know')
 
 
 def check_security_txt(fail):

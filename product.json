@@ -1,0 +1,6 @@
+{
+  "id": "moonuniform",
+  "form": "public-site",
+  "paths": ["/", "/404.html", "/robots.txt", "/sitemap.xml", "/.well-known/security.txt"],
+  "report_bug": "https://github.com/martonpaulo/moon-uniform/issues"
+}
