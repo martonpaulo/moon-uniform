@@ -10,7 +10,8 @@
 {% block content %}
 
 {% call ui.section(rail, 'Release notes', 'release') %}
-  {{ release_notes(release, 1, False) }}
+  <h1>Release notes</h1>
+  {{ release_notes(release, 2, False) }}
   <p class="stack-top"><a href="{{ page_href('release-notes.html') }}">Every version</a></p>
 {% endcall %}
 

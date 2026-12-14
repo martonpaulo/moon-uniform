@@ -232,6 +232,9 @@ def check_release_notes(fail):
             fail(f'{rel}: its canonical is not {site.page_url(release["file"])}')
         if reference is None or shared_markup(page) != reference:
             fail(f'{rel}: its site bar or footer differs from the home page')
+        # the version page shows a version as the list does: its name an h2 under the one h1
+        if page.count('<h1') != 1 or f'<h2 id="v{release["version"]}"' not in page:
+            fail(f'{rel}: the version is not an h2 under one h1, as on the list')
         if site.page_url(release['file']) in sitemap:
             fail(f'the sitemap lists {rel}, a version page')
 
