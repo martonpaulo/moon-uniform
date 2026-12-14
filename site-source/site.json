@@ -25,17 +25,25 @@
       }
     }
   },
+  "icons": [
+    { "rel": "icon", "href": "/favicon.ico", "sizes": "48x48" },
+    { "rel": "icon", "href": "/favicon.svg", "type": "image/svg+xml" },
+    { "rel": "apple-touch-icon", "href": "/apple-touch-icon.png" }
+  ],
   "nav": [
+    { "label": "Try it", "href": "/try/" },
     { "label": "Alphabet", "href": "/alphabet/" },
     { "label": "Short forms", "href": "/short-forms/" },
-    { "label": "Try it", "href": "/try/" },
-    { "label": "Download", "href": "/#download" }
+    { "label": "Download", "href": "/#download" },
+    { "label": "History", "href": "/history/" },
+    { "label": "Research", "href": "/research/" },
+    { "label": "Browser check", "href": "/browser-check/" }
   ],
   "footer": {
-    "html": "Moon Uniform by Marton Paulo · Fonts under the SIL Open Font License 1.1.",
+    "html": "Moon Uniform is made by Marton Paulo. The fonts and their build sources are under the <a href=\"https://openfontlicense.org\">SIL Open Font License 1.1</a>. The documentation and the research catalogue are under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.",
     "links": [
-      { "label": "Report an issue", "href": "https://github.com/martonpaulo/moon-uniform/issues/new?template=bug_report.yml" },
-      { "label": "GitHub", "href": "https://github.com/martonpaulo/moon-uniform" }
+      { "label": "Repository", "href": "https://github.com/martonpaulo/moon-uniform" },
+      { "label": "Report a bug", "href": "https://github.com/martonpaulo/moon-uniform/issues/new?template=bug_report.yml" }
     ]
   },
   "pages": [

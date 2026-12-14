@@ -182,6 +182,15 @@ def check_kit(fail):
         path = os.path.join(BUILD, rel)
         if not os.path.exists(path) or 'noindex' not in open(path, encoding='utf-8').read():
             fail(f'{rel} is missing or does not carry noindex')
+    # The kit's header lists the site bar's pages in the site bar's order, so an error page reaches
+    # every page the old one listed (#121).
+    import json
+    with open(os.path.join(ROOT, 'site-source', 'site.json'), encoding='utf-8') as f:
+        kit_nav = [(link['label'], link['href']) for link in json.load(f)['nav']]
+    bar = [(label, '/' + site.page_folder(file) + (f'#{anchor}' if anchor else ''))
+           for label, _id, file, anchor in site.NAV]
+    if kit_nav != bar:
+        fail(f'site-source/site.json nav is {kit_nav}, expected the site bar {bar}')
     sitemap_path = os.path.join(BUILD, 'sitemap.xml')
     sitemap = open(sitemap_path, encoding='utf-8').read() if os.path.exists(sitemap_path) else ''
     for folder in site.KIT_PAGES:
