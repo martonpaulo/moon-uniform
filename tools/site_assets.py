@@ -1238,6 +1238,11 @@ WEIGHT_OPTIONS = [(style, str(css_weight), style == 'Bold')
                   for style, (_stroke, _dot, css_weight) in bm.WEIGHTS.items()]
 
 
+# The kit's indexable pages, which make kit-pages merges into the build (#121): in the sitemap, out
+# of PAGES, as their title, navigation and head come from the kit, not from this table.
+KIT_PAGES = []   # privacy/ joins once product.json carries its privacy data (#121)
+
+
 def write_sitemap(out_dir):
     """A sitemap listing every page, so a crawler does not have to discover them by following links.
 
@@ -1254,6 +1259,9 @@ def write_sitemap(out_dir):
                   f'    <lastmod>{day}</lastmod>',
                   f'    <priority>{page["priority"]}</priority>',
                   '  </url>']
+    for folder in KIT_PAGES:
+        lines += ['  <url>', f'    <loc>{html.escape(md.SITE_URL + folder)}</loc>',
+                  f'    <lastmod>{day}</lastmod>', '    <priority>0.1</priority>', '  </url>']
     lines.append('</urlset>')
     path = os.path.join(out_dir, 'sitemap.xml')
     with open(path, 'w', encoding='utf-8') as f:
@@ -1343,16 +1351,13 @@ def redirect_page(file):
 
 def render_pages(env, template_dir, out_dir):
     """Renders every page template into its folder, and one redirect page per old address. A name
-    starting with _ is a shell, partials/ is not a page, and 404.html stays where GitHub Pages
-    looks for it."""
+    starting with _ is a shell and partials/ is not a page. The 404 page comes from the kit
+    (`make kit-pages`, #121)."""
     written = 0
     for name in sorted(os.listdir(template_dir)):
         if not name.endswith('.html') or name.startswith('_'):
             continue
-        if name == '404.html':
-            target, root = name, ''
-        else:
-            target, root = built_path(name), root_of(name)
+        target, root = built_path(name), root_of(name)
         page = open_external(env.get_template(name).render(TO_ROOT=root))
         os.makedirs(os.path.dirname(os.path.join(out_dir, target)), exist_ok=True)
         with open(os.path.join(out_dir, target), 'w', encoding='utf-8') as f:

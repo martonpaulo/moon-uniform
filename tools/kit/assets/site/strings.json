@@ -1,0 +1,21 @@
+{
+  "about": "The one strings file of the template-page kit (url-standard.md section 8, #2725): every fixed text of a template page. A product changes only its brand and data, never these.",
+  "home": "Go to the home page",
+  "next": "Next",
+  "nothingSaved": "Nothing was saved.",
+  "privacy": "How this app handles your data",
+  "notFound": {"code": "404", "title": "Page not found", "detail": "Check the address, or start from the home page."},
+  "removed": {"code": "410", "title": "This page was removed", "detail": "This page is no longer here. Start from the home page."},
+  "signIn": [
+    {"id": "signed-in", "status": "200", "title": "Signed in to {service}", "detail": "Your {service} account is connected.", "next": "Go back to the app.", "saved": false},
+    {"id": "canceled", "status": "200", "title": "Sign-in canceled", "detail": "You canceled the sign-in.", "next": "Start it again from the app.", "saved": true},
+    {"id": "permission-missing", "status": "200", "title": "A permission is missing", "detail": "{service} did not allow everything the app needs.", "next": "Sign in again and allow every permission the app asks for.", "saved": true},
+    {"id": "old-link", "status": "400", "title": "This sign-in link is old", "detail": "This link was already used or does not match.", "next": "Start the sign-in again from the app.", "saved": true},
+    {"id": "did-not-finish", "status": "502", "title": "{service} did not finish", "detail": "{service} did not answer in time.", "next": "Wait a minute, then start the sign-in again from the app.", "saved": true},
+    {"id": "time-ran-out", "status": "none", "title": "Time ran out", "detail": "The sign-in window closed.", "next": "Start it again.", "saved": true}
+  ],
+  "privacyPage": {"title": "Privacy policy", "deviceOnly": "Nothing leaves your device.", "collected": "What it collects", "nothingCollected": "Nothing.", "kept": "Where it is kept", "shared": "Shared with", "nobody": "Nobody. It sells nothing and shows no advertising.", "signIn": "Sign-in services", "noSignIn": "It signs in to no service.", "limitedUse": "{product}'s use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.", "limitedUsePolicy": "https://developers.google.com/terms/api-services-user-data-policy", "retention": "How long", "rights": "Your rights", "contact": "Contact", "write": "For a question about your data, write to", "changed": "Last changed"},
+  "helpPage": {"title": "Help", "install": "Install", "firstSteps": "First steps", "shortcuts": "Keyboard shortcuts", "problems": "Common problems", "uninstall": "Uninstall", "faq": "Questions", "bug": "Report a bug", "bugText": "Found a problem? Tell us on the Report a bug form."},
+  "releaseNotes": {"title": "Release notes", "summary": "What changed in each version of {product}. The app shows the same notes when it updates.", "versionSummary": "What changed in {product} {version}.", "released": "Released on", "all": "All release notes", "latest": "Latest", "update": "What's new in {version}", "groups": {"Added": "New", "Changed": "Improved", "Fixed": "Fixed"}},
+  "services": {"google": "Google", "todoist": "Todoist", "github": "GitHub", "dropbox": "Dropbox", "microsoft": "Microsoft"}
+}

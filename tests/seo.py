@@ -160,6 +160,33 @@ def check_built(fail):
     check_security_txt(fail)
     check_downloads(fail)
     check_product(fail)
+    check_kit(fail)
+
+
+def check_kit(fail):
+    """The kit's template pages are merged into the build unchanged: each page and style the kit wrote
+    is in build/site byte for byte, the not-found and removed pages carry noindex, and each indexable
+    kit page is in the sitemap (owner D25 A, #121)."""
+    kit = os.path.join(ROOT, 'build', 'kit')
+    if not os.path.isdir(kit):
+        fail('no build/kit: make site did not run the kit')
+        return
+    for folder, _dirs, files in os.walk(kit):
+        for name in files:
+            rel = os.path.relpath(os.path.join(folder, name), kit)
+            built = os.path.join(BUILD, rel)
+            with open(os.path.join(kit, rel), 'rb') as a:
+                if not os.path.exists(built) or open(built, 'rb').read() != a.read():
+                    fail(f'{rel}: the build does not serve the kit page unchanged')
+    for rel in ('404.html', '410.html'):
+        path = os.path.join(BUILD, rel)
+        if not os.path.exists(path) or 'noindex' not in open(path, encoding='utf-8').read():
+            fail(f'{rel} is missing or does not carry noindex')
+    sitemap_path = os.path.join(BUILD, 'sitemap.xml')
+    sitemap = open(sitemap_path, encoding='utf-8').read() if os.path.exists(sitemap_path) else ''
+    for folder in site.KIT_PAGES:
+        if f'<loc>{md.SITE_URL}{folder}</loc>' not in sitemap:
+            fail(f'{folder} is a kit page and is not in the sitemap')
 
 
 # The kit's template paths (Workbench url-standard.md section 9) and the file each one is in the build.
@@ -270,7 +297,9 @@ def check_addresses(fail):
                     continue
                 if target.endswith('.html'):
                     fail(f'{shown}: links to {target}, an address that ends in .html')
-                resolved = os.path.normpath(os.path.join(root, target))
+                # A root-absolute address, as the kit's pages write (#121), starts at the site root.
+                base = BUILD if target.startswith('/') else root
+                resolved = os.path.normpath(os.path.join(base, target.lstrip('/') if base == BUILD else target))
                 if not resolved.startswith(BUILD):
                     fail(f'{shown}: {target} leaves the site')
                 elif not os.path.exists(resolved):

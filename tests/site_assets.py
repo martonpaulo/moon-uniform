@@ -51,8 +51,11 @@ def main():
         sys.exit(f'site_assets: {site} is not built; run make site first')
     problems = []
     checked = 0
+    kit = os.path.join(ROOT, 'build', 'kit')
     for page in sorted(glob.glob(os.path.join(site, '**', '*.html'), recursive=True)):
         name = os.path.relpath(page, site)
+        if os.path.exists(os.path.join(kit, name)):
+            continue   # a kit page (#121): the kit writes its own asset addresses; tests/seo.py checks it
         text = open(page, encoding='utf-8').read()
         if 'class="external-icon"' in text:
             problems.append(f'{name}: carries an external-link SVG; the arrow is the CSS rule')

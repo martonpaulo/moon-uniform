@@ -1,0 +1,49 @@
+{
+  "product": {
+    "name": "Moon Uniform",
+    "host": "moonuniform.martonpaulo.com",
+    "language": "en",
+    "icon": "/favicon.svg",
+    "category": "Font",
+    "operatingSystem": "macOS, Windows, Linux, iOS, Android",
+    "license": { "name": "OFL-1.1", "url": "https://openfontlicense.org/" },
+    "author": { "name": "Marton Paulo", "url": "https://martonpaulo.com", "id": "https://martonpaulo.com/#person" },
+    "socialCard": { "path": "/social-card.jpg", "alt": "Moon Uniform, a free font for Moon type." }
+  },
+  "theme": {
+    "mode": "light",
+    "background": { "light": "#fbf7ef" },
+    "accent": {
+      "light": {
+        "bg": "#fbf7ef",
+        "accent": "#1c5a49",
+        "accent-hover": "#123f33",
+        "button-primary-fg": "#fbf7ef",
+        "button-primary-bg": "#1c5a49",
+        "button-primary-bg-hover": "#123f33",
+        "font-sans": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+      }
+    }
+  },
+  "nav": [
+    { "label": "Alphabet", "href": "/alphabet/" },
+    { "label": "Short forms", "href": "/short-forms/" },
+    { "label": "Try it", "href": "/try/" },
+    { "label": "Download", "href": "/#download" }
+  ],
+  "footer": {
+    "html": "Moon Uniform by Marton Paulo · Fonts under the SIL Open Font License 1.1.",
+    "links": [
+      { "label": "Report an issue", "href": "https://github.com/martonpaulo/moon-uniform/issues/new?template=bug_report.yml" },
+      { "label": "GitHub", "href": "https://github.com/martonpaulo/moon-uniform" }
+    ]
+  },
+  "pages": [
+    {
+      "path": "index.html",
+      "title": "Moon Uniform",
+      "description": "The kit's placeholder home page; make site keeps the specimen site's own home page instead.",
+      "sections": [{ "type": "page-hero", "title": "Moon Uniform", "summary": "Free font for Moon type." }]
+    }
+  ]
+}

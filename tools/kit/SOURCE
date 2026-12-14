@@ -1,0 +1,4 @@
+martonpaulo/workbench 1b4957e56bfb5d76a30eceb2d880529902ad9968
+skills/bench-setup/scripts/site.mjs -> scripts/site.mjs
+skills/bench-setup/assets/site/{site.schema.json,strings.json,styles/main.css,scripts/main.js} -> assets/site/
+Unchanged copies of the template-page kit (url-standard.md section 8). Refresh them from that path; never edit them here.

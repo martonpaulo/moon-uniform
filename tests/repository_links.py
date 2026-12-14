@@ -110,9 +110,13 @@ def check_built(fail):
     """The pages carry the state this environment decides, and nothing on the site asks at runtime."""
     repository_anchor = re.compile(r'<a [^>]*href="' + re.escape(md.REPOSITORY))
     held = linked = reports = 0
-    pages = sorted(os.path.relpath(os.path.join(root, name), BUILD)
-                   for root, _dirs, files in os.walk(BUILD) for name in files
-                   if name.endswith('.html'))
+    # The kit's template pages (#121) link the repository from site-source/site.json and product.json,
+    # not through this environment's held state, so they are left out here; tests/seo.py checks them.
+    kit = os.path.join(ROOT, 'build', 'kit')
+    pages = sorted(rel for root, _dirs, files in os.walk(BUILD) for name in files
+                   if name.endswith('.html')
+                   for rel in [os.path.relpath(os.path.join(root, name), BUILD)]
+                   if not os.path.exists(os.path.join(kit, rel)))
     for name in pages:
         with open(os.path.join(BUILD, name), encoding='utf-8') as f:
             page = f.read()
