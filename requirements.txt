@@ -12,7 +12,7 @@ pillow>=12.3.0
 jinja2>=3.1.6
 pygments>=2.21.0
 # renders CHANGELOG.md into the site's release notes (#121); fontbakery already brings it
-markdown-it-py>=4.0.0
+markdown-it-py>=4.4.0
 
 # The googlefonts extra brings the Google Fonts profile (#54). It pins protobuf below 4, while
 # glyphsets 1.1.2 and later need gflanguages 0.7.9 and later, which need protobuf 6.33 or later: pip
