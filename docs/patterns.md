@@ -8,8 +8,10 @@ a new one stops and asks first.
 ## Contents
 
 - [Repository layout](#repository-layout)
+- [Which file owns each repeated fact](#which-file-owns-each-repeated-fact)
 - [The patterns this project repeats](#the-patterns-this-project-repeats)
 - [Font-specific engineering rules](#font-specific-engineering-rules)
+- [Specimen site design](#specimen-site-design)
 - [Working with automated safety classifiers](#working-with-automated-safety-classifiers)
 - [Tests and validation](#tests-and-validation)
 
@@ -32,6 +34,28 @@ a new one stops and asks first.
 Rebuild with `make build`, check with `make test`, both with `make all`. `make validate` is the full
 gate continuous integration runs. `make` targets are the canonical commands. A documented command
 that no target runs is a defect.
+
+## Which file owns each repeated fact
+
+A fact that appears in more than one place has one owner, and the other places read it.
+
+| Fact | Owner | Read by |
+|---|---|---|
+| Version, names, copyright, contact, licence | `metadata.json` | `sources/metadata.py`, the builders, the site, `tests/metadata.py`, `.github/workflows/release.yml` |
+| Word signs, abbreviations, suffixes, other scripts | `sources/tables.py` | `sources/gen_fea.py`, `sources/build_moon.py`, the short-forms page, `tests/compare_1927.py` |
+| The wanted materials | `docs/materials.md` | `tools/materials.py`, which writes the README's region and feeds the research page; `tests/wanted.py` |
+| The contraction levels and the class of each | `LEVELS` in `tools/site_assets.py` | the comparison table, the testers, the feature table |
+| Weight names, strokes and CSS weights | `WEIGHTS` in `sources/build_moon.py` | the site's `@font-face` rules and weight specimens |
+| The 1927 word count | `tests/fixtures/expected_1927_p42.txt` | the research page |
+| Photograph credits | `PHOTOS` in `tools/site_assets.py` | the photograph macro, so a photograph cannot appear without its credit |
+
+- Before you write a value into a second file, find its owner and read it from there.
+- When the owner is Markdown, parse it and fail the build when its shape changes, as
+  `tools/materials.py` does.
+- When a reader needs a copy, as in the README, generate it and test that it is current.
+
+The release workflow once looked for the version in a file that no longer held it. The pattern matched
+nothing and no release could be cut, but nobody saw it until the next release.
 
 ## The patterns this project repeats
 
@@ -76,6 +100,38 @@ the existing one does not fit. Deviating is allowed, but deviating silently prod
   `python -m ots <font>`.
 - Metrics are a contract: whole-cell advances, `nothing` at zero advance, monospaced flags coherent
   with the design.
+- Before you add a feature, ask which languages and scripts it reaches. A feature registered by default
+  reaches all of them. English contractions once changed Polish, Arabic and Greek text for this reason.
+- Before you release a new output format, add a test that fails when two glyphs with different meanings share
+  an outline. The test allows only the equivalences that composition explains.
+- Reverse a line by Moon cell, never by glyph. A composite holds several cells in one outline.
+- Prove a layout with a measurement, not by eye. Four of the eleven defects of the
+  [version 0.7 audit](research/README.md) were invisible on the proof sheets.
+
+## Specimen site design
+
+The tokens, the five kinds of element and the hover rule are stated in `site/static/site.css`, and the shared
+shapes in `site/partials/macros.html`. This section holds the decisions that those files do not explain.
+
+- **Python templates, no JavaScript framework.** The build shapes each specimen with the same HarfBuzz code
+  that the tests run. A framework would need a second toolchain or a second shaping implementation, for a few
+  form controls.
+- **The look of a type foundry's specimen**, not of a marketing page: a numbered rail, a waterfall, a grid of
+  signs and a specification table. A cream editorial layout with a serif face was rejected because it looked
+  generated.
+- **One accent, the deep green, only where a reader can act.** A version with no accent was rejected as
+  uninviting. A coral or terracotta accent is not used.
+- **Motion follows [martonpaulo.com](https://martonpaulo.com)**, since 2026-09-08: its durations and curves, the transition
+  between pages, the staggered arrival and the press on a button.
+
+These parts of that site were considered and refused, so do not propose them again:
+
+- The dark room with blurred light discs, and pastel tiles.
+- Card shadows, and a translucent navigation pill.
+- Square brackets around a section label, because the numbered rail already marks each section.
+- Bullets in the accent color, because color here means an action.
+- A second font family, because the Moon signs are the typeface on display.
+- The `scale` property on a specimen or a table row, because the browser then draws a bitmap and the sign looks ragged.
 
 ## Working with automated safety classifiers
 
