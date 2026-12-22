@@ -14,3 +14,7 @@ tests/.languages.json
 # Editor and agent local run configuration; the shared hook settings are tracked (cloud guard, #37)
 .claude/*
 !.claude/settings.json
+lan/
+cloud/
+.cache/
+/notes
