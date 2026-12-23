@@ -230,7 +230,7 @@ his yes. Before opening it:
    `fonts.google.com` and `martonpaulo.com`. If it gives a FAIL other than
    `googlefonts/description/min_length`, do not send. Put its counts in the results paragraph.
 3. Check the family name on [namecheck.fontdata.com](https://namecheck.fontdata.com/) again. On
-   2026-12-02 it found no font named Moon Uniform, so its checkbox is ticked. If the name is taken
+   2026-12-23 it found no font named Moon Uniform, so its checkbox is ticked. If the name is taken
    now, do not send.
 4. Set the title to `Add Moon Uniform`, and paste the text below as the issue body.
 5. In the Image section, attach `documentation/request-image.png` in place of the line in brackets.
@@ -239,9 +239,8 @@ The designer profile the owner approved (`catalog/designers/martonpaulo/`) goes 
 with the request, as the issue's State comments record.
 
 The text keeps the template's headings and requirement lines word for word. A checkbox is ticked only
-where the family meets the requirement today. The results paragraph is from a run with the
-exclusions of [the findings table](#the-googlefonts-profile-findings), in the cloud, on 2026-12-02;
-step 2 replaces it.
+where the family meets the requirement today. The results paragraph is from
+step 2, run on 2026-12-23 with no exclusions; a later run replaces it.
 
 ```markdown
 **Font Project Git Repo URL:**
@@ -288,12 +287,12 @@ An AI assistant (Claude) wrote the code that generates every outline, and most o
 
 **fontbakery googlefonts results**
 
-The googlefonts profile of fontbakery 1.1.0 runs in CI on the three styles. On 2026-12-02 it gives 0 ERROR, 0 FATAL, 0 FAIL, 31 WARN and 418 PASS, with nine checks excluded: googlefonts/description/min_length, and eight checks that need the network. min_length fails for every family in fontbakery 1.1.0: it measures a label of its METADATA.pb type, not the article. Two WARNs are explained here:
+The googlefonts profile of fontbakery 1.1.0 runs in CI on the three styles. On 2026-12-23, with no check excluded and an open network, it gives 0 ERROR, 0 FATAL, 1 FAIL, 31 WARN and 427 PASS. The one FAIL is googlefonts/description/min_length. It fails for every family in fontbakery 1.1.0: it measures a label of its METADATA.pb type, not the article. Two WARNs are explained here:
 
 - googlefonts/metadata/unreachable_subsetting: 126 code points are outside every declared subset: the combining marks U+0302–036F, and 22 spaces, dashes and bracket pieces. They stay in the font file, so a download keeps them.
 - googlefonts/vendor_id: the vendor ID MART is pending registration with Microsoft.
 
-Each excluded check and its reason is in docs/publishing.md: https://github.com/martonpaulo/moon-uniform/blob/main/docs/publishing.md#the-googlefonts-profile-findings
+CI excludes that check and eight checks that need the network. Each one and its reason is in docs/publishing.md: https://github.com/martonpaulo/moon-uniform/blob/main/docs/publishing.md#the-googlefonts-profile-findings
 
 **Requested exception**
 

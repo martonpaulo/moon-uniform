@@ -41,7 +41,7 @@ Licensed under the SIL Open Font License 1.1 (see `LICENSE`).
 | `tools/boustrophedon.py` | Typesets text the historical way: alternating line direction and guide brackets (or `--ltr`) |
 | `tools/specimen.py` | A4 specimen sheets at 8, 12, 16 and 20 mm cells, Bold weight, for swell paper or embossing; 8 mm is the size RNIB states Moon is produced at |
 | `tools/site_assets.py` | Builds the specimen site from the templates in `site/`, shaping every fixed specimen to SVG |
-| `tools/banner.py` | The README illustration and the 1200×630 social card, both drawn from the font's own outlines |
+| `tools/banner.py` | The README illustration, drawn from the font's own outlines |
 | `tools/materials.py` | Reads the wanted list from `docs/materials.md`, for the README and the site |
 | `tests/regression.py` | Regression test: cases with their expected glyph sequences; exit 1 on mismatch |
 | `tests/compare_1927.py` | Compares the font's output for page 42 of *The Moon Magazine* (May 1927) with Everson's transcription |
