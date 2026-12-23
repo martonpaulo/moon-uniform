@@ -82,6 +82,10 @@ def main():
     css = open(os.path.join(ROOT, 'site', 'static', 'site.css'), encoding='utf-8').read()
     if 'a[href^="http"]::after' not in css:
         problems.append('site.css: no a[href^="http"]::after external-link rule')
+    # A line may break before an inline-block, and the arrow then falls alone on the next line (#134).
+    rule = re.search(r'a\[href\^="http"\]::after\s*\{([^}]*)\}', re.sub(r'/\*.*?\*/', '', css, flags=re.S))
+    if rule and ('inline-block' in rule.group(1) or 'content: "\\200d"' not in rule.group(1)):
+        problems.append('site.css: the external-link arrow can fall on a line of its own')
     # Forced colours repaint the arrow's currentColor background as Canvas, and `none` paints it
     # in the author's colour; only preserve-parent-color keeps the link's forced colour (#53).
     arrow = re.search(r'a\[href\^="http"\]::after\s*\{([^}]*)\}', re.sub(r'/\*.*?\*/', '', css, flags=re.S))

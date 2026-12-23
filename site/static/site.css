@@ -1752,22 +1752,25 @@ footer .cols > :last-child :is(a, .held) {
 /* Every link that leaves the site carries this arrow, and no link within it does:
    only a link with a scheme leaves, and every address inside the site is relative.
    It is drawn here once rather than written into each link. tools/site_assets.py
-   (open_external) gives the same links their new tab and rel="noopener noreferrer". */
+   (open_external) gives the same links their new tab, its spoken name and
+   rel="noopener noreferrer". The rule and the arrow are the shared site library's (#134).
+
+   It is an inline box whose padding holds the arrow, not an inline-block: a line may break
+   before an inline-block, so the arrow, or the full stop after the link, fell alone on the next
+   line. Its one character, a zero-width joiner, ties the arrow to the link's last word. */
 a[href^="http"]::after {
-  content: "";
-  display: inline-block;
+  content: "\200d";
   flex: none;
-  width: 0.7em;
-  height: 0.7em;
-  margin-left: 0.35em;
-  vertical-align: baseline;
+  padding-left: 1.15em;    /* a gap of 0.3em and the arrow's 0.85em */
+  min-height: 1em;         /* a height inside a flex box; running text ignores it */
   opacity: 0.8;
   background: currentColor;
   /* Forced colours would repaint the background as Canvas, hiding the arrow; keeping
      the parent's forced colour paints it in the link's own system colour (#53). */
   forced-color-adjust: none;  /* a browser without preserve-parent-color keeps this */
   forced-color-adjust: preserve-parent-color;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.6 8.4 8.4 3.6M4.8 3.6h3.6v3.6'/%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4M14 4h6v6M20 4l-9 9'/%3E%3C/svg%3E") right center / 0.85em no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4M14 4h6v6M20 4l-9 9'/%3E%3C/svg%3E") right center / 0.85em no-repeat;
 }
 
 

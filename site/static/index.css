@@ -40,14 +40,17 @@
 
   --home-piece:      3.75rem;   /* the height of a piece, a field and a switch */
   --home-band:       clamp(3rem, 6.4vw, 5.75rem);
-  --home-tip:        4.625rem;  /* the fingertip */
+  --home-hand:       5.25rem;   /* the width of the hand that reads */
+  --home-hand-turn:  -14deg;
+  --home-hand-skin:  #e9c39b;
+  --home-hand-line:  #5b3a22;
 
   font-family: var(--home-font);
   font-size: 1.1875rem;
   line-height: 1.55;
   color: var(--home-ink);
   background: var(--home-page);
-  /* The fingertip may stand half past the last sign, beyond the page's edge; it never widens it. */
+  /* The hand may stand past the last sign, beyond the page's edge; it never widens it. */
   overflow-x: clip;
 }
 
@@ -270,19 +273,35 @@ a.format::after {
   opacity: 1;
 }
 
+/* A hand that points: the pad of its finger, not the middle of the drawing, is the point that
+   reads. That point is 35 across and 22 down in the drawing's own 122 by 190. */
 .fingertip {
   position: absolute;
+  z-index: 1;
   left: 0;
   top: 50%;
-  width: var(--home-tip);
-  height: var(--home-tip);
-  margin: calc(var(--home-tip) / -2) 0 0 calc(var(--home-tip) / -2);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--home-paper) 20%, transparent);
-  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--home-paper) 80%, transparent);
+  width: var(--home-hand);
+  margin: calc(var(--home-hand) * -22 / 122) 0 0 calc(var(--home-hand) * -35 / 122);
+  transform: rotate(var(--home-hand-turn));
+  transform-origin: 28.7% 11.6%;
+  filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--home-shade) 60%, transparent));
+  stroke: var(--home-hand-line);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
   pointer-events: none;
   opacity: 0;
   transition: opacity var(--duration) var(--ease-out);
+}
+
+.fingertip .hand {
+  fill: var(--home-hand-skin);
+}
+
+.fingertip .nail {
+  fill: var(--home-paper);
+  stroke-width: 2;
 }
 
 .fingertip.is-on {
@@ -665,6 +684,14 @@ a.format::after {
 
   .ctl fieldset span {
     padding: 0 0.75rem;
+  }
+}
+
+/* On a phone the signs are small: a smaller hand, turned aside, leaves the letter's name in view. */
+@media (max-width: 47.99rem) {
+  .home {
+    --home-hand: 3rem;
+    --home-hand-turn: -38deg;
   }
 }
 

@@ -913,8 +913,22 @@ def open_external(page):
     What it looks like is site.css's a[href^="http"]::after, drawn once in CSS on the same test,
     a scheme in the address, so the two halves of "this link leaves the site" cannot disagree.
     """
-    return re.sub(r'<a (?![^>]*\btarget=)(?=[^>]*href="https?://)',
+    page = re.sub(r'<a (?![^>]*\btarget=)(?=[^>]*href="https?://)',
                   '<a target="_blank" rel="noopener noreferrer" ', page)
+    return re.sub(r'(<a target="_blank"[^>]*>)(.*?)</a>', name_new_tab, page, flags=re.S)
+
+
+NEW_TAB = ' (opens in a new tab)'
+
+
+def name_new_tab(link):
+    """A link that opens a new tab says so in its name. A label replaces the link's text as its
+    name, so a labelled link says it there (the shared site library's rule, #134)."""
+    opening, text = link.groups()
+    labelled = re.sub(r'(\baria-label="[^"]*)"', rf'\1{NEW_TAB}"', opening)
+    if labelled != opening:
+        return f'{labelled}{text}</a>'
+    return f'{opening}{text}<span class="sr-only">{NEW_TAB}</span></a>'
 
 
 # Values the templates share, named once here rather than repeated as literals in the markup.

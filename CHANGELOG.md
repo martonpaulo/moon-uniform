@@ -32,6 +32,9 @@ source for them ([#119](https://github.com/martonpaulo/moon-uniform/issues/119))
   field to type a word and a button that reads the signs for a keyboard user. It keeps every fact
   of the page before it, and no longer says that no release is published when it links one
   ([#132](https://github.com/martonpaulo/moon-uniform/issues/132)).
+- The home page's demonstration shows a hand that points, not a circle, and the arrow after an
+  outside link stays on the line of the link's last word. A link that opens a new tab says so to a
+  screen reader ([#134](https://github.com/martonpaulo/moon-uniform/issues/134)).
 
 ## 2.0 — 2026-12-05
 
