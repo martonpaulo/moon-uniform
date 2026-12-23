@@ -1,9 +1,14 @@
 {# The colophon. One definition, included by the shell. #}
 <footer>
   <div class="wrap cols">
-    <p>Moon Uniform is made by {{ meta.AUTHOR }}. The fonts and their build sources are under the
-      <a href="{{ meta.LICENSE_URL }}">{{ meta.LICENSE_NAME }}</a>. The documentation and the research catalogue are under
-      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <div>
+      <p>Moon Uniform is made by {{ meta.AUTHOR }}.</p>
+      {# Each licence is a line of its own, so its link is as tall as a finger (#132). #}
+      <p>Fonts and build sources:<br>
+         <a href="{{ meta.LICENSE_URL }}">{{ meta.LICENSE_NAME }}</a><br>
+         Documentation and research catalogue:<br>
+         <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    </div>
     <p>Charts, proposals and photographs by other people are linked where they are kept, not
       copied here. The two photographs on the History of Moon type page are in the public domain,
       and their credits are under them.</p>

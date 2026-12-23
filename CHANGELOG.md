@@ -30,7 +30,8 @@ source for them ([#119](https://github.com/martonpaulo/moon-uniform/issues/119))
 - The site's home page is rebuilt from the approved drawing: the promise "The alphabet you read by
   touch", the download, and a row of raised Moon letters that a finger or the pointer reads, with a
   field to type a word and a button that reads the signs for a keyboard user. It keeps every fact
-  of the page before it, and no longer says that no release is published when it links one
+  of the page before it, and no longer says that no release is published when it links one. Every
+  link of the bar and the footer is at least 44 px high, on every page
   ([#132](https://github.com/martonpaulo/moon-uniform/issues/132)).
 - The home page's demonstration shows a hand that points, not a circle, and the arrow after an
   outside link stays on the line of the link's last word. A link that opens a new tab says so to a

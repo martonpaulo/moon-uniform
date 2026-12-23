@@ -137,6 +137,15 @@ def check_home(site, css, problems):
     for address in re.findall(r'href="([^"]*)"', footer.group(1) if footer else ''):
         if not re.match(r'^(https?:|mailto:)', address):
             problems.append(f'index.html: the footer links {address}, a page of this site (#65)')
+    # Every link of the bar and the footer is as tall as a finger, each footer link on a line of its own (#132).
+    for rule in ('footer :is(a, .held)', '.bar .mark', '.bar nav a'):
+        block = re.search(r'^' + re.escape(rule) + r' \{([^}]*)\}', bare, flags=re.M)
+        if not block or 'min-height: var(--touch-target)' not in block.group(1):
+            problems.append(f'site.css: {rule} is not --touch-target high (#132)')
+    lines = re.split(r'<br>|</?p>', re.sub(r'<span class="sr-only">.*?</span>', '', footer.group(1), flags=re.S)) if footer else []
+    for line in lines:
+        if '<a ' in line and re.sub(r'<[^>]+>', '', re.sub(r'<a .*?</a>', '', line, flags=re.S)).strip():
+            problems.append(f'index.html: a footer link shares its line with other text: {" ".join(line.split())[:80]} (#132)')
     spec = re.search(r'<dl class="spec">(.*?)</dl>', home, flags=re.S)
     if spec and re.search(r'href="mailto:|href="https://github\.com/[^/"]+/[^/"]+"', spec.group(1)):
         problems.append('index.html: the specification links the repository or the address (#65)')
