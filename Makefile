@@ -138,9 +138,12 @@ banner:
 	$(PY) tools/banner.py
 
 # The 1200x630 card a shared link shows, committed because it has to be fetchable before anyone
-# has run a build. Rendered on a Mac (the drawn sheet uses the system font) from the webfonts.
+# has run a build. Its fonts are files, so it renders the same on any machine. Each Playwright
+# version drives one Chromium build; pass the one whose browser this machine has, for example
+# make social-card PLAYWRIGHT=playwright@1.64.0
+PLAYWRIGHT ?= playwright@1.63.0
 social-card:
-	npx --yes playwright@1.63.0 screenshot --viewport-size="1200,630" \
+	npx --yes $(PLAYWRIGHT) screenshot --viewport-size="1200,630" \
 		"file://$(CURDIR)/design/social-card/social-card.html" $${TMPDIR:-/tmp}/moon-card.png
 	magick $${TMPDIR:-/tmp}/moon-card.png -strip -quality 92 -sampling-factor 4:4:4 -interlace Plane site/social-card.jpg
 

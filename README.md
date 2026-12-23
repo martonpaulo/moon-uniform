@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="documentation/article/alphabet.png" width="100%" alt="The 26 Moon signs of Moon Uniform, each with its Latin letter below it">
+<img src="site/social-card.jpg" width="100%" alt="Moon Uniform on a green card: the words The alphabet you read by touch, beside rows of raised Moon letters with the word Moon in white.">
 
 # Moon Uniform
 

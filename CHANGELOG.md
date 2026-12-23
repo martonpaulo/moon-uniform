@@ -24,6 +24,9 @@ source for them ([#119](https://github.com/martonpaulo/moon-uniform/issues/119))
   `.mw` glyphs and the composite variants that existed only for them are gone.
 - The documentation cites the handbook (courtesy of The Dot Experience at the American Printing
   House for the Blind, accession 1992.359), and the specimen site's `ss05` sample shows P and Q.
+- The social card, the picture a shared link shows, now leads with the promise "The alphabet you
+  read by touch" beside raised Moon letters, and it is the README's cover
+  ([#131](https://github.com/martonpaulo/moon-uniform/issues/131)).
 
 ## 2.0 — 2026-12-05
 

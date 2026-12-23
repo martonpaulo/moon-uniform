@@ -36,6 +36,7 @@
 - Product copy: English only. The font has no user interface and no localizable strings. The
   specimen sheets and the proof page are English. Non-English text appears solely as language
   samples, in the language being sampled.
+- Asset folders: `site/social-card.jpg`, the picture a shared link shows.
 - Branch policy: work on `main`.
 - Commit policy: commit at the end of every task, one commit per concern.
 - Push policy: push at the end of every task, to `main`, once a remote exists. A cloud session pushes `main` too, only for a `runs: cloud` issue whose gates all ran there (owner, 2026-11-27). Cloud setup command: `bash scripts/cloud-setup.sh`.
