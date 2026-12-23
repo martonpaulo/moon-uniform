@@ -75,6 +75,8 @@
    "docs/**/*.md"
   ],
   "exclude": [],
-  "repeated": {}
+  "repeated": {
+   "README.md": 1
+  }
  }
 }

@@ -1,16 +1,25 @@
+<!-- header:start: written by readme_header.py from product.json; never edit by hand -->
+
 <div align="center">
 
-<img src="site/social-card.jpg" width="100%" alt="Moon Uniform on a green card: the words The alphabet you read by touch, beside rows of raised Moon letters with the word Moon in white.">
+<a href="https://moonuniform.martonpaulo.com/"><img src="site/social-card.jpg" width="100%" alt="Moon Uniform on a green card: the words The alphabet you read by touch, beside rows of raised Moon letters with the word Moon in white."></a>
 
 # Moon Uniform
 
-Set and study Moon tactile text — an open font family that applies the historical contraction rules and cites the source of every sign.
+Free font for Moon type, the raised alphabet read with a fingertip. Type English and get Moon with RNIB Grade 2 short forms, every sign traced to its source.
 
-[![Validate](https://github.com/martonpaulo/moon-uniform/actions/workflows/validate.yml/badge.svg)](https://github.com/martonpaulo/moon-uniform/actions/workflows/validate.yml) [![Deploy](https://github.com/martonpaulo/moon-uniform/actions/workflows/deploy.yml/badge.svg)](https://github.com/martonpaulo/moon-uniform/actions/workflows/deploy.yml) [![Release](https://github.com/martonpaulo/moon-uniform/actions/workflows/release.yml/badge.svg)](https://github.com/martonpaulo/moon-uniform/actions/workflows/release.yml)
+<a href="https://github.com/martonpaulo/moon-uniform/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/header/download-the-fonts-dark.svg"><img src="docs/readme/header/download-the-fonts-light.svg" height="66" align="middle" alt="Download the Fonts"></picture></a> &nbsp; <a href="https://moonuniform.martonpaulo.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/header/website-dark.svg"><img src="docs/readme/header/website-light.svg" height="56" align="middle" alt="Visit the Website"></picture></a>
 
-[![Python 3.12](https://img.shields.io/badge/Python-3.12-1C5A49)](https://www.python.org/) [![fontTools 4.69](https://img.shields.io/badge/fontTools-4.69-1C5A49)](https://github.com/fonttools/fonttools) [![fontbakery 1.1](https://img.shields.io/badge/fontbakery-1.1-1C5A49)](https://github.com/fonttools/fontbakery)
+<a href="https://github.com/martonpaulo/moon-uniform/releases"><img src="https://img.shields.io/github/v/release/martonpaulo/moon-uniform?label=version&amp;style=flat&amp;labelColor=30363d&amp;color=1c5a49" height="20" alt="version"></a>
+<a href="https://github.com/martonpaulo/moon-uniform/releases"><img src="https://img.shields.io/github/release-date/martonpaulo/moon-uniform?label=released&amp;style=flat&amp;labelColor=30363d&amp;color=1c5a49" height="20" alt="released"></a>
+<a href="https://github.com/martonpaulo/moon-uniform/releases"><img src="https://img.shields.io/badge/format-OTF%2C%20TTF%2C%20WOFF2-1c5a49?style=flat&amp;labelColor=30363d" height="20" alt="format OTF, TTF, WOFF2"></a>
+
+<a href="https://github.com/martonpaulo/moon-uniform/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/martonpaulo/moon-uniform/validate.yml?branch=main&amp;style=flat&amp;labelColor=30363d&amp;label=validate" height="20" alt="validate"></a>
+<a href="https://github.com/martonpaulo/moon-uniform/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/martonpaulo/moon-uniform/deploy.yml?branch=main&amp;style=flat&amp;labelColor=30363d&amp;label=deploy" height="20" alt="deploy"></a>
 
 </div>
+
+<!-- header:end -->
 
 An open font family and research toolkit for the **Moon tactile alphabet**. Moon is the raised
 alphabet William Moon published in 1845, for people who lose their sight later in life and find

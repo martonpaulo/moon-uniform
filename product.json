@@ -3,6 +3,20 @@
   "form": "public-site",
   "paths": ["/", "/privacy/", "/release-notes/", "/404.html", "/robots.txt", "/sitemap.xml", "/.well-known/security.txt"],
   "report_bug": "https://github.com/martonpaulo/moon-uniform/issues",
+  "model": "install",
+  "colors": {"action": {"fill": "#1c5a49", "text": "#fbf7ef"}, "brand": "#1c5a49"},
+  "sentence": "Free font for Moon type, the raised alphabet read with a fingertip. Type English and get Moon with RNIB Grade 2 short forms, every sign traced to its source.",
+  "cover": {
+    "path": "site/social-card.jpg",
+    "alt": "Moon Uniform on a green card: the words The alphabet you read by touch, beside rows of raised Moon letters with the word Moon in white.",
+    "offer": "Free font, open source"
+  },
+  "site": "https://moonuniform.martonpaulo.com/",
+  "glyph": {"path": "design/readme-mark.svg"},
+  "listings": [{"store": "google-fonts", "state": "planned", "issue": "https://github.com/martonpaulo/moon-uniform/issues/54"}],
+  "ways": [{"words": "Download the Fonts", "url": "https://github.com/martonpaulo/moon-uniform/releases/latest"}],
+  "facts": [{"label": "version"}, {"label": "released"}, {"label": "format", "value": "OTF, TTF, WOFF2"}],
+  "states": [{"label": "validate"}, {"label": "deploy"}],
   "privacy": {
     "summary": "Moon Uniform's site sets no cookies, runs no analytics and asks for no account. The Try it page sets your text in your browser.",
     "collected": [],
