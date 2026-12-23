@@ -42,8 +42,8 @@
   --home-band:       clamp(3rem, 6.4vw, 5.75rem);
   --home-hand:       5.25rem;   /* the width of the hand that reads */
   --home-hand-turn:  -14deg;
-  --home-hand-skin:  #e9c39b;
-  --home-hand-line:  #5b3a22;
+  --home-hand-fill:  #ffcc33;   /* the yellow of an emoji: a drawing, and nobody's skin */
+  --home-hand-line:  #7a4a00;
 
   font-family: var(--home-font);
   font-size: 1.1875rem;
@@ -296,11 +296,11 @@ a.format::after {
 }
 
 .fingertip .hand {
-  fill: var(--home-hand-skin);
+  fill: var(--home-hand-fill);
 }
 
 .fingertip .nail {
-  fill: var(--home-paper);
+  fill: #ffe28a;
   stroke-width: 2;
 }
 
