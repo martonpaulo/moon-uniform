@@ -11,10 +11,13 @@
   screen (#61), the hero's action is a link that works (#62), the History page has one name (#63), a code sample wraps on a phone (#64), each
   destination is linked once and the footer links out only (#65), and a list in the column keeps
   its rules on the column's edges (#66).
-- The home page the owner approved on 2026-12-02 stays as approved (#86): each download row says
-  what its format is for, the title, live line, field and switches come in that order, the live
-  line is bounded, the web sample is highlighted, pre-release is said once, the bar links
+- The home page keeps what the owner approved on 2026-12-02 (#86): each download row says what
+  its format is for, the web sample is highlighted, pre-release is said once, the bar links
   #download and the sitemap lists no fragment.
+- The home page is the drawing the owner approved on 2026-12-23 (#132): the title, the main piece,
+  the price line and the demonstration come in that order; the demonstration's first state is in
+  the page, every sign read and named, so it reads with scripts off; a page that links a release
+  does not say no release is published; the text face is served with its licence.
 - Live Moon text sits on the baseline the site was tuned for, whatever the fonts' line (#100).
 
 Usage: site_assets.py [built-site-dir]    (default build/site; run after `make site`)
@@ -124,8 +127,8 @@ def check_home(site, css, problems):
     # A format that comes only with the release is said so, never a disabled control (#62).
     if 'aria-disabled="true"' in home:
         problems.append('index.html: a disabled control (#62)')
-    if not re.search(r'class="cta" href="(?:downloads/[^"]+\.zip\?v=[0-9a-f]{8}|https?://[^"]+)"', home):
-        problems.append('index.html: the download has no primary link to the font set or a release (#62, #86)')
+    if not re.search(r'class="piece" href="(?:downloads/[^"]+\.zip\?v=[0-9a-f]{8}|https?://[^"]+)"', home):
+        problems.append('index.html: the main piece is no link to the font set or a release (#62, #132)')
     footer = re.search(r'<footer>(.*?)</footer>', home, flags=re.S)
     for address in re.findall(r'href="([^"]*)"', footer.group(1) if footer else ''):
         if not re.match(r'^(https?:|mailto:)', address):
@@ -159,12 +162,13 @@ def check_moon_baseline(css, problems):
                         f'needs {-shift}em {shift}em to keep the baseline at {TUNED_BASELINE / em}em (#100)')
 
 
-# What each download row must say its format is for, in plain words (#86).
+# What each download row must say its format is for, in plain words (#86): the row's piece or
+# button, the mark of a format that comes only with the release, and the purpose.
 DOWNLOAD_PURPOSES = {
-    'Get the font': 'Mac or Windows',
-    'OTF': 'desktop apps',
-    'TTF': 'Windows when the text is small',
-    'WOFF2': 'websites only',
+    'Fonts</b>': (None, 'Mac or Windows'),
+    '>OTF</a>': (None, 'desktop apps'),
+    '>TTF</a>': ('class="format later"', 'Windows when the text is small'),
+    '>WOFF2</a>': (None, 'websites only'),
 }
 
 
@@ -172,24 +176,12 @@ def check_home_layout(site, home, problems):
     """The home page the owner approved on 2026-12-02 (#86)."""
     rows = re.search(r'<ul class="downloads[^"]*">(.*?)</ul>', home, flags=re.S)
     items = re.findall(r'<li>(.*?)</li>', rows.group(1), flags=re.S) if rows else []
-    for button, purpose in DOWNLOAD_PURPOSES.items():
-        if not any((f'>{button}</a>' in item or (button == 'TTF' and 'downloads__later' in item))
-                   and purpose in item for item in items):
+    for button, (later, purpose) in DOWNLOAD_PURPOSES.items():
+        if not any((button in item or (later and later in item)) and purpose in item for item in items):
             problems.append(f'index.html: no download row «{button}» saying «{purpose}» (#86)')
     if 'id="download"' not in home:
         problems.append('index.html: no #download section for the bar to link (#86)')
-    order = [home.find(marker) for marker in
-             ('<h1>', 'id="output"', 'id="input"', 'name="weight"', 'name="level"')]
-    if -1 in order or order != sorted(order):
-        problems.append('index.html: the top is not title, live line, field, then the weight and '
-                        'short-form switches below it (#86)')
-    css = re.sub(r'/\*.*?\*/', '', open(os.path.join(ROOT, 'site', 'static', 'index.css'),
-                                         encoding='utf-8').read(), flags=re.S)
-    live = re.search(r'\.tester__live \{([^}]*)\}', css)
-    if not live or not re.search(r'font-size: clamp\(2rem, 5\.5vw, 4rem\)', live.group(1)) \
-            or not re.search(r'-webkit-line-clamp: 2', live.group(1)):
-        problems.append('index.css: the live line is not bounded to clamp(2rem, 5.5vw, 4rem) '
-                        'and two lines (#86)')
+    check_first_screen(site, home, problems)
     web = home.split('id="web"', 1)[-1]
     if not re.search(r'<div class="code" data-language="css"><pre><code>.*?<span class="', web, re.S):
         problems.append('index.html: the web section\'s code is not highlighted (#86)')
@@ -200,11 +192,44 @@ def check_home_layout(site, home, problems):
             problems.append(f'index.html: {why} is back (#86)')
     if home.count('pre-release') != 1:
         problems.append(f'index.html: says pre-release {home.count("pre-release")} times, not once (#86)')
+    if re.search(r'class="piece" href="https://[^"]*/releases/', home) and \
+            re.search(r'No release is\s+published yet', home):
+        problems.append('index.html: links a release and says no release is published yet (#132)')
     sitemap = open(os.path.join(site, 'sitemap.xml'), encoding='utf-8').read()
     if '#' in sitemap:
         problems.append('sitemap.xml: lists a fragment; Download is a place on the home page (#86)')
     if not re.search(r'<nav id="site-nav"[^>]*>.*?href="\./#download"[^>]*>Download</a>', home, re.S):
         problems.append('index.html: the bar has no Download link to #download (#86)')
+
+
+
+# The demonstration's first state (#132): the word in the field, one cell per letter, each read
+# and named, written into the page so that it reads with scripts off.
+DEMO_ROW = re.compile(r'<div class="read" id="demo-row"[^>]*>(.*?)</div>', re.S)
+DEMO_CELL = re.compile(r'<span class="on"><b lang="und" aria-hidden="true">([A-Z])</b><em>([a-z])</em></span>')
+
+
+def check_first_screen(site, home, problems):
+    """The first screen of the drawing approved on 2026-12-23 (#132, workbench#3127 L1, L4)."""
+    order = [home.find(marker) for marker in
+             ('<h1', 'class="piece"', '<p>Free font for Moon type</p>', 'id="demo-row"', 'id="demo-word"',
+              'name="weight"')]
+    if -1 in order or order != sorted(order):
+        problems.append('index.html: the first screen is not the title, the main piece, the price '
+                        'line, then the demonstration with its field and weight switch (#132)')
+    row = DEMO_ROW.search(home)
+    word = re.search(r'id="demo-word" type="text" value="([^"]*)"', home)
+    cells = DEMO_CELL.findall(row.group(1)) if row else []
+    if not row or not word or len(cells) != row.group(1).count('<span') \
+            or ''.join(name for _sign, name in cells) != word.group(1) \
+            or any(sign != name.upper() for sign, name in cells):
+        problems.append('index.html: the demonstration\'s first state is not the field\'s word, '
+                        'every sign read and named (#132)')
+    css = open(os.path.join(ROOT, 'site', 'static', 'index.css'), encoding='utf-8').read()
+    for face in sorted(set(re.findall(r'url\("\.\./(fonts/(?!webfonts/|otf/)[^"?]+)"\)', css))):
+        licence = os.path.join(site, os.path.dirname(face), 'OFL.txt')
+        if not os.path.isfile(os.path.join(site, face)) or not os.path.isfile(licence):
+            problems.append(f'index.css: {face} is not served with its OFL.txt beside it (#132)')
 
 
 if __name__ == '__main__':

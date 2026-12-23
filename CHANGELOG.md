@@ -27,6 +27,11 @@ source for them ([#119](https://github.com/martonpaulo/moon-uniform/issues/119))
 - The social card, the picture a shared link shows, now leads with the promise "The alphabet you
   read by touch" beside raised Moon letters, and it is the README's cover
   ([#131](https://github.com/martonpaulo/moon-uniform/issues/131)).
+- The site's home page is rebuilt from the approved drawing: the promise "The alphabet you read by
+  touch", the download, and a row of raised Moon letters that a finger or the pointer reads, with a
+  field to type a word and a button that reads the signs for a keyboard user. It keeps every fact
+  of the page before it, and no longer says that no release is published when it links one
+  ([#132](https://github.com/martonpaulo/moon-uniform/issues/132)).
 
 ## 2.0 — 2026-12-05
 

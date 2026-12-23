@@ -166,6 +166,7 @@ documents are cited, not copied into the repository.
 | Documentation and the catalogue | [`.`](.) | CC BY 4.0 |
 | Figures | [`figures/`](figures/) | Rendered from this project's own fonts, CC BY 4.0 |
 | The received audit's evidence | [`research/`](research/) | Produced for the project owner; see [`research/README.md`](research/README.md) |
+| The Jost typeface, the text face of the social card and the home page | [`../design/social-card/fonts/`](../design/social-card/fonts/), served by the site build at `/fonts/jost/` | SIL OFL 1.1, © 2020 The Jost Project Authors; its licence, `Jost-OFL.txt`, is stored and served beside it |
 | Two historical photographs | [`../site/static/images/`](../site/static/images/) | **Public Domain Mark**, digitised by the Wellcome Collection — the only third-party images stored here, and the exception the rule below allows |
 
 **The two photographs, in full.** Both come from the Wellcome Collection's digitisation of

@@ -1741,6 +1741,14 @@ footer a {
   color: var(--accent);
 }
 
+/* The colophon's own list of links, one to a line, each as tall as a finger (#132): the links
+   inside its sentences keep the line's height, as running text does (WCAG 2.5.8's inline case). */
+footer .cols > :last-child :is(a, .held) {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+}
+
 /* Every link that leaves the site carries this arrow, and no link within it does:
    only a link with a scheme leaves, and every address inside the site is relative.
    It is drawn here once rather than written into each link. tools/site_assets.py

@@ -1,7 +1,7 @@
 /* The type tester: live text in the webfont, and the check that says whether the reader's browser
-   actually applied the rules. The Try it page and the front page both run it (#86). Each control is
-   optional: the Try it page has a size, a weight menu and Raised; the front page has a weight
-   switch and a two-level switch, and sizes its line in its stylesheet. */
+   actually applied the rules. The Try it page runs it; the front page had it until its
+   demonstration replaced it (#86, #132). Each control is optional: the Try it page has a size, a
+   weight menu and Raised; a weight switch and a level switch also work. */
 (function () {
   'use strict';
 

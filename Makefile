@@ -109,6 +109,8 @@ fonts:
 transport:
 	$(PY) sources/braille_transport.py
 
+# home_demo.js checks the home page's demonstration (#132) in Node alone, with no browser; the
+# GitHub-hosted runner image carries Node, so it runs inside make validate.
 test:
 	$(PY) tests/regression.py
 	$(PY) tests/regression.py fonts/ttf/MoonUniform-Regular.ttf
@@ -123,6 +125,7 @@ test:
 	$(PY) tests/wanted.py
 	$(PY) tests/seo.py
 	$(PY) tests/repository_links.py
+	node tests/home_demo.js
 
 coverage:
 	$(PY) tests/coverage_fontvs.py

@@ -433,8 +433,7 @@ PAGES = [
         'nav': 'Home',
         'title': f'{md.FAMILY} | Free font for Moon type, the tactile alphabet',
         'description': 'Moon Uniform sets Moon type, the raised alphabet blind people read by '
-                       'touch, from plain English. Three weights, a dotted variant, and a source '
-                       'for every sign.',
+                       'touch, from plain English. Three weights, and a source for every sign.',
         'priority': '1.0',
     },
     {
@@ -849,12 +848,25 @@ def report_bug(text):
 CSS_FONT_URL = re.compile(r'url\("\.\./(fonts/[^"?#]+)"\)')
 
 
+# The home page's text face, Jost (#132), and its licence, served from the files the social card
+# is set in, so the card and the page cannot drift into two faces and the repository keeps one copy.
+# Jost is third party: docs/sources.md records it. (site path: repository path)
+TEXT_FONT = {
+    'fonts/jost/jost-latin-wght-normal.woff2': 'design/social-card/fonts/jost-latin-wght-normal.woff2',
+    'fonts/jost/OFL.txt': 'design/social-card/fonts/Jost-OFL.txt',
+}
+
+
 def published_bytes(path):
-    """The bytes the deploy publishes at a site path: a file of site/, or a font of fonts/.
+    """The bytes the deploy publishes at a site path: a file of site/, a font of fonts/, or the
+    text face of TEXT_FONT.
 
     A stylesheet is published with its font addresses versioned (versioned_css), so its own
     version follows the fonts it names as well as its own text.
     """
+    if path in TEXT_FONT:
+        with open(os.path.join(ROOT, TEXT_FONT[path]), 'rb') as f:
+            return f.read()
     if path.startswith('fonts/'):
         with open(os.path.join(ROOT, path), 'rb') as f:
             return f.read()
@@ -1129,10 +1141,6 @@ FEATURE_ROWS = (
     + [(feature_css(features), f'Sets the {name} level') for name, features, _css in LEVELS if features]
     + [(f'"{tag}" 1', what) for tag, what, _sample, _source in STYLISTIC_SETS])
 
-# The front page's tester offers the two ends of LEVELS: the default, and every letter (#86). The
-# Try it page has all four.
-HOME_LEVELS = [LEVELS[0], LEVELS[-1]]
-
 # The specimen cards, two by two: the same phrase letter by letter and in Grade 2, then two
 # stylistic sets. The phrase is short, so a card on a phone still sets it large. (label, text,
 # features)
@@ -1186,18 +1194,20 @@ def sheets(context):
     return listed
 
 
-# What the font does not do, from the README's Limitations, which stays the full list.
+# What the font does not do, from the README's Limitations, which stays the full list. The home
+# page asks each as the question a reader has, as the approved drawing does (#132). (question, answer)
 LIMITS = [
-    ('Not a certified transcription.', 'The complete RNIB Grade 2 has exceptions no font can '
-     'express. For official transcription, use dedicated software.'),
-    ('Not tested by touch, in relief or on Windows.', 'Nobody has read the fonts on paper, no '
-     'raised print has been made, and they have been checked on macOS only.'),
-    ('Moon is not in Unicode.', 'The 2011 proposal was never approved, so text is exchanged as '
-     'Latin letters set in this font.'),
-    ('Code point coverage is not language support.', 'Vietnamese tone marks, for example, fall '
-     'back to the base letter.'),
-    ('No capital sign.', 'RNIB provides one for exceptional cases, but its shape is in no source '
-     'this project has.'),
+    ('Has anyone read it on paper?', 'Not yet. Nobody has read the fonts in relief, and no raised '
+     'print has been made. They were checked on a screen, on macOS only, not on Windows.'),
+    ('Is it an official transcription?', 'No. The complete RNIB Grade 2 has exceptions that a font '
+     'cannot follow. For official transcription, use dedicated software.'),
+    ('Can I copy the signs as text?', 'They are copied as Latin letters. Moon is not in Unicode: '
+     'the 2011 proposal was never approved.'),
+    ('Does it support each language it has letters for?', 'No. Having the letters is not language '
+     'support: Vietnamese tone marks, for example, fall back to the base letter.'),
+    ('Is there a capital sign?', 'No. RNIB gives one for exceptional cases, but its shape is in no '
+     'source this project has.'),
+    ('Can I change it and share it?', f'Yes. The licence is the {md.LICENSE_NAME}.'),
 ]
 
 # Until a release exists, the primary download is the OTF set the site already serves, packed
@@ -1423,6 +1433,11 @@ def copy_assets(template_dir, out_dir):
             with open(os.path.join(target, name), 'wb') as f:
                 f.write(published_bytes(f'static/{name}'))
     print(f'copied {source} -> {target}')
+    for path in TEXT_FONT:
+        os.makedirs(os.path.dirname(os.path.join(out_dir, path)), exist_ok=True)
+        with open(os.path.join(out_dir, path), 'wb') as f:
+            f.write(published_bytes(path))
+    print(f'wrote the text face and its licence into {out_dir}/fonts/jost')
 
 
 # The old address of every page. GitHub Pages cannot send a 301, so each old /<name>.html answers
@@ -1496,7 +1511,7 @@ def main():
                        WATERFALL_ROWS=WATERFALL_ROWS, WEIGHT_ROWS=WEIGHT_ROWS,
                        BASE_SIGNS=BASE_SIGNS, WANTED=WANTED, HISTORICAL_WORDS=HISTORICAL_WORDS,
                        CSS_SAMPLE=CSS_SAMPLE, HTML_SAMPLE=HTML_SAMPLE, FEATURE_ROWS=FEATURE_ROWS,
-                       HOME_LEVELS=HOME_LEVELS, SPECIMEN_CARDS=SPECIMEN_CARDS,
+                       SPECIMEN_CARDS=SPECIMEN_CARDS,
                        LIMITS=LIMITS, font_set=font_set, sheets=sheets, KEY_MAP=KEY_MAP,
                        EXTENSIONS=EXTENSIONS, SCRIPTS=SCRIPTS, STYLISTIC_SETS=STYLISTIC_SETS,
                        NAV=NAV, widest=widest,

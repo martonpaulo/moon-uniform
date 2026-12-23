@@ -123,6 +123,11 @@ shapes in `site/partials/macros.html`. This section holds the decisions that tho
   uninviting. A coral or terracotta accent is not used.
 - **Motion follows [martonpaulo.com](https://martonpaulo.com)**, since 2026-09-08: its durations and curves, the transition
   between pages, the staggered arrival and the press on a button.
+- **The home page is the drawing the owner approved on 2026-12-23**
+  ([#132](https://github.com/martonpaulo/moon-uniform/issues/132), workbench#3127): a green hero with
+  a demonstration the visitor can use, sections on a darker paper, square corners and the Jost face of the
+  social card, which the build serves from the card's own file. It has no numbered rail. The other pages
+  keep the design above, and every page keeps the same bar and footer.
 
 These parts of that site were considered and refused, so do not propose them again:
 
@@ -130,7 +135,8 @@ These parts of that site were considered and refused, so do not propose them aga
 - Card shadows, and a translucent navigation pill.
 - Square brackets around a section label, because the numbered rail already marks each section.
 - Bullets in the accent color, because color here means an action.
-- A second font family, because the Moon signs are the typeface on display.
+- A second font family on the inner pages, because the Moon signs are the typeface on display. The home page's
+  Jost is the owner's decision of 2026-12-23, above.
 - The `scale` property on a specimen or a table row, because the browser then draws a bitmap and the sign looks ragged.
 
 ## Working with automated safety classifiers

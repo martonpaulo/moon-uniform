@@ -1,185 +1,559 @@
 /* ============================================================================
-   The front page. Only what exists here alone: the masthead's tester, the
-   download rows, the specimen cards and the feature table's code. The cards,
-   the stepped specimens, the switch and the lists are shared components in
-   site.css (#86).
+   The front page, from the drawing the owner approved on 2026-12-23 (#132,
+   workbench#3127): a specimen page in the green and the paper, square corners,
+   set in Jost, the face of the social card. Only what exists here alone. The
+   bar, the footer, the specimens, the code samples and the tables keep the
+   shared rules of site.css, and every edge lines up with the bar's .wrap.
+
+   The page is light only, as the drawing is and as every other page of the
+   site is.
    ========================================================================== */
 
-/* ---------------------------------------------------------------------------
-   Masthead: the name, one sentence, and the font in use
-   --------------------------------------------------------------------------- */
-
-.hero {
-  padding: var(--section-y) 0 var(--section-y-tight);
-}
-
-/* The rail label meets the title's top, as every section's label meets its heading's (#75). */
-.hero .grid {
-  align-items: start;
-}
-
-/* The title is set solid here; everything else comes from the h1 rule in site.css. */
-.hero h1 {
-  line-height: 1;
-}
-
-/* The opening sentence of the site is a lead paragraph, set from the scale like every other. */
-.hero .sub {
-  margin: 0 0 var(--space-8);
-  font-size: var(--text-lg);
-  line-height: var(--leading-prose);
-}
-
-.tester {
-  display: grid;
-  gap: var(--space-3);
-}
-
-/* The line the reader types into, set large but bounded, so it never breaks the page at any width
-   (#86): between 32 and 64 px at the browser's default text size, and at most two lines. Two lines
-   are kept free, so the field under it does not move as a sentence wraps; past two lines the text
-   is cut with an ellipsis rather than pushing the page down. The field's maxlength keeps that
-   rare. */
-.tester__live {
-  font-size: clamp(2rem, 5.5vw, 4rem);
-  line-height: 1.25;
-  min-height: calc(2 * 1.25em);
-  margin-bottom: var(--space-3);
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow-wrap: anywhere;
-}
-
-.tester__label {
-  font-size: var(--text-sm);
-  font-weight: var(--weight-strong);
-  color: var(--ink);
-}
-
-.tester input {
-  width: 100%;
-  min-height: var(--touch-target);
-  padding: var(--space-2) var(--space-3);
-  border: var(--hairline) solid var(--rule-strong);
-  border-radius: var(--radius-sm);
-  background: var(--paper);
-  color: var(--ink);
-  caret-color: var(--focus);
-  font: inherit;
-  font-size: var(--text-md);
-}
-
-.tester input::placeholder {
-  color: var(--ink-soft);
-  opacity: 1;
-}
-
-/* The two switches sit under the field (#86): stacked on a phone, side by side from a tablet up,
-   the weight taking the share its three segments need. */
-.tester__controls {
-  display: grid;
-  gap: var(--space-3);
-  font-size: var(--text-sm);
-}
-
-@media (min-width: 48rem) {
-  .tester__controls {
-    grid-template-columns: 3fr 2fr;
-  }
+/* The text face of this page and of the social card, one file for both
+   (TEXT_FONT in tools/site_assets.py). Swap: the words show at first paint in
+   the system face, and Jost replaces them when it arrives. The Moon signs keep
+   site.css's block, as everywhere. */
+@font-face {
+  font-family: "Jost";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/jost/jost-latin-wght-normal.woff2") format("woff2");
 }
 
 
 /* ---------------------------------------------------------------------------
-   Download: one row per format, the button and what the format is for
+   Tokens: the drawing's colours and sizes, named once
    --------------------------------------------------------------------------- */
 
-.downloads {
-  margin-block: 0;
-  padding: 0;
-  list-style: none;
-  border-top: var(--hairline) solid var(--rule);
+.home {
+  --home-green:      #1c5a49;   /* the hero ground and the pieces; 7.3:1 with the paper */
+  --home-green-low:  #174f40;   /* the foot of the hero's gradient */
+  --home-green-deep: #123f33;   /* a field and the switch, set into the green */
+  --home-raised:     #1f6954;   /* a sign not read yet: relief, not text */
+  --home-light:      #3c937a;   /* the light on a raised edge */
+  --home-shade:      #06261d;   /* the shadow under a raised sign */
+  --home-paper:      #fbf7ef;   /* words on the green, a sign that has been read */
+  --home-page:       #f3ead6;   /* the ground of every section below the hero */
+  --home-ink:        #143f32;   /* words on the page: 10:1 on it */
+  --home-line:       color-mix(in srgb, var(--home-ink) 22%, transparent);
+  --home-font:       "Jost", var(--font-ui);
+
+  --home-piece:      3.75rem;   /* the height of a piece, a field and a switch */
+  --home-band:       clamp(3rem, 6.4vw, 5.75rem);
+  --home-tip:        4.625rem;  /* the fingertip */
+
+  font-family: var(--home-font);
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  color: var(--home-ink);
+  background: var(--home-page);
+  /* The fingertip may stand half past the last sign, beyond the page's edge; it never widens it. */
+  overflow-x: clip;
 }
 
-.downloads li {
-  display: grid;
-  align-items: center;
-  gap: var(--space-3);
-  padding-block: var(--space-4);
-  border-bottom: var(--hairline) solid var(--rule);
-}
-
-/* One column of buttons, all the width of the widest label, so the rows line up and no label
-   wraps (#86). */
-@media (min-width: 40rem) {
-  .downloads li {
-    grid-template-columns: 14rem minmax(0, 1fr);
-    gap: var(--space-6);
-  }
-}
-
-.downloads .cta,
-.downloads__later {
-  width: 100%;
-}
-
-.downloads p {
+.home h1,
+.home h2,
+.home dt,
+.home .task p {
+  font-family: var(--home-font);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
   margin: 0;
 }
 
-/* Where a format comes only with the release: the button's shape in a dashed rule, and not a
-   control, so it does not answer the pointer. */
-.downloads__later {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--touch-target);
-  padding: var(--space-2) var(--space-6);
-  border: var(--hairline) dashed var(--rule-strong);
-  border-radius: var(--radius-pill);
-  color: var(--ink-soft);
-  font-size: var(--text-sm);
-  white-space: nowrap;
+.home h1 {
+  font-size: clamp(2.75rem, 6.6vw, 5.375rem);
+  line-height: 0.94;
+}
+
+.home h2 {
+  font-size: clamp(1.875rem, 3.3vw, 2.75rem);
+  line-height: 1.04;
+}
+
+.home p,
+.home ul,
+.home dl,
+.home dd,
+.home fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+.home ul {
+  list-style: none;
+}
+
+.home a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
 }
 
 
 /* ---------------------------------------------------------------------------
-   Specimen cards: two by two, one column on a phone
+   Pieces: the main way to get the font. Icon, a small line and a large line,
+   on one centre (workbench#3127 P1). On the green it is paper; on the page it
+   is green.
    --------------------------------------------------------------------------- */
 
-/* The two cards of a row share one sign size: the largest at which the one with more cells still
-   fits its card (--cells, written by the page on each card). A registered length, so the container width it is
-   worked out from is the card's, and the text inherits the result rather than the formula. */
+.piece {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8125rem;
+  height: var(--home-piece);
+  padding: 0 1.25rem 0 0.9375rem;
+  background: var(--home-green);
+  color: var(--home-paper);
+  text-decoration: none;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.home .piece {
+  color: var(--home-paper);
+}
+
+/* A download carries no leaves-the-site arrow (landing-pages.md, Links). */
+a.piece::after,
+a.format::after {
+  content: none;
+}
+
+.hero .piece {
+  background: var(--home-paper);
+  color: var(--home-ink);
+}
+
+.piece svg {
+  width: 1.875rem;
+  height: 1.875rem;
+  margin: 0 0.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.piece .tx {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.piece small {
+  font-size: 0.84375rem;
+  font-weight: var(--weight-strong);
+  line-height: 1;
+}
+
+.piece b {
+  font-size: 1.375rem;
+  font-weight: var(--weight-display);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+
+/* ---------------------------------------------------------------------------
+   The hero: title, piece, price line, and the demonstration
+   --------------------------------------------------------------------------- */
+
+.hero {
+  --focus: var(--home-paper);
+  padding: clamp(1.375rem, 3.4vw, 3rem) 0 var(--home-band);
+  background: linear-gradient(180deg, var(--home-green), var(--home-green-low));
+  color: var(--home-paper);
+}
+
+.hero .top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.375rem var(--gap);
+  align-items: end;
+}
+
+.hero .get {
+  display: grid;
+  gap: 0.625rem;
+  justify-items: end;
+  text-align: right;
+  font-size: 1.0625rem;
+  font-weight: var(--weight-strong);
+  line-height: 1.4;
+}
+
+.task {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3rem;
+  margin: clamp(1.625rem, 3.4vw, 2.75rem) 0 1.125rem;
+}
+
+.home .task p {
+  font-size: clamp(1.3125rem, 2.2vw, 1.75rem);
+  line-height: 1.2;
+}
+
+/* Beside the main piece, the button stays quieter: an outline, no fill. */
+.quiet {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0 1.375rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, currentColor 50%, transparent);
+  color: inherit;
+  font: var(--weight-medium) 1.125rem/1 var(--home-font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* The row of signs. Each sign is a cell: the raised letter, and its name under it. A sign that
+   has been read is paper; one not read yet is relief in the green, with no name. */
+.read {
+  --sign: min(14.375rem, 17.6vw);
+  --weight: 700;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: clamp(13.125rem, 27vw, 22.5rem);
+  border-block: 1px solid color-mix(in srgb, var(--home-paper) 25%, transparent);
+  touch-action: pan-y;
+  user-select: none;
+}
+
+/* The fingertip replaces the pointer only where the script draws it. */
+.read.is-live {
+  cursor: none;
+}
+
+.read span {
+  flex: 1 1 0;
+  min-width: 3.375rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.375rem;
+  padding: 1.125rem 0 0.875rem;
+}
+
+.read b {
+  font: var(--weight) var(--sign) / 1.1 "Moon Uniform", monospace;
+  font-synthesis: none;
+  color: var(--home-raised);
+  text-shadow: -2px -3px 2px var(--home-light), 4px 6px 7px color-mix(in srgb, var(--home-shade) 80%, transparent);
+  transition: color var(--duration-fast) var(--ease-out), text-shadow var(--duration-fast) var(--ease-out);
+}
+
+.read em {
+  font: var(--weight-medium) 1.5rem/1 var(--home-font);
+  font-style: normal;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.read .on b {
+  color: var(--home-paper);
+  text-shadow: -1px -1px 1px #fff, 4px 6px 8px color-mix(in srgb, var(--home-shade) 67%, transparent);
+}
+
+.read .on em {
+  opacity: 1;
+}
+
+.fingertip {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: var(--home-tip);
+  height: var(--home-tip);
+  margin: calc(var(--home-tip) / -2) 0 0 calc(var(--home-tip) / -2);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--home-paper) 20%, transparent);
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--home-paper) 80%, transparent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration) var(--ease-out);
+}
+
+.fingertip.is-on {
+  opacity: 1;
+}
+
+/* The field and the weight switch share one height (interface standard rule 7). */
+.ctl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.25rem var(--gap);
+  align-items: end;
+  margin-top: 1.625rem;
+}
+
+.ctl > label {
+  display: grid;
+  gap: 0.5rem;
+  font-weight: var(--weight-medium);
+}
+
+.ctl input[type="text"] {
+  width: 100%;
+  height: var(--home-piece);
+  padding: 0.8125rem 1rem;
+  border: 0;
+  border-bottom: 3px solid var(--home-paper);
+  border-radius: 0;
+  background: var(--home-green-deep);
+  color: var(--home-paper);
+  caret-color: var(--home-paper);
+  font: var(--weight-medium) 1.625rem/1.2 var(--home-font);
+}
+
+.ctl fieldset {
+  display: flex;
+  border: 0;
+  min-width: 0;
+}
+
+.ctl fieldset label {
+  display: block;
+}
+
+.ctl fieldset span {
+  display: grid;
+  place-items: center;
+  height: var(--home-piece);
+  padding: 0 1.5rem;
+  background: var(--home-green-deep);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+
+.ctl fieldset input {
+  position: absolute;
+  opacity: 0;
+}
+
+.ctl fieldset input:checked + span {
+  background: var(--home-paper);
+  color: var(--home-ink);
+}
+
+.ctl fieldset input:focus-visible + span {
+  outline: var(--focus-width) solid var(--home-paper);
+  outline-offset: 3px;
+}
+
+
+/* ---------------------------------------------------------------------------
+   The sections: a lead on the left, the specimen on the right
+   --------------------------------------------------------------------------- */
+
+.band {
+  padding-bottom: var(--home-band);
+}
+
+.hero + .band {
+  padding-top: var(--home-band);
+}
+
+.rail {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--gap);
+  padding-top: 1.625rem;
+  border-top: 1px solid var(--home-line);
+}
+
+.hero + .band .rail {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.lead p {
+  margin-top: 0.875rem;
+}
+
+.lead p + p {
+  margin-top: 0.75rem;
+}
+
+/* The alphabet: seven to a row, hairlines between. */
+.abc {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid var(--home-line);
+  border-left: 1px solid var(--home-line);
+}
+
+.abc li,
+.turn li {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  font-size: 1.0625rem;
+}
+
+.abc li {
+  padding: 1rem 0 0.75rem;
+  border-right: 1px solid var(--home-line);
+  border-bottom: 1px solid var(--home-line);
+}
+
+.abc .mn {
+  --sign: clamp(1.875rem, 4.3vw, 3.5rem);
+}
+
+/* One shape turned around, four ways. */
+.turns {
+  display: grid;
+  gap: 1.125rem;
+}
+
+.turn {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--home-line);
+  background: var(--home-line);
+}
+
+.turn li {
+  padding: 1.25rem 0 0.875rem;
+  background: var(--home-page);
+}
+
+.turn .mn {
+  --sign: clamp(3.375rem, 8.6vw, 7rem);
+}
+
+/* One word in each weight. */
+.w li {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.375rem 0 0.875rem;
+  border-bottom: 1px solid var(--home-line);
+  font-size: 1.0625rem;
+}
+
+.w li:first-child {
+  padding-top: 0;
+}
+
+.w .mn {
+  --sign: clamp(2.5rem, 6.6vw, 5.375rem);
+  display: block;
+}
+
+/* The short forms, two by two. The two cards of a row share one sign size: the largest at which
+   the one with more cells still fits (--cells, written by the page). */
 @property --card-sign {
   syntax: "<length>";
   inherits: true;
   initial-value: 1.5rem;
 }
 
-@media (min-width: 48rem) {
-  .cards--specimens {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.forms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--home-line);
+  background: var(--home-line);
 }
 
-.cards--specimens > div {
+.forms li {
   display: grid;
-  gap: var(--space-3);
+  gap: 0.75rem;
   align-content: start;
+  padding: 1rem 1.25rem 1.25rem;
+  background: var(--home-page);
+  font-size: 1.0625rem;
   container-type: inline-size;
 }
 
-.cards--specimens .mn {
+.forms .mn {
   --card-sign: min(var(--sign-xl), 100cqi / var(--cells, 8));
   --sign: var(--card-sign);
 }
 
+/* Get the font: one row per format, the piece or the format and what it is for. */
+.get-font,
+.web {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
 
-/* ---------------------------------------------------------------------------
-   The feature table: code that may be longer than a phone's column
-   --------------------------------------------------------------------------- */
+.downloads {
+  border-top: 1px solid var(--home-line);
+}
+
+.downloads li {
+  display: grid;
+  grid-template-columns: 13.5rem minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: center;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--home-line);
+}
+
+.downloads .piece {
+  width: 100%;
+}
+
+/* The other formats: as tall as a finger, an outline in the ink, square. */
+.format {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  padding: 0 1.25rem;
+  box-shadow: inset 0 0 0 2px var(--home-ink);
+  color: var(--home-ink);
+  font-weight: var(--weight-strong);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.home a.format {
+  text-decoration: none;
+}
+
+/* A format that comes only with the release: a dashed outline, and not a control. */
+.format.later {
+  box-shadow: none;
+  outline: 1px dashed var(--home-ink);
+  outline-offset: -1px;
+  font-weight: var(--weight-medium);
+  font-size: 1rem;
+}
+
+.home .note {
+  font-size: 1rem;
+  color: var(--home-ink);
+}
+
+/* The shared code samples and table, on this page's ground and in its ink. */
+.web .code {
+  margin: 0;
+}
+
+.web .code pre {
+  border-radius: 0;
+}
+
+.home .tbl,
+.home .spec dt {
+  color: var(--home-ink);
+}
 
 .features td:first-child {
   width: 40%;
@@ -188,4 +562,120 @@
 .features code {
   font-size: var(--text-sm);
   overflow-wrap: anywhere;
+}
+
+/* The questions a reader has, two to a row. */
+.limits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.875rem var(--gap);
+}
+
+.home .limits dt {
+  font-size: 1.3125rem;
+  line-height: 1.25;
+}
+
+.limits dd {
+  margin-top: 0.3125rem;
+}
+
+
+/* ---------------------------------------------------------------------------
+   Interaction: hover only where a pointer can hover
+   --------------------------------------------------------------------------- */
+
+@media (hover: hover) and (pointer: fine) {
+  .piece,
+  .quiet,
+  .format {
+    transition: transform var(--duration) var(--ease-out);
+  }
+
+  .piece:hover,
+  .quiet:hover,
+  .format:hover {
+    transform: translateY(-1px);
+  }
+}
+
+
+/* ---------------------------------------------------------------------------
+   Responsive: one column below the laptop breakpoint, where the rail of the
+   other pages folds too
+   --------------------------------------------------------------------------- */
+
+@media (max-width: 63.99rem) {
+  .hero .top,
+  .ctl,
+  .rail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero .top {
+    align-items: start;
+  }
+
+  .hero .get {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .read {
+    padding: 0.625rem 0;
+  }
+
+  .read span {
+    flex: 0 0 20%;
+    min-width: 0;
+    padding: 0.75rem 0 0.5rem;
+  }
+
+  .read em {
+    font-size: 1.1875rem;
+  }
+
+  .ctl fieldset span {
+    padding: 0 1.125rem;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .forms,
+  .limits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .downloads li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .downloads .piece,
+  .format {
+    width: max-content;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .home {
+    font-size: 1.0625rem;
+  }
+
+  .ctl fieldset span {
+    padding: 0 0.75rem;
+  }
+}
+
+/* Nothing moves alone, and nothing eases, when the reader asks for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .read b,
+  .read em,
+  .fingertip,
+  .piece,
+  .quiet,
+  .format {
+    transition: none;
+  }
 }

@@ -1,181 +1,261 @@
 {% extends "_base.html" %}
-{% import "partials/macros.html" as ui with context %}
 {% set PAGE = 'home' %}
-{% set rail = namespace(n = 0) %}
 
 {#
-  The front page, in the order of its four readers (#86): someone who wants to use the font sees it
-  set large and types their own words, then gets it; a designer finds the specimens and the
-  specification; a reader of Moon finds two sentences and the pages that say more; a programmer
-  finds the web sample last.
+  The front page, rebuilt from the drawing the owner approved on 2026-12-23 (#132, workbench#3127):
+  a specimen page in the green and the paper, with square corners. The first screen has the title,
+  the main piece, one line with the price, and a demonstration the visitor can use. The sections
+  below keep every fact, link and anchor of the page before it: the bar links #download, and the
+  Short forms page links #web.
+
+  The bar and the footer are the partials every page shares. The look of this page is in
+  static/index.css; the demonstration is static/home.js, and its first state is written here, so it
+  reads with scripts off.
 #}
 
 {% block head %}
-{# The tester is live text in the bold webfont, so it is worth fetching before the stylesheet
-   asks for it. #}
+{# The demonstration is live text in the bold webfont, so it is worth fetching before the
+   stylesheet asks for it. #}
 <link rel="preload" href="{{ asset('fonts/webfonts/MoonUniform-Bold.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ asset('static/index.css') }}">
 {% endblock %}
-{% block script %}<script src="{{ asset('static/try.js') }}"></script>{% endblock %}
+{% block script %}<script src="{{ asset('static/home.js') }}"></script>{% endblock %}
 
 {% block content %}
+{% set otf_set = font_set() %}
+{% set download = DOWNLOAD_URL or otf_set %}
+{# The word the demonstration starts with. The row below is written from it, so with scripts off
+   the page shows the same first state the script draws. #}
+{% set WORD = 'touch' %}
 
-{# The starting text is written into the output too, so the line still shows Moon with
-   JavaScript off (#82). #}
-{% set START = meta.SAMPLE_TEXT %}
-<section class="hero" id="top">
-  <div class="wrap grid">
-    <p class="label">Specimen</p>
-    <div class="field">
-      <h1>Moon Uniform</h1>
-      <p class="sub">A free font for <strong>Moon type</strong>, the raised alphabet blind people
-        read with a fingertip. You type English, and it sets Moon with the short forms of the RNIB
-        Grade 2 tables.</p>
+{# A download, so it opens where it is and carries no leaves-the-site arrow, even when it is the
+   release on the code host (landing-pages.md, Links): target="_self" keeps open_external away. #}
+{% macro piece(href) %}
+<a class="piece" href="{{ href }}" target="_self">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+  <span class="tx"><small>Download the</small><b>Fonts</b></span>
+</a>
+{% endmacro %}
 
-      <div class="tester">
-        <div id="output" class="live tester__live" lang="en" style="font-weight: 700">{{ START }}</div>
-        <label class="tester__label" for="input">Type English here</label>
-        <input id="input" type="text" value="{{ START }}" maxlength="60" spellcheck="false"
-          autocomplete="off" placeholder="Type a word or a sentence in English">
-        <p class="warn" id="warning" role="status"></p>
-        <div class="tester__controls">
-          {{ ui.switch('weight', 'Weight', WEIGHT_OPTIONS) }}
-          {{ ui.switch('level', 'How much to shorten', HOME_LEVELS | switch_options) }}
-        </div>
+<div class="home">
+
+<section class="hero" id="top" aria-labelledby="title">
+  <div class="wrap">
+    <div class="top">
+      <h1 id="title">The alphabet you read by touch</h1>
+      <div class="get">
+        {#
+          THE GOOGLE FONTS PIECE GOES HERE (#54). A store piece appears only once its page is
+          public. On 2026-12-23 https://fonts.googleapis.com/css2?family=Moon+Uniform answered 400,
+          so the main piece is the direct download. When the family is published, this place gets
+          the piece «Available on / Google Fonts», linked to its specimen page and drawn as the
+          drawing draws it (Google's logo only once its permission is recorded, else the name only),
+          and the direct download moves to the Get the font section alone.
+        #}
+        {{ piece(download) }}
+        <p>Free font for Moon type</p>
       </div>
+    </div>
+
+    <div class="task">
+      <p id="demo-task">Move your finger over the signs</p>
+      <button class="quiet" type="button" id="demo-read">Read them for me</button>
+    </div>
+
+    {# The first state: the word in Moon, every sign read, each named under it. #}
+    <div class="read" id="demo-row" role="group" aria-labelledby="demo-task">
+      <i class="fingertip" aria-hidden="true"></i>
+      {% for letter in WORD %}
+      <span class="on"><b lang="und" aria-hidden="true">{{ letter | upper }}</b><em>{{ letter }}</em></span>
+      {% endfor %}
+    </div>
+    <p class="sr-only" role="status" id="demo-status"></p>
+
+    <div class="ctl">
+      <label>Type a word in English
+        <input id="demo-word" type="text" value="{{ WORD }}" maxlength="12" autocomplete="off"
+          spellcheck="false" autocapitalize="off">
+      </label>
+      <fieldset id="demo-weight">
+        <legend class="sr-only">Weight</legend>
+        {% for style, css_weight, bold in WEIGHT_OPTIONS %}
+        <label><input type="radio" name="weight" value="{{ css_weight }}"{% if bold %} checked{% endif %}><span>{{ style }}</span></label>
+        {% endfor %}
+      </fieldset>
     </div>
   </div>
 </section>
 
-{% call ui.section(rail, 'Download', 'download') %}
-
-  <div class="flow">
-    <h2>Get the font</h2>
-    <p>Install it on your computer, or use it on a website. Each row says what its format is for.</p>
-  </div>
-
-  {% set otf_set = font_set() %}
-  <ul class="downloads stack-top">
-    <li>
-      <a class="cta" href="{{ DOWNLOAD_URL or otf_set }}">Get the font</a>
-      <p><strong>For your computer, Mac or Windows.</strong> One .zip with every style. Open each
-        file and choose Install. This is what most people need.</p>
-    </li>
-    <li>
-      <a class="cta cta--quiet" href="{{ otf_set }}">OTF</a>
-      <p>One file per style, for desktop apps on Mac and Windows, such as Word, Pages, InDesign
-        and Affinity.</p>
-    </li>
-    <li>
-      {% if DOWNLOAD_URL %}
-      <a class="cta cta--quiet" href="{{ DOWNLOAD_URL }}">TTF</a>
-      {% else %}
-      <span class="downloads__later">With the first release</span>
-      {% endif %}
-      <p>For Windows when the text is small on screen, and for older apps that do not open OTF.</p>
-    </li>
-    <li>
-      <a class="cta cta--quiet" href="#web">WOFF2</a>
-      <p>For websites only: the format a browser downloads. See Use it on a web page, below.</p>
-    </li>
-  </ul>
-
-  <p class="note stack-top">Which style: Regular for reading on screen, Bold for embossing. To see
-    the short forms, mark the text as English in your app.</p>
-  <p class="note">Free to use, study, change and share. Version {{ meta.VERSION }} is a
-    pre-release: no release is published yet. {{ doc('CHANGELOG.md', 'What changed') }}.</p>
-
-{% endcall %}
-
-{% call ui.section(rail, 'Specimens', 'specimens') %}
-
-  <div class="flow">
-    <h2>The alphabet, the weights and the short forms</h2>
-  </div>
-
-  <h3>The alphabet</h3>
-  <div class="chars chars--alphabet">{{ grid('ABCDEFGHIJKLMNOPQRSTUVWXYZ', features=PLAIN) }}</div>
-
-  <h3>Three weights</h3>
-  <p class="note">Only the line's thickness changes between the weights, because the line is what
-    the finger follows.</p>
-  {{ ui.steps(WEIGHT_ROWS, stacked=True) }}
-
-  <h3>Short forms and alternates</h3>
-  <div class="cards cards--specimens">
-    {% for label, text, features in SPECIMEN_CARDS %}
-    {% set first = (loop.index0 // 2) * 2 %}
-    <div class="hoverable" style="--cells: {{ widest(SPECIMEN_CARDS[first:first + 2]) }}">
-      <span class="px">{{ label }}</span>
-      {{ moon(text, features=features) }}
+<section class="band" id="alphabet">
+  <div class="wrap rail">
+    <div class="lead">
+      <h2>26 letters, made of lines and curves</h2>
+      <p>{{ src('light', 'William Moon published this raised alphabet in 1845') }}, after he lost
+        his own sight, for people who lose their sight as adults. Each sign is large enough to
+        follow with one finger.</p>
+      <p>Read the <a href="{{ page_href('history.html') }}">History of Moon type</a>, or see the
+        document behind each sign on the <a href="{{ page_href('research.html') }}">Research</a> page.</p>
     </div>
-    {% endfor %}
-  </div>
-
-  <p class="note stack-top">Every sign is on the <a href="{{ page_href('alphabet.html') }}">Alphabet</a>
-    page, and every word, ending and abbreviation that becomes one sign on the
-    <a href="{{ page_href('short-forms.html') }}">Short forms</a> page.</p>
-
-{% endcall %}
-
-{% call ui.section(rail, 'Specifications', 'specs') %}
-
-  <dl class="spec">{{ spec() }}</dl>
-
-  <h3>What it does not do</h3>
-  {{ ui.claims(LIMITS) }}
-
-{% endcall %}
-
-{% call ui.section(rail, 'What Moon is', 'what') %}
-
-  <div class="flow">
-    <h2>A raised alphabet for people who lose their sight as adults</h2>
-    <p>{{ src('light', 'William Moon published it in 1845') }}, after losing his own sight. It is made of lines
-      and curves large enough to follow with one finger, many of them one shape turned
-      around.</p>
-    <p>Read the <a href="{{ page_href('history.html') }}">History of Moon type</a>, or see the
-      document behind each sign on the <a href="{{ page_href('research.html') }}">Research</a> page.</p>
-  </div>
-
-{% endcall %}
-
-{% call ui.section(rail, 'Use on the web', 'web') %}
-
-  <div class="flow">
-    <h2>Use it on a web page</h2>
-    <p>Serve the WOFF2 files, declare one face per weight, and mark the text as English. The short
-      forms are set for English only, and text with no language keeps every letter.</p>
-  </div>
-
-  <div class="stack-top">{{ code(CSS_SAMPLE, 'css') }}</div>
-
-  {{ code(HTML_SAMPLE, 'html') }}
-
-  <p class="note stack-top">The language goes on the element. Every other value below goes in
-    <code>font-feature-settings</code>.</p>
-
-  <table class="tbl features">
-    <thead>
-      <tr>
-        <th scope="col">Write</th>
-        <th scope="col">What it does</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for what, does in FEATURE_ROWS %}
-      <tr>
-        <td><code>{{ what }}</code></td>
-        <td>{{ does }}</td>
-      </tr>
+    <ul class="abc">
+      {% for letter in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' %}
+      <li>{{ moon(letter, features=PLAIN) }}<span>{{ letter }}</span></li>
       {% endfor %}
-    </tbody>
-  </table>
+    </ul>
+  </div>
+</section>
 
-  <p class="note stack-top">Browsers do not all apply these rules in the same way. Test yours on
-    the <a href="{{ page_href('browser-check.html') }}">Browser check</a> page. The sources and
-    the build are in the {{ doc('', 'repository') }}.</p>
+<section class="band" id="shapes">
+  <div class="wrap rail">
+    <div class="lead">
+      <h2>Many letters share a shape</h2>
+      <p>Many signs are one shape turned around. Only the position changes, so there is less to learn.</p>
+    </div>
+    <div class="turns">
+      {% for group in ('AVKX', 'ELMY') %}
+      <ul class="turn">
+        {% for letter in group %}
+        <li>{{ moon(letter, features=PLAIN, weight='Bold') }}<span>{{ letter }}</span></li>
+        {% endfor %}
+      </ul>
+      {% endfor %}
+    </div>
+  </div>
+</section>
 
-{% endcall %}
+<section class="band" id="weights">
+  <div class="wrap rail">
+    <div class="lead">
+      <h2>Three weights</h2>
+      <p>Only the thickness of the line changes, because the line is what the finger follows. Use
+        Regular on a screen, and Bold to print in relief.</p>
+    </div>
+    <ul class="w">
+      {% for style, css_weight, _bold in WEIGHT_OPTIONS %}
+      <li><span>{{ style }}, weight {{ css_weight }}</span>{{ moon('finger', features=PLAIN, weight=style) }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
 
+<section class="band" id="specimens">
+  <div class="wrap rail">
+    <div class="lead">
+      <h2>Short forms and alternates</h2>
+      <p>Mark the text as English, and common words and endings become one sign, from the RNIB
+        Grade 2 tables. Every sign is on the <a href="{{ page_href('alphabet.html') }}">Alphabet</a>
+        page, and every word, ending and abbreviation that becomes one sign on the
+        <a href="{{ page_href('short-forms.html') }}">Short forms</a> page.</p>
+    </div>
+    <ul class="forms">
+      {% for label, text, features in SPECIMEN_CARDS %}
+      {% set first = (loop.index0 // 2) * 2 %}
+      <li style="--cells: {{ widest(SPECIMEN_CARDS[first:first + 2]) }}">
+        <span>{{ label }}</span>
+        {{ moon(text, features=features) }}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="download">
+  <div class="wrap rail">
+    <div class="lead">
+      <h2>Get the font</h2>
+      <p>Use it on your computer or on a web page. The text stays in English, and the font draws
+        the signs. Each row says what its format is for.</p>
+    </div>
+    <div class="get-font">
+      <ul class="downloads">
+        <li>
+          {{ piece(download) }}
+          <p><strong>For your computer, Mac or Windows.</strong> One .zip with every style. Open
+            each file and choose Install. This is what most people need.</p>
+        </li>
+        <li>
+          <a class="format" href="{{ otf_set }}">OTF</a>
+          <p>One file per style, for desktop apps on Mac and Windows, such as Word, Pages, InDesign
+            and Affinity.</p>
+        </li>
+        <li>
+          {% if DOWNLOAD_URL %}
+          <a class="format" href="{{ DOWNLOAD_URL }}" target="_self">TTF</a>
+          {% else %}
+          <span class="format later">With the first release</span>
+          {% endif %}
+          <p>For Windows when the text is small on screen, and for older apps that do not open OTF.</p>
+        </li>
+        <li>
+          <a class="format" href="#web">WOFF2</a>
+          <p>For websites only: the format a browser downloads. See Use it on a web page, below.</p>
+        </li>
+      </ul>
+      <p class="note">Which style: Regular for reading on screen, Bold for embossing. To see the
+        short forms, mark the text as English in your app.</p>
+      <p class="note">Version {{ meta.VERSION }}, free to use, study, change and share. It is a
+        pre-release: nobody has read it by touch yet.{% if not DOWNLOAD_URL %} No release is
+        published yet.{% endif %} {{ doc('CHANGELOG.md', 'What changed') }}.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="web">
+  <div class="wrap rail">
+    <div class="lead">
+      <h2>Use it on a web page</h2>
+      <p>On a web page, mark the language, so the font can use the short forms of English. Serve
+        the WOFF2 files and declare one face per weight. The short forms are set for English only,
+        and text with no language keeps every letter.</p>
+    </div>
+    <div class="web">
+      {{ code(CSS_SAMPLE, 'css') }}
+      {{ code(HTML_SAMPLE, 'html') }}
+      <p class="note">The language goes on the element. Every other value below goes in
+        <code>font-feature-settings</code>.</p>
+      <table class="tbl features">
+        <thead>
+          <tr>
+            <th scope="col">Write</th>
+            <th scope="col">What it does</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for what, does in FEATURE_ROWS %}
+          <tr>
+            <td><code>{{ what }}</code></td>
+            <td>{{ does }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p class="note">Browsers do not all apply these rules in the same way. Test yours on the
+        <a href="{{ page_href('browser-check.html') }}">Browser check</a> page. The sources and the
+        build are in the {{ doc('', 'repository') }}.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="specs">
+  <div class="wrap rail">
+    <div class="lead">
+      <h2>Specifications</h2>
+    </div>
+    <dl class="spec">{{ spec() }}</dl>
+  </div>
+</section>
+
+<section class="band" id="limits">
+  <div class="wrap rail">
+    <div class="lead">
+      <h2>Limits</h2>
+    </div>
+    <dl class="limits">
+      {% for question, answer in LIMITS %}
+      <div><dt>{{ question }}</dt><dd>{{ answer }}</dd></div>
+      {% endfor %}
+    </dl>
+  </div>
+</section>
+
+</div>
 {% endblock %}
