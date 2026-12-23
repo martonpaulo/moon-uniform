@@ -64,8 +64,8 @@ check-generated:
 # opentype/monospace crashes on CFF fonts (fontbakery issue 4829: KeyError 'glyf'), and an ERROR
 # fails the run; the TTFs cover the same check, so the OTF runs exclude it. ots takes one file per
 # run: given several it checks the first and ignores the rest, or refuses outright, depending on
-# the version. A loop is the only form that checks all. runs the checks on every CPU:
-# the same results in less than half the time (#91).
+# the version. A loop is the only form that checks all. fontbakery runs with no --jobs or --auto-jobs:
+# its threads share caches, and a random check then ends in an ERROR (tests/google_fonts.py).
 # fontdata_namecheck asks an online service that rate-limits busy machines; the name is checked by
 # hand before sending (docs/publishing.md, findings table).
 UNIVERSAL := $(PY) -m fontbakery check-universal --no-progress --error-code-on FAIL --exclude-checkid=fontdata_namecheck

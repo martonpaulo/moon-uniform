@@ -139,6 +139,13 @@ def main():
 
     failures += article_problems()
 
+    # fontbakery's threads share caches: run in parallel, a random check ends in an ERROR (#132).
+    for path in ('Makefile', os.path.relpath(google_fonts.__file__, ROOT)):
+        with open(os.path.join(ROOT, path), encoding='utf-8') as handle:
+            for number, line in enumerate(handle, 1):
+                if not line.lstrip().startswith('#') and ('--auto-jobs' in line or '--jobs' in line):
+                    failures.append(f'{path}:{number}: runs fontbakery in parallel')
+
     for message in failures:
         print('FAIL:', message)
     print(f'{"FAIL" if failures else "PASS"}: google fonts files, {len(table)} recorded findings '
