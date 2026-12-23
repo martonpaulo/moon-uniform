@@ -7,8 +7,7 @@
 - Slug: `moon-uniform`
 - Identifier name: `moonuniform`
 - Icon: `site/favicon.svg`
-- Benefit-first description: Free font for Moon type, the raised alphabet read with a fingertip.
-  Type English and it sets Moon with the RNIB Grade 2 short forms, every sign traced to its source.
+- Benefit-first description: Free font for Moon type, the raised alphabet read with a fingertip. Type English and get Moon with RNIB Grade 2 short forms, every sign traced to its source.
 - Repository: `martonpaulo/moon-uniform`, public by the owner's decision of 2026-11-25
   ([#8](https://github.com/martonpaulo/moon-uniform/issues/8)): the sources, the catalogue and the
   issue tracker match the public Pages site. Every workflow runs on GitHub-hosted runners, never a
