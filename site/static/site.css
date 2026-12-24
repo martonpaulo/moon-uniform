@@ -1764,7 +1764,8 @@ a[href^="http"]::after {
   padding-left: 1.15em;    /* a gap of 0.3em and the arrow's 0.85em */
   min-height: 1em;         /* a height inside a flex box; running text ignores it */
   opacity: 0.8;
-  background: currentColor;
+  /* Only the place of the arrow: Safari paints a flat color outside the mask of an inline box. */
+  background: linear-gradient(currentColor, currentColor) right center / 0.85em 0.85em no-repeat;
   /* Forced colours would repaint the background as Canvas, hiding the arrow; keeping
      the parent's forced colour paints it in the link's own system colour (#53). */
   forced-color-adjust: none;  /* a browser without preserve-parent-color keeps this */
