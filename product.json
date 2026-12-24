@@ -13,7 +13,7 @@
   },
   "site": "https://moonuniform.martonpaulo.com/",
   "glyph": {"path": "design/readme-mark.svg"},
-  "listings": [{"store": "google-fonts", "state": "planned", "issue": "https://github.com/martonpaulo/moon-uniform/issues/54"}],
+  "listings": [{"store": "google-fonts", "state": "in-review", "issue": "https://github.com/martonpaulo/moon-uniform/issues/108"}],
   "ways": [{"words": "Download the Fonts", "url": "https://github.com/martonpaulo/moon-uniform/releases/latest"}],
   "facts": [{"label": "version"}, {"label": "released"}, {"label": "format", "value": "OTF, TTF, WOFF2"}],
   "states": [{"label": "validate"}, {"label": "deploy"}],
