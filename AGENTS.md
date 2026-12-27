@@ -8,10 +8,7 @@
 - Identifier name: `moonuniform`
 - Icon: `site/favicon.svg`
 - Benefit-first description: Free font for Moon type, the raised alphabet read with a fingertip. Type English and get Moon with RNIB Grade 2 short forms, every sign traced to its source.
-- Repository: `martonpaulo/moon-uniform`, public by the owner's decision of 2026-11-25
-  ([#8](https://github.com/martonpaulo/moon-uniform/issues/8)): the sources, the catalogue and the
-  issue tracker match the public Pages site. Every workflow runs on GitHub-hosted runners, never a
-  self-hosted one, because a public repository runs pull-request code.
+- Repository: `martonpaulo/moon-uniform`, public by the owner's decision of 2026-11-25 ([#8](https://github.com/martonpaulo/moon-uniform/issues/8)): the sources, the catalogue and the issue tracker match the public Pages site. Every workflow runs on GitHub-hosted runners, never a self-hosted one, because a public repository runs pull-request code.
 - Public identifiers: font family `Moon Uniform`. PostScript names `MoonUniform-Light`,
   `MoonUniform-Regular`, `MoonUniform-Bold`. Dotty removed, owner 2026-12-02, [#54](https://github.com/martonpaulo/moon-uniform/issues/54).
 - Landing page: `https://moonuniform.martonpaulo.com/`, live since 2026-09-06. The specimen
@@ -40,6 +37,7 @@
 - Commit policy: commit at the end of every task, one commit per concern.
 - Push policy: push at the end of every task, to `main`, once a remote exists. A cloud session pushes `main` too, only for a `runs: cloud` issue whose gates all ran there (owner, 2026-11-27). Cloud setup command: `bash scripts/cloud-setup.sh`.
 - Cloud hand-off: on (owner, 2026-11-28): a cloud session also delivers the `[cloud]` Tasks of a split issue, on `cloud/<issue>` when it cannot push `main`.
+- Rule questions: on
 - Product versioning: `MAJOR.MINOR`, the two-part form a font's version string carries, with
   its canonical source in `version` in
   [`metadata.json`](metadata.json). That file also holds every other fact the project states about
