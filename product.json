@@ -26,5 +26,38 @@
     "rights": "This site holds no data about you, so there is nothing to see, correct or delete here. For GitHub's request logs, use the rights GitHub's privacy statement gives you.",
     "contact": "info@martonpaulo.com",
     "changed": "2026-12-14"
-  }
+  },
+  "frozen": [
+    {
+      "what": "a font family name",
+      "value": "Moon Uniform",
+      "files": [
+        "metadata.json",
+        "googlefonts/moonuniform/METADATA.pb"
+      ],
+      "state": "kept",
+      "reason": "installed fonts, documents that use them and the Google Fonts submission hold it"
+    },
+    {
+      "what": "a family of PostScript names",
+      "value": "MoonUniform-",
+      "files": [
+        "sources/metadata.py",
+        "fonts/*/MoonUniform-*"
+      ],
+      "state": "kept",
+      "reason": "installed fonts and documents that embed them hold it"
+    },
+    {
+      "what": "a public address",
+      "value": "moonuniform.martonpaulo.com",
+      "files": [
+        "site/CNAME",
+        "metadata.json",
+        "product.json"
+      ],
+      "state": "kept",
+      "reason": "visitors' links, citations and search engines hold it, and DNS points it at GitHub Pages"
+    }
+  ]
 }
