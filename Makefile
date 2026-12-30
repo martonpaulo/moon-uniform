@@ -27,6 +27,7 @@ all: build test
 COMMITTED_FONTS := build/committed-fonts
 
 validate:
+	$(PY) scripts/header_check.py
 	rm -rf $(COMMITTED_FONTS)
 	mkdir -p build
 	cp -R fonts $(COMMITTED_FONTS)
