@@ -35,5 +35,10 @@ jobs:
           # newest release, requires protobuf<4, and the fixes start at 4.25.8, so no update exists.
           # protobuf runs only in the build chain, never in a font or the site. Remove both flags
           # when fontbakery accepts a fixed protobuf (owner, 2026-12-09, #120).
+          # GHSA-rr9w-vmjp-9cg9 is in pillow <= 13.0.0, an ImageMath division fault. It has no
+          # patched version and 13.0.0 is the newest release (checked 2026-12-30). pillow runs
+          # only in the build chain, never in a font or the site. Remove the flag when a pillow
+          # above 13.0.0 exists (#136).
           "$RUNNER_TEMP/pip-audit/bin/python" -m pip_audit --strict -r requirements.txt \
-            --ignore-vuln PYSEC-2026-1805 --ignore-vuln PYSEC-2026-1806
+            --ignore-vuln PYSEC-2026-1805 --ignore-vuln PYSEC-2026-1806 \
+            --ignore-vuln GHSA-rr9w-vmjp-9cg9
