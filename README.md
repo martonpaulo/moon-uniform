@@ -193,7 +193,7 @@ are generated, never edited by hand.
 
 Moon's rules were written down in places this project has not been able to read yet. These ten
 would change the most, and every one of them exists — the blocker is access, not doubt. If you hold
-a copy, or work at one of these institutions, [get in touch](mailto:info@martonpaulo.com).
+a copy, or work at one of these institutions, [get in touch](mailto:info+moonuniform@martonpaulo.com).
 
 <!-- wanted:begin -->
 

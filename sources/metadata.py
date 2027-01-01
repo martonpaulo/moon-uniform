@@ -30,7 +30,8 @@ STATUS = DATA['status']
 RELEASED = DATA['released']
 
 AUTHOR = DATA['author']
-EMAIL = DATA['email']
+EMAIL = DATA['email']  # the authorship records and the commits; a published record does not change
+SITE_EMAIL = DATA['siteEmail']  # what the site, the README and product.json print (martonpaulo/workbench#3136)
 AUTHOR_SITE = DATA['authorSite']
 FOUNDRY = DATA['foundry']
 CREDITS = tuple(DATA['credits'])

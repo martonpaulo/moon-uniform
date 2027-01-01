@@ -41,8 +41,8 @@ The fonts are public artefacts. The repository is a separate decision, and it ha
 - **Secret scanning and push protection are on** for the public repository, and the manual
   pre-publication check in the publishing conventions stays as well.
 - **Workflows run on GitHub-hosted runners only**, since a public repository runs pull-request code.
-- **The contact address must be the project's own**, `info@martonpaulo.com`, everywhere including
-  commit authorship. `tests/metadata.py` proves the tree. The history has to be checked separately.
+- **The contact address must be the project's own**: `info@martonpaulo.com` in the authorship records and
+  commit authorship, `info+moonuniform@martonpaulo.com` on the site and in the README. `tests/metadata.py` proves the tree. The history has to be checked separately.
 - **The specimen site learns the new visibility on its next deploy.** Whether its repository links
   are real or held back is decided when `.github/workflows/deploy.yml` builds it. A change of
   visibility raises no event, so run `gh workflow run deploy.yml` after making the repository public.

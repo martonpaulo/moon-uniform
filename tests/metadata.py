@@ -86,6 +86,8 @@ def check_files():
     citation = read('CITATION.cff')
     check(f'version: "{md.VERSION}"' in citation, 'CITATION.cff: version does not match')
     check(md.EMAIL in citation, 'CITATION.cff: contact address does not match')
+    check(f'mailto:{md.SITE_EMAIL}' in read('README.md') and f'mailto:{md.EMAIL}' not in read('README.md'),
+          'README.md: prints another address than the site\'s own')
     check(f'license: {md.LICENSE_ID}' in citation, 'CITATION.cff: licence does not match')
     check(md.REPOSITORY in citation, 'CITATION.cff: repository does not match')
 

@@ -278,10 +278,10 @@ def check_product(fail):
             fail(f'the build serves {path}, which product.json does not list')
     for path in sorted(listed - set(PRODUCT_PATHS)):
         fail(f'product.json lists {path}, which this check does not know')
-    # The privacy page's contact is the one address this repository may carry (AGENTS.md, owner D26, #121).
+    # The privacy page's contact is the site's own address (AGENTS.md, #121, martonpaulo/workbench#3136).
     contact = product.get('privacy', {}).get('contact')
-    if contact is not None and contact != md.EMAIL:
-        fail(f'product.json privacy.contact is {contact}, not the contact address in metadata.json')
+    if contact is not None and contact != md.SITE_EMAIL:
+        fail(f'product.json privacy.contact is {contact}, not the site address in metadata.json')
 
 
 def check_security_txt(fail):
@@ -298,7 +298,7 @@ def check_security_txt(fail):
     for name in ('Contact', 'Expires', 'Policy'):
         if name not in fields:
             fail(f'{site.SECURITY_TXT} has no {name}')
-    if fields.get('Contact') != f'mailto:{md.EMAIL}':
+    if fields.get('Contact') != f'mailto:{md.SITE_EMAIL}':
         fail(f'{site.SECURITY_TXT}: Contact is not the contact address')
     if 'Expires' in fields:
         expires = datetime.datetime.strptime(fields['Expires'], '%Y-%m-%dT%H:%M:%SZ').replace(

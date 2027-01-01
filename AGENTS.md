@@ -23,8 +23,10 @@
   Authorship in `AUTHORS.txt` and `CONTRIBUTORS.txt`. Third-party reference material keeps its own status, recorded in
   [`docs/sources.md`](docs/sources.md), and is never redistributed by default.
 - Copyright: 2026 Marton Paulo
-- Contact address: `info@martonpaulo.com`. It is the only address this repository may carry — in
-  `AUTHORS.txt`, `CONTRIBUTORS.txt`, font metadata, commit authorship and anywhere else. The personal
+- Contact address: `info@martonpaulo.com` in `AUTHORS.txt`, `CONTRIBUTORS.txt`, `CITATION.cff`, `FONTLOG.txt`,
+  `.mailmap` and commit authorship, because those are records that are already published. The site, the
+  README and `product.json` print the site's own address, `info+moonuniform@martonpaulo.com`
+  ([martonpaulo/workbench#3136](https://github.com/martonpaulo/workbench/issues/3136)). No other address is allowed. The personal
   address of the account belongs nowhere else: `.mailmap` maps the older commits that carry it to the
   contact address, and `tests/commit_addresses.py` refuses a new one ([#112](https://github.com/martonpaulo/moon-uniform/issues/112)).
 - Development language: English. Code, comments, commits, filenames, tests, configuration and

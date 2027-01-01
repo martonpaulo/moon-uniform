@@ -542,7 +542,7 @@ def json_ld(page):
     says, so that a machine does not have to infer it. Nothing here is a claim the page does not
     make: the licence, the author and the subject are the ones recorded in metadata.json.
     """
-    author = {'@type': 'Person', 'name': md.AUTHOR, 'email': md.EMAIL}
+    author = {'@type': 'Person', 'name': md.AUTHOR, 'email': md.SITE_EMAIL}
     site = {
         '@type': 'WebSite',
         '@id': md.SITE_URL + '#website',
@@ -1405,7 +1405,7 @@ SECURITY_DAYS = 364
 
 def security_txt(now):
     expires = (now + datetime.timedelta(days=SECURITY_DAYS)).replace(microsecond=0)
-    return (f'Contact: mailto:{md.EMAIL}\n'
+    return (f'Contact: mailto:{md.SITE_EMAIL}\n'
             f'Expires: {expires.strftime("%Y-%m-%dT%H:%M:%SZ")}\n'
             f'Policy: {md.REPOSITORY}/security/policy\n'
             'Preferred-Languages: en\n'
