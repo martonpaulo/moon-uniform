@@ -18,7 +18,8 @@ const site = path.resolve(process.argv[2] || 'build/site');
 const SETS = ['ss01', 'ss02', 'ss03', 'ss04', 'ss05', 'ss06', 'ss07'];
 
 (async () => {
-  const browser = await chromium.launch();
+  const { testBrowser } = await import('./test-browser.mjs');
+  const browser = await chromium.launch(testBrowser(chromium.executablePath()));
   const page = await browser.newPage();
   await page.goto('file://' + path.join(site, 'try', 'index.html'));
   const problems = [];

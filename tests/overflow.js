@@ -38,6 +38,7 @@ function measure() {
 }
 
 (async () => {
+  const { testBrowser } = await import('./test-browser.mjs');
   if (!fs.existsSync(path.join(site, 'index.html'))) {
     console.error(`no built site at ${site}: run make site first`);
     process.exit(2);
@@ -47,7 +48,7 @@ function measure() {
   let engines = 0;
   for (const engine of [chromium, webkit]) {
     let browser;
-    try { browser = await engine.launch(); } catch (error) {
+    try { browser = await engine.launch(engine === chromium ? testBrowser(engine.executablePath()) : {}); } catch (error) {
       console.log(`${engine.name()}: not run, Playwright has no ${engine.name()} here`);
       continue;
     }

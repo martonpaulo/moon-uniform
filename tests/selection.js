@@ -86,6 +86,7 @@ async function cellWidth(page) {
 }
 
 (async () => {
+  const { testBrowser } = await import('./test-browser.mjs');
   if (!fs.existsSync(path.join(site, 'try', 'index.html'))) {
     console.error(`no built site at ${site}: run make site first`);
     process.exit(2);
@@ -94,7 +95,7 @@ async function cellWidth(page) {
   let engines = 0;
   for (const engine of [chromium, webkit]) {
     let browser;
-    try { browser = await engine.launch(); } catch (error) {
+    try { browser = await engine.launch(engine === chromium ? testBrowser(engine.executablePath()) : {}); } catch (error) {
       console.log(`${engine.name()}: not run, Playwright has no ${engine.name()} here`);
       continue;
     }
